@@ -1,7 +1,10 @@
 import { View, StyleSheet, Pressable, Linking } from "react-native";
+import { useState, useEffect, useCallback } from "react";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
+import { StepCard } from "@/components/StepCard";
+import { StepModal } from "@/components/StepModal";
 import { useApp } from "@/context/AppContext";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -10,17 +13,150 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useLayoutEffect } from "react";
 import { Feather } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
+
+const DAY1_STEPS = [
+  {
+    id: 1,
+    title: "Mindfulness Meditation",
+    description: "Start your day grounded with a 5-minute breathing meditation.",
+    content: `**Goal:** Start your day grounded and attentive.
+
+**How to practice:**
+1. Find a quiet spot and sit comfortably.
+2. Close your eyes and focus on your breath.
+3. For 5 minutes:
+   - Inhale slowly for 4 seconds.
+   - Exhale slowly for 6 seconds.
+   - Notice body sensations.
+   - When the mind wanders, gently return to the breath.
+
+**Example:**
+Before a busy day, this meditation helps you feel calmer and more attentive. In your first conversation, you naturally feel more present and connected.
+
+**Tips:**
+- Set a gentle timer so you don't watch the clock
+- If your mind wanders, that's normal—just gently return to your breath
+- Try to do this before checking your phone or emails`,
+  },
+  {
+    id: 2,
+    title: "Centering Breath",
+    description: "Reset your focus with 60 seconds of intentional breathing before conversations.",
+    content: `**Goal:** Reset your focus before conversations.
+
+**How to practice:**
+- Pause for 1 minute before entering a conversation.
+- Take 3 slow breaths.
+- Set a simple intention: "I am fully present with this person."
+
+**Example:**
+Before a meeting, you take a breath and set your intention. You enter calmer and more engaged.
+
+**When to use this:**
+- Before important meetings or calls
+- When switching between tasks
+- Before difficult conversations
+- When you notice your mind racing
+
+**The power of intention:**
+Setting an intention creates a mental anchor. By saying "I am fully present," you prime your brain to focus on the person in front of you rather than distractions.`,
+  },
+  {
+    id: 3,
+    title: "Power Pose",
+    description: "Boost your confidence instantly with a 2-minute power posture.",
+    content: `**Goal:** Instantly elevate confidence through posture.
+
+**How to practice:**
+- Stand tall with feet shoulder-width apart.
+- Choose one of the poses:
+  - Superhero pose (hands on hips)
+  - Victory pose (arms raised in a V)
+- Hold for 2 minutes with deep breaths.
+
+**Example:**
+Before a social event, you try a power pose. You immediately feel more assured and open as you greet people.
+
+**The science:**
+Research shows that expansive postures can increase testosterone and decrease cortisol, making you feel more confident and less stressed.
+
+**Best times to practice:**
+- Before presentations or interviews
+- In private before entering a social gathering
+- When you need a quick confidence boost
+- In the morning as part of your routine`,
+  },
+  {
+    id: 4,
+    title: "Presence Triggers",
+    description: "Set 3 daily cues that remind you to return to the present moment.",
+    content: `**Goal:** Build habits that bring you back to the present moment.
+
+**How to practice:**
+- Choose 3 daily cues:
+  - Opening a door
+  - Sitting at your desk
+  - Checking your phone
+- Each time the trigger happens:
+  - Take one slow breath.
+  - Relax your body.
+  - Reconnect with your surroundings.
+
+**Example:**
+Every time you sit down to work (trigger), you pause, breathe, and refocus.
+
+**Why triggers work:**
+By linking presence practice to existing habits, you create automatic reminders throughout your day. This builds consistent mindfulness without requiring willpower.
+
+**Suggested triggers:**
+- Waiting for your computer to start
+- Before eating a meal
+- When you hear your phone ring
+- Entering a room or building`,
+  },
+  {
+    id: 5,
+    title: "Evening Reflection",
+    description: "Review your day and note 3 moments where you felt fully present.",
+    content: `**Goal:** Strengthen awareness by reviewing your progress.
+
+**How to practice:**
+- Write down 3 interactions where you were fully present.
+- Note what worked and where you got distracted.
+
+**Example:**
+You notice your most engaging conversation happened after taking a mindful breath.
+
+**Reflection questions:**
+1. When did I feel most connected to someone today?
+2. What helped me stay present in those moments?
+3. When did my mind wander, and what distracted me?
+4. How can I apply what I learned tomorrow?
+
+**Benefits of reflection:**
+- Reinforces positive behaviors
+- Builds self-awareness
+- Helps identify patterns
+- Creates motivation for continued practice`,
+  },
+];
+
+const STORAGE_KEY = "day1-steps";
 
 export default function LessonScreen() {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<LessonRouteProp>();
   const { lessons } = useApp();
   const { theme } = useTheme();
+  const [completedSteps, setCompletedSteps] = useState<number[]>([]);
+  const [selectedStep, setSelectedStep] = useState<typeof DAY1_STEPS[0] | null>(null);
 
   const lesson = lessons.find((l) => l.day === route.params.day);
+  const isDay1 = route.params.day === 1;
 
   useLayoutEffect(() => {
     if (lesson) {
@@ -30,6 +166,37 @@ export default function LessonScreen() {
     }
   }, [lesson, navigation]);
 
+  useEffect(() => {
+    if (isDay1) {
+      loadCompletedSteps();
+    }
+  }, [isDay1]);
+
+  const loadCompletedSteps = async () => {
+    try {
+      const stored = await AsyncStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        setCompletedSteps(JSON.parse(stored));
+      }
+    } catch (e) {
+      console.log("Error loading steps:", e);
+    }
+  };
+
+  const toggleStep = useCallback(async (stepId: number) => {
+    setCompletedSteps((prev) => {
+      const newCompleted = prev.includes(stepId)
+        ? prev.filter((id) => id !== stepId)
+        : [...prev, stepId];
+      
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newCompleted)).catch((e) =>
+        console.log("Error saving steps:", e)
+      );
+      
+      return newCompleted;
+    });
+  }, []);
+
   if (!lesson) {
     return (
       <View style={styles.errorContainer}>
@@ -38,48 +205,108 @@ export default function LessonScreen() {
     );
   }
 
+  const completedCount = completedSteps.length;
+  const totalSteps = DAY1_STEPS.length;
+
   return (
-    <ScreenScrollView>
-      <View style={styles.container}>
-        <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-          <ThemedText style={styles.title}>{lesson.title}</ThemedText>
-          <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
-            {lesson.description}
-          </ThemedText>
-        </View>
-
-        <View style={styles.content}>
-          {lesson.content.split('\n\n').map((paragraph, index) => (
-            <ThemedText key={index} style={styles.paragraph}>
-              {paragraph}
+    <>
+      <ScreenScrollView>
+        <View style={styles.container}>
+          <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+            <ThemedText style={styles.title}>{lesson.title}</ThemedText>
+            <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
+              {lesson.description}
             </ThemedText>
-          ))}
-        </View>
-
-        {lesson.videos && lesson.videos.length > 0 ? (
-          <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-            <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
-            {lesson.videos.map((video, index) => (
-              <Pressable
-                key={index}
-                style={[styles.videoLink, { borderColor: theme.border }]}
-                onPress={() => Linking.openURL(video.url)}
-              >
-                <Feather name="play-circle" size={20} color={theme.primary} />
-                <ThemedText style={[styles.videoLabel, { color: theme.primary }]}>
-                  {video.label}
-                </ThemedText>
-              </Pressable>
-            ))}
           </View>
-        ) : null}
 
-        <Button
-          title="Continue to Exercise"
-          onPress={() => navigation.navigate("Exercise", { day: lesson.day })}
+          {isDay1 ? (
+            <>
+              <View style={styles.progressHeader}>
+                <ThemedText style={styles.sectionTitle}>Today's Steps</ThemedText>
+                <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+                  {completedCount}/{totalSteps} completed
+                </ThemedText>
+              </View>
+
+              <View style={styles.stepsContainer}>
+                {DAY1_STEPS.map((step) => (
+                  <StepCard
+                    key={step.id}
+                    stepNumber={step.id}
+                    title={step.title}
+                    description={step.description}
+                    isCompleted={completedSteps.includes(step.id)}
+                    onToggleComplete={() => toggleStep(step.id)}
+                    onLearnMore={() => setSelectedStep(step)}
+                  />
+                ))}
+              </View>
+
+              {lesson.videos && lesson.videos.length > 0 ? (
+                <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+                  <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
+                  {lesson.videos.map((video, index) => (
+                    <Pressable
+                      key={index}
+                      style={[styles.videoLink, { borderColor: theme.border }]}
+                      onPress={() => Linking.openURL(video.url)}
+                    >
+                      <Feather name="play-circle" size={20} color={theme.primary} />
+                      <ThemedText style={[styles.videoLabel, { color: theme.primary }]}>
+                        {video.label}
+                      </ThemedText>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <View style={styles.content}>
+                {lesson.content.split('\n\n').map((paragraph, index) => (
+                  <ThemedText key={index} style={styles.paragraph}>
+                    {paragraph}
+                  </ThemedText>
+                ))}
+              </View>
+
+              {lesson.videos && lesson.videos.length > 0 ? (
+                <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+                  <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
+                  {lesson.videos.map((video, index) => (
+                    <Pressable
+                      key={index}
+                      style={[styles.videoLink, { borderColor: theme.border }]}
+                      onPress={() => Linking.openURL(video.url)}
+                    >
+                      <Feather name="play-circle" size={20} color={theme.primary} />
+                      <ThemedText style={[styles.videoLabel, { color: theme.primary }]}>
+                        {video.label}
+                      </ThemedText>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
+            </>
+          )}
+
+          <Button
+            title="Continue to Exercise"
+            onPress={() => navigation.navigate("Exercise", { day: lesson.day })}
+          />
+        </View>
+      </ScreenScrollView>
+
+      {selectedStep ? (
+        <StepModal
+          visible={true}
+          stepNumber={selectedStep.id}
+          title={selectedStep.title}
+          content={selectedStep.content}
+          onClose={() => setSelectedStep(null)}
         />
-      </View>
-    </ScreenScrollView>
+      ) : null}
+    </>
   );
 }
 
@@ -106,6 +333,21 @@ const styles = StyleSheet.create({
   description: {
     fontSize: 16,
     lineHeight: 24,
+  },
+  progressHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+  },
+  progressText: {
+    fontSize: 14,
+  },
+  stepsContainer: {
+    gap: Spacing.md,
   },
   content: {
     gap: Spacing.md,
