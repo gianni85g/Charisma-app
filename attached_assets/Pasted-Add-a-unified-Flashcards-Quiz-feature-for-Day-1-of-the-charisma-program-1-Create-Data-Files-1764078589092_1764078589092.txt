@@ -1,0 +1,128 @@
+Add a unified Flashcards + Quiz feature for Day 1 of the charisma program.
+
+### 1. Create Data Files
+
+Create two new data files:
+- data/flashcards_day1.js
+- data/quiz_day1.js
+
+Insert the following content:
+
+// FLASHCARDS
+export const flashcards_day1 = [
+  {
+    id: 1,
+    question: "What is the main purpose of the 5-minute morning mindfulness routine?",
+    answer: "To center yourself, become calm and present, and lay the foundation for attentive and magnetic interactions."
+  },
+  {
+    id: 2,
+    question: "How do you perform a power pose?",
+    answer: "Stand tall with feet shoulder-width apart, place hands on hips or raise arms overhead in a V, and hold for two minutes while breathing deeply."
+  },
+  {
+    id: 3,
+    question: "What is a presence trigger?",
+    answer: "A daily cue (like entering a room or starting a meeting) that reminds you to pause, breathe, and return to the present moment."
+  },
+  {
+    id: 4,
+    question: "What should you do for 60 seconds before an important conversation?",
+    answer: "Pause, take three deep breaths, and set the intention to be fully present."
+  },
+  {
+    id: 5,
+    question: "What is the goal of the evening reflection?",
+    answer: "To reinforce your practice by noting three moments where you maintained presence."
+  }
+];
+
+// QUIZ
+export const quiz_day1 = [
+  {
+    id: 1,
+    question: "What is the purpose of the 5-minute morning mindfulness exercise?",
+    answer: "To center yourself, become calm and present, and lay the foundation for attentive and magnetic interactions throughout the day."
+  },
+  {
+    id: 2,
+    question: "Describe how to do a power pose.",
+    answer: "Stand tall with hands on hips or arms raised in a V, chest open, chin up, and hold for two minutes while breathing deeply."
+  },
+  {
+    id: 3,
+    question: "What is a presence trigger and how does it help?",
+    answer: "A daily cue that reminds you to pause, breathe, and return your attention fully to the present moment."
+  },
+  {
+    id: 4,
+    question: "How should you center yourself before an important conversation?",
+    answer: "Pause, breathe deeply, set the intention to be present, and direct your attention to the person you're speaking with."
+  },
+  {
+    id: 5,
+    question: "What is the goal of evening reflection?",
+    answer: "To reinforce the practice of presence by identifying moments where you stayed mindful and engaged."
+  }
+];
+
+### 2. Create FlashcardViewer component
+
+Create file: components/FlashcardViewer.js
+
+Features:
+- Shows one flashcard at a time
+- Tap anywhere to flip question/answer
+- “Next” button to move forward
+- Progress indicator (e.g., 2/5)
+- Soft fade + slide animation
+
+### 3. Create QuizMe component
+
+Create file: components/QuizMe.js
+
+Features:
+- Shows one question at a time
+- Button: “Show Answer”
+- After revealing answer: “I Remembered” and “I Forgot”
+- Track score internally
+- At the end, show a summary screen with total score
+- Calm minimal UI matching the app
+
+### 4. Create FlashcardsQuizScreen
+
+Create screen: screens/FlashcardsQuizScreen.js
+
+Features:
+- Top segmented control: [Flashcards] [Quiz]
+- Flashcards tab → uses FlashcardViewer
+- Quiz tab → uses QuizMe
+- Accepts param: { day: 1 }
+- Loads flashcards_day1 or quiz_day1 based on selected day (for now just day 1)
+
+### 5. Add navigation to this new screen
+
+Add a route in your navigator:
+- name: "FlashcardsQuiz"
+- component: FlashcardsQuizScreen
+
+### 6. Add entry point on LessonScreen for Day 1
+
+On LessonScreen (only when day === 1), add a button:
+
+Label: “Flashcards & Quiz”
+Style: rounded, minimal, aligned with existing buttons
+OnPress:
+navigation.navigate("FlashcardsQuiz", { day: 1 })
+
+### 7. Maintain calm, minimal visuals
+Use:
+- Rounded corners (12–16)
+- Soft shadows
+- Muted colors (#6B7280, #374151, #E5E7EB)
+- Large, clear typography
+- Smooth animations
+
+### 8. Do NOT modify other logic or screens beyond this integration.
+
+Implement this entire flashcard + quiz system cleanly and modularly.
