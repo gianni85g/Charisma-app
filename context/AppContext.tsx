@@ -240,6 +240,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
   const [userProgress, setUserProgress] = useState<UserProgress>(initialProgress);
 
+  useEffect(() => {
+    initializeScheduler().catch((error) => console.error("Error initializing scheduler:", error));
+  }, []);
+
   const calculateStreak = (completedDays: number[]): number => {
     if (completedDays.length === 0) return 0;
 

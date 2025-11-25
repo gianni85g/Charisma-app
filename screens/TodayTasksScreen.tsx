@@ -6,7 +6,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
-import { loadTodayTasks, toggleTaskCompletion, getTodayDateString } from "@/logic/habits";
+import { loadTodayTasks, toggleTaskCompletion, getTodayDateString, createTodayTasks } from "@/logic/habits";
 import type { TodayTask } from "@/logic/habits";
 
 export default function TodayTasksScreen() {
@@ -22,7 +22,13 @@ export default function TodayTasksScreen() {
 
   const loadTasks = async () => {
     setLoading(true);
-    const loadedTasks = await loadTodayTasks();
+    let loadedTasks = await loadTodayTasks();
+    
+    // If no tasks exist, generate them
+    if (loadedTasks.length === 0) {
+      loadedTasks = await createTodayTasks();
+    }
+    
     setTasks(loadedTasks);
     setLoading(false);
   };
