@@ -1,7 +1,14 @@
-import { View, StyleSheet, Modal, Pressable, ScrollView } from "react-native";
+import { View, StyleSheet, Modal, Pressable, ScrollView, ImageSourcePropType } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
 import { VideoButton } from "@/components/VideoButton";
+import {
+  ContentSection,
+  Paragraph,
+  BulletList,
+  NumberedList,
+  Illustration,
+} from "@/components/ContentSection";
 import { Feather } from "@expo/vector-icons";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
@@ -18,11 +25,21 @@ interface VideoInfo {
   label?: string;
 }
 
+interface ContentBlock {
+  type: "paragraph" | "bullets" | "numbered" | "illustration";
+  title?: string;
+  text?: string;
+  items?: string[];
+  image?: ImageSourcePropType;
+  caption?: string;
+}
+
 interface StepModalProps {
   visible: boolean;
   stepNumber: number;
   title: string;
   content: string;
+  structuredContent?: ContentBlock[];
   videos?: VideoInfo[];
   onClose: () => void;
 }
@@ -32,6 +49,7 @@ export function StepModal({
   stepNumber,
   title,
   content,
+  structuredContent,
   videos,
   onClose,
 }: StepModalProps) {
@@ -39,6 +57,57 @@ export function StepModal({
   const insets = useSafeAreaInsets();
 
   if (!visible) return null;
+
+  const renderStructuredContent = () => {
+    if (!structuredContent) return null;
+
+    return structuredContent.map((block, index) => {
+      switch (block.type) {
+        case "paragraph":
+          return (
+            <ContentSection key={index} title={block.title}>
+              <Paragraph>{block.text || ""}</Paragraph>
+            </ContentSection>
+          );
+        case "bullets":
+          return (
+            <ContentSection key={index} title={block.title}>
+              <BulletList items={block.items || []} />
+            </ContentSection>
+          );
+        case "numbered":
+          return (
+            <ContentSection key={index} title={block.title}>
+              <NumberedList items={block.items || []} />
+            </ContentSection>
+          );
+        case "illustration":
+          return (
+            <ContentSection key={index} title={block.title}>
+              {block.image ? (
+                <Illustration source={block.image} caption={block.caption} />
+              ) : null}
+              {block.text ? <Paragraph>{block.text}</Paragraph> : null}
+            </ContentSection>
+          );
+        default:
+          return null;
+      }
+    });
+  };
+
+  const renderLegacyContent = () => {
+    return content.split("\n\n").map((paragraph, index) => {
+      const cleanedParagraph = paragraph
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .trim();
+      return (
+        <ThemedText key={index} style={styles.paragraph}>
+          {cleanedParagraph}
+        </ThemedText>
+      );
+    });
+  };
 
   return (
     <Modal
@@ -49,7 +118,7 @@ export function StepModal({
       statusBarTranslucent
     >
       <Animated.View
-        entering={FadeIn.duration(200)}
+        entering={FadeIn.duration(250)}
         exiting={FadeOut.duration(150)}
         style={[styles.overlay, { backgroundColor: "rgba(0,0,0,0.6)" }]}
       >
@@ -89,11 +158,7 @@ export function StepModal({
             contentContainerStyle={styles.contentContainer}
             showsVerticalScrollIndicator={false}
           >
-            {content.split("\n\n").map((paragraph, index) => (
-              <ThemedText key={index} style={styles.paragraph}>
-                {paragraph}
-              </ThemedText>
-            ))}
+            {structuredContent ? renderStructuredContent() : renderLegacyContent()}
 
             {videos && videos.length > 0 ? (
               <View style={styles.videosContainer}>
@@ -130,7 +195,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   modalContainer: {
-    maxHeight: "88%",
+    maxHeight: "90%",
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
   },
@@ -181,9 +246,9 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.lg,
-    paddingBottom: Spacing.md,
-    gap: Spacing.lg,
+    paddingTop: Spacing.xl,
+    paddingBottom: Spacing.lg,
+    gap: Spacing.xl,
   },
   paragraph: {
     fontSize: 16,
@@ -191,7 +256,7 @@ const styles = StyleSheet.create({
   },
   videosContainer: {
     gap: Spacing.md,
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm,
   },
   videosDivider: {
     height: 1,

@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, Linking } from "react-native";
+import { View, StyleSheet, Pressable, Linking, ImageSourcePropType } from "react-native";
 import { useState, useEffect, useCallback } from "react";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -23,11 +23,21 @@ interface VideoInfo {
   label?: string;
 }
 
+interface ContentBlock {
+  type: "paragraph" | "bullets" | "numbered" | "illustration";
+  title?: string;
+  text?: string;
+  items?: string[];
+  image?: ImageSourcePropType;
+  caption?: string;
+}
+
 interface Step {
   id: number;
   title: string;
   description: string;
   content: string;
+  structuredContent?: ContentBlock[];
   videos?: VideoInfo[];
 }
 
@@ -36,24 +46,41 @@ const DAY1_STEPS: Step[] = [
     id: 1,
     title: "Mindfulness Meditation",
     description: "Start your day grounded with a 5-minute breathing meditation.",
-    content: `**Goal:** Start your day grounded and attentive.
-
-**How to practice:**
-1. Find a quiet spot and sit comfortably.
-2. Close your eyes and focus on your breath.
-3. For 5 minutes:
-   - Inhale slowly for 4 seconds.
-   - Exhale slowly for 6 seconds.
-   - Notice body sensations.
-   - When the mind wanders, gently return to the breath.
-
-**Example:**
-Before a busy day, this meditation helps you feel calmer and more attentive. In your first conversation, you naturally feel more present and connected.
-
-**Tips:**
-- Set a gentle timer so you don't watch the clock
-- If your mind wanders, that's normal—just gently return to your breath
-- Try to do this before checking your phone or emails`,
+    content: "",
+    structuredContent: [
+      {
+        type: "paragraph",
+        title: "Goal",
+        text: "Start your day grounded and attentive. This practice creates a calm foundation that enhances your presence in every interaction.",
+      },
+      {
+        type: "numbered",
+        title: "How to Practice",
+        items: [
+          "Find a quiet spot and sit comfortably with your back straight.",
+          "Close your eyes and bring attention to your breath.",
+          "Inhale slowly for 4 seconds, feeling your chest expand.",
+          "Exhale slowly for 6 seconds, releasing any tension.",
+          "Continue for 5 minutes, noticing body sensations.",
+          "When your mind wanders, gently guide it back to your breath.",
+        ],
+      },
+      {
+        type: "paragraph",
+        title: "Example",
+        text: "Before a busy day, this meditation helps you feel calmer and more attentive. In your first conversation, you naturally feel more present and connected. People notice you're fully engaged.",
+      },
+      {
+        type: "bullets",
+        title: "Tips",
+        items: [
+          "Set a gentle timer so you don't watch the clock",
+          "If your mind wanders, that's completely normal—just gently return to your breath",
+          "Try to do this before checking your phone or emails",
+          "Start with 3 minutes if 5 feels too long",
+        ],
+      },
+    ],
     videos: [
       {
         url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc",
@@ -65,49 +92,83 @@ Before a busy day, this meditation helps you feel calmer and more attentive. In 
     id: 2,
     title: "Centering Breath",
     description: "Reset your focus with 60 seconds of intentional breathing before conversations.",
-    content: `**Goal:** Reset your focus before conversations.
-
-**How to practice:**
-- Pause for 1 minute before entering a conversation.
-- Take 3 slow breaths.
-- Set a simple intention: "I am fully present with this person."
-
-**Example:**
-Before a meeting, you take a breath and set your intention. You enter calmer and more engaged.
-
-**When to use this:**
-- Before important meetings or calls
-- When switching between tasks
-- Before difficult conversations
-- When you notice your mind racing
-
-**The power of intention:**
-Setting an intention creates a mental anchor. By saying "I am fully present," you prime your brain to focus on the person in front of you rather than distractions.`,
+    content: "",
+    structuredContent: [
+      {
+        type: "paragraph",
+        title: "Goal",
+        text: "Reset your focus before conversations. This quick practice transitions your mind from distraction to presence.",
+      },
+      {
+        type: "numbered",
+        title: "How to Practice",
+        items: [
+          "Pause for 1 minute before entering a conversation.",
+          "Take 3 slow, deep breaths.",
+          'Set a simple intention: "I am fully present with this person."',
+        ],
+      },
+      {
+        type: "paragraph",
+        title: "Example",
+        text: "Before a meeting, you take a breath and set your intention. You enter calmer and more engaged. Others feel your focused attention.",
+      },
+      {
+        type: "bullets",
+        title: "When to Use This",
+        items: [
+          "Before important meetings or calls",
+          "When switching between tasks",
+          "Before difficult conversations",
+          "When you notice your mind racing",
+        ],
+      },
+      {
+        type: "paragraph",
+        title: "The Power of Intention",
+        text: 'Setting an intention creates a mental anchor. By saying "I am fully present," you prime your brain to focus on the person in front of you rather than distractions.',
+      },
+    ],
   },
   {
     id: 3,
     title: "Power Pose",
     description: "Boost your confidence instantly with a 2-minute power posture.",
-    content: `**Goal:** Instantly elevate confidence through posture.
-
-**How to practice:**
-- Stand tall with feet shoulder-width apart.
-- Choose one of the poses:
-  - Superhero pose (hands on hips)
-  - Victory pose (arms raised in a V)
-- Hold for 2 minutes with deep breaths.
-
-**Example:**
-Before a social event, you try a power pose. You immediately feel more assured and open as you greet people.
-
-**The science:**
-Research shows that expansive postures can increase testosterone and decrease cortisol, making you feel more confident and less stressed.
-
-**Best times to practice:**
-- Before presentations or interviews
-- In private before entering a social gathering
-- When you need a quick confidence boost
-- In the morning as part of your routine`,
+    content: "",
+    structuredContent: [
+      {
+        type: "paragraph",
+        title: "Goal",
+        text: "Instantly elevate confidence through posture. Your body language affects not only how others perceive you, but how you feel about yourself.",
+      },
+      {
+        type: "illustration",
+        title: "The Poses",
+        image: require("@/assets/illustrations/power_pose.png"),
+        caption: "Superhero pose (left) and Victory pose (right)",
+        text: "Stand tall with feet shoulder-width apart. Choose either the Superhero pose with hands on hips, or the Victory pose with arms raised in a V shape. Hold for 2 minutes while breathing deeply.",
+      },
+      {
+        type: "paragraph",
+        title: "Example",
+        text: "Before a social event, you try a power pose in private. You immediately feel more assured and open as you greet people. Your confidence is visible.",
+      },
+      {
+        type: "paragraph",
+        title: "The Science",
+        text: "Research shows that expansive postures can increase testosterone and decrease cortisol, making you feel more confident and less stressed.",
+      },
+      {
+        type: "bullets",
+        title: "Best Times to Practice",
+        items: [
+          "Before presentations or interviews",
+          "In private before entering a social gathering",
+          "When you need a quick confidence boost",
+          "In the morning as part of your routine",
+        ],
+      },
+    ],
     videos: [
       {
         url: "https://www.youtube.com/watch?v=qWuvUifntAc",
@@ -123,54 +184,91 @@ Research shows that expansive postures can increase testosterone and decrease co
     id: 4,
     title: "Presence Triggers",
     description: "Set 3 daily cues that remind you to return to the present moment.",
-    content: `**Goal:** Build habits that bring you back to the present moment.
-
-**How to practice:**
-- Choose 3 daily cues:
-  - Opening a door
-  - Sitting at your desk
-  - Checking your phone
-- Each time the trigger happens:
-  - Take one slow breath.
-  - Relax your body.
-  - Reconnect with your surroundings.
-
-**Example:**
-Every time you sit down to work (trigger), you pause, breathe, and refocus.
-
-**Why triggers work:**
-By linking presence practice to existing habits, you create automatic reminders throughout your day. This builds consistent mindfulness without requiring willpower.
-
-**Suggested triggers:**
-- Waiting for your computer to start
-- Before eating a meal
-- When you hear your phone ring
-- Entering a room or building`,
+    content: "",
+    structuredContent: [
+      {
+        type: "paragraph",
+        title: "Goal",
+        text: "Build habits that bring you back to the present moment. By linking mindfulness to everyday actions, you create automatic reminders throughout your day.",
+      },
+      {
+        type: "numbered",
+        title: "How to Practice",
+        items: [
+          "Choose 3 daily cues (like opening a door, sitting at your desk, or checking your phone).",
+          "Each time the trigger happens, take one slow breath.",
+          "Relax your shoulders and body.",
+          "Reconnect with your surroundings for a moment.",
+        ],
+      },
+      {
+        type: "paragraph",
+        title: "Example",
+        text: "Every time you sit down to work (trigger), you pause, breathe, and refocus. This small habit transforms scattered moments into opportunities for presence.",
+      },
+      {
+        type: "paragraph",
+        title: "Why Triggers Work",
+        text: "By linking presence practice to existing habits, you create automatic reminders throughout your day. This builds consistent mindfulness without requiring willpower.",
+      },
+      {
+        type: "bullets",
+        title: "Suggested Triggers",
+        items: [
+          "Waiting for your computer to start",
+          "Before eating a meal",
+          "When you hear your phone ring",
+          "Entering a room or building",
+        ],
+      },
+    ],
   },
   {
     id: 5,
     title: "Evening Reflection",
     description: "Review your day and note 3 moments where you felt fully present.",
-    content: `**Goal:** Strengthen awareness by reviewing your progress.
-
-**How to practice:**
-- Write down 3 interactions where you were fully present.
-- Note what worked and where you got distracted.
-
-**Example:**
-You notice your most engaging conversation happened after taking a mindful breath.
-
-**Reflection questions:**
-1. When did I feel most connected to someone today?
-2. What helped me stay present in those moments?
-3. When did my mind wander, and what distracted me?
-4. How can I apply what I learned tomorrow?
-
-**Benefits of reflection:**
-- Reinforces positive behaviors
-- Builds self-awareness
-- Helps identify patterns
-- Creates motivation for continued practice`,
+    content: "",
+    structuredContent: [
+      {
+        type: "paragraph",
+        title: "Goal",
+        text: "Strengthen awareness by reviewing your progress. Reflection helps you recognize patterns and celebrate wins, building motivation for continued growth.",
+      },
+      {
+        type: "numbered",
+        title: "How to Practice",
+        items: [
+          "Write down 3 interactions where you were fully present.",
+          "Note what worked well in those moments.",
+          "Identify where you got distracted and why.",
+        ],
+      },
+      {
+        type: "paragraph",
+        title: "Example",
+        text: "You notice your most engaging conversation happened after taking a mindful breath. This insight helps you prepare better for tomorrow.",
+      },
+      {
+        type: "numbered",
+        title: "Reflection Questions",
+        items: [
+          "When did I feel most connected to someone today?",
+          "What helped me stay present in those moments?",
+          "When did my mind wander, and what distracted me?",
+          "How can I apply what I learned tomorrow?",
+        ],
+      },
+      {
+        type: "bullets",
+        title: "Benefits of Reflection",
+        items: [
+          "Reinforces positive behaviors",
+          "Builds self-awareness",
+          "Helps identify patterns",
+          "Creates motivation for continued practice",
+        ],
+      },
+    ],
   },
 ];
 
@@ -333,6 +431,7 @@ export default function LessonScreen() {
           stepNumber={selectedStep.id}
           title={selectedStep.title}
           content={selectedStep.content}
+          structuredContent={selectedStep.structuredContent}
           videos={selectedStep.videos}
           onClose={() => setSelectedStep(null)}
         />
