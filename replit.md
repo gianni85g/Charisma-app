@@ -1,0 +1,183 @@
+# Charisma30
+
+## Overview
+
+Charisma30 is a 30-day personal development mobile application built with React Native and Expo. The app guides users through daily lessons and exercises designed to improve their charisma, confidence, and communication skills. It features a structured learning program with progress tracking, streak counting, and reflection journaling—all stored locally on the device.
+
+The application is designed as a single-user, offline-first experience with no authentication or cloud sync requirements. Users progress through 30 days of lessons, complete exercises, track their streaks, and customize their profile with preset avatars.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Framework:** React Native with Expo (SDK 54)
+- Uses the new React Native architecture (enabled via `newArchEnabled: true`)
+- React 19.1.0 with experimental React Compiler enabled
+- TypeScript for type safety
+
+**Navigation Structure:**
+- Root level: Stack navigator managing onboarding flow vs. main app
+- Main app: Bottom tab navigator with 3 tabs (Home, Progress, Profile)
+- Each tab contains its own stack navigator for nested navigation
+- Onboarding: Modal stack shown once on first app launch
+
+**Navigation Hierarchy:**
+```
+RootNavigator
+├── OnboardingScreen (conditional - first launch only)
+└── MainTabNavigator
+    ├── HomeTab (HomeStackNavigator)
+    │   ├── Home
+    │   ├── Lesson
+    │   └── Exercise
+    ├── ProgressTab (ProgressStackNavigator)
+    │   └── Progress
+    └── ProfileTab (ProfileStackNavigator)
+        └── Profile
+```
+
+**State Management:**
+- React Context API (`AppContext`) for global state
+- Local component state with React hooks
+- No external state management libraries (Redux, MobX, etc.)
+
+**UI/UX Approach:**
+- Custom component library (no UI framework like NativeBase or React Native Paper)
+- Themed components using a custom theming system
+- Light mode only (dark mode infrastructure exists but unused)
+- Platform-specific adaptations (iOS blur effects, Android edge-to-edge)
+- Gesture-based interactions using `react-native-gesture-handler`
+- Keyboard-aware scrolling using `react-native-keyboard-controller`
+- Reanimated 4.1 for smooth animations with spring physics
+
+**Design System:**
+- Centralized theme constants (`constants/theme.ts`)
+- Consistent spacing, border radius, and typography scales
+- Color palette focused on indigo primary (#4F46E5)
+- Semantic color system (success, warning, error)
+
+### Data Storage
+
+**Local Storage Strategy:**
+- AsyncStorage for all persistent data (implied by architecture, not explicitly shown in code)
+- Client-side only - no backend or database server
+- Data models include:
+  - User progress (completed days, current day, streaks)
+  - User profile (name, selected avatar)
+  - Reflections/journal entries (keyed by day number)
+  - Onboarding completion status
+
+**Data Structure:**
+```typescript
+UserProgress {
+  completedDays: number[]
+  currentDay: number
+  streakCount: number
+  longestStreak: number
+  userName: string
+  selectedAvatar: number (1-3)
+  reflections: { [day: number]: string }
+}
+
+Lesson {
+  id: number
+  day: number
+  title: string
+  description: string
+  content: string
+  exercise: string
+}
+```
+
+**Content Management:**
+- Lessons are hardcoded in `AppContext` (30 lessons total)
+- No CMS or external content source
+- Content includes text-based lessons and exercise prompts
+
+### Platform Support
+
+**Target Platforms:**
+- iOS (with tablet support)
+- Android (edge-to-edge enabled)
+- Web (limited support - keyboard controller falls back to standard scroll view)
+
+**Platform-Specific Features:**
+- iOS: Blur effects for tab bar, transparent headers with blur
+- Android: Adaptive icon with foreground/background/monochrome variants, predictive back gesture disabled
+- Web: Single-page output, custom scroll view handling
+
+### Build and Development
+
+**Module Resolution:**
+- Path aliasing (`@/` maps to root) via `babel-plugin-module-resolver`
+- Configured in both `babel.config.js` and `tsconfig.json`
+
+**Code Quality:**
+- ESLint with Expo config and Prettier integration
+- TypeScript strict mode enabled
+- React 19 compatible type definitions
+
+**Deployment:**
+- Custom build script (`scripts/build.js`) for Replit environment
+- Handles Metro bundler process management
+- Generates QR codes for mobile testing
+- Environment-aware URL configuration (REPLIT_DEV_DOMAIN, REPLIT_INTERNAL_APP_DOMAIN)
+
+## External Dependencies
+
+### Core React Native/Expo
+- `expo` (54.0.23) - Main framework
+- `react-native` (0.81.5) - Core mobile framework
+- `react` (19.1.0) - UI library with experimental compiler
+
+### Navigation
+- `@react-navigation/native` - Navigation framework
+- `@react-navigation/native-stack` - Stack navigator
+- `@react-navigation/bottom-tabs` - Tab navigator
+- `@react-navigation/elements` - Shared navigation elements
+
+### UI/Animation
+- `react-native-reanimated` (4.1.1) - Performant animations
+- `react-native-gesture-handler` (2.28.0) - Touch gesture handling
+- `expo-blur` - iOS/Android blur effects
+- `expo-glass-effect` - Glass morphism effects
+- `expo-haptics` - Tactile feedback
+- `expo-image` - Optimized image component
+- `react-native-pager-view` - Swipeable onboarding slides
+
+### Platform Integration
+- `react-native-safe-area-context` - Safe area handling
+- `expo-status-bar` - Status bar control
+- `expo-system-ui` - System UI theming
+- `react-native-screens` - Native screen optimization
+- `react-native-keyboard-controller` - Advanced keyboard handling
+
+### Development Tools
+- `@expo/vector-icons` - Icon library (Feather icons used throughout)
+- `expo-constants` - Access to app constants
+- `expo-font` - Custom font loading
+- `expo-linking` - Deep linking support
+- `expo-web-browser` - In-app browser
+- `expo-symbols` - SF Symbols (iOS)
+
+### Asset Management
+- Three preset avatar images (PNG)
+- Three onboarding slide illustrations (PNG)
+- App icons for iOS/Android with adaptive icon support
+- Splash screen with light/dark variants
+
+### Notable Architectural Decisions
+
+**No Authentication:** Single-user app with local-only data storage. This simplifies the architecture but means no cross-device sync or backup capabilities.
+
+**Context Over Redux:** Uses React Context for state management instead of Redux or similar libraries. This is appropriate given the relatively simple state structure and lack of complex async operations.
+
+**Custom Components Over UI Library:** Built custom component library instead of using pre-made UI frameworks. Provides full design control but increases maintenance burden.
+
+**Expo Managed Workflow:** Uses Expo's managed workflow rather than bare React Native, trading some flexibility for simplified development and deployment.
+
+**Hardcoded Content:** Lesson content is embedded in code rather than fetched from an API or CMS. Makes the app fully functional offline but requires app updates to change content.
