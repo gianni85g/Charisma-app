@@ -371,25 +371,47 @@ export default function LessonScreen() {
                 ))}
               </View>
 
-              <Pressable
-                style={[styles.flashcardsButton, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}
-                onPress={() => navigation.navigate("FlashcardsQuiz", { day: 1 })}
-              >
-                <View style={styles.flashcardsButtonContent}>
-                  <View style={[styles.flashcardsIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}>
-                    <Feather name="layers" size={20} color={theme.primary} />
+              <View style={styles.reviewSection}>
+                <Pressable
+                  style={[styles.flashcardsButton, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}
+                  onPress={() => navigation.navigate("Flashcards", { day: 1 })}
+                >
+                  <View style={styles.flashcardsButtonContent}>
+                    <View style={[styles.flashcardsIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}>
+                      <Feather name="layers" size={20} color={theme.primary} />
+                    </View>
+                    <View style={styles.flashcardsTextContent}>
+                      <ThemedText style={[styles.flashcardsTitle, { color: theme.text }]}>
+                        Flashcards
+                      </ThemedText>
+                      <ThemedText style={[styles.flashcardsSubtitle, { color: theme.textSecondary }]}>
+                        Review with flashcards
+                      </ThemedText>
+                    </View>
+                    <Feather name="chevron-right" size={20} color={theme.textSecondary} />
                   </View>
-                  <View style={styles.flashcardsTextContent}>
-                    <ThemedText style={[styles.flashcardsTitle, { color: theme.text }]}>
-                      Flashcards & Quiz
-                    </ThemedText>
-                    <ThemedText style={[styles.flashcardsSubtitle, { color: theme.textSecondary }]}>
-                      Review and test your knowledge
-                    </ThemedText>
+                </Pressable>
+
+                <Pressable
+                  style={[styles.flashcardsButton, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}
+                  onPress={() => navigation.navigate("Quiz", { day: 1 })}
+                >
+                  <View style={styles.flashcardsButtonContent}>
+                    <View style={[styles.flashcardsIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}>
+                      <Feather name="check-circle" size={20} color={theme.primary} />
+                    </View>
+                    <View style={styles.flashcardsTextContent}>
+                      <ThemedText style={[styles.flashcardsTitle, { color: theme.text }]}>
+                        Quiz
+                      </ThemedText>
+                      <ThemedText style={[styles.flashcardsSubtitle, { color: theme.textSecondary }]}>
+                        Test your knowledge
+                      </ThemedText>
+                    </View>
+                    <Feather name="chevron-right" size={20} color={theme.textSecondary} />
                   </View>
-                  <Feather name="chevron-right" size={20} color={theme.textSecondary} />
-                </View>
-              </Pressable>
+                </Pressable>
+              </View>
 
               {lesson.videos && lesson.videos.length > 0 ? (
                 <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
@@ -527,6 +549,9 @@ const styles = StyleSheet.create({
   videoLabel: {
     fontSize: 15,
     flex: 1,
+  },
+  reviewSection: {
+    gap: Spacing.md,
   },
   flashcardsButton: {
     padding: Spacing.md,
