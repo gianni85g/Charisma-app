@@ -122,6 +122,9 @@ export default function TodayTasksScreen() {
           </View>
         ) : (
           <View style={styles.tasksContainer}>
+            <ThemedText style={[styles.instructionText, { color: theme.textSecondary }]}>
+              Self-reflect and check off each practice you completed today.
+            </ThemedText>
             {tasks.map((task) => (
               <Pressable
                 key={task.habitId}
@@ -159,18 +162,6 @@ export default function TodayTasksScreen() {
                         ]}
                       >
                         {task.title}
-                      </ThemedText>
-                      <ThemedText
-                        style={[
-                          styles.taskPrompt,
-                          { color: task.completed ? theme.textSecondary : theme.textSecondary },
-                        ]}
-                      >
-                        {/* Reflective prompt would go here if passed through task */}
-                        Self-reflect and check if you completed this practice.
-                      </ThemedText>
-                      <ThemedText style={[styles.dayIndicator, { color: theme.textSecondary }]}>
-                        Day {task.dayNumber} of 20
                       </ThemedText>
                     </View>
                   </View>
@@ -237,6 +228,11 @@ const styles = StyleSheet.create({
   tasksContainer: {
     gap: Spacing.md,
   },
+  instructionText: {
+    fontSize: 14,
+    textAlign: "center",
+    marginBottom: Spacing.sm,
+  },
   taskCard: {
     borderRadius: BorderRadius.large,
     borderWidth: 1,
@@ -267,14 +263,6 @@ const styles = StyleSheet.create({
   taskTitle: {
     fontSize: 16,
     fontWeight: "600",
-  },
-  taskPrompt: {
-    fontSize: 13,
-    marginTop: 2,
-  },
-  dayIndicator: {
-    fontSize: 12,
-    fontWeight: "500",
   },
   taskDescription: {
     fontSize: 14,
