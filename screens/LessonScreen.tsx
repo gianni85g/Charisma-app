@@ -387,6 +387,7 @@ export default function LessonScreen() {
 
   const completedCount = completedSteps.length;
   const totalSteps = DAY1_STEPS.length;
+  const allStepsCompleted = isDay1 ? completedCount === totalSteps : true;
 
   return (
     <>
@@ -522,9 +523,9 @@ export default function LessonScreen() {
             </View>
           ) : (
             <Button
-              title={isProcessing ? "Adding practices..." : "Complete & Add to Daily Practice"}
+              title={isProcessing ? "Adding practices..." : (allStepsCompleted ? "Complete & Add to Daily Practice" : `Complete all ${totalSteps} steps to continue`)}
               onPress={handleCompleteAndAddPractices}
-              disabled={isProcessing}
+              disabled={isProcessing || !allStepsCompleted}
             />
           )}
         </View>

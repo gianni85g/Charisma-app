@@ -19,7 +19,8 @@ export const day1HabitOptions: HabitOption[] = [
   {
     id: "day1_centering",
     title: "60-second centering before conversations",
-    description: "Pause, breathe, and set an intention to be present.",
+    description:
+      "Pause, take 3 deep breaths, set an intention to be fully present with the person.",
     reflectivePrompt: "Did I center myself before a conversation?",
     durationDays: 20,
     day: 1,
@@ -27,7 +28,7 @@ export const day1HabitOptions: HabitOption[] = [
   {
     id: "day1_powerpose",
     title: "2-minute power pose",
-    description: "Boost confidence through strong, open posture.",
+    description: "Stand tall, open posture, hold for 2 minutes.",
     reflectivePrompt: "Did I practice a power pose?",
     durationDays: 20,
     day: 1,
@@ -35,7 +36,8 @@ export const day1HabitOptions: HabitOption[] = [
   {
     id: "day1_triggers",
     title: "Use 3 presence triggers",
-    description: "Choose cues that bring you back to presence.",
+    description:
+      "Choose 3 moments (e.g., entering a room, sitting at your desk, checking your phone) to take one mindful breath.",
     reflectivePrompt: "Did I apply my presence triggers?",
     durationDays: 20,
     day: 1,
@@ -43,7 +45,8 @@ export const day1HabitOptions: HabitOption[] = [
   {
     id: "day1_reflection",
     title: "Daily presence reflection",
-    description: "Write down 3 interactions where you were fully present.",
+    description:
+      "Capture short notes about moments where you were truly present.",
     reflectivePrompt: "Did I reflect on where I was present?",
     durationDays: 20,
     day: 1,
