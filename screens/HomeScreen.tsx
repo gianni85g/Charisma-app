@@ -14,6 +14,7 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
 import { getCharismaPoints, calculateCharismaLevel, getPointsForNextLevel } from "@/logic/charismaPoints";
+import { generateTodayTasksFromActiveHabits, TodayTask } from "@/logic/scheduler";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
@@ -24,10 +25,12 @@ export default function HomeScreen() {
   const [charismaPoints, setCharismaPoints] = useState(0);
   const [charismaLevel, setCharismaLevel] = useState(1);
   const [pointsToNextLevel, setPointsToNextLevel] = useState(50);
+  const [todayTasks, setTodayTasks] = useState<TodayTask[]>([]);
 
   useFocusEffect(
     useCallback(() => {
       loadCharismaData();
+      loadTodayTasks();
     }, [])
   );
 
@@ -38,6 +41,11 @@ export default function HomeScreen() {
     setCharismaPoints(points);
     setCharismaLevel(level);
     setPointsToNextLevel(nextLevelPoints);
+  };
+
+  const loadTodayTasks = async () => {
+    const tasks = await generateTodayTasksFromActiveHabits();
+    setTodayTasks(tasks);
   };
 
   const currentLesson = lessons.find((l) => l.day === userProgress.currentDay);
@@ -99,17 +107,58 @@ export default function HomeScreen() {
           </ThemedText>
         </View>
 
-        <View style={styles.section}>
-          <ThemedText style={styles.sectionTitle}>Daily Practice</ThemedText>
+        <View style={styles.dailyPracticeSection}>
+          <View style={styles.dailyPracticeHeader}>
+            <ThemedText style={styles.dailyPracticeTitle}>Daily Practice</ThemedText>
+            <ThemedText style={[styles.dailyPracticeSubtitle, { color: theme.textSecondary }]}>
+              Your habit-building tasks for today.
+            </ThemedText>
+          </View>
+
+          {todayTasks.length > 0 ? (
+            <View style={[styles.taskPreviewCard, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+              {todayTasks.slice(0, 3).map((task, index) => (
+                <View 
+                  key={task.habitId} 
+                  style={[
+                    styles.taskPreviewItem,
+                    index < Math.min(todayTasks.length, 3) - 1 ? { borderBottomWidth: 1, borderBottomColor: theme.border } : null,
+                  ]}
+                >
+                  <View style={[styles.taskCheckCircle, { borderColor: task.completed ? theme.primary : theme.border, backgroundColor: task.completed ? theme.primary : "transparent" }]}>
+                    {task.completed ? <Feather name="check" size={12} color="#fff" /> : null}
+                  </View>
+                  <ThemedText style={[styles.taskPreviewTitle, task.completed ? { color: theme.textSecondary } : null]} numberOfLines={1}>
+                    {task.title}
+                  </ThemedText>
+                </View>
+              ))}
+              {todayTasks.length > 3 ? (
+                <ThemedText style={[styles.moreTasksText, { color: theme.textSecondary }]}>
+                  +{todayTasks.length - 3} more
+                </ThemedText>
+              ) : null}
+            </View>
+          ) : (
+            <View style={[styles.emptyTasksCard, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+              <Feather name="inbox" size={24} color={theme.textSecondary} />
+              <ThemedText style={[styles.emptyTasksText, { color: theme.textSecondary }]}>
+                Complete a lesson to unlock daily practices.
+              </ThemedText>
+            </View>
+          )}
+
           <Pressable
-            style={[styles.practiceButton, { backgroundColor: theme.primary }]}
+            style={({ pressed }) => [
+              styles.navCard,
+              { backgroundColor: theme.backgroundDefault, borderColor: theme.border, opacity: pressed ? 0.8 : 1 },
+            ]}
             onPress={() => navigation.navigate("TodayTasks")}
           >
-            <Feather name="check-square" size={20} color={theme.buttonText} />
-            <ThemedText style={[styles.practiceButtonText, { color: theme.buttonText }]}>
-              Daily Practice
+            <ThemedText style={[styles.navCardText, { color: theme.primary }]}>
+              Open Daily Practice
             </ThemedText>
-            <Feather name="arrow-right" size={18} color={theme.buttonText} />
+            <Feather name="arrow-right" size={16} color={theme.primary} />
           </Pressable>
         </View>
 
@@ -188,18 +237,75 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 24,
   },
-  practiceButton: {
+  dailyPracticeSection: {
+    gap: Spacing.lg,
+  },
+  dailyPracticeHeader: {
+    gap: Spacing.xs,
+  },
+  dailyPracticeTitle: {
+    fontSize: 20,
+    fontWeight: "600",
+  },
+  dailyPracticeSubtitle: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  taskPreviewCard: {
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    overflow: "hidden",
+  },
+  taskPreviewItem: {
     flexDirection: "row",
     alignItems: "center",
-    paddingVertical: Spacing.lg,
+    paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.lg,
-    borderRadius: BorderRadius.large,
     gap: Spacing.md,
   },
-  practiceButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
+  taskCheckCircle: {
+    width: 20,
+    height: 20,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1.5,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  taskPreviewTitle: {
+    fontSize: 15,
     flex: 1,
+  },
+  moreTasksText: {
+    fontSize: 13,
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    textAlign: "center",
+  },
+  emptyTasksCard: {
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    padding: Spacing.xl,
+    alignItems: "center",
+    gap: Spacing.md,
+  },
+  emptyTasksText: {
+    fontSize: 14,
+    textAlign: "center",
+    lineHeight: 20,
+  },
+  navCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.lg,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    gap: Spacing.sm,
+  },
+  navCardText: {
+    fontSize: 15,
+    fontWeight: "500",
   },
   charismaCard: {
     borderRadius: BorderRadius.large,

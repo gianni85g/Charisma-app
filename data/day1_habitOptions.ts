@@ -37,7 +37,7 @@ export const day1HabitOptions: HabitOption[] = [
     id: "day1_triggers",
     title: "Use 3 presence triggers",
     description:
-      "Choose 3 moments (e.g., entering a room, sitting at your desk, checking your phone) to take one mindful breath.",
+      "Take one mindful breath during 3 natural moments, such as entering a room, sitting down, or checking your phone.",
     reflectivePrompt: "Did I apply my presence triggers?",
     durationDays: 20,
     day: 1,
