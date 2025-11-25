@@ -121,8 +121,6 @@ export default function HomeScreen() {
           </Pressable>
         </View>
 
-        <View style={[styles.divider, { backgroundColor: theme.border }]} />
-
         <View style={styles.statsSection}>
           <View style={styles.statRow}>
             <View style={styles.statItem}>
@@ -239,10 +237,6 @@ const styles = StyleSheet.create({
   navRowText: {
     fontSize: 15,
     fontWeight: "500",
-  },
-  divider: {
-    height: 1,
-    marginBottom: Spacing.xl,
   },
   statsSection: {
     marginBottom: Spacing.xl,
