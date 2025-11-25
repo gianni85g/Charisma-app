@@ -4,13 +4,14 @@ import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
-import { Button } from "./Button";
+import { Button } from "./Button"; 
 
 interface CompletionModalProps {
   visible: boolean;
   day: number;
   streak: number;
   onContinue: () => void;
+  onViewPractices?: () => void;
 }
 
 const QUOTES = [
@@ -27,6 +28,7 @@ export function CompletionModal({
   day,
   streak,
   onContinue,
+  onViewPractices,
 }: CompletionModalProps) {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
@@ -68,7 +70,22 @@ export function CompletionModal({
             "{quote}"
           </ThemedText>
 
-          <Button title="Continue" onPress={onContinue} />
+          <View style={styles.buttonContainer}>
+            {onViewPractices && (
+              <Pressable
+                onPress={onViewPractices}
+                style={[
+                  styles.secondaryButton,
+                  { backgroundColor: theme.backgroundSecondary, borderColor: theme.border },
+                ]}
+              >
+                <ThemedText style={[styles.secondaryButtonText, { color: theme.text }]}>
+                  View Daily Practice
+                </ThemedText>
+              </Pressable>
+            )}
+            <Button title="Continue" onPress={onContinue} />
+          </View>
         </View>
       </View>
     </Modal>
@@ -120,5 +137,21 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontStyle: "italic",
     marginBottom: Spacing.md,
+  },
+  buttonContainer: {
+    width: "100%",
+    gap: Spacing.md,
+  },
+  secondaryButton: {
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.lg,
+    borderRadius: BorderRadius.medium,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+  },
+  secondaryButtonText: {
+    fontSize: 16,
+    fontWeight: "600",
   },
 });

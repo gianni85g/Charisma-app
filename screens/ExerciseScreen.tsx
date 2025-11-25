@@ -1,4 +1,4 @@
-import { View, StyleSheet, TextInput, Pressable } from "react-native";
+import { View, StyleSheet, TextInput } from "react-native";
 import { useState } from "react";
 import { ScreenKeyboardAwareScrollView } from "@/components/ScreenKeyboardAwareScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -10,6 +10,9 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { activateSelectedHabits } from "@/logic/habitActivation";
+import { day1HabitOptions } from "@/data/day1_habitOptions";
+import { checkAndGenerateTodayTasks } from "@/logic/scheduler";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Exercise">;
 type ExerciseRouteProp = RouteProp<HomeStackParamList, "Exercise">;
@@ -21,13 +24,55 @@ export default function ExerciseScreen() {
   const { theme } = useTheme();
   const [reflection, setReflection] = useState("");
   const [showModal, setShowModal] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
 
   const lesson = lessons.find((l) => l.day === route.params.day);
   const isCompleted = userProgress.completedDays.includes(route.params.day);
 
-  const handleComplete = () => {
-    completeDay(route.params.day, reflection);
-    setShowModal(true);
+  const handleCompleteAndAddPractices = async () => {
+    setIsProcessing(true);
+    try {
+      // 1. Mark the lesson as complete
+      completeDay(route.params.day, reflection);
+
+      // 2. Auto-activate all habits for this day
+      const habitsForDay = route.params.day === 1 ? day1HabitOptions : [];
+      if (habitsForDay.length > 0) {
+        const habitIds = habitsForDay.map((h) => h.id);
+        const habitDetailsMap = habitsForDay.reduce(
+          (acc, habit) => {
+            acc[habit.id] = {
+              title: habit.title,
+              description: habit.description,
+              durationDays: habit.durationDays,
+              day: habit.day,
+            };
+            return acc;
+          },
+          {} as Record<
+            string,
+            { title: string; description: string; durationDays: number; day: number }
+          >
+        );
+        await activateSelectedHabits(habitIds, habitDetailsMap);
+      }
+
+      // 3. Generate today's tasks from active habits
+      await checkAndGenerateTodayTasks();
+
+      // 4. Show celebration modal
+      setShowModal(true);
+    } catch (error) {
+      console.error("Error completing day and adding practices:", error);
+      setShowModal(true);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleViewPractices = () => {
+    setShowModal(false);
+    navigation.navigate("TodayTasks");
   };
 
   const handleContinue = () => {
@@ -90,18 +135,10 @@ export default function ExerciseScreen() {
           </View>
 
           <Button
-            title={isCompleted ? "Update Completion" : "Mark as Complete"}
-            onPress={handleComplete}
+            title={isCompleted ? "Update Completion" : "Complete & Add to Daily Practice"}
+            onPress={handleCompleteAndAddPractices}
+            disabled={isProcessing}
           />
-          
-          <Pressable
-            onPress={() => navigation.navigate("HabitSelection", { day: route.params.day })}
-            style={[styles.secondaryButton, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}
-          >
-            <ThemedText style={[styles.secondaryButtonText, { color: theme.text }]}>
-              Add to Daily Practice
-            </ThemedText>
-          </Pressable>
         </View>
       </ScreenKeyboardAwareScrollView>
 
@@ -110,6 +147,7 @@ export default function ExerciseScreen() {
         day={lesson.day}
         streak={userProgress.streakCount}
         onContinue={handleContinue}
+        onViewPractices={handleViewPractices}
       />
     </>
   );
@@ -165,16 +203,5 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     fontSize: 16,
     minHeight: 120,
-  },
-  secondaryButton: {
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
-    borderRadius: BorderRadius.medium,
-    alignItems: "center",
-    borderWidth: 1,
-  },
-  secondaryButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
   },
 });
