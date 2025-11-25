@@ -6,7 +6,7 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { FlashcardViewer } from "@/components/FlashcardViewer";
-import { QuizMe } from "@/components/QuizMe";
+import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { flashcards_day1, Flashcard } from "@/data/flashcards_day1";
@@ -107,7 +107,7 @@ export default function FlashcardsQuizScreen() {
               onComplete={handleFlashcardsComplete}
             />
           ) : (
-            <QuizMe
+            <MultipleChoiceQuiz
               questions={quizQuestions}
               onComplete={handleQuizComplete}
             />

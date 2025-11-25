@@ -1,0 +1,68 @@
+Restructure the Flashcards + Quiz feature so that they become TWO SEPARATE SECTIONS inside one screen with a tab selector. The agent previously merged them; now we need clean separation.
+
+## 1. Create two separate data files:
+
+### data/flashcards_day1.js
+Insert the flashcards array below:
+[FLASHCARDS_ARRAY_HERE]
+
+### data/quiz_day1.js
+Insert the multiple-choice quiz array below:
+[QUIZ_ARRAY_HERE]
+
+(Replace placeholders with the exact arrays from the user message.)
+
+## 2. Create two distinct components:
+
+### components/FlashcardViewer.js
+Features:
+- Shows one flashcard at a time (Q then tap to reveal A)
+- Tap to flip between question and answer
+- “Next” button + card counter (e.g., 1/5)
+- Smooth fade/slide animations
+- Minimal calm style
+
+### components/MultipleChoiceQuiz.js
+Features:
+- Show question text
+- Show 4 answer options as buttons
+- When user taps an option:
+   * highlight green if correct
+   * highlight red if incorrect
+- "Next Question" button appears after selection
+- Track correct answers
+- At the end show a results summary screen: 
+   “You scored X out of 5”
+- Clean minimal UI
+
+## 3. Create NEW screen for both:
+screens/FlashcardsQuizScreen.js
+
+Structure:
+- Top segmented control with two tabs:
+    [ Flashcards ]   [ Quiz ]
+- When Flashcards tab is selected → show FlashcardViewer
+- When Quiz tab is selected → show MultipleChoiceQuiz
+- Accepts param: { day: 1 }
+- Load correct data sets based on day (for now only day 1)
+
+Style:
+- Clean minimal UI
+- Rounded cards, soft shadows, calm colors (#6B7280, #374151, #E5E7EB)
+- Simple animations for tab switching
+
+## 4. Add navigation
+In the main navigator, add:
+<Stack.Screen name="FlashcardsQuiz" component={FlashcardsQuizScreen} />
+
+## 5. Add entry point on Lesson 1
+On LessonScreen (when day === 1), add a new button:
+
+Label: “Flashcards & Quiz”
+OnPress: 
+navigation.navigate("FlashcardsQuiz", { day: 1 })
+
+## 6. Do NOT merge Flashcards and Quiz into one block.
+They must remain fully independent tabs with isolated logic.
+
+## 7. Do NOT change any other screens or progress logic.
