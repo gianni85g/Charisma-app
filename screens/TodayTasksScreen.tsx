@@ -1,5 +1,5 @@
 import { View, StyleSheet, Pressable } from "react-native";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -7,6 +7,7 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
 import { loadTodayTasks, toggleTaskCompletion, getTodayDateString, createTodayTasks } from "@/logic/habits";
+import { addCharismaPoints, removeCharismaPoints, getCharismaPoints } from "@/logic/charismaPoints";
 import type { TodayTask } from "@/logic/habits";
 
 export default function TodayTasksScreen() {
@@ -35,6 +36,14 @@ export default function TodayTasksScreen() {
 
   const handleToggleTask = async (habitId: string, completed: boolean) => {
     await toggleTaskCompletion(habitId, !completed);
+    
+    // Award or remove charisma points
+    if (!completed) {
+      await addCharismaPoints(10);
+    } else {
+      await removeCharismaPoints(10);
+    }
+    
     setTasks((prev) =>
       prev.map((task) =>
         task.habitId === habitId ? { ...task, completed: !completed } : task
@@ -123,6 +132,15 @@ export default function TodayTasksScreen() {
                         ]}
                       >
                         {task.title}
+                      </ThemedText>
+                      <ThemedText
+                        style={[
+                          styles.taskPrompt,
+                          { color: task.completed ? theme.textSecondary : theme.textSecondary },
+                        ]}
+                      >
+                        {/* Reflective prompt would go here if passed through task */}
+                        Self-reflect and check if you completed this practice.
                       </ThemedText>
                       <ThemedText style={[styles.dayIndicator, { color: theme.textSecondary }]}>
                         Day {task.dayNumber} of 20
