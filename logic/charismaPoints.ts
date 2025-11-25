@@ -46,3 +46,7 @@ export function getPointsForNextLevel(currentPoints: number): number {
   const pointsForNextLevel = currentLevel * 50;
   return Math.max(0, pointsForNextLevel - currentPoints);
 }
+
+export async function resetCharismaPoints(): Promise<void> {
+  await AsyncStorage.removeItem(CHARISMA_POINTS_KEY);
+}

@@ -1,5 +1,8 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { initializeScheduler } from "@/logic/scheduler";
+import { clearAllActiveHabits } from "@/logic/habitActivation";
+import { resetCharismaPoints } from "@/logic/charismaPoints";
 
 interface Video {
   label: string;
@@ -298,9 +301,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setHasCompletedOnboarding(true);
   };
 
-  const resetProgress = () => {
+  const resetProgress = async () => {
     setUserProgress(initialProgress);
     setHasCompletedOnboarding(false);
+    await clearAllActiveHabits();
+    await resetCharismaPoints();
+    await AsyncStorage.removeItem("day1-steps");
   };
 
   return (

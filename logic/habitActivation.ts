@@ -76,3 +76,7 @@ export async function removeHabit(habitId: string): Promise<void> {
   const filtered = activeHabits.filter((h) => h.id !== habitId);
   await AsyncStorage.setItem(ACTIVE_HABITS_KEY, JSON.stringify(filtered));
 }
+
+export async function clearAllActiveHabits(): Promise<void> {
+  await AsyncStorage.removeItem(ACTIVE_HABITS_KEY);
+}
