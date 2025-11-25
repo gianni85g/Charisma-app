@@ -11,7 +11,7 @@ export const day1HabitOptions: HabitOption[] = [
   {
     id: "day1_mindfulness",
     title: "5-minute mindfulness meditation",
-    description: "Center your mind and begin the day with presence.",
+    description: "Sit, breathe slowly, and center your attention.",
     reflectivePrompt: "Did I practice mindful breathing today?",
     durationDays: 20,
     day: 1,
