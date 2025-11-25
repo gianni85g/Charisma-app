@@ -167,8 +167,22 @@ Lesson {
 ### Asset Management
 - Three preset avatar images (PNG)
 - Three onboarding slide illustrations (PNG)
+- Lesson illustrations (e.g., power_pose.png for Day 1 exercises)
 - App icons for iOS/Android with adaptive icon support
 - Splash screen with light/dark variants
+
+### Lesson Content Components
+- **StepCard** (`components/StepCard.tsx`): Interactive cards for lesson steps with animated entry (fade-in/slide-up)
+- **StepModal** (`components/StepModal.tsx`): Modal overlay for detailed step content with structured sections
+- **ContentSection** (`components/ContentSection.tsx`): Renders structured lesson content including:
+  - Goal badges (colored highlight section)
+  - NumberedList (numbered items with translucent primary badges)
+  - BulletList (bulleted items)
+  - Illustration (images with optional captions)
+- **VideoButton** (`components/VideoButton.tsx`): Button linking to external video resources
+
+### Utility Functions
+- **getColorWithAlpha** (`utils/color.ts`): Safely converts any color format (hex, rgb, rgba) to rgba with specified alpha. Handles short hex (#RGB), long hex (#RRGGBB), hex with alpha (#RRGGBBAA), rgb(), and rgba() formats with graceful fallbacks.
 
 ### Notable Architectural Decisions
 
