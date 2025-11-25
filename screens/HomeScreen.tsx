@@ -107,7 +107,7 @@ export default function HomeScreen() {
           >
             <Feather name="check-square" size={20} color={theme.buttonText} />
             <ThemedText style={[styles.practiceButtonText, { color: theme.buttonText }]}>
-              Today's Habits
+              Daily Practice
             </ThemedText>
             <Feather name="arrow-right" size={18} color={theme.buttonText} />
           </Pressable>
