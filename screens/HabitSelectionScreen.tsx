@@ -10,7 +10,6 @@ import { Feather } from "@expo/vector-icons";
 import { day1HabitOptions, HabitOption } from "@/data/day1_habitOptions";
 import {
   activateSelectedHabits,
-  getActiveHabits,
 } from "@/logic/habitActivation";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
@@ -21,7 +20,7 @@ export default function HabitSelectionScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProps>();
   const route = useRoute<HabitSelectionRouteProp>();
-  const { day } = route.params;
+  const day: number = route.params?.day ?? 1;
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
@@ -101,8 +100,8 @@ export default function HabitSelectionScreen() {
                 {
                   backgroundColor: selected.has(habit.id)
                     ? theme.primary
-                    : theme.cardBackground,
-                  borderColor: theme.borderLight,
+                    : theme.background,
+                  borderColor: theme.border,
                 },
               ]}
             >
@@ -131,7 +130,7 @@ export default function HabitSelectionScreen() {
                     {
                       color: selected.has(habit.id)
                         ? theme.buttonText
-                        : theme.textPrimary,
+                        : theme.text,
                     },
                   ]}
                 >
@@ -165,12 +164,12 @@ export default function HabitSelectionScreen() {
             style={[
               styles.button,
               {
-                backgroundColor: selected.size === 0 ? theme.textTertiary : theme.primary,
+                backgroundColor: selected.size === 0 ? theme.textSecondary : theme.primary,
               },
             ]}
           >
             <ThemedText style={[styles.buttonText, { color: theme.buttonText }]}>
-              {loading ? "Adding..." : "Add Selected Habits"}
+              {loading ? "Adding..." : "Add to Daily Practice"}
             </ThemedText>
           </Pressable>
         </View>
@@ -204,7 +203,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
     padding: Spacing.md,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
   checkboxContainer: {
@@ -214,7 +213,7 @@ const styles = StyleSheet.create({
   checkbox: {
     width: 24,
     height: 24,
-    borderRadius: BorderRadius.sm,
+    borderRadius: BorderRadius.small,
     borderWidth: 2,
     justifyContent: "center",
     alignItems: "center",
@@ -241,7 +240,7 @@ const styles = StyleSheet.create({
   },
   button: {
     paddingVertical: Spacing.md,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.large,
     alignItems: "center",
     justifyContent: "center",
   },

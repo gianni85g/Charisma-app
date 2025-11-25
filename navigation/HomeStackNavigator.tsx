@@ -6,6 +6,7 @@ import ExerciseScreen from "@/screens/ExerciseScreen";
 import FlashcardsScreen from "@/screens/FlashcardsScreen";
 import QuizScreen from "@/screens/QuizScreen";
 import TodayTasksScreen from "@/screens/TodayTasksScreen";
+import HabitSelectionScreen from "@/screens/HabitSelectionScreen";
 import { HeaderTitle } from "@/components/HeaderTitle";
 import { useTheme } from "@/hooks/useTheme";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
@@ -17,6 +18,7 @@ export type HomeStackParamList = {
   Flashcards: { day: number };
   Quiz: { day: number };
   TodayTasks: undefined;
+  HabitSelection: { day: number };
 };
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
@@ -62,6 +64,11 @@ export default function HomeStackNavigator() {
         name="TodayTasks"
         component={TodayTasksScreen}
         options={{ title: "Today's Practice" }}
+      />
+      <Stack.Screen
+        name="HabitSelection"
+        component={HabitSelectionScreen}
+        options={{ title: "Select Habits" }}
       />
     </Stack.Navigator>
   );

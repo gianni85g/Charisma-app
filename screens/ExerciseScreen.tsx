@@ -1,4 +1,4 @@
-import { View, StyleSheet, TextInput } from "react-native";
+import { View, StyleSheet, TextInput, Pressable } from "react-native";
 import { useState } from "react";
 import { ScreenKeyboardAwareScrollView } from "@/components/ScreenKeyboardAwareScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -93,6 +93,15 @@ export default function ExerciseScreen() {
             title={isCompleted ? "Update Completion" : "Mark as Complete"}
             onPress={handleComplete}
           />
+          
+          <Pressable
+            onPress={() => navigation.navigate("HabitSelection", { day: route.params.day })}
+            style={[styles.secondaryButton, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}
+          >
+            <ThemedText style={[styles.secondaryButtonText, { color: theme.text }]}>
+              Add to Daily Practice
+            </ThemedText>
+          </Pressable>
         </View>
       </ScreenKeyboardAwareScrollView>
 
@@ -156,5 +165,16 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     fontSize: 16,
     minHeight: 120,
+  },
+  secondaryButton: {
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.lg,
+    borderRadius: BorderRadius.medium,
+    alignItems: "center",
+    borderWidth: 1,
+  },
+  secondaryButtonText: {
+    fontSize: 16,
+    fontWeight: "600",
   },
 });
