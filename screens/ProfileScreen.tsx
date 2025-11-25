@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, View, Pressable, Alert, Image } from "react-native";
+import { StyleSheet, View, Pressable, Image, Modal } from "react-native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
@@ -17,22 +17,15 @@ export default function ProfileScreen() {
   const { userProgress, resetProgress } = useApp();
   const { theme } = useTheme();
   const [showAvatars, setShowAvatars] = useState(false);
+  const [showResetModal, setShowResetModal] = useState(false);
 
   const handleResetProgress = () => {
-    Alert.alert(
-      "Reset Progress",
-      "Are you sure you want to reset all your progress? This cannot be undone.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Reset",
-          style: "destructive",
-          onPress: () => {
-            resetProgress();
-          },
-        },
-      ]
-    );
+    setShowResetModal(true);
+  };
+
+  const confirmReset = () => {
+    resetProgress();
+    setShowResetModal(false);
   };
 
   return (
@@ -104,6 +97,37 @@ export default function ProfileScreen() {
           </ThemedText>
         </View>
       </View>
+
+      <Modal
+        visible={showResetModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowResetModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
+            <Feather name="alert-triangle" size={48} color={theme.error} style={styles.modalIcon} />
+            <ThemedText style={styles.modalTitle}>Reset Progress</ThemedText>
+            <ThemedText style={[styles.modalMessage, { color: theme.textSecondary }]}>
+              Are you sure you want to reset all your progress? This cannot be undone.
+            </ThemedText>
+            <View style={styles.modalButtons}>
+              <Pressable
+                style={[styles.modalButton, styles.cancelButton, { borderColor: theme.border }]}
+                onPress={() => setShowResetModal(false)}
+              >
+                <ThemedText style={styles.cancelButtonText}>Cancel</ThemedText>
+              </Pressable>
+              <Pressable
+                style={[styles.modalButton, styles.resetButton, { backgroundColor: theme.error }]}
+                onPress={confirmReset}
+              >
+                <ThemedText style={[styles.resetButtonText, { color: "#fff" }]}>Reset</ThemedText>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </ScreenScrollView>
   );
 }
@@ -160,5 +184,56 @@ const styles = StyleSheet.create({
   },
   version: {
     fontSize: 12,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: Spacing.lg,
+  },
+  modalContent: {
+    width: "100%",
+    maxWidth: 340,
+    borderRadius: BorderRadius.large,
+    padding: Spacing.xl,
+    alignItems: "center",
+    gap: Spacing.md,
+  },
+  modalIcon: {
+    marginBottom: Spacing.sm,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: "600",
+  },
+  modalMessage: {
+    fontSize: 14,
+    textAlign: "center",
+    lineHeight: 20,
+  },
+  modalButtons: {
+    flexDirection: "row",
+    gap: Spacing.md,
+    marginTop: Spacing.md,
+    width: "100%",
+  },
+  modalButton: {
+    flex: 1,
+    paddingVertical: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    alignItems: "center",
+  },
+  cancelButton: {
+    borderWidth: 1,
+  },
+  cancelButtonText: {
+    fontSize: 16,
+    fontWeight: "500",
+  },
+  resetButton: {},
+  resetButtonText: {
+    fontSize: 16,
+    fontWeight: "600",
   },
 });
