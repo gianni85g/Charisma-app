@@ -1,0 +1,182 @@
+Implement a full habit selection + daily task generation system based on lesson exercises. The user should be able to select ANY number of habit tasks after completing a lesson. Selected tasks become active habits for 20 days; unselected tasks remain available. Daily tasks are generated ONLY from active habits.
+
+==========================
+1. CREATE HABIT OPTIONS LIST
+==========================
+
+Create file: data/day1_habitOptions.js
+
+Insert:
+
+export const day1HabitOptions = [
+  {
+    id: "day1_mindfulness",
+    title: "5-minute mindfulness meditation",
+    description: "Center your mind and begin the day with presence.",
+    durationDays: 20,
+    day: 1
+  },
+  {
+    id: "day1_centering",
+    title: "60-second centering before conversations",
+    description: "Pause, breathe, and set an intention to be present.",
+    durationDays: 20,
+    day: 1
+  },
+  {
+    id: "day1_powerpose",
+    title: "2-minute power pose",
+    description: "Boost confidence through strong, open posture.",
+    durationDays: 20,
+    day: 1
+  },
+  {
+    id: "day1_triggers",
+    title: "Use 3 presence triggers",
+    description: "Choose cues that bring you back to presence.",
+    durationDays: 20,
+    day: 1
+  },
+  {
+    id: "day1_reflection",
+    title: "Daily presence reflection",
+    description: "Write down 3 interactions where you were fully present.",
+    durationDays: 20,
+    day: 1
+  }
+];
+
+==========================
+2. CREATE HABIT SELECTION SCREEN
+==========================
+
+Create: screens/HabitSelectionScreen.js
+
+Features:
+- Display list of day1HabitOptions
+- Each item has:
+    • Title
+    • Description
+    • A CHECKBOX to select/unselect
+- A button at the bottom:
+    “Add Selected Habits to My Daily Practice”
+- When pressed:
+    • Call activateSelectedHabits(selectedIds)
+    • Navigate back to Home or show a success alert
+- Must NOT auto-select all tasks
+- Minimal, calm UI
+
+==========================
+3. MODIFY COMPLETION SCREEN
+==========================
+
+In screens/CompletionScreen.js:
+Replace the old habit button with:
+
+<Button
+  title="Choose Your Habits"
+  onPress={() => navigation.navigate("HabitSelection", { day })}
+  style={styles.secondaryButton}
+/>
+
+User completes the lesson → presses this button → lands on HabitSelectionScreen.
+
+==========================
+4. HABIT ACTIVATION LOGIC
+==========================
+
+Create or update: logic/habitActivation.js
+
+Add function:
+
+activateSelectedHabits(habitIds)
+
+Behavior:
+- Load stored active habits from AsyncStorage ("activeHabits")
+- For each selected ID:
+    * If NOT already active:
+         add:
+         {
+           id,
+           startDate: today (YYYY-MM-DD),
+           completedDays: [],
+           durationDays: 20
+         }
+- Save back to AsyncStorage
+- Do NOT activate unselected habits
+- Never overwrite existing active habits
+
+==========================
+5. HABIT TASK GENERATION SYSTEM
+==========================
+
+Update or create: logic/scheduler.js
+
+Features:
+- On app startup:
+    * Check today’s date
+    * If lastGeneratedDate !== today:
+          call generateTodayTasks()
+
+Implement:
+
+generateTodayTasks():
+- Load active habits from "activeHabits"
+- For each active habit:
+    • Calculate how many days have passed since startDate
+    • If daysPassed < habit.durationDays:
+         include it in today's tasks
+
+Save result as:
+AsyncStorage.setItem("todayTasks", JSON.stringify(tasks))
+
+Also save:
+"lastGeneratedDate": today
+
+==========================
+6. TODAY TASK SCREEN
+==========================
+
+Create or update: screens/TodayTasksScreen.js
+
+Features:
+- Load "todayTasks" from AsyncStorage
+- Show each task in a checklist row:
+    • title
+    • description
+    • checkbox for completion
+- When checking a task, update completedDays for that habit in "activeHabits"
+- Calm, minimal UI
+
+==========================
+7. HOME SCREEN SECTIONS
+==========================
+
+Update HomeScreen to show:
+
+### “My Active Habits”
+- Load "activeHabits"
+- Display with small cards and a small “View Today’s Tasks” button
+
+### “Available Habits”
+- Load day1HabitOptions
+- Filter out items already in activeHabits
+- Show button:
+    “Add More Habits”
+     → navigation.navigate("HabitSelection", { day: 1 })
+
+==========================
+8. NAVIGATION
+==========================
+
+Add to navigator:
+<Stack.Screen name="HabitSelection" component={HabitSelectionScreen} />
+
+==========================
+9. RULES
+==========================
+
+- Do NOT auto-activate all habits.
+- Do NOT generate tasks unless user explicitly selects habits.
+- Keep UI consistent with the app’s calming style.
+- Do NOT modify unrelated screens (flashcards, quiz, lessons).
