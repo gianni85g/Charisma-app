@@ -1,4 +1,4 @@
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Pressable } from "react-native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { LessonCard } from "@/components/LessonCard";
@@ -8,8 +8,9 @@ import { useApp } from "@/context/AppContext";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
-import { Spacing } from "@/constants/theme";
+import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { Feather } from "@expo/vector-icons";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
@@ -46,6 +47,20 @@ export default function HomeScreen() {
 
         <View style={styles.section}>
           <StreakCounter count={userProgress.streakCount} />
+        </View>
+
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionTitle}>Daily Practice</ThemedText>
+          <Pressable
+            style={[styles.practiceButton, { backgroundColor: theme.primary }]}
+            onPress={() => navigation.navigate("TodayTasks")}
+          >
+            <Feather name="check-square" size={20} color={theme.buttonText} />
+            <ThemedText style={[styles.practiceButtonText, { color: theme.buttonText }]}>
+              Today's Habits
+            </ThemedText>
+            <Feather name="arrow-right" size={18} color={theme.buttonText} />
+          </Pressable>
         </View>
 
         {currentLesson ? (
@@ -122,5 +137,18 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
     textAlign: "center",
     lineHeight: 24,
+  },
+  practiceButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+    borderRadius: BorderRadius.large,
+    gap: Spacing.md,
+  },
+  practiceButtonText: {
+    fontSize: 16,
+    fontWeight: "600",
+    flex: 1,
   },
 });

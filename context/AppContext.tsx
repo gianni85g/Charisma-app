@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
+import { initializeScheduler } from "@/logic/scheduler";
 
 interface Video {
   label: string;
