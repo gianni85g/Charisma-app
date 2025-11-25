@@ -4,8 +4,6 @@ import { useFocusEffect } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { LessonCard } from "@/components/LessonCard";
-import { ProgressBar } from "@/components/ProgressBar";
-import { StreakCounter } from "@/components/StreakCounter";
 import { useApp } from "@/context/AppContext";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -52,80 +50,33 @@ export default function HomeScreen() {
     return "Good evening";
   };
 
+  const getMicrocopy = () => {
+    if (userProgress.completedDays.length === 0) {
+      return "Begin your journey today.";
+    }
+    if (userProgress.streakCount >= 7) {
+      return "You're building real momentum.";
+    }
+    if (userProgress.streakCount >= 3) {
+      return "Keep showing up for yourself.";
+    }
+    return "One step at a time.";
+  };
+
   return (
     <ScreenScrollView>
       <View style={styles.container}>
-        <ThemedText style={styles.greeting}>
-          {getGreeting()}{userProgress.userName ? `, ${userProgress.userName}` : ""}
-        </ThemedText>
-
-        <View style={styles.section}>
-          <ProgressBar
-            current={userProgress.completedDays.length}
-            total={30}
-          />
-        </View>
-
-        <View style={styles.section}>
-          <StreakCounter count={userProgress.streakCount} />
-        </View>
-
-        <View style={[styles.charismaCard, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-          <View style={styles.charismaHeader}>
-            <View style={styles.charismaLeft}>
-              <Feather name="star" size={24} color={theme.primary} />
-              <View style={styles.charismaInfo}>
-                <ThemedText style={styles.charismaLabel}>Charisma Level</ThemedText>
-                <ThemedText style={styles.charismaLevel}>{charismaLevel}</ThemedText>
-              </View>
-            </View>
-            <ThemedText style={[styles.charismaPoints, { color: theme.textSecondary }]}>
-              {charismaPoints} points
-            </ThemedText>
-          </View>
-          <View style={[styles.charismaProgress, { backgroundColor: theme.backgroundSecondary }]}>
-            <View
-              style={[
-                styles.charismaProgressBar,
-                {
-                  backgroundColor: theme.primary,
-                  width: `${((charismaLevel * 50 - charismaPoints) > 50 ? 0 : (1 - (pointsToNextLevel / 50)) * 100)}%`,
-                },
-              ]}
-            />
-          </View>
-          <ThemedText style={[styles.charismaProgressText, { color: theme.textSecondary }]}>
-            {pointsToNextLevel} points to level {charismaLevel + 1}
+        <View style={styles.greetingSection}>
+          <ThemedText style={styles.greeting}>
+            {getGreeting()}{userProgress.userName ? `, ${userProgress.userName}` : ""}
+          </ThemedText>
+          <ThemedText style={[styles.microcopy, { color: theme.textSecondary }]}>
+            {getMicrocopy()}
           </ThemedText>
         </View>
 
-        <View style={styles.dailyPracticeSection}>
-          <View style={styles.dailyPracticeHeader}>
-            <ThemedText style={styles.dailyPracticeTitle}>Daily Practice</ThemedText>
-            <ThemedText style={[styles.dailyPracticeSubtitle, { color: theme.textSecondary }]}>
-              Your habit-building tasks for today
-            </ThemedText>
-          </View>
-
-          <Pressable
-            style={({ pressed }) => [
-              styles.navCard,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border, opacity: pressed ? 0.8 : 1 },
-            ]}
-            onPress={() => navigation.navigate("TodayTasks")}
-          >
-            <ThemedText style={[styles.navCardText, { color: theme.primary }]}>
-              Open Daily Practice
-            </ThemedText>
-            <Feather name="arrow-right" size={16} color={theme.primary} />
-          </Pressable>
-        </View>
-
         {currentLesson ? (
-          <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>
-              {isCurrentDayCompleted ? "Review Today's Lesson" : "Today's Lesson"}
-            </ThemedText>
+          <View style={styles.lessonSection}>
             <LessonCard
               day={currentLesson.day}
               title={currentLesson.title}
@@ -139,17 +90,85 @@ export default function HomeScreen() {
         ) : null}
 
         {userProgress.completedDays.length === 30 ? (
-          <View style={styles.congratsContainer}>
+          <View style={styles.congratsSection}>
             <ThemedText style={styles.congratsTitle}>
-              Congratulations!
+              Congratulations
             </ThemedText>
             <ThemedText style={[styles.congratsText, { color: theme.textSecondary }]}>
-              You've completed all 30 days of charisma training. You can review any lesson anytime.
+              You've completed all 30 days. Review any lesson anytime.
             </ThemedText>
           </View>
         ) : null}
 
-        <View style={styles.section}>
+        <View style={styles.dailyPracticeSection}>
+          <View style={styles.sectionHeader}>
+            <ThemedText style={styles.sectionTitle}>Daily Practice</ThemedText>
+            <ThemedText style={[styles.sectionSubtitle, { color: theme.textSecondary }]}>
+              Your habit-building tasks for today
+            </ThemedText>
+          </View>
+          <Pressable
+            style={({ pressed }) => [
+              styles.navRow,
+              { borderColor: theme.border, opacity: pressed ? 0.7 : 1 },
+            ]}
+            onPress={() => navigation.navigate("TodayTasks")}
+          >
+            <ThemedText style={[styles.navRowText, { color: theme.primary }]}>
+              Open Daily Practice
+            </ThemedText>
+            <Feather name="arrow-right" size={16} color={theme.primary} />
+          </Pressable>
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: theme.border }]} />
+
+        <View style={styles.statsSection}>
+          <View style={styles.statRow}>
+            <View style={styles.statItem}>
+              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
+                Progress
+              </ThemedText>
+              <ThemedText style={styles.statValue}>
+                {userProgress.completedDays.length} / 30
+              </ThemedText>
+            </View>
+            <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
+            <View style={styles.statItem}>
+              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
+                Streak
+              </ThemedText>
+              <ThemedText style={styles.statValue}>
+                {userProgress.streakCount} {userProgress.streakCount === 1 ? "day" : "days"}
+              </ThemedText>
+            </View>
+          </View>
+        </View>
+
+        <View style={[styles.charismaCard, { backgroundColor: theme.backgroundDefault }]}>
+          <View style={styles.charismaTop}>
+            <ThemedText style={[styles.charismaLabel, { color: theme.textSecondary }]}>
+              Charisma Level
+            </ThemedText>
+            <ThemedText style={styles.charismaLevelText}>{charismaLevel}</ThemedText>
+          </View>
+          <View style={[styles.charismaProgressTrack, { backgroundColor: theme.border }]}>
+            <View
+              style={[
+                styles.charismaProgressFill,
+                {
+                  backgroundColor: theme.primary,
+                  width: `${Math.max(0, (1 - pointsToNextLevel / 50) * 100)}%`,
+                },
+              ]}
+            />
+          </View>
+          <ThemedText style={[styles.charismaProgressLabel, { color: theme.textSecondary }]}>
+            {pointsToNextLevel} points to next level
+          </ThemedText>
+        </View>
+
+        <View style={styles.quoteSection}>
           <ThemedText style={[styles.quote, { color: theme.textSecondary }]}>
             "Charisma isn't about being the loudest—it's about being fully present."
           </ThemedText>
@@ -161,112 +180,136 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    padding: Spacing.lg,
-    gap: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.lg,
+    paddingBottom: Spacing.xxl,
+  },
+  greetingSection: {
+    marginBottom: Spacing.xl,
   },
   greeting: {
-    fontSize: 28,
-    fontWeight: "700",
-    marginBottom: Spacing.sm,
-  },
-  section: {
-    gap: Spacing.md,
-  },
-  sectionTitle: {
-    fontSize: 18,
+    fontSize: 26,
     fontWeight: "600",
+    letterSpacing: -0.3,
   },
-  congratsContainer: {
-    padding: Spacing.lg,
-    gap: Spacing.sm,
+  microcopy: {
+    fontSize: 15,
+    marginTop: Spacing.xs,
+    lineHeight: 22,
+  },
+  lessonSection: {
+    marginBottom: Spacing.xl,
+  },
+  congratsSection: {
+    marginBottom: Spacing.xl,
+    alignItems: "center",
   },
   congratsTitle: {
-    fontSize: 24,
-    fontWeight: "700",
-    textAlign: "center",
+    fontSize: 22,
+    fontWeight: "600",
+    marginBottom: Spacing.xs,
   },
   congratsText: {
-    fontSize: 16,
+    fontSize: 15,
     textAlign: "center",
-    lineHeight: 24,
-  },
-  quote: {
-    fontSize: 16,
-    fontStyle: "italic",
-    textAlign: "center",
-    lineHeight: 24,
+    lineHeight: 22,
   },
   dailyPracticeSection: {
-    gap: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
-  dailyPracticeHeader: {
-    gap: Spacing.xs,
+  sectionHeader: {
+    marginBottom: Spacing.md,
   },
-  dailyPracticeTitle: {
-    fontSize: 20,
+  sectionTitle: {
+    fontSize: 17,
     fontWeight: "600",
+    marginBottom: 2,
   },
-  dailyPracticeSubtitle: {
+  sectionSubtitle: {
     fontSize: 14,
     lineHeight: 20,
   },
-  navCard: {
+  navRow: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "space-between",
     paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
-    borderRadius: BorderRadius.medium,
-    borderWidth: 1,
-    gap: Spacing.sm,
+    borderBottomWidth: 1,
   },
-  navCardText: {
+  navRowText: {
     fontSize: 15,
     fontWeight: "500",
   },
-  charismaCard: {
-    borderRadius: BorderRadius.large,
-    borderWidth: 1,
-    padding: Spacing.lg,
-    gap: Spacing.md,
+  divider: {
+    height: 1,
+    marginBottom: Spacing.xl,
   },
-  charismaHeader: {
+  statsSection: {
+    marginBottom: Spacing.xl,
+  },
+  statRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  statItem: {
+    flex: 1,
+    alignItems: "center",
+  },
+  statDivider: {
+    width: 1,
+    height: 32,
+  },
+  statLabel: {
+    fontSize: 13,
+    fontWeight: "500",
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+    marginBottom: Spacing.xs,
+  },
+  statValue: {
+    fontSize: 20,
+    fontWeight: "600",
+  },
+  charismaCard: {
+    borderRadius: BorderRadius.medium,
+    padding: Spacing.lg,
+    marginBottom: Spacing.xl,
+  },
+  charismaTop: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
-  },
-  charismaLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.md,
-  },
-  charismaInfo: {
-    gap: Spacing.xs,
+    alignItems: "baseline",
+    marginBottom: Spacing.md,
   },
   charismaLabel: {
-    fontSize: 12,
-    fontWeight: "600",
-    textTransform: "uppercase",
+    fontSize: 14,
+    fontWeight: "500",
   },
-  charismaLevel: {
-    fontSize: 24,
+  charismaLevelText: {
+    fontSize: 28,
     fontWeight: "700",
   },
-  charismaPoints: {
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  charismaProgress: {
-    height: 6,
+  charismaProgressTrack: {
+    height: 4,
     borderRadius: BorderRadius.full,
     overflow: "hidden",
+    marginBottom: Spacing.sm,
   },
-  charismaProgressBar: {
+  charismaProgressFill: {
     height: "100%",
     borderRadius: BorderRadius.full,
   },
-  charismaProgressText: {
-    fontSize: 12,
+  charismaProgressLabel: {
+    fontSize: 13,
+    textAlign: "right",
+  },
+  quoteSection: {
+    paddingVertical: Spacing.lg,
+  },
+  quote: {
+    fontSize: 15,
+    fontStyle: "italic",
     textAlign: "center",
+    lineHeight: 24,
   },
 });
