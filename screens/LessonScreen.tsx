@@ -5,6 +5,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
 import { StepCard } from "@/components/StepCard";
 import { StepModal } from "@/components/StepModal";
+import { CompletionModal } from "@/components/CompletionModal";
 import { useApp } from "@/context/AppContext";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -15,6 +16,9 @@ import { useLayoutEffect } from "react";
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getColorWithAlpha } from "@/utils/color";
+import { activateSelectedHabits } from "@/logic/habitActivation";
+import { day1HabitOptions } from "@/data/day1_habitOptions";
+import { checkAndGenerateTodayTasks } from "@/logic/scheduler";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
@@ -278,12 +282,15 @@ const STORAGE_KEY = "day1-steps";
 export default function LessonScreen() {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<LessonRouteProp>();
-  const { lessons } = useApp();
+  const { lessons, userProgress, completeDay } = useApp();
   const { theme } = useTheme();
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedStep, setSelectedStep] = useState<Step | null>(null);
+  const [showCompletionModal, setShowCompletionModal] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
 
   const lesson = lessons.find((l) => l.day === route.params.day);
+  const isLessonCompleted = userProgress.completedDays.includes(route.params.day);
   const isDay1 = route.params.day === 1;
 
   useLayoutEffect(() => {
@@ -324,6 +331,51 @@ export default function LessonScreen() {
       return newCompleted;
     });
   }, []);
+
+  const handleCompleteAndAddPractices = async () => {
+    if (isProcessing || isLessonCompleted) return;
+    
+    setIsProcessing(true);
+    try {
+      completeDay(route.params.day, "");
+
+      const habitsForDay = route.params.day === 1 ? day1HabitOptions : [];
+      if (habitsForDay.length > 0) {
+        const habitIds = habitsForDay.map((h) => h.id);
+        const habitDetailsMap = habitsForDay.reduce(
+          (acc, habit) => {
+            acc[habit.id] = {
+              title: habit.title,
+              description: habit.description,
+              durationDays: habit.durationDays,
+              day: habit.day,
+            };
+            return acc;
+          },
+          {} as Record<string, { title: string; description: string; durationDays: number; day: number }>
+        );
+        await activateSelectedHabits(habitIds, habitDetailsMap);
+      }
+
+      await checkAndGenerateTodayTasks();
+      setShowCompletionModal(true);
+    } catch (error) {
+      console.error("Error completing lesson:", error);
+      setShowCompletionModal(true);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleViewPractices = () => {
+    setShowCompletionModal(false);
+    navigation.navigate("TodayTasks");
+  };
+
+  const handleContinue = () => {
+    setShowCompletionModal(false);
+    navigation.navigate("Home");
+  };
 
   if (!lesson) {
     return (
@@ -461,10 +513,20 @@ export default function LessonScreen() {
             </>
           )}
 
-          <Button
-            title="Continue to Exercise"
-            onPress={() => navigation.navigate("Exercise", { day: lesson.day })}
-          />
+          {isLessonCompleted ? (
+            <View style={[styles.completedBanner, { backgroundColor: theme.success + "15", borderColor: theme.success }]}>
+              <Feather name="check-circle" size={20} color={theme.success} />
+              <ThemedText style={[styles.completedText, { color: theme.success }]}>
+                Lesson completed - practices added
+              </ThemedText>
+            </View>
+          ) : (
+            <Button
+              title={isProcessing ? "Adding practices..." : "Complete & Add to Daily Practice"}
+              onPress={handleCompleteAndAddPractices}
+              disabled={isProcessing}
+            />
+          )}
         </View>
       </ScreenScrollView>
 
@@ -479,6 +541,14 @@ export default function LessonScreen() {
           onClose={() => setSelectedStep(null)}
         />
       ) : null}
+
+      <CompletionModal
+        visible={showCompletionModal}
+        day={lesson.day}
+        streak={userProgress.streakCount}
+        onContinue={handleContinue}
+        onViewPractices={handleViewPractices}
+      />
     </>
   );
 }
@@ -549,6 +619,19 @@ const styles = StyleSheet.create({
   videoLabel: {
     fontSize: 15,
     flex: 1,
+  },
+  completedBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.sm,
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+  },
+  completedText: {
+    fontSize: 16,
+    fontWeight: "600",
   },
   reviewSection: {
     gap: Spacing.md,
