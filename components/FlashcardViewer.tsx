@@ -45,9 +45,8 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
       return;
     }
 
-    slideProgress.value = withSpring(1, { damping: 20, stiffness: 200 }, () => {
-      runOnJS(goToNext)();
-    });
+    slideProgress.value = withSpring(1, { damping: 20, stiffness: 200 });
+    runOnJS(goToNext)();
   };
 
   const goToNext = () => {
