@@ -1,4 +1,4 @@
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Pressable, Linking } from "react-native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
@@ -9,6 +9,7 @@ import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useLayoutEffect } from "react";
+import { Feather } from "@expo/vector-icons";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
@@ -55,6 +56,24 @@ export default function LessonScreen() {
           ))}
         </View>
 
+        {lesson.videos && lesson.videos.length > 0 ? (
+          <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+            <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
+            {lesson.videos.map((video, index) => (
+              <Pressable
+                key={index}
+                style={[styles.videoLink, { borderColor: theme.border }]}
+                onPress={() => Linking.openURL(video.url)}
+              >
+                <Feather name="play-circle" size={20} color={theme.primary} />
+                <ThemedText style={[styles.videoLabel, { color: theme.primary }]}>
+                  {video.label}
+                </ThemedText>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+
         <Button
           title="Continue to Exercise"
           onPress={() => navigation.navigate("Exercise", { day: lesson.day })}
@@ -94,5 +113,26 @@ const styles = StyleSheet.create({
   paragraph: {
     fontSize: 16,
     lineHeight: 24,
+  },
+  videosSection: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    gap: Spacing.md,
+  },
+  videosTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+  },
+  videoLink: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: 1,
+  },
+  videoLabel: {
+    fontSize: 15,
+    flex: 1,
   },
 });

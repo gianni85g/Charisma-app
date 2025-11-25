@@ -48,10 +48,19 @@ export default function ExerciseScreen() {
       <ScreenKeyboardAwareScrollView>
         <View style={styles.container}>
           <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-            <ThemedText style={styles.cardTitle}>Your Exercise</ThemedText>
-            <ThemedText style={styles.exerciseText}>
-              {lesson.exercise}
-            </ThemedText>
+            <ThemedText style={styles.cardTitle}>Your Exercises</ThemedText>
+            {lesson.exercises ? (
+              lesson.exercises.map((ex, index) => (
+                <View key={index} style={styles.exerciseItem}>
+                  <ThemedText style={styles.exerciseNumber}>{index + 1}.</ThemedText>
+                  <ThemedText style={styles.exerciseText}>{ex}</ThemedText>
+                </View>
+              ))
+            ) : (
+              <ThemedText style={styles.exerciseText}>
+                {lesson.exercise}
+              </ThemedText>
+            )}
           </View>
 
           <View style={styles.section}>
@@ -117,9 +126,19 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "600",
   },
+  exerciseItem: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+  },
+  exerciseNumber: {
+    fontSize: 16,
+    fontWeight: "600",
+    lineHeight: 24,
+  },
   exerciseText: {
     fontSize: 16,
     lineHeight: 24,
+    flex: 1,
   },
   section: {
     gap: Spacing.sm,
