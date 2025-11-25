@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import HomeScreen from "@/screens/HomeScreen";
 import LessonScreen from "@/screens/LessonScreen";
 import ExerciseScreen from "@/screens/ExerciseScreen";
+import FlashcardsQuizScreen from "@/screens/FlashcardsQuizScreen";
 import { HeaderTitle } from "@/components/HeaderTitle";
 import { useTheme } from "@/hooks/useTheme";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
@@ -11,6 +12,7 @@ export type HomeStackParamList = {
   Home: undefined;
   Lesson: { day: number };
   Exercise: { day: number };
+  FlashcardsQuiz: { day: number };
 };
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
@@ -41,6 +43,11 @@ export default function HomeStackNavigator() {
         name="Exercise"
         component={ExerciseScreen}
         options={{ title: "Exercise" }}
+      />
+      <Stack.Screen
+        name="FlashcardsQuiz"
+        component={FlashcardsQuizScreen}
+        options={{ title: "Flashcards & Quiz" }}
       />
     </Stack.Navigator>
   );

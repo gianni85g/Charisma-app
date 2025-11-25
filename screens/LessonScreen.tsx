@@ -14,6 +14,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useLayoutEffect } from "react";
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getColorWithAlpha } from "@/utils/color";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
@@ -370,6 +371,26 @@ export default function LessonScreen() {
                 ))}
               </View>
 
+              <Pressable
+                style={[styles.flashcardsButton, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}
+                onPress={() => navigation.navigate("FlashcardsQuiz", { day: 1 })}
+              >
+                <View style={styles.flashcardsButtonContent}>
+                  <View style={[styles.flashcardsIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}>
+                    <Feather name="layers" size={20} color={theme.primary} />
+                  </View>
+                  <View style={styles.flashcardsTextContent}>
+                    <ThemedText style={[styles.flashcardsTitle, { color: theme.text }]}>
+                      Flashcards & Quiz
+                    </ThemedText>
+                    <ThemedText style={[styles.flashcardsSubtitle, { color: theme.textSecondary }]}>
+                      Review and test your knowledge
+                    </ThemedText>
+                  </View>
+                  <Feather name="chevron-right" size={20} color={theme.textSecondary} />
+                </View>
+              </Pressable>
+
               {lesson.videos && lesson.videos.length > 0 ? (
                 <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
                   <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
@@ -506,5 +527,33 @@ const styles = StyleSheet.create({
   videoLabel: {
     fontSize: 15,
     flex: 1,
+  },
+  flashcardsButton: {
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+  },
+  flashcardsButtonContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.md,
+  },
+  flashcardsIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: BorderRadius.medium,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  flashcardsTextContent: {
+    flex: 1,
+    gap: 2,
+  },
+  flashcardsTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  flashcardsSubtitle: {
+    fontSize: 13,
   },
 });
