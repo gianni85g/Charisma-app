@@ -1,14 +1,16 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import HomeScreen from "@/screens/HomeScreen";
-import DetailScreen from "@/screens/DetailScreen";
+import LessonScreen from "@/screens/LessonScreen";
+import ExerciseScreen from "@/screens/ExerciseScreen";
 import { HeaderTitle } from "@/components/HeaderTitle";
 import { useTheme } from "@/hooks/useTheme";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
 
 export type HomeStackParamList = {
   Home: undefined;
-  Detail: undefined;
+  Lesson: { day: number };
+  Exercise: { day: number };
 };
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
@@ -26,13 +28,19 @@ export default function HomeStackNavigator() {
         name="Home"
         component={HomeScreen}
         options={{
-          headerTitle: () => <HeaderTitle title="My App" />,
+          headerTitle: () => <HeaderTitle title="Charisma30" />,
+          headerTransparent: true,
         }}
       />
       <Stack.Screen
-        name="Detail"
-        component={DetailScreen}
-        options={{ headerTitle: "Detail" }}
+        name="Lesson"
+        component={LessonScreen}
+        options={{ title: "Lesson" }}
+      />
+      <Stack.Screen
+        name="Exercise"
+        component={ExerciseScreen}
+        options={{ title: "Exercise" }}
       />
     </Stack.Navigator>
   );

@@ -1,0 +1,175 @@
+import { View, StyleSheet, Dimensions, Pressable } from "react-native";
+import { useState } from "react";
+import { ThemedText } from "@/components/ThemedText";
+import { ThemedView } from "@/components/ThemedView";
+import { Button } from "@/components/Button";
+import { Image } from "expo-image";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useApp } from "@/context/AppContext";
+import { Spacing, BorderRadius } from "@/constants/theme";
+import { useTheme } from "@/hooks/useTheme";
+import PagerView from "react-native-pager-view";
+
+const { width } = Dimensions.get("window");
+
+const SLIDES = [
+  {
+    image: require("@/assets/images/onboarding/onboarding_slide_1_illustration.png"),
+    title: "Build Magnetic Presence",
+    description: "Transform how people experience you in 30 days",
+  },
+  {
+    image: require("@/assets/images/onboarding/onboarding_slide_2_illustration.png"),
+    title: "Daily Lessons & Practice",
+    description: "Learn practical skills through guided exercises",
+  },
+  {
+    image: require("@/assets/images/onboarding/onboarding_slide_3_illustration.png"),
+    title: "Track Your Growth",
+    description: "Build momentum with streaks and progress tracking",
+  },
+];
+
+export default function OnboardingScreen() {
+  const [currentPage, setCurrentPage] = useState(0);
+  const insets = useSafeAreaInsets();
+  const { completeOnboarding } = useApp();
+  const { theme } = useTheme();
+
+  const handleGetStarted = () => {
+    completeOnboarding();
+  };
+
+  const isLastSlide = currentPage === SLIDES.length - 1;
+
+  return (
+    <ThemedView style={styles.container}>
+      <View
+        style={[
+          styles.content,
+          {
+            paddingTop: insets.top + Spacing.xl,
+            paddingBottom: insets.bottom + Spacing.xl,
+          },
+        ]}
+      >
+        {!isLastSlide ? (
+          <Pressable
+            style={styles.skipButton}
+            onPress={handleGetStarted}
+          >
+            <ThemedText style={[styles.skipText, { color: theme.textSecondary }]}>
+              Skip
+            </ThemedText>
+          </Pressable>
+        ) : null}
+
+        <PagerView
+          style={styles.pager}
+          initialPage={0}
+          onPageSelected={(e) => setCurrentPage(e.nativeEvent.position)}
+        >
+          {SLIDES.map((slide, index) => (
+            <View key={index} style={styles.slide}>
+              <View style={styles.imageContainer}>
+                <Image source={slide.image} style={styles.image} contentFit="contain" />
+              </View>
+              <View style={styles.textContent}>
+                <ThemedText style={styles.title}>{slide.title}</ThemedText>
+                <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
+                  {slide.description}
+                </ThemedText>
+              </View>
+            </View>
+          ))}
+        </PagerView>
+
+        <View style={styles.footer}>
+          <View style={styles.dots}>
+            {SLIDES.map((_, index) => (
+              <View
+                key={index}
+                style={[
+                  styles.dot,
+                  {
+                    backgroundColor:
+                      index === currentPage ? theme.primary : theme.border,
+                  },
+                ]}
+              />
+            ))}
+          </View>
+
+          {isLastSlide ? (
+            <Button title="Get Started" onPress={handleGetStarted} />
+          ) : null}
+        </View>
+      </View>
+    </ThemedView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    flex: 1,
+  },
+  skipButton: {
+    alignSelf: "flex-end",
+    padding: Spacing.md,
+    marginRight: Spacing.md,
+  },
+  skipText: {
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  pager: {
+    flex: 1,
+  },
+  slide: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: Spacing.xl,
+  },
+  imageContainer: {
+    width: width * 0.6,
+    height: width * 0.6,
+    marginBottom: Spacing.xxl,
+  },
+  image: {
+    width: "100%",
+    height: "100%",
+  },
+  textContent: {
+    alignItems: "center",
+    gap: Spacing.md,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+  description: {
+    fontSize: 16,
+    textAlign: "center",
+    lineHeight: 24,
+    maxWidth: 300,
+  },
+  footer: {
+    padding: Spacing.xl,
+    gap: Spacing.lg,
+  },
+  dots: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: Spacing.sm,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: BorderRadius.full,
+  },
+});

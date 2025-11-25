@@ -1,0 +1,32 @@
+import React from "react";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import ProgressScreen from "@/screens/ProgressScreen";
+import { getCommonScreenOptions } from "@/navigation/screenOptions";
+import { useTheme } from "@/hooks/useTheme";
+
+export type ProgressStackParamList = {
+  Progress: undefined;
+};
+
+const Stack = createNativeStackNavigator<ProgressStackParamList>();
+
+export default function ProgressStackNavigator() {
+  const { theme, isDark } = useTheme();
+
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        ...getCommonScreenOptions({ theme, isDark }),
+      }}
+    >
+      <Stack.Screen
+        name="Progress"
+        component={ProgressScreen}
+        options={{
+          title: "Your Progress",
+          headerTransparent: true,
+        }}
+      />
+    </Stack.Navigator>
+  );
+}

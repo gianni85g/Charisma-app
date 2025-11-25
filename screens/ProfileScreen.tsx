@@ -1,194 +1,164 @@
 import { useState } from "react";
-import { StyleSheet, View, TextInput } from "react-native";
-import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-
-import { ScreenKeyboardAwareScrollView } from "@/components/ScreenKeyboardAwareScrollView";
+import { StyleSheet, View, Pressable, Alert, Image } from "react-native";
+import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
-import { Button } from "@/components/Button";
+import { Feather } from "@expo/vector-icons";
+import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Typography } from "@/constants/theme";
-import Spacer from "@/components/Spacer";
-import type { ProfileStackParamList } from "@/navigation/ProfileStackNavigator";
+import { Spacing, BorderRadius } from "@/constants/theme";
 
-type ProfileScreenProps = {
-  navigation: NativeStackNavigationProp<ProfileStackParamList, "Profile">;
-};
+const AVATARS = [
+  require("@/assets/images/avatars/user_avatar_preset_1.png"),
+  require("@/assets/images/avatars/user_avatar_preset_2.png"),
+  require("@/assets/images/avatars/user_avatar_preset_3.png"),
+];
 
-export default function ProfileScreen({ navigation }: ProfileScreenProps) {
-  const { theme, isDark } = useTheme();
+export default function ProfileScreen() {
+  const { userProgress, resetProgress } = useApp();
+  const { theme } = useTheme();
+  const [showAvatars, setShowAvatars] = useState(false);
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleSubmit = () => {
-    console.log("Form submitted:", { name, email, password });
+  const handleResetProgress = () => {
+    Alert.alert(
+      "Reset Progress",
+      "Are you sure you want to reset all your progress? This cannot be undone.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Reset",
+          style: "destructive",
+          onPress: () => {
+            resetProgress();
+          },
+        },
+      ]
+    );
   };
 
-  const inputStyle = [
-    styles.input,
-    {
-      backgroundColor: theme.backgroundDefault,
-      color: theme.text,
-    },
-  ];
-
   return (
-    <ScreenKeyboardAwareScrollView>
-      <View style={styles.section}>
-        <ThemedText type="h1">Heading 1</ThemedText>
-        <ThemedText type="small" style={styles.meta}>
-          32px • Bold
-        </ThemedText>
+    <ScreenScrollView>
+      <View style={styles.container}>
+        <View style={[styles.profileCard, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+          <Image
+            source={AVATARS[userProgress.selectedAvatar - 1]}
+            style={styles.avatar}
+          />
+          <ThemedText style={styles.name}>
+            {userProgress.userName || "Charisma Learner"}
+          </ThemedText>
+          <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
+            {userProgress.completedDays.length} of 30 days completed
+          </ThemedText>
+        </View>
+
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionTitle}>Settings</ThemedText>
+
+          <Pressable
+            style={({ pressed }) => [
+              styles.settingItem,
+              { backgroundColor: theme.backgroundDefault, borderColor: theme.border, opacity: pressed ? 0.7 : 1 },
+            ]}
+            onPress={() => {}}
+          >
+            <Feather name="bell" size={20} color={theme.text} />
+            <ThemedText style={styles.settingText}>Notifications</ThemedText>
+            <ThemedText style={[styles.settingValue, { color: theme.textSecondary }]}>
+              Off
+            </ThemedText>
+          </Pressable>
+
+          <Pressable
+            style={({ pressed }) => [
+              styles.settingItem,
+              { backgroundColor: theme.backgroundDefault, borderColor: theme.border, opacity: pressed ? 0.7 : 1 },
+            ]}
+            onPress={() => {}}
+          >
+            <Feather name="info" size={20} color={theme.text} />
+            <ThemedText style={styles.settingText}>About</ThemedText>
+            <Feather name="chevron-right" size={20} color={theme.textSecondary} />
+          </Pressable>
+        </View>
+
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionTitle}>Advanced</ThemedText>
+
+          <Pressable
+            style={({ pressed }) => [
+              styles.settingItem,
+              { backgroundColor: theme.backgroundDefault, borderColor: theme.border, opacity: pressed ? 0.7 : 1 },
+            ]}
+            onPress={handleResetProgress}
+          >
+            <Feather name="refresh-cw" size={20} color={theme.error} />
+            <ThemedText style={[styles.settingText, { color: theme.error }]}>
+              Reset Progress
+            </ThemedText>
+          </Pressable>
+        </View>
+
+        <View style={styles.footer}>
+          <ThemedText style={[styles.version, { color: theme.textSecondary }]}>
+            Charisma30 v1.0.0
+          </ThemedText>
+        </View>
       </View>
-
-      <View style={styles.section}>
-        <ThemedText type="h2">Heading 2</ThemedText>
-        <ThemedText type="small" style={styles.meta}>
-          28px • Bold
-        </ThemedText>
-      </View>
-
-      <View style={styles.section}>
-        <ThemedText type="h3">Heading 3</ThemedText>
-        <ThemedText type="small" style={styles.meta}>
-          24px • Semi-Bold
-        </ThemedText>
-      </View>
-
-      <View style={styles.section}>
-        <ThemedText type="h4">Heading 4</ThemedText>
-        <ThemedText type="small" style={styles.meta}>
-          20px • Semi-Bold
-        </ThemedText>
-      </View>
-
-      <View style={styles.section}>
-        <ThemedText type="body">
-          Body text - This is the default text style for paragraphs and general
-          content.
-        </ThemedText>
-        <ThemedText type="small" style={styles.meta}>
-          16px • Regular
-        </ThemedText>
-      </View>
-
-      <View style={styles.section}>
-        <ThemedText type="small">
-          Small text - Used for captions, labels, and secondary information.
-        </ThemedText>
-        <ThemedText type="small" style={styles.meta}>
-          14px • Regular
-        </ThemedText>
-      </View>
-
-      <View style={styles.section}>
-        <ThemedText type="link">Link text - Interactive elements</ThemedText>
-        <ThemedText type="small" style={styles.meta}>
-          16px • Regular • Colored
-        </ThemedText>
-      </View>
-
-      <Spacer height={Spacing["4xl"]} />
-
-      <View style={styles.fieldContainer}>
-        <ThemedText type="small" style={styles.label}>
-          Name
-        </ThemedText>
-        <TextInput
-          style={inputStyle}
-          value={name}
-          onChangeText={setName}
-          placeholder="Enter your name"
-          placeholderTextColor={isDark ? "#9BA1A6" : "#687076"}
-          autoCapitalize="words"
-          returnKeyType="next"
-        />
-      </View>
-
-      <Spacer height={Spacing.lg} />
-
-      <View style={styles.fieldContainer}>
-        <ThemedText type="small" style={styles.label}>
-          Email
-        </ThemedText>
-        <TextInput
-          style={inputStyle}
-          value={email}
-          onChangeText={setEmail}
-          placeholder="your.email@example.com"
-          placeholderTextColor={isDark ? "#9BA1A6" : "#687076"}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          returnKeyType="next"
-        />
-      </View>
-
-      <Spacer height={Spacing.lg} />
-
-      <View style={styles.fieldContainer}>
-        <ThemedText type="small" style={styles.label}>
-          Password
-        </ThemedText>
-        <TextInput
-          style={inputStyle}
-          value={password}
-          onChangeText={setPassword}
-          placeholder="Enter a password"
-          placeholderTextColor={isDark ? "#9BA1A6" : "#687076"}
-          secureTextEntry
-          autoCapitalize="none"
-          returnKeyType="next"
-        />
-      </View>
-
-      <Spacer height={Spacing.lg} />
-
-      <Button onPress={handleSubmit}>Submit Form</Button>
-
-      <Spacer height={Spacing["2xl"]} />
-
-      <ThemedText type="h3" style={styles.sectionTitle}>
-        Testing
-      </ThemedText>
-      <Spacer height={Spacing.md} />
-      <Button
-        onPress={() => navigation.navigate("Crash")}
-        style={styles.crashButton}
-      >
-        Crash App
-      </Button>
-    </ScreenKeyboardAwareScrollView>
+    </ScreenScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  section: {
-    marginBottom: Spacing["3xl"],
+  container: {
+    padding: Spacing.lg,
+    gap: Spacing.lg,
   },
-  meta: {
-    opacity: 0.5,
-    marginTop: Spacing.sm,
+  profileCard: {
+    padding: Spacing.xl,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    alignItems: "center",
+    gap: Spacing.md,
   },
-  fieldContainer: {
-    width: "100%",
+  avatar: {
+    width: 80,
+    height: 80,
+    borderRadius: BorderRadius.full,
   },
-  label: {
-    marginBottom: Spacing.sm,
+  name: {
+    fontSize: 24,
     fontWeight: "600",
-    opacity: 0.8,
   },
-  input: {
-    height: Spacing.inputHeight,
-    borderWidth: 0,
-    borderRadius: BorderRadius.md,
-    paddingHorizontal: Spacing.lg,
-    fontSize: Typography.body.fontSize,
+  subtitle: {
+    fontSize: 14,
+  },
+  section: {
+    gap: Spacing.md,
   },
   sectionTitle: {
-    marginTop: Spacing.xl,
+    fontSize: 18,
+    fontWeight: "600",
   },
-  crashButton: {
-    backgroundColor: "#FF3B30",
+  settingItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    gap: Spacing.md,
+  },
+  settingText: {
+    flex: 1,
+    fontSize: 16,
+  },
+  settingValue: {
+    fontSize: 14,
+  },
+  footer: {
+    alignItems: "center",
+    paddingTop: Spacing.xl,
+  },
+  version: {
+    fontSize: 12,
   },
 });
