@@ -188,16 +188,19 @@ Lesson {
   - Progress tracking (e.g., "1 / 5")
   - Navigation buttons (Previous, Next/Done)
   - Proper backfaceVisibility and zIndex handling for native compatibility
-- **QuizMe** (`components/QuizMe.tsx`): Self-assessment quiz component
-  - One question at a time with "Show Answer" reveal
-  - "I Remembered" / "I Forgot" scoring buttons
-  - Score tracking and completion screen
-  - Percentage-based feedback messages
+- **MultipleChoiceQuiz** (`components/MultipleChoiceQuiz.tsx`): Multiple choice quiz component
+  - Shows question with 4 answer options (A, B, C, D buttons)
+  - On selection: highlights correct answer green, incorrect red
+  - Displays feedback banner ("Correct!" or "Incorrect")
+  - Score tracking and results screen with stats (X Correct, Y Incorrect)
+  - "Try Again" button to restart quiz
 - **FlashcardsQuizScreen** (`screens/FlashcardsQuizScreen.tsx`): Container screen with segmented control
   - Day-based content routing (currently Day 1 only)
   - Empty state for days without content
-  - Tab switching between Flashcards and Quiz modes
-- **Data Files**: Day-specific content in `data/flashcards_day1.ts` and `data/quiz_day1.ts`
+  - Tab switching between Flashcards and Quiz modes (fully independent tabs)
+- **Data Files**: 
+  - `data/flashcards_day1.ts`: Flashcard data with {id, question, answer}
+  - `data/quiz_day1.ts`: Multiple choice quiz data with {id, question, options[], correctAnswer}
 
 ### Utility Functions
 - **getColorWithAlpha** (`utils/color.ts`): Safely converts any color format (hex, rgb, rgba) to rgba with specified alpha. Handles short hex (#RGB), long hex (#RRGGBB), hex with alpha (#RRGGBBAA), rgb(), and rgba() formats with graceful fallbacks.
