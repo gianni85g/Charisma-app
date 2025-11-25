@@ -1,5 +1,5 @@
-import { View, StyleSheet, Dimensions, Pressable } from "react-native";
-import { useState } from "react";
+import { View, StyleSheet, Dimensions, Pressable, ScrollView, Platform } from "react-native";
+import { useState, useRef } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { Button } from "@/components/Button";
@@ -8,7 +8,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import PagerView from "react-native-pager-view";
 
 const { width } = Dimensions.get("window");
 
@@ -35,9 +34,23 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const { completeOnboarding } = useApp();
   const { theme } = useTheme();
+  const scrollViewRef = useRef<ScrollView>(null);
 
   const handleGetStarted = () => {
     completeOnboarding();
+  };
+
+  const handleScroll = (event: any) => {
+    const contentOffset = event.nativeEvent.contentOffset.x;
+    const page = Math.round(contentOffset / width);
+    if (page !== currentPage && page >= 0 && page < SLIDES.length) {
+      setCurrentPage(page);
+    }
+  };
+
+  const goToPage = (index: number) => {
+    scrollViewRef.current?.scrollTo({ x: index * width, animated: true });
+    setCurrentPage(index);
   };
 
   const isLastSlide = currentPage === SLIDES.length - 1;
@@ -64,13 +77,18 @@ export default function OnboardingScreen() {
           </Pressable>
         ) : null}
 
-        <PagerView
+        <ScrollView
+          ref={scrollViewRef}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
           style={styles.pager}
-          initialPage={0}
-          onPageSelected={(e) => setCurrentPage(e.nativeEvent.position)}
+          contentContainerStyle={styles.pagerContent}
         >
           {SLIDES.map((slide, index) => (
-            <View key={index} style={styles.slide}>
+            <View key={index} style={[styles.slide, { width }]}>
               <View style={styles.imageContainer}>
                 <Image source={slide.image} style={styles.image} contentFit="contain" />
               </View>
@@ -82,13 +100,14 @@ export default function OnboardingScreen() {
               </View>
             </View>
           ))}
-        </PagerView>
+        </ScrollView>
 
         <View style={styles.footer}>
           <View style={styles.dots}>
             {SLIDES.map((_, index) => (
-              <View
+              <Pressable
                 key={index}
+                onPress={() => goToPage(index)}
                 style={[
                   styles.dot,
                   {
@@ -127,6 +146,9 @@ const styles = StyleSheet.create({
   },
   pager: {
     flex: 1,
+  },
+  pagerContent: {
+    alignItems: "center",
   },
   slide: {
     flex: 1,
