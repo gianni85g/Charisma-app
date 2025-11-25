@@ -18,7 +18,20 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 
-const DAY1_STEPS = [
+interface VideoInfo {
+  url: string;
+  label?: string;
+}
+
+interface Step {
+  id: number;
+  title: string;
+  description: string;
+  content: string;
+  videos?: VideoInfo[];
+}
+
+const DAY1_STEPS: Step[] = [
   {
     id: 1,
     title: "Mindfulness Meditation",
@@ -41,6 +54,12 @@ Before a busy day, this meditation helps you feel calmer and more attentive. In 
 - Set a gentle timer so you don't watch the clock
 - If your mind wanders, that's normal—just gently return to your breath
 - Try to do this before checking your phone or emails`,
+    videos: [
+      {
+        url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc",
+        label: "Guided Meditation for Presence",
+      },
+    ],
   },
   {
     id: 2,
@@ -89,6 +108,16 @@ Research shows that expansive postures can increase testosterone and decrease co
 - In private before entering a social gathering
 - When you need a quick confidence boost
 - In the morning as part of your routine`,
+    videos: [
+      {
+        url: "https://www.youtube.com/watch?v=qWuvUifntAc",
+        label: "Power Pose Technique",
+      },
+      {
+        url: "https://www.youtube.com/watch?v=nfr80ZGZtHs",
+        label: "The Science of Body Language",
+      },
+    ],
   },
   {
     id: 4,
@@ -153,7 +182,7 @@ export default function LessonScreen() {
   const { lessons } = useApp();
   const { theme } = useTheme();
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
-  const [selectedStep, setSelectedStep] = useState<typeof DAY1_STEPS[0] | null>(null);
+  const [selectedStep, setSelectedStep] = useState<Step | null>(null);
 
   const lesson = lessons.find((l) => l.day === route.params.day);
   const isDay1 = route.params.day === 1;
@@ -229,7 +258,7 @@ export default function LessonScreen() {
               </View>
 
               <View style={styles.stepsContainer}>
-                {DAY1_STEPS.map((step) => (
+                {DAY1_STEPS.map((step, index) => (
                   <StepCard
                     key={step.id}
                     stepNumber={step.id}
@@ -238,6 +267,7 @@ export default function LessonScreen() {
                     isCompleted={completedSteps.includes(step.id)}
                     onToggleComplete={() => toggleStep(step.id)}
                     onLearnMore={() => setSelectedStep(step)}
+                    index={index}
                   />
                 ))}
               </View>
@@ -303,6 +333,7 @@ export default function LessonScreen() {
           stepNumber={selectedStep.id}
           title={selectedStep.title}
           content={selectedStep.content}
+          videos={selectedStep.videos}
           onClose={() => setSelectedStep(null)}
         />
       ) : null}
