@@ -6,9 +6,24 @@ import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
-import { loadTodayTasks, toggleTaskCompletion, getTodayDateString, createTodayTasks } from "@/logic/habits";
-import { addCharismaPoints, removeCharismaPoints, getCharismaPoints } from "@/logic/charismaPoints";
-import type { TodayTask } from "@/logic/habits";
+import { getActiveHabits, updateHabitCompletion, ActiveHabit } from "@/logic/habitActivation";
+import { addCharismaPoints, removeCharismaPoints } from "@/logic/charismaPoints";
+
+interface TodayTask {
+  habitId: string;
+  title: string;
+  description: string;
+  dayNumber: number;
+  completed: boolean;
+}
+
+const calculateDayNumber = (startDate: string): number => {
+  const start = new Date(startDate);
+  const today = new Date();
+  const diffTime = today.getTime() - start.getTime();
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+  return diffDays;
+};
 
 export default function TodayTasksScreen() {
   const { theme } = useTheme();
@@ -23,22 +38,34 @@ export default function TodayTasksScreen() {
 
   const loadTasks = async () => {
     setLoading(true);
-    let loadedTasks = await loadTodayTasks();
+    const activeHabits = await getActiveHabits();
     
-    // If no tasks exist, generate them
-    if (loadedTasks.length === 0) {
-      loadedTasks = await createTodayTasks();
-    }
+    const todayTasks: TodayTask[] = activeHabits
+      .filter((habit) => {
+        const dayNumber = calculateDayNumber(habit.startDate);
+        return dayNumber <= habit.durationDays;
+      })
+      .map((habit) => {
+        const dayNumber = calculateDayNumber(habit.startDate);
+        return {
+          habitId: habit.id,
+          title: habit.title,
+          description: habit.description,
+          dayNumber,
+          completed: habit.completedDays.includes(dayNumber),
+        };
+      });
     
-    setTasks(loadedTasks);
+    setTasks(todayTasks);
     setLoading(false);
   };
 
-  const handleToggleTask = async (habitId: string, completed: boolean) => {
-    await toggleTaskCompletion(habitId, !completed);
+  const handleToggleTask = async (habitId: string, currentCompleted: boolean, dayNumber: number) => {
+    const newCompleted = !currentCompleted;
     
-    // Award or remove charisma points
-    if (!completed) {
+    await updateHabitCompletion(habitId, dayNumber, newCompleted);
+    
+    if (newCompleted) {
       await addCharismaPoints(10);
     } else {
       await removeCharismaPoints(10);
@@ -46,7 +73,7 @@ export default function TodayTasksScreen() {
     
     setTasks((prev) =>
       prev.map((task) =>
-        task.habitId === habitId ? { ...task, completed: !completed } : task
+        task.habitId === habitId ? { ...task, completed: newCompleted } : task
       )
     );
   };
@@ -105,7 +132,7 @@ export default function TodayTasksScreen() {
                     borderColor: task.completed ? theme.success : theme.border,
                   },
                 ]}
-                onPress={() => handleToggleTask(task.habitId, task.completed)}
+                onPress={() => handleToggleTask(task.habitId, task.completed, task.dayNumber)}
               >
                 <View style={styles.taskContent}>
                   <View style={styles.taskHeader}>
@@ -117,7 +144,7 @@ export default function TodayTasksScreen() {
                           borderColor: task.completed ? theme.success : theme.border,
                         },
                       ]}
-                      onPress={() => handleToggleTask(task.habitId, task.completed)}
+                      onPress={() => handleToggleTask(task.habitId, task.completed, task.dayNumber)}
                     >
                       {task.completed && (
                         <Feather name="check" size={16} color={theme.buttonText} />
@@ -155,19 +182,6 @@ export default function TodayTasksScreen() {
                   >
                     {task.description}
                   </ThemedText>
-                  <View
-                    style={[
-                      styles.exerciseBox,
-                      { backgroundColor: theme.backgroundSecondary },
-                    ]}
-                  >
-                    <ThemedText style={[styles.exerciseLabel, { color: theme.textSecondary }]}>
-                      Today's Exercise
-                    </ThemedText>
-                    <ThemedText style={[styles.exerciseText, { color: theme.text }]}>
-                      {task.exercise}
-                    </ThemedText>
-                  </View>
                 </View>
               </Pressable>
             ))}
@@ -265,20 +279,6 @@ const styles = StyleSheet.create({
   taskDescription: {
     fontSize: 14,
     lineHeight: 20,
-  },
-  exerciseBox: {
-    borderRadius: BorderRadius.medium,
-    padding: Spacing.md,
-    gap: Spacing.sm,
-  },
-  exerciseLabel: {
-    fontSize: 12,
-    fontWeight: "600",
-    textTransform: "uppercase",
-  },
-  exerciseText: {
-    fontSize: 13,
-    lineHeight: 18,
   },
   loadingText: {
     fontSize: 16,
