@@ -33,7 +33,8 @@ RootNavigator
     ├── HomeTab (HomeStackNavigator)
     │   ├── Home
     │   ├── Lesson
-    │   └── Exercise
+    │   ├── Exercise
+    │   └── FlashcardsQuiz
     ├── ProgressTab (ProgressStackNavigator)
     │   └── Progress
     └── ProfileTab (ProfileStackNavigator)
@@ -180,6 +181,23 @@ Lesson {
   - BulletList (bulleted items)
   - Illustration (images with optional captions)
 - **VideoButton** (`components/VideoButton.tsx`): Button linking to external video resources
+
+### Flashcards & Quiz Feature
+- **FlashcardViewer** (`components/FlashcardViewer.tsx`): Interactive flashcard component with 3D flip animation
+  - Uses Reanimated for smooth perspective-based flip animation
+  - Progress tracking (e.g., "1 / 5")
+  - Navigation buttons (Previous, Next/Done)
+  - Proper backfaceVisibility and zIndex handling for native compatibility
+- **QuizMe** (`components/QuizMe.tsx`): Self-assessment quiz component
+  - One question at a time with "Show Answer" reveal
+  - "I Remembered" / "I Forgot" scoring buttons
+  - Score tracking and completion screen
+  - Percentage-based feedback messages
+- **FlashcardsQuizScreen** (`screens/FlashcardsQuizScreen.tsx`): Container screen with segmented control
+  - Day-based content routing (currently Day 1 only)
+  - Empty state for days without content
+  - Tab switching between Flashcards and Quiz modes
+- **Data Files**: Day-specific content in `data/flashcards_day1.ts` and `data/quiz_day1.ts`
 
 ### Utility Functions
 - **getColorWithAlpha** (`utils/color.ts`): Safely converts any color format (hex, rgb, rgba) to rgba with specified alpha. Handles short hex (#RGB), long hex (#RRGGBB), hex with alpha (#RRGGBBAA), rgb(), and rgba() formats with graceful fallbacks.
