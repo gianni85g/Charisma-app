@@ -254,6 +254,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
   },
+  taskPrompt: {
+    fontSize: 13,
+    marginTop: 2,
+  },
   dayIndicator: {
     fontSize: 12,
     fontWeight: "500",
