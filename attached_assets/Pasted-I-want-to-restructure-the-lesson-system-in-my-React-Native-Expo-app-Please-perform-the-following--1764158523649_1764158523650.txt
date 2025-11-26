@@ -1,0 +1,85 @@
+I want to restructure the lesson system in my React Native / Expo app.
+Please perform the following changes across the project:
+1. Create a clean folder and file architecture for all 30 lessons
+Create a folder:
+/data/lessons/
+Inside it, generate 30 template files:
+day01.ts
+day02.ts
+…
+day30.ts
+Each file must export a Lesson object using the premium Day 1 structure that my app is currently using.
+Use Day 1 from LessonScreen as the reference template for structure ONLY, not content.
+DO NOT add real content.
+Fill each lesson with placeholder text like:
+"TODO: Add title"
+"TODO: Add description"
+"TODO: Add steps"
+"TODO: Add structuredContent"
+Also include empty arrays for:
+flashcards: []
+quiz: []
+habits: []
+Each file must export:
+import { Lesson } from "./types";
+export const dayXX: Lesson = { ... };
+Where XX is 01–30.
+2. Create /data/lessons/index.ts
+This file should import all 30 lessons:
+import { day01 } from "./day01";
+import { day02 } from "./day02";
+...
+import { day30 } from "./day30";
+
+export const lessons: Lesson[] = [
+  day01,
+  day02,
+  ...
+  day30
+];
+This will become the new single source of truth.
+3. Create /data/lessons/types.ts
+Extract the correct premium lesson TypeScript interfaces from my LessonScreen.tsx:
+Lesson
+Step
+StructuredContentBlock
+VideoInfo
+Flashcard
+QuizQuestion
+Habit
+This file must match EXACTLY the fields used in Day 1’s step system.
+4. Update LessonScreen.tsx to dynamically render ANY lesson with steps
+Remove any Day-1-specific hardcoding:
+Remove DAY1_STEPS
+Remove isDay1
+Replace with:
+const isPremium = !!lesson.steps?.length;
+If isPremium:
+Render premium UI (step cards, modal, practice, videos, etc.)
+Else:
+Render fallback markdown UI (current behavior)
+Update step tracking:
+Use:
+const STORAGE_KEY = `day${lesson.day}-steps`;
+So each day has independent step progress.
+Update “Flashcards” and “Quiz” navigation:
+navigation.navigate("Flashcards", { day: lesson.day })
+navigation.navigate("Quiz", { day: lesson.day })
+5. Update AppContext.tsx
+Remove the LESSONS array entirely.
+Remove createMoreLessons.
+Remove any lesson data from AppContext.
+Replace with:
+import { lessons } from "@/data/lessons";
+Expose lessons the same as before so screens continue working.
+Keep all progress, streak, and habit logic unchanged.
+6. Ensure nothing breaks
+Fix imports
+Fix types
+Fix navigation types if needed
+Make sure Day 1 still looks exactly the same
+Make sure Day 2 placeholder renders as premium (until I add content)
+Make sure Day 3–30 render as premium placeholders
+7. Do NOT add content for Days 2–30
+Use placeholder text everywhere except Day 1 (which must remain untouched).
+When done, show me a summary of all the changed files.
