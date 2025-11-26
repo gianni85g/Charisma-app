@@ -95,9 +95,11 @@ Lesson {
 ```
 
 **Content Management:**
-- Lessons are hardcoded in `AppContext` (30 lessons total)
+- Lessons are defined in the `/data/lessons/` module (30 lesson files: day01.ts through day30.ts)
+- Central index file (`/data/lessons/index.ts`) exports `ALL_LESSONS` array used by AppContext
 - No CMS or external content source
-- Content includes text-based lessons and exercise prompts
+- Content includes text-based lessons, step cards, flashcards, quizzes, and habit definitions
+- Note: Avoid creating any files named `data/lessons.js` at the root level as Metro bundler will resolve it instead of the `data/lessons/` folder
 
 ### Platform Support
 

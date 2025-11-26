@@ -46,7 +46,7 @@ export default function HomeScreen() {
     setPointsToNextLevel(nextLevelPoints);
   };
 
-  const currentLesson = lessons.find((l) => l.day === userProgress.currentDay);
+  const currentLesson = lessons?.find((l) => l.day === userProgress.currentDay);
 
   const isCurrentDayCompleted = userProgress.completedDays.includes(
     userProgress.currentDay,
@@ -121,7 +121,7 @@ export default function HomeScreen() {
             <ThemedText style={styles.navRowText}>
               Open Daily Practice
             </ThemedText>
-            <Feather name="chevron-right" size={20} color={theme.textPrimary} />
+            <Feather name="chevron-right" size={20} color={theme.text} />
           </Pressable>
         </View>
 
@@ -200,7 +200,7 @@ export default function HomeScreen() {
                   width: `${(charismaLevel * 50 - charismaPoints > 50
                     ? 0
                     : (1 - pointsToNextLevel / 50) * 100
-                  ).toFixed(0)}%`,
+                  ).toFixed(0)}%` as `${number}%`,
                 },
               ]}
             />

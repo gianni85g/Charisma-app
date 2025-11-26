@@ -11,7 +11,7 @@ export default function ProgressScreen() {
   const { userProgress, lessons } = useApp();
   const { theme } = useTheme();
 
-  const completedLessons = lessons.filter((l) =>
+  const completedLessons = (lessons || []).filter((l) =>
     userProgress.completedDays.includes(l.day)
   );
 

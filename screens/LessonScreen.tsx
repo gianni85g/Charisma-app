@@ -35,7 +35,7 @@ export default function LessonScreen() {
   const [showCompletionModal, setShowCompletionModal] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const lesson = lessons.find((l) => l.day === route.params.day);
+  const lesson = lessons?.find((l) => l.day === route.params.day);
   const isLessonCompleted = userProgress.completedDays.includes(
     route.params.day,
   );

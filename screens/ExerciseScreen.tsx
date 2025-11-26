@@ -26,7 +26,7 @@ export default function ExerciseScreen() {
   const [showModal, setShowModal] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const lesson = lessons.find((l) => l.day === route.params.day);
+  const lesson = lessons?.find((l) => l.day === route.params.day);
   const isCompleted = userProgress.completedDays.includes(route.params.day);
 
   const handleCompleteAndAddPractices = async () => {
@@ -95,7 +95,7 @@ export default function ExerciseScreen() {
           <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
             <ThemedText style={styles.cardTitle}>Your Exercises</ThemedText>
             {lesson.exercises ? (
-              lesson.exercises.map((ex, index) => (
+              lesson.exercises.map((ex: string, index: number) => (
                 <View key={index} style={styles.exerciseItem}>
                   <ThemedText style={styles.exerciseNumber}>{index + 1}.</ThemedText>
                   <ThemedText style={styles.exerciseText}>{ex}</ThemedText>
