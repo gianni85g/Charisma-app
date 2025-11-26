@@ -1,4 +1,10 @@
-import { View, StyleSheet, Pressable, Linking, ImageSourcePropType } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  Linking,
+  ImageSourcePropType,
+} from "react-native";
 import { useState, useEffect, useCallback } from "react";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -50,7 +56,8 @@ const DAY1_STEPS: Step[] = [
   {
     id: 1,
     title: "Mindfulness Meditation",
-    description: "Start your day grounded with a 5-minute breathing meditation.",
+    description:
+      "Start your day grounded with a 5-minute breathing meditation.",
     content: "",
     structuredContent: [
       {
@@ -79,10 +86,10 @@ const DAY1_STEPS: Step[] = [
         type: "bullets",
         title: "Tips",
         items: [
-          "Set a gentle timer so you don't watch the clock",
-          "If your mind wanders, that's completely normal—just gently return to your breath",
-          "Try to do this before checking your phone or emails",
-          "Start with 3 minutes if 5 feels too long",
+          "Set a gentle timer so you don't watch the clock.",
+          "If your mind wanders, that's completely normal—just gently return to your breath.",
+          "Try to do this before checking your phone or emails.",
+          "Start with 3 minutes if 5 feels too long.",
         ],
       },
     ],
@@ -96,7 +103,8 @@ const DAY1_STEPS: Step[] = [
   {
     id: 2,
     title: "Centering Breath",
-    description: "Reset your focus with 60 seconds of intentional breathing before conversations.",
+    description:
+      "Reset your focus with 60 seconds of intentional breathing before conversations.",
     content: "",
     structuredContent: [
       {
@@ -138,7 +146,8 @@ const DAY1_STEPS: Step[] = [
   {
     id: 3,
     title: "Power Pose",
-    description: "Boost your confidence instantly with a 2-minute power posture.",
+    description:
+      "Boost your confidence instantly with a 2-minute power posture.",
     content: "",
     structuredContent: [
       {
@@ -188,7 +197,8 @@ const DAY1_STEPS: Step[] = [
   {
     id: 4,
     title: "Presence Triggers",
-    description: "Set 3 daily cues that remind you to return to the present moment.",
+    description:
+      "Set 3 daily cues that remind you to return to the present moment.",
     content: "",
     structuredContent: [
       {
@@ -231,7 +241,8 @@ const DAY1_STEPS: Step[] = [
   {
     id: 5,
     title: "Evening Reflection",
-    description: "Review your day and note 3 moments where you felt fully present.",
+    description:
+      "Review your day and note 3 moments where you felt fully present.",
     content: "",
     structuredContent: [
       {
@@ -290,7 +301,9 @@ export default function LessonScreen() {
   const [isProcessing, setIsProcessing] = useState(false);
 
   const lesson = lessons.find((l) => l.day === route.params.day);
-  const isLessonCompleted = userProgress.completedDays.includes(route.params.day);
+  const isLessonCompleted = userProgress.completedDays.includes(
+    route.params.day,
+  );
   const isDay1 = route.params.day === 1;
 
   useLayoutEffect(() => {
@@ -323,18 +336,18 @@ export default function LessonScreen() {
       const newCompleted = prev.includes(stepId)
         ? prev.filter((id) => id !== stepId)
         : [...prev, stepId];
-      
-      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newCompleted)).catch((e) =>
-        console.log("Error saving steps:", e)
+
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newCompleted)).catch(
+        (e) => console.log("Error saving steps:", e),
       );
-      
+
       return newCompleted;
     });
   }, []);
 
   const handleCompleteAndAddPractices = async () => {
     if (isProcessing || isLessonCompleted) return;
-    
+
     setIsProcessing(true);
     try {
       completeDay(route.params.day, "");
@@ -352,7 +365,15 @@ export default function LessonScreen() {
             };
             return acc;
           },
-          {} as Record<string, { title: string; description: string; durationDays: number; day: number }>
+          {} as Record<
+            string,
+            {
+              title: string;
+              description: string;
+              durationDays: number;
+              day: number;
+            }
+          >,
         );
         await activateSelectedHabits(habitIds, habitDetailsMap);
       }
@@ -393,22 +414,40 @@ export default function LessonScreen() {
     <>
       <ScreenScrollView>
         <View style={styles.container}>
-          <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+          {/* Top lesson card */}
+          <View
+            style={[
+              styles.card,
+              {
+                backgroundColor: theme.backgroundDefault,
+                borderColor: theme.border,
+              },
+            ]}
+          >
             <ThemedText style={styles.title}>{lesson.title}</ThemedText>
-            <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.description, { color: theme.textSecondary }]}
+            >
               {lesson.description}
             </ThemedText>
           </View>
 
+          {/* Day 1 structured flow */}
           {isDay1 ? (
             <>
+              {/* Steps header */}
               <View style={styles.progressHeader}>
-                <ThemedText style={styles.sectionTitle}>Today's Steps</ThemedText>
-                <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+                <ThemedText style={styles.sectionTitle}>
+                  Today’s Steps
+                </ThemedText>
+                <ThemedText
+                  style={[styles.progressText, { color: theme.textSecondary }]}
+                >
                   {completedCount}/{totalSteps} completed
                 </ThemedText>
               </View>
 
+              {/* Steps list */}
               <View style={styles.stepsContainer}>
                 {DAY1_STEPS.map((step, index) => (
                   <StepCard
@@ -424,59 +463,137 @@ export default function LessonScreen() {
                 ))}
               </View>
 
+              {/* Practice: Flashcards + Quiz */}
               <View style={styles.reviewSection}>
+                <ThemedText style={styles.sectionTitle}>Practice</ThemedText>
+
                 <Pressable
-                  style={[styles.flashcardsButton, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}
+                  style={[
+                    styles.flashcardsButton,
+                    {
+                      backgroundColor: theme.backgroundDefault,
+                      borderColor: theme.border,
+                    },
+                  ]}
                   onPress={() => navigation.navigate("Flashcards", { day: 1 })}
                 >
                   <View style={styles.flashcardsButtonContent}>
-                    <View style={[styles.flashcardsIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}>
+                    <View
+                      style={[
+                        styles.flashcardsIcon,
+                        {
+                          backgroundColor: getColorWithAlpha(
+                            theme.primary,
+                            0.1,
+                          ),
+                        },
+                      ]}
+                    >
                       <Feather name="layers" size={20} color={theme.primary} />
                     </View>
                     <View style={styles.flashcardsTextContent}>
-                      <ThemedText style={[styles.flashcardsTitle, { color: theme.text }]}>
+                      <ThemedText
+                        style={[styles.flashcardsTitle, { color: theme.text }]}
+                      >
                         Flashcards
                       </ThemedText>
-                      <ThemedText style={[styles.flashcardsSubtitle, { color: theme.textSecondary }]}>
-                        Review with flashcards
+                      <ThemedText
+                        style={[
+                          styles.flashcardsSubtitle,
+                          { color: theme.textSecondary },
+                        ]}
+                      >
+                        Review the key ideas
                       </ThemedText>
                     </View>
-                    <Feather name="chevron-right" size={20} color={theme.textSecondary} />
+                    <Feather
+                      name="chevron-right"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
                   </View>
                 </Pressable>
 
                 <Pressable
-                  style={[styles.flashcardsButton, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}
+                  style={[
+                    styles.flashcardsButton,
+                    {
+                      backgroundColor: theme.backgroundDefault,
+                      borderColor: theme.border,
+                    },
+                  ]}
                   onPress={() => navigation.navigate("Quiz", { day: 1 })}
                 >
                   <View style={styles.flashcardsButtonContent}>
-                    <View style={[styles.flashcardsIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}>
-                      <Feather name="check-circle" size={20} color={theme.primary} />
+                    <View
+                      style={[
+                        styles.flashcardsIcon,
+                        {
+                          backgroundColor: getColorWithAlpha(
+                            theme.primary,
+                            0.1,
+                          ),
+                        },
+                      ]}
+                    >
+                      <Feather
+                        name="check-circle"
+                        size={20}
+                        color={theme.primary}
+                      />
                     </View>
                     <View style={styles.flashcardsTextContent}>
-                      <ThemedText style={[styles.flashcardsTitle, { color: theme.text }]}>
+                      <ThemedText
+                        style={[styles.flashcardsTitle, { color: theme.text }]}
+                      >
                         Quiz
                       </ThemedText>
-                      <ThemedText style={[styles.flashcardsSubtitle, { color: theme.textSecondary }]}>
-                        Test your knowledge
+                      <ThemedText
+                        style={[
+                          styles.flashcardsSubtitle,
+                          { color: theme.textSecondary },
+                        ]}
+                      >
+                        Test your understanding
                       </ThemedText>
                     </View>
-                    <Feather name="chevron-right" size={20} color={theme.textSecondary} />
+                    <Feather
+                      name="chevron-right"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
                   </View>
                 </Pressable>
               </View>
 
+              {/* Recommended videos */}
               {lesson.videos && lesson.videos.length > 0 ? (
-                <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-                  <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
+                <View
+                  style={[
+                    styles.videosSection,
+                    {
+                      backgroundColor: theme.backgroundDefault,
+                      borderColor: theme.border,
+                    },
+                  ]}
+                >
+                  <ThemedText style={styles.videosTitle}>
+                    Recommended Videos
+                  </ThemedText>
                   {lesson.videos.map((video, index) => (
                     <Pressable
                       key={index}
                       style={[styles.videoLink, { borderColor: theme.border }]}
                       onPress={() => Linking.openURL(video.url)}
                     >
-                      <Feather name="play-circle" size={20} color={theme.primary} />
-                      <ThemedText style={[styles.videoLabel, { color: theme.primary }]}>
+                      <Feather
+                        name="play-circle"
+                        size={20}
+                        color={theme.primary}
+                      />
+                      <ThemedText
+                        style={[styles.videoLabel, { color: theme.primary }]}
+                      >
                         {video.label}
                       </ThemedText>
                     </Pressable>
@@ -486,8 +603,9 @@ export default function LessonScreen() {
             </>
           ) : (
             <>
+              {/* Generic lessons (text content) */}
               <View style={styles.content}>
-                {lesson.content.split('\n\n').map((paragraph, index) => (
+                {lesson.content.split("\n\n").map((paragraph, index) => (
                   <ThemedText key={index} style={styles.paragraph}>
                     {paragraph}
                   </ThemedText>
@@ -495,16 +613,32 @@ export default function LessonScreen() {
               </View>
 
               {lesson.videos && lesson.videos.length > 0 ? (
-                <View style={[styles.videosSection, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-                  <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
+                <View
+                  style={[
+                    styles.videosSection,
+                    {
+                      backgroundColor: theme.backgroundDefault,
+                      borderColor: theme.border,
+                    },
+                  ]}
+                >
+                  <ThemedText style={styles.videosTitle}>
+                    Recommended Videos
+                  </ThemedText>
                   {lesson.videos.map((video, index) => (
                     <Pressable
                       key={index}
                       style={[styles.videoLink, { borderColor: theme.border }]}
                       onPress={() => Linking.openURL(video.url)}
                     >
-                      <Feather name="play-circle" size={20} color={theme.primary} />
-                      <ThemedText style={[styles.videoLabel, { color: theme.primary }]}>
+                      <Feather
+                        name="play-circle"
+                        size={20}
+                        color={theme.primary}
+                      />
+                      <ThemedText
+                        style={[styles.videoLabel, { color: theme.primary }]}
+                      >
                         {video.label}
                       </ThemedText>
                     </Pressable>
@@ -514,19 +648,38 @@ export default function LessonScreen() {
             </>
           )}
 
+          {/* Completion state */}
           {isLessonCompleted ? (
-            <View style={[styles.completedBanner, { backgroundColor: theme.success + "15", borderColor: theme.success }]}>
+            <View
+              style={[
+                styles.completedBanner,
+                {
+                  backgroundColor: theme.success + "15",
+                  borderColor: theme.success,
+                },
+              ]}
+            >
               <Feather name="check-circle" size={20} color={theme.success} />
-              <ThemedText style={[styles.completedText, { color: theme.success }]}>
-                Lesson completed - practices added
+              <ThemedText
+                style={[styles.completedText, { color: theme.success }]}
+              >
+                Lesson completed – practices added to Daily Practice
               </ThemedText>
             </View>
           ) : (
-            <Button
-              title={isProcessing ? "Adding practices..." : (allStepsCompleted ? "Complete & Add to Daily Practice" : `Complete all ${totalSteps} steps to continue`)}
-              onPress={handleCompleteAndAddPractices}
-              disabled={isProcessing || !allStepsCompleted}
-            />
+            <View style={styles.ctaWrapper}>
+              <Button
+                title={
+                  isProcessing
+                    ? "Adding practices..."
+                    : allStepsCompleted
+                      ? "Complete & Add to Daily Practice"
+                      : `Complete all ${totalSteps} steps to continue`
+                }
+                onPress={handleCompleteAndAddPractices}
+                disabled={isProcessing || !allStepsCompleted}
+              />
+            </View>
           )}
         </View>
       </ScreenScrollView>
@@ -557,16 +710,18 @@ export default function LessonScreen() {
 const styles = StyleSheet.create({
   container: {
     padding: Spacing.lg,
-    gap: Spacing.lg,
+    gap: Spacing.xl,
   },
   errorContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
   },
+
+  // Lesson card
   card: {
     padding: Spacing.lg,
-    borderRadius: BorderRadius.medium,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
     gap: Spacing.sm,
   },
@@ -578,6 +733,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
   },
+
+  // Steps header
   progressHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -590,9 +747,13 @@ const styles = StyleSheet.create({
   progressText: {
     fontSize: 14,
   },
+
+  // Steps list
   stepsContainer: {
     gap: Spacing.md,
   },
+
+  // Generic content
   content: {
     gap: Spacing.md,
   },
@@ -600,9 +761,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
   },
+
+  // Videos
   videosSection: {
     padding: Spacing.lg,
-    borderRadius: BorderRadius.medium,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
     gap: Spacing.md,
   },
@@ -621,19 +784,24 @@ const styles = StyleSheet.create({
     fontSize: 15,
     flex: 1,
   },
+
+  // Completion banner
   completedBanner: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: Spacing.sm,
     padding: Spacing.lg,
-    borderRadius: BorderRadius.medium,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
   completedText: {
     fontSize: 16,
     fontWeight: "600",
+    textAlign: "center",
   },
+
+  // Practice section
   reviewSection: {
     gap: Spacing.md,
   },
@@ -664,5 +832,10 @@ const styles = StyleSheet.create({
   },
   flashcardsSubtitle: {
     fontSize: 13,
+  },
+
+  // CTA
+  ctaWrapper: {
+    marginTop: Spacing.md,
   },
 });

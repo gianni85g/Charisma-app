@@ -33,17 +33,34 @@ export function LessonCard({
         },
       ]}
     >
+      {/* Header Row */}
       <View style={styles.header}>
         <ThemedText style={[styles.day, { color: theme.textSecondary }]}>
           Day {day}
         </ThemedText>
-        {isCompleted ? (
-          <View style={[styles.badge, { backgroundColor: theme.success }]}>
-            <Feather name="check" size={16} color="#FFFFFF" />
-          </View>
-        ) : null}
+
+        <View style={styles.headerRight}>
+          {/* Completed Badge */}
+          {isCompleted && (
+            <View style={[styles.badge, { backgroundColor: theme.success }]}>
+              <Feather name="check" size={16} color="#FFFFFF" />
+            </View>
+          )}
+
+          {/* Chevron Arrow (always visible) */}
+          <Feather
+            name="chevron-right"
+            size={20}
+            color={theme.textSecondary}
+            style={{ marginLeft: Spacing.sm, opacity: 0.6 }}
+          />
+        </View>
       </View>
+
+      {/* Title */}
       <ThemedText style={styles.title}>{title}</ThemedText>
+
+      {/* Description */}
       <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
         {description}
       </ThemedText>
@@ -58,15 +75,23 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: Spacing.sm,
   },
+
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
+
+  headerRight: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
   day: {
     fontSize: 14,
     fontWeight: "600",
   },
+
   badge: {
     width: 24,
     height: 24,
@@ -74,10 +99,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+
   title: {
     fontSize: 18,
     fontWeight: "600",
   },
+
   description: {
     fontSize: 14,
     lineHeight: 20,
