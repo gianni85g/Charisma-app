@@ -20,6 +20,7 @@ import { activateSelectedHabits } from "@/logic/habitActivation";
 import { checkAndGenerateTodayTasks } from "@/logic/scheduler";
 import { Step } from "@/data/lessons/types";
 
+
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 

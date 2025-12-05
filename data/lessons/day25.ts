@@ -3,34 +3,122 @@ import { Lesson } from "./types";
 export const day25: Lesson = {
   id: 25,
   day: 25,
-  title: "TODO: Add title",
-  description: "TODO: Add description",
-  content: "TODO: Add content",
+  title: "High-Value Communication",
+  description: "Learn to speak less but say more with clarity, brevity, and impact.",
+  content: "",
+
+  videos: [
+    {
+      label: "How to Speak With Impact",
+      url: "https://www.youtube.com/watch?v=pbIJp2a7cDw"
+    }
+  ],
+
   steps: [
     {
       id: 1,
-      title: "TODO: Add step title",
-      description: "TODO: Add step description",
+      title: "Speak in Headlines",
+      description: "Start with the core point before details.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Formula",
+          text: `"Here’s the main idea…” → then details if needed.`
+        },
+        {
+          type: "example",
+          title: "Example",
+          text: `"The main idea is: we need a simpler approach."`
+        }
+      ]
+    },
+
+    {
+      id: 2,
+      title: "Remove Verbal Noise",
+      description: "Cut filler sentences that add no value.",
+      content: "",
+      structuredContent: [
+        {
+          type: "bullets",
+          title: "Remove Phrases Like:",
+          items: ["“To be honest…”", "“I guess…”", "“So basically…”", "“Kind of…”"]
+        }
+      ]
+    },
+
+    {
+      id: 3,
+      title: "One Idea at a Time",
+      description: "Avoid stacking multiple points together.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "TODO: Add goal text",
-        },
+          text: "Clear communication = one idea → one example → stop."
+        }
+      ]
+    },
+
+    {
+      id: 4,
+      title: "Intentional Pauses",
+      description: "Silence is your punctuation.",
+      content: "",
+      structuredContent: [
         {
           type: "numbered",
           title: "How to Practice",
           items: [
-            "TODO: Add practice step 1",
-            "TODO: Add practice step 2",
-            "TODO: Add practice step 3",
-          ],
-        },
+            "Make a short point.",
+            "Pause 1 second.",
+            "Continue only if needed."
+          ]
+        }
       ],
+      videos: [
+        {
+          label: "How to Speak With Impact",
+          url: "https://www.youtube.com/watch?v=pbIJp2a7cDw"
+        }
+      ]
     },
+
+    {
+      id: 5,
+      title: "Evening Clarity Reflection",
+      description: "Assess how concise and clear your communication was today.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Questions",
+          items: [
+            "Did I get to the point quickly?",
+            "Did I avoid filler sentences?",
+            "Where can I say less tomorrow?"
+          ]
+        }
+      ]
+    }
   ],
-  flashcards: [],
-  quiz: [],
-  habits: [],
+
+  exercises: [
+    "Speak one sentence today using the headline formula.",
+    "Remove one filler phrase from your speech.",
+    "Pause after your main point once."
+  ],
+
+  habits: [
+    {
+      id: "day25_value",
+      title: "Concise Communication Habit",
+      description: "Start at least one sentence with the main idea first.",
+      reflectivePrompt: "Did I speak with clarity and brevity today?",
+      durationDays: 20,
+      day: 25
+    }
+  ]
 };

@@ -1,46 +1,21 @@
-import { ScrollView, ScrollViewProps, StyleSheet } from "react-native";
+import React from "react";
+import { ScrollView, View, StyleSheet } from "react-native";
 
-import { useTheme } from "@/hooks/useTheme";
-import { useScreenInsets } from "@/hooks/useScreenInsets";
-import { Spacing } from "@/constants/theme";
-
-export function ScreenScrollView({
-  children,
-  contentContainerStyle,
-  style,
-  ...scrollViewProps
-}: ScrollViewProps) {
-  const { theme } = useTheme();
-  const { paddingTop, paddingBottom, scrollInsetBottom } = useScreenInsets();
-
+export function ScreenScrollView({ children }: { children: React.ReactNode }) {
   return (
     <ScrollView
-      style={[
-        styles.container,
-        { backgroundColor: theme.backgroundRoot },
-        style,
-      ]}
-      contentContainerStyle={[
-        {
-          paddingTop,
-          paddingBottom,
-        },
-        styles.contentContainer,
-        contentContainerStyle,
-      ]}
-      scrollIndicatorInsets={{ bottom: scrollInsetBottom }}
-      {...scrollViewProps}
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+      pointerEvents="box-none"
     >
-      {children}
+      <View pointerEvents="box-none">{children}</View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-  },
-  contentContainer: {
-    paddingHorizontal: Spacing.xl,
+    paddingBottom: 80,
   },
 });

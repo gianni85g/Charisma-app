@@ -4,7 +4,8 @@ export const day01: Lesson = {
   id: 1,
   day: 1,
   title: "Foundations of Presence",
-  description: "Mindful presence and basic nonverbal skills—your charisma starts here.",
+  description:
+    "Mindful presence and basic nonverbal skills—your charisma starts here.",
   content: `## Daily Focus: Mindful Presence & Basic Nonverbal Skills
 **Time Required:** ~10–15 minutes
 
@@ -98,27 +99,28 @@ By practicing these steps today, you're building the foundation for naturally ma
     "Use the 60-second centering practice before at least one conversation.",
     "Hold a 2-minute power pose of your choice.",
     "Choose and apply 3 presence triggers throughout the day.",
-    "Write down 3 interactions where you felt fully present."
+    "Write down 3 interactions where you felt fully present.",
   ],
   videos: [
     {
       label: "Mindfulness Practice – How to Be Present",
-      url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc"
+      url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc",
     },
     {
       label: "Power Pose, Superhero Style",
-      url: "https://www.youtube.com/watch?v=qWuvUifntAc"
+      url: "https://www.youtube.com/watch?v=qWuvUifntAc",
     },
     {
       label: "Victory & Power Pose Sequence",
-      url: "https://www.youtube.com/watch?v=nfr80ZGZtHs"
-    }
+      url: "https://www.youtube.com/watch?v=nfr80ZGZtHs",
+    },
   ],
   steps: [
     {
       id: 1,
       title: "Mindfulness Meditation",
-      description: "Start your day grounded with a 5-minute breathing meditation.",
+      description:
+        "Start your day grounded with a 5-minute breathing meditation.",
       content: "",
       structuredContent: [
         {
@@ -164,7 +166,8 @@ By practicing these steps today, you're building the foundation for naturally ma
     {
       id: 2,
       title: "Centering Breath",
-      description: "Reset your focus with 60 seconds of intentional breathing before conversations.",
+      description:
+        "Reset your focus with 60 seconds of intentional breathing before conversations.",
       content: "",
       structuredContent: [
         {
@@ -206,7 +209,8 @@ By practicing these steps today, you're building the foundation for naturally ma
     {
       id: 3,
       title: "Power Pose",
-      description: "Boost your confidence instantly with a 2-minute power posture.",
+      description:
+        "Boost your confidence instantly with a 2-minute power posture.",
       content: "",
       structuredContent: [
         {
@@ -256,7 +260,8 @@ By practicing these steps today, you're building the foundation for naturally ma
     {
       id: 4,
       title: "Presence Triggers",
-      description: "Set 3 daily cues that remind you to return to the present moment.",
+      description:
+        "Set 3 daily cues that remind you to return to the present moment.",
       content: "",
       structuredContent: [
         {
@@ -299,7 +304,8 @@ By practicing these steps today, you're building the foundation for naturally ma
     {
       id: 5,
       title: "Evening Reflection",
-      description: "Review your day and note 3 moments where you felt fully present.",
+      description:
+        "Review your day and note 3 moments where you felt fully present.",
       content: "",
       structuredContent: [
         {
@@ -347,52 +353,56 @@ By practicing these steps today, you're building the foundation for naturally ma
   flashcards: [
     {
       id: 1,
-      question: "What is the main purpose of the 5-minute morning mindfulness routine?",
-      answer: "To center yourself, become calm and present, and lay the foundation for attentive and magnetic interactions."
+      question:
+        "What is the main purpose of the 5-minute morning mindfulness routine?",
+      answer:
+        "To center yourself, become calm and present, and lay the foundation for attentive and magnetic interactions.",
     },
     {
       id: 2,
       question: "How do you perform a power pose?",
-      answer: "Stand tall with feet shoulder-width apart, place hands on hips or raise arms overhead in a V, and hold for two minutes while breathing deeply."
+      answer:
+        "Stand tall with feet shoulder-width apart, place hands on hips or raise arms overhead in a V, and hold for two minutes while breathing deeply.",
     },
     {
       id: 3,
       question: "What is a presence trigger?",
-      answer: "A daily cue (like entering a room or starting a meeting) that reminds you to pause, breathe, and return to the present moment."
+      answer:
+        "A daily cue (like entering a room or starting a meeting) that reminds you to pause, breathe, and return to the present moment.",
     },
     {
       id: 4,
-      question: "What should you do for 60 seconds before an important conversation?",
-      answer: "Pause, take three deep breaths, and set the intention to be fully present."
+      question:
+        "What should you do for 60 seconds before an important conversation?",
+      answer:
+        "Pause, take three deep breaths, and set the intention to be fully present.",
     },
     {
       id: 5,
       question: "What is the goal of the evening reflection?",
-      answer: "To reinforce your practice by noting three moments where you maintained presence."
-    }
+      answer:
+        "To reinforce your practice by noting three moments where you maintained presence.",
+    },
   ],
+
   quiz: [
     {
       id: 1,
-      question: "What is the main purpose of the 5-minute morning mindfulness routine?",
+      question:
+        "What is the main purpose of the 5-minute morning mindfulness routine?",
       options: [
         "To wake up faster and feel energized",
         "To center yourself and lay the foundation for present, magnetic interactions",
         "To plan your schedule for the day",
-        "To exercise your body before breakfast"
+        "To exercise your body before breakfast",
       ],
-      correctAnswer: 1
+      correctAnswer: 1, // B
     },
     {
       id: 2,
       question: "How long should you hold a power pose for maximum effect?",
-      options: [
-        "30 seconds",
-        "1 minute",
-        "2 minutes",
-        "5 minutes"
-      ],
-      correctAnswer: 2
+      options: ["30 seconds", "1 minute", "2 minutes", "5 minutes"],
+      correctAnswer: 2, // C
     },
     {
       id: 3,
@@ -401,33 +411,35 @@ By practicing these steps today, you're building the foundation for naturally ma
         "A notification on your phone",
         "A stressful situation that demands attention",
         "A daily cue that reminds you to pause, breathe, and return to the present",
-        "An alarm that wakes you up"
+        "An alarm that wakes you up",
       ],
-      correctAnswer: 2
+      correctAnswer: 2, // C
     },
     {
       id: 4,
-      question: "What should you do for 60 seconds before an important conversation?",
+      question:
+        "What should you do for 60 seconds before an important conversation?",
       options: [
         "Review your talking points",
         "Check your phone for messages",
+        "Practice what you want to say out loud",
         "Pause, take three deep breaths, and set the intention to be fully present",
-        "Practice what you want to say out loud"
       ],
-      correctAnswer: 2
+      correctAnswer: 3, // D
     },
     {
       id: 5,
       question: "What is the goal of the evening reflection exercise?",
       options: [
+        "To reinforce your practice by noting moments where you maintained presence",
         "To plan tomorrow's activities",
         "To identify what went wrong during the day",
-        "To reinforce your practice by noting moments where you maintained presence",
-        "To write down everything that happened"
+        "To write down everything that happened",
       ],
-      correctAnswer: 2
-    }
+      correctAnswer: 0, // A
+    },
   ],
+
   habits: [
     {
       id: "day1_mindfulness",
@@ -440,7 +452,8 @@ By practicing these steps today, you're building the foundation for naturally ma
     {
       id: "day1_centering",
       title: "60-second centering before conversations",
-      description: "Pause, take 3 deep breaths, set an intention to be fully present with the person.",
+      description:
+        "Pause, take 3 deep breaths, set an intention to be fully present with the person.",
       reflectivePrompt: "Did I center myself before a conversation?",
       durationDays: 20,
       day: 1,
@@ -456,7 +469,8 @@ By practicing these steps today, you're building the foundation for naturally ma
     {
       id: "day1_triggers",
       title: "Use 3 presence triggers",
-      description: "Take one mindful breath during 3 natural moments, such as entering a room, sitting down, or checking your phone.",
+      description:
+        "Take one mindful breath during 3 natural moments, such as entering a room, sitting down, or checking your phone.",
       reflectivePrompt: "Did I apply my presence triggers?",
       durationDays: 20,
       day: 1,
@@ -464,7 +478,8 @@ By practicing these steps today, you're building the foundation for naturally ma
     {
       id: "day1_reflection",
       title: "Daily presence reflection",
-      description: "Capture short notes about moments where you were truly present.",
+      description:
+        "Capture short notes about moments where you were truly present.",
       reflectivePrompt: "Did I reflect on where I was present?",
       durationDays: 20,
       day: 1,

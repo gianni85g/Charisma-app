@@ -1,3 +1,4 @@
+import React from "react";
 import { View, StyleSheet, Pressable } from "react-native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -6,25 +7,64 @@ import { Feather } from "@expo/vector-icons";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useNavigation } from "@react-navigation/native";
+import {
+  getCharismaPoints,
+  calculateCharismaLevel,
+  getCharismaTitle,
+} from "@/logic/charismaPoints";
 
 export default function ProgressScreen() {
+  const navigation = useNavigation<any>();
   const { userProgress, lessons } = useApp();
   const { theme } = useTheme();
+
+  const [points, setPoints] = React.useState(0);
+  const [level, setLevel] = React.useState(1);
+  const [title, setTitle] = React.useState("");
+
+  React.useEffect(() => {
+    loadCharisma();
+  }, []);
+
+  async function loadCharisma() {
+    const p = await getCharismaPoints();
+    const lvl = calculateCharismaLevel(p);
+    const t = getCharismaTitle(lvl);
+
+    setPoints(p);
+    setLevel(lvl);
+    setTitle(t);
+  }
 
   const completedLessons = (lessons || []).filter((l) =>
     userProgress.completedDays.includes(l.day)
   );
 
+  const stages = [
+    { id: 1, name: "Presence", start: 1, end: 10 },
+    { id: 2, name: "Expression", start: 11, end: 20 },
+    { id: 3, name: "Connection", start: 21, end: 30 },
+  ];
+
+  const safeNavigateToLesson = (day: number) => {
+    navigation.navigate("Lesson", { day });
+  };
+
   return (
     <ScreenScrollView>
       <View style={styles.container}>
+
+        {/* OVERALL PROGRESS */}
         <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
           <ThemedText style={styles.cardTitle}>Overall Progress</ThemedText>
+
           <ProgressBar
             current={userProgress.completedDays.length}
             total={30}
             showLabel={false}
           />
+
           <View style={styles.stats}>
             <View style={styles.stat}>
               <ThemedText style={styles.statValue}>
@@ -34,6 +74,7 @@ export default function ProgressScreen() {
                 Complete
               </ThemedText>
             </View>
+
             <View style={styles.stat}>
               <ThemedText style={styles.statValue}>
                 {userProgress.streakCount}
@@ -42,6 +83,7 @@ export default function ProgressScreen() {
                 Current Streak
               </ThemedText>
             </View>
+
             <View style={styles.stat}>
               <ThemedText style={styles.statValue}>
                 {userProgress.longestStreak}
@@ -53,150 +95,256 @@ export default function ProgressScreen() {
           </View>
         </View>
 
-        <View style={styles.section}>
-          <ThemedText style={styles.sectionTitle}>Calendar</ThemedText>
-          <View style={styles.calendar}>
-            {Array.from({ length: 30 }, (_, i) => i + 1).map((day) => {
-              const isCompleted = userProgress.completedDays.includes(day);
-              const isCurrent = day === userProgress.currentDay;
-              return (
-                <View
-                  key={day}
-                  style={[
-                    styles.calendarDay,
-                    {
-                      backgroundColor: isCompleted
-                        ? theme.success
-                        : isCurrent
-                        ? theme.primary + "20"
-                        : theme.backgroundDefault,
-                      borderColor: isCurrent ? theme.primary : theme.border,
-                    },
-                  ]}
-                >
-                  <ThemedText
-                    style={[
-                      styles.calendarDayText,
-                      { color: isCompleted ? "#FFFFFF" : theme.text },
-                    ]}
-                  >
-                    {day}
-                  </ThemedText>
-                </View>
-              );
-            })}
+        {/* CHARISMA LEVEL CARD */}
+        <View
+          style={[
+            styles.charismaCard,
+            { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+          ]}
+        >
+          <View style={styles.charismaLeft}>
+            <Feather name="star" size={22} color={theme.primary} />
+            <View>
+              <ThemedText style={styles.charismaLabel}>Charisma Level</ThemedText>
+              <ThemedText style={[styles.charismaTitle, { color: theme.textSecondary }]}>
+                {title}
+              </ThemedText>
+              <ThemedText style={[styles.charismaPoints, { color: theme.textSecondary }]}>
+                {points} points earned
+              </ThemedText>
+            </View>
           </View>
+
+          <ThemedText style={styles.charismaLevelValue}>{level}</ThemedText>
         </View>
 
-        {completedLessons.length > 0 ? (
-          <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Completed Lessons</ThemedText>
-            <View style={styles.lessonsList}>
-              {completedLessons.map((lesson) => (
-                <View
-                  key={lesson.id}
-                  style={[
-                    styles.lessonItem,
-                    { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                  ]}
-                >
-                  <View style={[styles.checkmark, { backgroundColor: theme.success }]}>
-                    <Feather name="check" size={16} color="#FFFFFF" />
-                  </View>
-                  <View style={styles.lessonContent}>
-                    <ThemedText style={styles.lessonDay}>Day {lesson.day}</ThemedText>
-                    <ThemedText style={styles.lessonTitle}>{lesson.title}</ThemedText>
-                  </View>
+        {/* TRAINING PROGRESS */}
+        <View style={styles.section}>
+          <ThemedText style={styles.trainingTitle}>Training Progress</ThemedText>
+
+          {stages.map((stage) => (
+            <View key={stage.id} style={styles.stageBlock}>
+              <ThemedText style={[styles.stageHeader, { color: theme.text }]}>
+                Stage {stage.id} — {stage.name} (Days {stage.start}–{stage.end})
+              </ThemedText>
+
+              {/* ROWS OF 5 */}
+              {[0, 1].map((rowIndex) => (
+                <View key={rowIndex} style={styles.row}>
+                  {Array.from({ length: 5 }).map((_, i) => {
+                    const day = stage.start + rowIndex * 5 + i;
+                    if (day > stage.end) return <View key={i} style={{ width: 48 }} />;
+
+                    const isCompleted = userProgress.completedDays.includes(day);
+                    const isCurrent = day === userProgress.currentDay;
+
+                    return (
+                      <Pressable
+                        key={day}
+                        onPress={() => isCompleted && safeNavigateToLesson(day)}
+                        style={[
+                          styles.dayBox,
+                          {
+                            backgroundColor: isCompleted
+                              ? theme.success
+                              : isCurrent
+                              ? theme.primary + "20"
+                              : theme.backgroundDefault,
+                            borderColor: isCurrent ? theme.primary : theme.border,
+                            borderWidth: 1,
+                          },
+                        ]}
+                      >
+                        {isCompleted && (
+                          <View style={[styles.checkIconSmall, { borderColor: theme.success }]}>
+                            <Feather name="check" size={14} color={theme.success} />
+                          </View>
+                        )}
+
+                        <ThemedText
+                          style={[
+                            styles.dayNumber,
+                            {
+                              color: isCompleted ? "#FFFFFF" : theme.text,
+                              fontWeight: isCurrent ? "800" : "700",
+                            },
+                          ]}
+                        >
+                          {day}
+                        </ThemedText>
+                      </Pressable>
+                    );
+                  })}
                 </View>
               ))}
             </View>
+          ))}
+        </View>
+
+        {/* COMPLETED LESSONS */}
+        {completedLessons.length > 0 && (
+          <View style={styles.section}>
+            <ThemedText style={styles.sectionTitle}>Completed Lessons</ThemedText>
+
+            {completedLessons.map((lesson) => (
+              <Pressable
+                key={lesson.id}
+                onPress={() => safeNavigateToLesson(lesson.day)}
+                style={[
+                  styles.completedCard,
+                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                ]}
+              >
+                <View>
+                  <ThemedText style={styles.completedDay}>Day {lesson.day}</ThemedText>
+                  <ThemedText style={styles.completedTitle}>{lesson.title}</ThemedText>
+                </View>
+
+                <Feather name="arrow-right" size={20} color={theme.textSecondary} />
+
+                <View
+                  style={[
+                    styles.completedCheck,
+                    { borderColor: theme.success },
+                  ]}
+                >
+                  <Feather name="check" size={14} color={theme.success} />
+                </View>
+              </Pressable>
+            ))}
           </View>
-        ) : null}
+        )}
       </View>
     </ScreenScrollView>
   );
 }
 
+/* ================== STYLES ================== */
+
 const styles = StyleSheet.create({
   container: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: Spacing.lg,
+    paddingTop: 40,   // FIX: prevents top box clipping
     gap: Spacing.lg,
   },
+
+  /* CARD */
   card: {
     padding: Spacing.lg,
-    borderRadius: BorderRadius.medium,
+    borderRadius: 14,
     borderWidth: 1,
-    gap: Spacing.lg,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-  },
-  stats: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-  },
-  stat: {
-    alignItems: "center",
-    gap: Spacing.xs,
-  },
-  statValue: {
-    fontSize: 24,
-    fontWeight: "700",
-  },
-  statLabel: {
-    fontSize: 12,
-  },
-  section: {
     gap: Spacing.md,
   },
+  cardTitle: { fontSize: 20, fontWeight: "700" },
+
+  stats: { flexDirection: "row", justifyContent: "space-around" },
+  stat: { alignItems: "center" },
+  statValue: { fontSize: 22, fontWeight: "700" },
+  statLabel: { fontSize: 12 },
+
+  /* CHARISMA CARD — visually consistent */
+  charismaCard: {
+    padding: Spacing.lg,
+    borderRadius: 14,
+    borderWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  charismaLeft: { flexDirection: "row", gap: 12, alignItems: "center" },
+  charismaLabel: { fontSize: 16, fontWeight: "700" },
+  charismaTitle: { fontSize: 14, marginTop: 2 },
+  charismaPoints: { fontSize: 13, marginTop: 2 },
+  charismaLevelValue: { fontSize: 30, fontWeight: "800" },
+
+  /* SECTION TITLES */
+  section: { gap: Spacing.md },
+
+  trainingTitle: {
+    fontSize: 22,
+    fontWeight: "800",
+    marginBottom: 6,
+  },
+
   sectionTitle: {
+    fontSize: 22,
+    fontWeight: "800",
+    marginTop: 10,
+    marginBottom: 6,
+  },
+
+  stageHeader: { fontSize: 16, fontWeight: "600", marginBottom: 6 },
+  stageBlock: { marginBottom: 8 },
+
+  row: {
+    flexDirection: "row",
+    gap: 10,
+    marginBottom: 8,
+  },
+
+  /* DAY BOX */
+  dayBox: {
+    width: 50,
+    height: 50,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+  },
+
+  dayNumber: {
     fontSize: 18,
-    fontWeight: "600",
+    fontWeight: "700",
+    lineHeight: 20,
   },
-  calendar: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: Spacing.sm,
-  },
-  calendarDay: {
-    width: 48,
-    height: 48,
-    borderRadius: BorderRadius.small,
+
+  checkIconSmall: {
+    position: "absolute",
+    top: -4,
+    right: -4,
+    backgroundColor: "white",
+    borderRadius: 12,
+    padding: 2,
     borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
   },
-  calendarDayText: {
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  lessonsList: {
-    gap: Spacing.sm,
-  },
-  lessonItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: Spacing.md,
-    borderRadius: BorderRadius.medium,
+
+  /* COMPLETED LESSONS — visually matches day-box system */
+  completedCard: {
     borderWidth: 1,
-    gap: Spacing.md,
-  },
-  checkmark: {
-    width: 24,
-    height: 24,
-    borderRadius: BorderRadius.full,
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
+    marginBottom: 10,
+    position: "relative",
+  },
+
+  completedCheck: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
     justifyContent: "center",
+    alignItems: "center",
+    position: "absolute",
+    top: -4,
+    right: -4,
+    backgroundColor: "white",
+    borderWidth: 1,
   },
-  lessonContent: {
-    flex: 1,
-  },
-  lessonDay: {
-    fontSize: 12,
-    fontWeight: "600",
-  },
-  lessonTitle: {
+
+  completedDay: {
     fontSize: 16,
+    fontWeight: "600",
+    opacity: 0.9,
+  },
+
+  completedTitle: {
+    fontSize: 17,
+    fontWeight: "700",
+    lineHeight: 20,
+    marginTop: 2,
   },
 });

@@ -36,8 +36,15 @@ export default function HomeStackNavigator() {
         name="Home"
         component={HomeScreen}
         options={{
-          headerTitle: () => <HeaderTitle title="Charisma30" />,
-          headerTransparent: true,
+          headerTitle: () => (
+            <HeaderTitle
+              title="Charisma"
+              subtitle="The 30-Day Presence Challenge"
+            />
+          ),
+
+          headerTransparent: false,
+
         }}
       />
       <Stack.Screen
