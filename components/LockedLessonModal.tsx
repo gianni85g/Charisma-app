@@ -5,7 +5,20 @@ import { Button } from "./Button";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 
-export function LockedLessonModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+/*
+  mode = "tomorrow"  → "This lesson unlocks tomorrow."
+  mode = "previous"  → "Please complete previous lessons first."
+*/
+
+export function LockedLessonModal({
+  visible,
+  mode,
+  onClose,
+}: {
+  visible: boolean;
+  mode: "tomorrow" | "previous";
+  onClose: () => void;
+}) {
   const { theme } = useTheme();
 
   return (
@@ -13,8 +26,11 @@ export function LockedLessonModal({ visible, onClose }: { visible: boolean; onCl
       <View style={styles.backdrop}>
         <View style={[styles.box, { backgroundColor: theme.background }]}>
           <ThemedText style={styles.title}>Lesson Locked</ThemedText>
+
           <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
-            This lesson unlocks tomorrow after you complete today's lesson.
+            {mode === "tomorrow"
+              ? "This lesson unlocks tomorrow after you complete today's lesson."
+              : "Please complete previous lessons first."}
           </ThemedText>
 
           <Button title="OK" onPress={onClose} />

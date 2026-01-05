@@ -43,7 +43,7 @@ export default function HomeScreen() {
 
   // NEW STATE
   const [lockedVisible, setLockedVisible] = useState(false);
-  const [isUnlocked, setIsUnlocked] = useState(false); // <— FIXED
+  const [isUnlocked, setIsUnlocked] = useState(false);
 
   // Current day logic
   const completedDays = userProgress.completedDays || [];
@@ -90,9 +90,7 @@ export default function HomeScreen() {
     return "Good evening";
   };
 
-  // -----------------------------------------------------
   // FIXED ASYNC LOCK CHECK
-  // -----------------------------------------------------
   useEffect(() => {
     checkLockState();
   }, [nextDay, userProgress.currentDay]);
@@ -178,7 +176,6 @@ export default function HomeScreen() {
 
             {/* STATS */}
             <View style={styles.statsRow}>
-              {/* STREAK */}
               <View
                 style={[
                   styles.statCard,
@@ -201,7 +198,6 @@ export default function HomeScreen() {
                 </ThemedText>
               </View>
 
-              {/* LEVEL */}
               <View
                 style={[
                   styles.statCard,
@@ -223,13 +219,12 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          {/* TODAY’S LESSON */}
+          {/* TODAY'S LESSON */}
           <View style={styles.cardSection}>
             <ThemedText style={styles.sectionTitle}>Today’s Lesson</ThemedText>
 
             {currentLesson && (
               <>
-                {/* UNLOCKED & NOT COMPLETED */}
                 {isUnlocked && !isCompletedToday ? (
                   <Pressable
                     onPress={() =>
@@ -263,7 +258,6 @@ export default function HomeScreen() {
                     </ThemedText>
                   </Pressable>
                 ) : (
-                  /* LOCKED CARD */
                   <Pressable
                     onPress={() => setLockedVisible(true)}
                     style={[
@@ -277,7 +271,7 @@ export default function HomeScreen() {
                   >
                     <Feather name="lock" size={26} color={theme.textSecondary} />
                     <ThemedText style={styles.comeBackText}>
-                      Unlocks tomorrow.
+                      Day {nextDay} unlocks tomorrow.
                     </ThemedText>
                   </Pressable>
                 )}
@@ -324,7 +318,6 @@ export default function HomeScreen() {
 }
 
 /* ------------------ STYLES ------------------ */
-
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: Spacing.lg,
