@@ -3,6 +3,8 @@ export interface HabitDefinition {
   title: string;
   description: string;
   durationDays: number;
+  day: number;
+  reflectivePrompt?: string;
 }
 
 /**

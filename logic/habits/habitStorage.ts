@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ActiveHabit } from "./types";
+import { ActiveHabit } from "@/data/habits/types";
 import { getTodayString } from "./habitUtils";
 
 const KEY = "activeHabits";
@@ -74,7 +74,7 @@ export async function updateHabitCompletion(
       habit.completedDays.push(today);
     }
   } else {
-    habit.completedDays = habit.completedDays.filter((d) => d !== today);
+    habit.completedDays = habit.completedDays.filter((d: string) => d !== today);
   }
 
   habit.completedToday = completed;

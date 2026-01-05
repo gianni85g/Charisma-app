@@ -1,8 +1,3 @@
-// ------------------------------------------------------
-// FAST FORWARD MODE (for testing)
-// ------------------------------------------------------
-import { advanceFakeDay } from "@/logic/habits/habitUtils";
-
 import React, {
   createContext,
   useContext,
@@ -24,13 +19,18 @@ import {
 } from "@/logic/habits/habitStorage";
 
 import {
-  calculateDayNumber,
   isHabitExpired,
   getTodayString,
 } from "@/logic/habits/habitUtils";
 
 import { activateLessonHabits } from "@/logic/habits/habitActivation";
 import { resetCharismaPoints } from "@/logic/charismaPoints";
+
+// Lesson lock utilities (single-key system)
+import {
+  saveLessonCompletionDate as saveGlobalCompletionDate,
+  isLessonLocked,
+} from "@/utils/lessonLock";
 
 // ------------------------------------------------------
 // TYPES
@@ -44,6 +44,7 @@ interface UserProgress {
   userName: string;
   selectedAvatar: number;
   reflections: { [day: number]: string };
+  lastCompletedDate: string | null;
 }
 
 interface AppContextType {
@@ -70,7 +71,6 @@ interface AppContextType {
 
   completeDay: (day: number, reflection: string) => Promise<void>;
 
-  // NEW: Lesson unlocking logic
   isLessonUnlocked: (day: number) => Promise<boolean>;
 
   setUserName: (name: string) => void;
@@ -88,6 +88,9 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+const PROGRESS_KEY = "charisma30_userProgress";
+const ONBOARDING_KEY = "charisma30_onboarding";
+
 const initialProgress: UserProgress = {
   completedDays: [],
   currentDay: 1,
@@ -96,39 +99,8 @@ const initialProgress: UserProgress = {
   userName: "",
   selectedAvatar: 1,
   reflections: {},
+  lastCompletedDate: null,
 };
-
-// ------------------------------------------------------
-// STORAGE HELPERS FOR DAILY UNLOCKING
-// ------------------------------------------------------
-
-const COMPLETION_DATE_KEY = (day: number) => `lessonCompletedAt-${day}`;
-
-// Save when a lesson was completed
-async function saveLessonCompletionDate(day: number) {
-  const today = getTodayString();
-  await AsyncStorage.setItem(COMPLETION_DATE_KEY(day), today);
-}
-
-// Load when a lesson was completed
-async function getLessonCompletionDate(day: number): Promise<string | null> {
-  return await AsyncStorage.getItem(COMPLETION_DATE_KEY(day));
-}
-
-// Check if a lesson is unlocked (Option 1: unlock next midnight)
-async function isLessonUnlockedInternal(day: number): Promise<boolean> {
-  if (day === 1) return true; // Day 1 always unlocked
-
-  const prevDay = day - 1;
-
-  const completionDate = await getLessonCompletionDate(prevDay);
-  if (!completionDate) return false;
-
-  const today = getTodayString();
-  if (today > completionDate) return true; // midnight passed
-
-  return false;
-}
 
 // ------------------------------------------------------
 // PROVIDER
@@ -137,13 +109,64 @@ async function isLessonUnlockedInternal(day: number): Promise<boolean> {
 export function AppProvider({ children }: { children: ReactNode }) {
   const [userProgress, setUserProgress] = useState<UserProgress>(initialProgress);
   const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [habitsToday, setHabitsToday] = useState<any[]>([]);
   const [habitsMore, setHabitsMore] = useState<any[]>([]);
 
+  // ------------------------------------------------------
+  // LOAD USER PROGRESS ON MOUNT
+  // ------------------------------------------------------
   useEffect(() => {
+    loadUserProgress();
+    loadOnboardingState();
     reloadHabits();
   }, []);
+
+  const loadUserProgress = async () => {
+    try {
+      const stored = await AsyncStorage.getItem(PROGRESS_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        setUserProgress({
+          ...initialProgress,
+          ...parsed,
+        });
+      }
+    } catch (e) {
+      console.log("Error loading user progress:", e);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const loadOnboardingState = async () => {
+    try {
+      const stored = await AsyncStorage.getItem(ONBOARDING_KEY);
+      if (stored === "true") {
+        setHasCompletedOnboarding(true);
+      }
+    } catch (e) {
+      console.log("Error loading onboarding state:", e);
+    }
+  };
+
+  // ------------------------------------------------------
+  // SAVE USER PROGRESS ON CHANGE
+  // ------------------------------------------------------
+  useEffect(() => {
+    if (!isLoading) {
+      saveUserProgress();
+    }
+  }, [userProgress, isLoading]);
+
+  const saveUserProgress = async () => {
+    try {
+      await AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(userProgress));
+    } catch (e) {
+      console.log("Error saving user progress:", e);
+    }
+  };
 
   // ------------------------------------------------------
   // LOAD HABITS
@@ -181,7 +204,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   // ------------------------------------------------------
-  // ADD HABIT FROM “MORE PRACTICES”
+  // ADD HABIT FROM "MORE PRACTICES"
   // ------------------------------------------------------
   const addNewHabit = async (habitId: string, durationDays: number) => {
     const active = await loadActiveHabits();
@@ -204,14 +227,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const completeDay = async (day: number, reflection: string) => {
     console.log("Completing day:", day);
 
-    advanceFakeDay(); // leave untouched per your request
-
+    // Activate habits for this lesson
     await activateLessonHabits(day);
-    await saveLessonCompletionDate();
+
+    // Save completion date for unlock logic (single-key system)
+    await saveGlobalCompletionDate();
+
+    // Reload habits list
     await reloadHabits();
 
-    // SAVE unlock timestamp
-    await saveLessonCompletionDate(day);
+    const todayStr = getTodayString();
 
     // Update progress
     setUserProgress((prev) => {
@@ -236,15 +261,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         streakCount: streak,
         longestStreak: Math.max(prev.longestStreak, streak),
         reflections: { ...prev.reflections, [day]: reflection },
+        lastCompletedDate: todayStr,
       };
     });
   };
 
   // ------------------------------------------------------
-  // WRAPPER FOR EXTERNAL USE
+  // LESSON UNLOCK CHECK (uses utils/lessonLock.ts)
   // ------------------------------------------------------
   const isLessonUnlocked = async (day: number) => {
-    return await isLessonUnlockedInternal(day);
+    const locked = await isLessonLocked(day, userProgress.currentDay);
+    return !locked;
   };
 
   // ------------------------------------------------------
@@ -256,7 +283,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setSelectedAvatar = (avatar: number) =>
     setUserProgress((prev) => ({ ...prev, selectedAvatar: avatar }));
 
-  const completeOnboarding = () => setHasCompletedOnboarding(true);
+  const completeOnboarding = async () => {
+    setHasCompletedOnboarding(true);
+    try {
+      await AsyncStorage.setItem(ONBOARDING_KEY, "true");
+    } catch (e) {
+      console.log("Error saving onboarding state:", e);
+    }
+  };
 
   const resetProgress = async () => {
     setUserProgress(initialProgress);
@@ -264,6 +298,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     await saveActiveHabits([]);
     await resetCharismaPoints();
+    await AsyncStorage.removeItem(PROGRESS_KEY);
+    await AsyncStorage.removeItem(ONBOARDING_KEY);
 
     setHabitsToday([]);
     setHabitsMore([]);
@@ -282,7 +318,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         addNewHabit,
 
         completeDay,
-        isLessonUnlocked, // NEW
+        isLessonUnlocked,
 
         setUserName,
         setSelectedAvatar,

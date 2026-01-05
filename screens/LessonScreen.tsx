@@ -10,7 +10,10 @@ import { CompletionModal } from "@/components/CompletionModal";
 
 import { useApp } from "@/context/AppContext";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+
+type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -18,13 +21,14 @@ import { getColorWithAlpha } from "@/utils/color";
 import { Step } from "@/data/lessons/types";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
+import { isLessonLocked } from "@/utils/lessonLock";
 
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 
 const getStorageKey = (day: number) => `day${day}-steps`;
 
 export default function LessonScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
   const route = useRoute<LessonRouteProp>();
   const { lessons, userProgress, completeDay } = useApp();
   const { theme } = useTheme();
@@ -39,28 +43,30 @@ export default function LessonScreen() {
 
   const isLessonCompleted = userProgress.completedDays.includes(currentDay);
 
-  const todayStr = new Date().toISOString().split("T")[0];
-  const userCompletedToday = userProgress.lastCompletedDate === todayStr;
-
   // -------------------------------------------------------------
   // ❗ DAILY LOCK CHECK (prevents opening locked lessons)
+  // Uses async isLessonLocked for consistency with HomeScreen
   // -------------------------------------------------------------
-  const isNextLesson = currentDay === userProgress.currentDay;
-
   useEffect(() => {
-    if (!lesson) return;
+    const checkLockAndRedirect = async () => {
+      if (!lesson) return;
 
-    if (!isNextLesson || userCompletedToday) {
-      setTimeout(() => {
-        Alert.alert(
-          "Locked Lesson",
-          "This lesson unlocks tomorrow. Please come back then to continue your journey."
-        );
-      }, 150);
+      const locked = await isLessonLocked(currentDay, userProgress.currentDay);
+      
+      if (locked) {
+        setTimeout(() => {
+          Alert.alert(
+            "Locked Lesson",
+            "This lesson unlocks tomorrow. Please come back then to continue your journey."
+          );
+        }, 150);
 
-      navigation.goBack();
-    }
-  }, []);
+        navigation.goBack();
+      }
+    };
+
+    checkLockAndRedirect();
+  }, [currentDay, userProgress.currentDay]);
 
   // -------------------------------------------------------------
   // LOAD SAVED STEP COMPLETION
@@ -180,7 +186,7 @@ export default function LessonScreen() {
               </View>
 
               <View style={styles.stepsContainer}>
-                {lesson.steps.map((step, index) => (
+                {(lesson.steps || []).map((step, index) => (
                   <StepCard
                     key={step.id}
                     stepNumber={step.id}

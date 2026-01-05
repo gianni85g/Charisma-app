@@ -12,22 +12,6 @@ externalPort = 80
 localPort = 8082
 externalPort = 3000
 
-[[ports]]
-localPort = 35781
-externalPort = 3003
-
-[[ports]]
-localPort = 38187
-externalPort = 3002
-
-[[ports]]
-localPort = 42033
-externalPort = 4200
-
-[[ports]]
-localPort = 43121
-externalPort = 3001
-
 [workflows]
 runButton = "Project"
 
