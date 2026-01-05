@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, Linking } from "react-native";
+import { View, StyleSheet, Pressable, Linking, Alert } from "react-native";
 import { useState, useEffect, useCallback } from "react";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -29,26 +29,45 @@ export default function LessonScreen() {
   const { lessons, userProgress, completeDay } = useApp();
   const { theme } = useTheme();
 
+  const currentDay = route.params.day;
+  const lesson = lessons.find((l) => l.day === currentDay);
+
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedStep, setSelectedStep] = useState<Step | null>(null);
   const [showCompletionModal, setShowCompletionModal] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const currentDay = route.params.day;
-  const lesson = lessons.find((l) => l.day === currentDay);
-
-  const lessonSteps = lesson?.steps || [];
-  const hasSteps = lessonSteps.length > 0;
-
   const isLessonCompleted = userProgress.completedDays.includes(currentDay);
+
+  const todayStr = new Date().toISOString().split("T")[0];
+  const userCompletedToday = userProgress.lastCompletedDate === todayStr;
+
+  // -------------------------------------------------------------
+  // ❗ DAILY LOCK CHECK (prevents opening locked lessons)
+  // -------------------------------------------------------------
+  const isNextLesson = currentDay === userProgress.currentDay;
+
+  useEffect(() => {
+    if (!lesson) return;
+
+    if (!isNextLesson || userCompletedToday) {
+      setTimeout(() => {
+        Alert.alert(
+          "Locked Lesson",
+          "This lesson unlocks tomorrow. Please come back then to continue your journey."
+        );
+      }, 150);
+
+      navigation.goBack();
+    }
+  }, []);
 
   // -------------------------------------------------------------
   // LOAD SAVED STEP COMPLETION
   // -------------------------------------------------------------
   useEffect(() => {
-    if (!hasSteps) return;
     loadCompletedSteps();
-  }, [currentDay, hasSteps]);
+  }, [currentDay]);
 
   const loadCompletedSteps = async () => {
     try {
@@ -74,7 +93,7 @@ export default function LessonScreen() {
   );
 
   // -------------------------------------------------------------
-  // COMPLETE LESSON (delegates to AppContext.completeDay)
+  // COMPLETE LESSON
   // -------------------------------------------------------------
   const handleComplete = async () => {
     if (isProcessing || isLessonCompleted) return;
@@ -82,11 +101,7 @@ export default function LessonScreen() {
     setIsProcessing(true);
 
     try {
-      console.log("Completing lesson", currentDay);
-
       await completeDay(currentDay, "");
-
-      // ⏳ Crucial delay to allow state update to propagate
       await new Promise((resolve) => setTimeout(resolve, 50));
 
       setShowCompletionModal(true);
@@ -97,7 +112,6 @@ export default function LessonScreen() {
       setIsProcessing(false);
     }
   };
-
 
   const handleViewPractices = () => {
     setShowCompletionModal(false);
@@ -121,45 +135,52 @@ export default function LessonScreen() {
     );
   }
 
+  const totalSteps = lesson.steps?.length || 0;
   const completedCount = completedSteps.length;
-  const totalSteps = lessonSteps.length;
-  const allStepsCompleted = totalSteps === completedCount;
+  const allStepsCompleted = completedCount === totalSteps;
 
-  const hasFlashcards = lesson.flashcards?.length > 0;
-  const hasQuiz = lesson.quiz?.length > 0;
+  const hasFlashcards = (lesson.flashcards?.length ?? 0) > 0;
+  const hasQuiz = (lesson.quiz?.length ?? 0) > 0;
 
   return (
     <>
       <ScreenScrollView>
         <View style={styles.container}>
-          {/* Top lesson card */}
+          {/* LESSON HEADER CARD */}
           <View
             style={[
               styles.card,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+              {
+                backgroundColor: theme.backgroundDefault,
+                borderColor: theme.border,
+              },
             ]}
           >
             <ThemedText style={styles.title}>
               Day {lesson.day}: {lesson.title}
             </ThemedText>
 
-            <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.description, { color: theme.textSecondary }]}
+            >
               {lesson.description}
             </ThemedText>
           </View>
 
           {/* STEPS */}
-          {hasSteps && (
+          {totalSteps > 0 && (
             <>
               <View style={styles.progressHeader}>
                 <ThemedText style={styles.sectionTitle}>Today's Steps</ThemedText>
-                <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+                <ThemedText
+                  style={[styles.progressText, { color: theme.textSecondary }]}
+                >
                   {completedCount}/{totalSteps} completed
                 </ThemedText>
               </View>
 
               <View style={styles.stepsContainer}>
-                {lessonSteps.map((step, index) => (
+                {lesson.steps.map((step, index) => (
                   <StepCard
                     key={step.id}
                     stepNumber={step.id}
@@ -175,7 +196,7 @@ export default function LessonScreen() {
             </>
           )}
 
-          {/* FLASHCARDS + QUIZ */}
+          {/* PRACTICE: FLASHCARDS + QUIZ */}
           {(hasFlashcards || hasQuiz) && (
             <View style={styles.reviewSection}>
               <ThemedText style={styles.sectionTitle}>Practice</ThemedText>
@@ -184,7 +205,10 @@ export default function LessonScreen() {
                 <Pressable
                   style={[
                     styles.practiceButton,
-                    { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                    {
+                      backgroundColor: theme.backgroundDefault,
+                      borderColor: theme.border,
+                    },
                   ]}
                   onPress={() => navigation.navigate("Flashcards", { day: currentDay })}
                 >
@@ -201,7 +225,12 @@ export default function LessonScreen() {
                       <ThemedText style={[styles.practiceTitle, { color: theme.text }]}>
                         Flashcards
                       </ThemedText>
-                      <ThemedText style={[styles.practiceSubtitle, { color: theme.textSecondary }]}>
+                      <ThemedText
+                        style={[
+                          styles.practiceSubtitle,
+                          { color: theme.textSecondary },
+                        ]}
+                      >
                         Review key concepts
                       </ThemedText>
                     </View>
@@ -214,7 +243,10 @@ export default function LessonScreen() {
                 <Pressable
                   style={[
                     styles.practiceButton,
-                    { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                    {
+                      backgroundColor: theme.backgroundDefault,
+                      borderColor: theme.border,
+                    },
                   ]}
                   onPress={() => navigation.navigate("Quiz", { day: currentDay })}
                 >
@@ -231,7 +263,12 @@ export default function LessonScreen() {
                       <ThemedText style={[styles.practiceTitle, { color: theme.text }]}>
                         Quiz
                       </ThemedText>
-                      <ThemedText style={[styles.practiceSubtitle, { color: theme.textSecondary }]}>
+                      <ThemedText
+                        style={[
+                          styles.practiceSubtitle,
+                          { color: theme.textSecondary },
+                        ]}
+                      >
                         Test your understanding
                       </ThemedText>
                     </View>
@@ -242,37 +279,15 @@ export default function LessonScreen() {
             </View>
           )}
 
-          {/* RECOMMENDED VIDEOS */}
-          {lesson.videos?.length > 0 && (
-            <View
-              style={[
-                styles.videosSection,
-                { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-              ]}
-            >
-              <ThemedText style={styles.videosTitle}>Recommended Videos</ThemedText>
-
-              {lesson.videos.map((video, index) => (
-                <Pressable
-                  key={index}
-                  style={[styles.videoLink, { borderColor: theme.border }]}
-                  onPress={() => Linking.openURL(video.url)}
-                >
-                  <Feather name="play-circle" size={20} color={theme.primary} />
-                  <ThemedText style={[styles.videoLabel, { color: theme.primary }]}>
-                    {video.label}
-                  </ThemedText>
-                </Pressable>
-              ))}
-            </View>
-          )}
-
-          {/* COMPLETE LESSON */}
+          {/* COMPLETED STATE */}
           {isLessonCompleted ? (
             <View
               style={[
                 styles.completedBanner,
-                { backgroundColor: theme.success + "15", borderColor: theme.success },
+                {
+                  backgroundColor: theme.success + "15",
+                  borderColor: theme.success,
+                },
               ]}
             >
               <Feather name="check-circle" size={20} color={theme.success} />
@@ -296,7 +311,7 @@ export default function LessonScreen() {
         </View>
       </ScreenScrollView>
 
-      {/* Step modal */}
+      {/* Step Modal */}
       {selectedStep && (
         <StepModal
           visible={true}
@@ -309,7 +324,7 @@ export default function LessonScreen() {
         />
       )}
 
-      {/* Completion modal */}
+      {/* Completion Modal */}
       <CompletionModal
         visible={showCompletionModal}
         day={lesson.day}
@@ -352,17 +367,6 @@ const styles = StyleSheet.create({
   practiceTitle: { fontSize: 16, fontWeight: "600" },
   practiceSubtitle: { fontSize: 13 },
 
-  videosSection: { padding: Spacing.lg, borderRadius: BorderRadius.large, borderWidth: 1, gap: Spacing.md },
-  videosTitle: { fontSize: 18, fontWeight: "600" },
-  videoLink: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.sm,
-    paddingVertical: Spacing.sm,
-    borderBottomWidth: 1,
-  },
-  videoLabel: { fontSize: 15, flex: 1 },
-
   completedBanner: {
     flexDirection: "row",
     alignItems: "center",
@@ -372,6 +376,5 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
-
   completedText: { fontSize: 16, fontWeight: "600" },
 });

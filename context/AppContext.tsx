@@ -20,8 +20,6 @@ import { ALL_LESSONS, Lesson } from "@/data/lessons";
 import {
   loadActiveHabits,
   saveActiveHabits,
-  addManualHabitInstance,
-  updateHabitCompletion as updateStoredCompletion,
   restartHabitInstance
 } from "@/logic/habits/habitStorage";
 
@@ -57,20 +55,23 @@ interface AppContextType {
     title: string;
     description: string;
     completedToday: boolean;
-    day: number; // <-- ADDED
+    day: number;
   }[];
 
   habitsMore: {
     id: string;
     title: string;
     description: string;
-    day: number; // <-- ADDED
+    day: number;
   }[];
 
   reloadHabits: () => Promise<void>;
-  addNewHabit: (habitId: string, durationDays: number) => Promise<void>; // <-- UPDATED
+  addNewHabit: (habitId: string, durationDays: number) => Promise<void>;
 
   completeDay: (day: number, reflection: string) => Promise<void>;
+
+  // NEW: Lesson unlocking logic
+  isLessonUnlocked: (day: number) => Promise<boolean>;
 
   setUserName: (name: string) => void;
   setSelectedAvatar: (avatar: number) => void;
@@ -98,6 +99,38 @@ const initialProgress: UserProgress = {
 };
 
 // ------------------------------------------------------
+// STORAGE HELPERS FOR DAILY UNLOCKING
+// ------------------------------------------------------
+
+const COMPLETION_DATE_KEY = (day: number) => `lessonCompletedAt-${day}`;
+
+// Save when a lesson was completed
+async function saveLessonCompletionDate(day: number) {
+  const today = getTodayString();
+  await AsyncStorage.setItem(COMPLETION_DATE_KEY(day), today);
+}
+
+// Load when a lesson was completed
+async function getLessonCompletionDate(day: number): Promise<string | null> {
+  return await AsyncStorage.getItem(COMPLETION_DATE_KEY(day));
+}
+
+// Check if a lesson is unlocked (Option 1: unlock next midnight)
+async function isLessonUnlockedInternal(day: number): Promise<boolean> {
+  if (day === 1) return true; // Day 1 always unlocked
+
+  const prevDay = day - 1;
+
+  const completionDate = await getLessonCompletionDate(prevDay);
+  if (!completionDate) return false;
+
+  const today = getTodayString();
+  if (today > completionDate) return true; // midnight passed
+
+  return false;
+}
+
+// ------------------------------------------------------
 // PROVIDER
 // ------------------------------------------------------
 
@@ -108,15 +141,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [habitsToday, setHabitsToday] = useState<any[]>([]);
   const [habitsMore, setHabitsMore] = useState<any[]>([]);
 
-  // ------------------------------------------------------
-  // LOAD HABITS ON FIRST APP LOAD
-  // ------------------------------------------------------
   useEffect(() => {
     reloadHabits();
   }, []);
 
   // ------------------------------------------------------
-  // TRANSFORM ACTIVE HABITS INTO TODAY + MORE
+  // LOAD HABITS
   // ------------------------------------------------------
   const reloadHabits = async () => {
     const active = await loadActiveHabits();
@@ -127,7 +157,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     for (const h of active) {
       const expired = isHabitExpired(h, todayStr);
-      const dayNum = calculateDayNumber(h.startDate);
 
       if (!expired) {
         todayList.push({
@@ -135,14 +164,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
           title: h.title,
           description: h.description,
           completedToday: h.completedDays.includes(todayStr),
-          day: h.day, // <-- ADDED
+          day: h.day,
         });
       } else {
         moreList.push({
           id: h.id,
           title: h.title,
           description: h.description,
-          day: h.day, // <-- ADDED
+          day: h.day,
         });
       }
     }
@@ -152,7 +181,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   // ------------------------------------------------------
-  // ADD HABIT FROM "MORE DAILY PRACTICES" → RESTART
+  // ADD HABIT FROM “MORE PRACTICES”
   // ------------------------------------------------------
   const addNewHabit = async (habitId: string, durationDays: number) => {
     const active = await loadActiveHabits();
@@ -170,15 +199,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   // ------------------------------------------------------
-  // COMPLETE A DAY → ACTIVATE HABITS + MOVE TO NEXT DAY
+  // COMPLETE A LESSON
   // ------------------------------------------------------
   const completeDay = async (day: number, reflection: string) => {
     console.log("Completing day:", day);
 
-    advanceFakeDay();
+    advanceFakeDay(); // leave untouched per your request
+
     await activateLessonHabits(day);
+    await saveLessonCompletionDate();
     await reloadHabits();
 
+    // SAVE unlock timestamp
+    await saveLessonCompletionDate(day);
+
+    // Update progress
     setUserProgress((prev) => {
       const newCompleted = prev.completedDays.includes(day)
         ? prev.completedDays
@@ -186,14 +221,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       const sorted = [...newCompleted].sort((a, b) => b - a);
       let streak = 1;
+
       for (let i = 0; i < sorted.length - 1; i++) {
         if (sorted[i] - sorted[i + 1] === 1) streak++;
         else break;
       }
 
       const nextDay = Math.min(Math.max(...newCompleted) + 1, 30);
-
-      console.log("Next lesson unlocked:", nextDay);
 
       return {
         ...prev,
@@ -206,6 +240,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  // ------------------------------------------------------
+  // WRAPPER FOR EXTERNAL USE
+  // ------------------------------------------------------
+  const isLessonUnlocked = async (day: number) => {
+    return await isLessonUnlockedInternal(day);
+  };
+
+  // ------------------------------------------------------
+  // USER PROFILE + RESET
+  // ------------------------------------------------------
   const setUserName = (name: string) =>
     setUserProgress((prev) => ({ ...prev, userName: name }));
 
@@ -238,6 +282,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         addNewHabit,
 
         completeDay,
+        isLessonUnlocked, // NEW
 
         setUserName,
         setSelectedAvatar,

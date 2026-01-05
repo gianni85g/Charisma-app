@@ -1,5 +1,5 @@
 import { View, StyleSheet, Pressable } from "react-native";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -12,7 +12,6 @@ import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
-
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 
 import {
@@ -23,15 +22,17 @@ import {
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 
+// NEW IMPORTS FOR LOCKED LESSONS
+import { isLessonLocked } from "@/utils/lessonLock";
+import { LockedLessonModal } from "@/components/LockedLessonModal";
+
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-
-  // habitsToday from context
   const { userProgress, lessons, habitsToday } = useApp();
-
   const { theme } = useTheme();
+
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
 
@@ -40,7 +41,11 @@ export default function HomeScreen() {
   const [previousLevel, setPreviousLevel] = useState(1);
   const [showLevelUp, setShowLevelUp] = useState(false);
 
-  // current day logic
+  // NEW STATE
+  const [lockedVisible, setLockedVisible] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(false); // <— FIXED
+
+  // Current day logic
   const completedDays = userProgress.completedDays || [];
   const nextDay =
     completedDays.length === 0
@@ -50,11 +55,11 @@ export default function HomeScreen() {
   const currentLesson = lessons?.find((l) => l.day === nextDay);
   const isCompletedToday = completedDays.includes(nextDay);
 
-  // daily practice stats
+  // Daily habit stats
   const tasksCompletedToday = habitsToday.filter((h) => h.completedToday).length;
   const totalTasksToday = habitsToday.length;
 
-  // load charisma
+  // Load charisma
   useFocusEffect(
     useCallback(() => {
       loadCharismaData();
@@ -75,7 +80,6 @@ export default function HomeScreen() {
   };
 
   const charismaTitle = getCharismaTitle(charismaLevel);
-
   const todayIndex = (nextDay - 1) % QUOTES_ARCHIVE.length;
   const quote = QUOTES_ARCHIVE[todayIndex];
 
@@ -84,6 +88,18 @@ export default function HomeScreen() {
     if (hour < 12) return "Good morning";
     if (hour < 18) return "Good afternoon";
     return "Good evening";
+  };
+
+  // -----------------------------------------------------
+  // FIXED ASYNC LOCK CHECK
+  // -----------------------------------------------------
+  useEffect(() => {
+    checkLockState();
+  }, [nextDay, userProgress.currentDay]);
+
+  const checkLockState = async () => {
+    const locked = await isLessonLocked(nextDay, userProgress.currentDay);
+    setIsUnlocked(!locked);
   };
 
   return (
@@ -100,11 +116,9 @@ export default function HomeScreen() {
             </Animated.View>
 
             <ThemedText style={styles.modalTitle}>Level Up!</ThemedText>
-
             <ThemedText style={styles.modalLevel}>
               You reached Level {charismaLevel}
             </ThemedText>
-
             <ThemedText style={styles.modalSubtitle}>
               “{charismaTitle}”
             </ThemedText>
@@ -123,38 +137,40 @@ export default function HomeScreen() {
         </View>
       )}
 
-      {/* FIXED HEADER SPACING — Correct fix */}
+      {/* LOCKED LESSON MODAL */}
+      <LockedLessonModal
+        visible={lockedVisible}
+        onClose={() => setLockedVisible(false)}
+      />
+
+      {/* MAIN SCROLL */}
       <ScreenScrollView noTopPadding>
         <View style={[styles.container, { paddingTop: headerHeight + 12 }]}>
+
           {/* GREETING */}
           <View>
             <ThemedText style={styles.greeting}>
               {getGreeting()}
               {userProgress.userName ? `, ${userProgress.userName}` : ""}
             </ThemedText>
-
             <ThemedText style={[styles.microcopy, { color: theme.textSecondary }]}>
               Your presence journey continues.
             </ThemedText>
           </View>
 
-          {/* YOUR JOURNEY */}
+          {/* JOURNEY CARD */}
           <View style={styles.cardWrapper}>
             <ThemedText style={styles.sectionTitle}>Your Journey</ThemedText>
-            <ThemedText
-              style={[styles.sectionSubtitle, { color: theme.textSecondary }]}
-            >
+            <ThemedText style={[styles.sectionSubtitle, { color: theme.textSecondary }]}>
               Small steps of progress every day.
             </ThemedText>
 
-            {/* PROGRESS BAR */}
             <View style={{ marginTop: Spacing.sm }}>
               <ProgressBar
                 current={userProgress.completedDays.length}
                 total={30}
                 showLabel={false}
               />
-
               <ThemedText style={styles.progressNumber}>
                 {userProgress.completedDays.length}/30 Days
               </ThemedText>
@@ -162,7 +178,7 @@ export default function HomeScreen() {
 
             {/* STATS */}
             <View style={styles.statsRow}>
-              {/* Streak */}
+              {/* STREAK */}
               <View
                 style={[
                   styles.statCard,
@@ -185,7 +201,7 @@ export default function HomeScreen() {
                 </ThemedText>
               </View>
 
-              {/* Level */}
+              {/* LEVEL */}
               <View
                 style={[
                   styles.statCard,
@@ -200,11 +216,7 @@ export default function HomeScreen() {
                 </View>
 
                 <ThemedText style={styles.statValue}>{charismaLevel}</ThemedText>
-
-                <ThemedText
-                  style={[styles.statSub, { color: theme.textSecondary }]}
-                  numberOfLines={2}
-                >
+                <ThemedText style={[styles.statSub, { color: theme.textSecondary }]}>
                   “{charismaTitle}”
                 </ThemedText>
               </View>
@@ -215,42 +227,61 @@ export default function HomeScreen() {
           <View style={styles.cardSection}>
             <ThemedText style={styles.sectionTitle}>Today’s Lesson</ThemedText>
 
-            {!isCompletedToday && currentLesson ? (
-              <Pressable
-                onPress={() =>
-                  navigation.navigate("Lesson", { day: currentLesson.day })
-                }
-                style={[
-                  styles.practiceCard,
-                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                ]}
-              >
-                <ThemedText style={styles.practiceTitle}>
-                  Day {currentLesson.day} — {currentLesson.title}
-                </ThemedText>
+            {currentLesson && (
+              <>
+                {/* UNLOCKED & NOT COMPLETED */}
+                {isUnlocked && !isCompletedToday ? (
+                  <Pressable
+                    onPress={() =>
+                      navigation.navigate("Lesson", { day: currentLesson.day })
+                    }
+                    style={[
+                      styles.practiceCard,
+                      {
+                        backgroundColor: theme.backgroundDefault,
+                        borderColor: theme.border,
+                      },
+                    ]}
+                  >
+                    <ThemedText style={styles.practiceTitle}>
+                      Day {currentLesson.day} — {currentLesson.title}
+                    </ThemedText>
 
-                <ThemedText
-                  style={[styles.practiceStats, { color: theme.textSecondary }]}
-                >
-                  {currentLesson.description}
-                </ThemedText>
+                    <ThemedText
+                      style={[styles.practiceStats, { color: theme.textSecondary }]}
+                    >
+                      {currentLesson.description}
+                    </ThemedText>
 
-                <ThemedText style={[styles.practiceButtonText, { color: theme.textSecondary }]}>
-                  Start Lesson
-                </ThemedText>
-              </Pressable>
-            ) : (
-              <View
-                style={[
-                  styles.practiceCard,
-                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                ]}
-              >
-                <Feather name="check-circle" size={28} color={theme.success} />
-                <ThemedText style={styles.comeBackText}>
-                  Great job today!{"\n"}Come back tomorrow for the next lesson.
-                </ThemedText>
-              </View>
+                    <ThemedText
+                      style={[
+                        styles.practiceButtonText,
+                        { color: theme.textSecondary },
+                      ]}
+                    >
+                      Start Lesson
+                    </ThemedText>
+                  </Pressable>
+                ) : (
+                  /* LOCKED CARD */
+                  <Pressable
+                    onPress={() => setLockedVisible(true)}
+                    style={[
+                      styles.practiceCard,
+                      {
+                        backgroundColor: theme.backgroundDefault,
+                        borderColor: theme.border,
+                        opacity: 0.5,
+                      },
+                    ]}
+                  >
+                    <Feather name="lock" size={26} color={theme.textSecondary} />
+                    <ThemedText style={styles.comeBackText}>
+                      Unlocks tomorrow.
+                    </ThemedText>
+                  </Pressable>
+                )}
+              </>
             )}
           </View>
 
@@ -266,11 +297,9 @@ export default function HomeScreen() {
               ]}
             >
               <ThemedText style={styles.practiceTitle}>Quiet micro-habits</ThemedText>
-
               <ThemedText style={[styles.practiceStats, { color: theme.textSecondary }]}>
                 {tasksCompletedToday}/{totalTasksToday} practices completed
               </ThemedText>
-
               <ThemedText style={[styles.practiceButtonText, { color: theme.textSecondary }]}>
                 Take a quiet moment to review.
               </ThemedText>
