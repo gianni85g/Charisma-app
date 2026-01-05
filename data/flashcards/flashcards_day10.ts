@@ -3,27 +3,27 @@ import { Flashcard } from "./types";
 export const flashcards_day10: Flashcard[] = [
   {
     id: 1,
-    question: "What is the purpose of a weekly charisma assessment?",
-    answer: "To understand your progress and identify key focus areas."
+    question: "What is the goal of the Week 1 assessment?",
+    answer: "To understand your progress and choose one focus for the next week."
   },
   {
     id: 2,
-    question: "What is the Charisma Stack?",
-    answer: "A 60-second routine using posture, breath, expression, and confidence recall."
+    question: "How do you rate each skill?",
+    answer: "Assign a number from 1 to 5."
   },
   {
     id: 3,
-    question: "Why test presence in a real conversation?",
-    answer: "To see how well your skills integrate naturally."
+    question: "What is a presence booster?",
+    answer: "Reviewing a positive interaction to increase confidence."
   },
   {
     id: 4,
-    question: "What supports long-term charisma growth?",
-    answer: "Consistent daily presence habits."
+    question: "Why choose one focus for Phase 2?",
+    answer: "It helps you improve faster by practicing one skill consistently."
   },
   {
     id: 5,
-    question: "What should you reflect on in the evening?",
-    answer: "Your wins, challenges, and goals for week two."
+    question: "Give an example of a weekly focus.",
+    answer: "Calm presence, posture, expression, grounding, or intention-setting."
   }
 ];

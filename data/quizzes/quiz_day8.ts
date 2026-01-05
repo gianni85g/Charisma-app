@@ -3,57 +3,52 @@ import { QuizQuestion } from "./types";
 export const quiz_day8: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of Presence Integration Day?",
+    question: "What is the purpose of the Morning Presence Reset?",
     options: [
-      "To learn advanced speaking techniques",
-      "To combine all foundation skills into natural presence",
-      "To focus only on posture",
-      "To avoid emotional awareness"
+      "To plan your day in detail",
+      "To align your body, breath, and attention",
+      "To increase your physical energy",
+      "To practice speaking skills"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "Which activity helps train presence automatically?",
+    question: "Which breathing method is used in the Morning Reset?",
     options: [
-      "Mindful walking or eating",
-      "Multitasking",
-      "Checking your phone often",
-      "Speaking quickly"
+      "4-7-8 breathing",
+      "Deep sighing",
+      "Box breathing (4-4-4-4)",
+      "Fast breathing cycles"
     ],
-    correctAnswer: 0
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "What is one goal of the morning presence reset?",
-    options: [
-      "Increase energy rapidly",
-      "Activate posture, breath, and expression together",
-      "Prepare for intense workouts",
-      "Avoid emotional awareness"
-    ],
-    correctAnswer: 1
+    question: "How many mindful interactions should you practice today?",
+    options: ["1", "2", "3", "5"],
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "What should you focus on during mindful interactions?",
+    question: "Which of these is a presence activity you can choose?",
     options: [
-      "Fixing your flaws",
-      "Using all presence skills gently and naturally",
-      "Talking more than listening",
-      "Planning your next words"
+      "Watching TV",
+      "Mindful walking",
+      "Checking notifications",
+      "Multitasking"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "What does mindful listening mean?",
+    question: "What is one of the evening reflection questions?",
     options: [
-      "Listening while thinking about your reply",
-      "Listening fully with presence and attention",
-      "Listening only to tone of voice",
-      "Avoiding eye contact"
+      "What did I eat today?",
+      "How many people did I talk to?",
+      "When did I feel most present today?",
+      "Did I complete all my tasks?"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   }
 ];

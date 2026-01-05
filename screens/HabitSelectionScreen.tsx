@@ -10,7 +10,7 @@ import { Feather } from "@expo/vector-icons";
 import { day1HabitOptions, HabitOption } from "@/data/day1_habitOptions";
 import {
   activateSelectedHabits,
-} from "@/logic/habitActivation";
+} from "@/logic/habits/habitActivation";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
 type HabitSelectionRouteProp = RouteProp<HomeStackParamList, "HabitSelection">;

@@ -3,7 +3,6 @@ import React, { useState, useCallback } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
-import { LessonCard } from "@/components/LessonCard";
 import { ProgressBar } from "@/components/ProgressBar";
 import { useApp } from "@/context/AppContext";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -12,6 +11,7 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useHeaderHeight } from "@react-navigation/elements";
 
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 
@@ -27,24 +27,34 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons } = useApp();
+
+  // habitsToday from context
+  const { userProgress, lessons, habitsToday } = useApp();
+
   const { theme } = useTheme();
-  const insets = useSafeAreaInsets(); // ← PERFECT SAFE-AREA FIX
+  const insets = useSafeAreaInsets();
+  const headerHeight = useHeaderHeight();
 
   const [charismaPoints, setCharismaPoints] = useState(0);
   const [charismaLevel, setCharismaLevel] = useState(1);
-
-  // Level-up detection
   const [previousLevel, setPreviousLevel] = useState(1);
   const [showLevelUp, setShowLevelUp] = useState(false);
 
-  const currentLesson = lessons?.find(
-    (l) => l.day === userProgress.currentDay
-  );
-  const isCompletedToday = userProgress.completedDays.includes(
-    userProgress.currentDay
-  );
+  // current day logic
+  const completedDays = userProgress.completedDays || [];
+  const nextDay =
+    completedDays.length === 0
+      ? 1
+      : Math.min(Math.max(...completedDays) + 1, 30);
 
+  const currentLesson = lessons?.find((l) => l.day === nextDay);
+  const isCompletedToday = completedDays.includes(nextDay);
+
+  // daily practice stats
+  const tasksCompletedToday = habitsToday.filter((h) => h.completedToday).length;
+  const totalTasksToday = habitsToday.length;
+
+  // load charisma
   useFocusEffect(
     useCallback(() => {
       loadCharismaData();
@@ -66,13 +76,8 @@ export default function HomeScreen() {
 
   const charismaTitle = getCharismaTitle(charismaLevel);
 
-  const todayIndex =
-    (userProgress.currentDay - 1) % QUOTES_ARCHIVE.length;
+  const todayIndex = (nextDay - 1) % QUOTES_ARCHIVE.length;
   const quote = QUOTES_ARCHIVE[todayIndex];
-
-  const tasksCompletedToday =
-    userProgress?.completedHabits?.[userProgress.currentDay]?.length || 0;
-  const totalTasksToday = userProgress?.habits?.length || 0;
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -83,7 +88,7 @@ export default function HomeScreen() {
 
   return (
     <>
-      {/* ⭐ LEVEL UP MODAL */}
+      {/* LEVEL UP MODAL */}
       {showLevelUp && (
         <View style={styles.modalOverlay}>
           <Animated.View
@@ -104,18 +109,13 @@ export default function HomeScreen() {
               “{charismaTitle}”
             </ThemedText>
 
-            <ThemedText
-              style={[styles.modalText, { color: theme.textSecondary }]}
-            >
+            <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
               Keep showing up — your presence is evolving.
             </ThemedText>
 
             <Pressable
               onPress={() => setShowLevelUp(false)}
-              style={[
-                styles.modalButton,
-                { backgroundColor: theme.primary },
-              ]}
+              style={[styles.modalButton, { backgroundColor: theme.primary }]}
             >
               <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
             </Pressable>
@@ -123,8 +123,9 @@ export default function HomeScreen() {
         </View>
       )}
 
-      <ScreenScrollView>
-        <View style={[styles.container, { paddingTop: insets.top + 20 }]}>
+      {/* FIXED HEADER SPACING — Correct fix */}
+      <ScreenScrollView noTopPadding>
+        <View style={[styles.container, { paddingTop: headerHeight + 12 }]}>
           {/* GREETING */}
           <View>
             <ThemedText style={styles.greeting}>
@@ -138,8 +139,7 @@ export default function HomeScreen() {
           </View>
 
           {/* YOUR JOURNEY */}
-            <View style={styles.cardWrapper}>
-
+          <View style={styles.cardWrapper}>
             <ThemedText style={styles.sectionTitle}>Your Journey</ThemedText>
             <ThemedText
               style={[styles.sectionSubtitle, { color: theme.textSecondary }]}
@@ -160,9 +160,9 @@ export default function HomeScreen() {
               </ThemedText>
             </View>
 
-            {/* STATS CARDS (Streak + Level) */}
+            {/* STATS */}
             <View style={styles.statsRow}>
-              {/* STREAK CARD */}
+              {/* Streak */}
               <View
                 style={[
                   styles.statCard,
@@ -185,7 +185,7 @@ export default function HomeScreen() {
                 </ThemedText>
               </View>
 
-              {/* LEVEL CARD */}
+              {/* Level */}
               <View
                 style={[
                   styles.statCard,
@@ -221,11 +221,8 @@ export default function HomeScreen() {
                   navigation.navigate("Lesson", { day: currentLesson.day })
                 }
                 style={[
-                  styles.practiceCard, // ← identical style
-                  {
-                    backgroundColor: theme.backgroundDefault,
-                    borderColor: theme.border,
-                  },
+                  styles.practiceCard,
+                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
                 ]}
               >
                 <ThemedText style={styles.practiceTitle}>
@@ -234,7 +231,6 @@ export default function HomeScreen() {
 
                 <ThemedText
                   style={[styles.practiceStats, { color: theme.textSecondary }]}
-                  numberOfLines={2}
                 >
                   {currentLesson.description}
                 </ThemedText>
@@ -246,11 +242,8 @@ export default function HomeScreen() {
             ) : (
               <View
                 style={[
-                  styles.practiceCard, // ← identical style again
-                  {
-                    backgroundColor: theme.backgroundDefault,
-                    borderColor: theme.border,
-                  },
+                  styles.practiceCard,
+                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
                 ]}
               >
                 <Feather name="check-circle" size={28} color={theme.success} />
@@ -260,7 +253,6 @@ export default function HomeScreen() {
               </View>
             )}
           </View>
-
 
           {/* DAILY PRACTICE */}
           <View style={{ marginTop: Spacing.lg }}>
@@ -286,16 +278,13 @@ export default function HomeScreen() {
           </View>
 
           {/* QUOTE */}
-          {/* QUOTE */}
           <View
             style={[
               styles.quoteContainer,
-              { backgroundColor: theme.backgroundSecondary }
+              { backgroundColor: theme.backgroundSecondary },
             ]}
           >
-            <ThemedText
-              style={[styles.quoteText, { color: theme.textSecondary }]}
-            >
+            <ThemedText style={[styles.quoteText, { color: theme.textSecondary }]}>
               {quote.replace(/\.$/, "")}
             </ThemedText>
           </View>
@@ -313,29 +302,9 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.lg,
     gap: Spacing.lg,
   },
-
-  quoteContainer: {
-    marginTop: Spacing.xl,
-    paddingVertical: 20,
-    paddingHorizontal: 26,
-    borderRadius: 22,
-    alignItems: "center",
-    justifyContent: "center",
-    maxWidth: "90%",
-    alignSelf: "center",
+  cardWrapper: {
+    marginTop: Spacing.lg,
   },
-
-  quoteText: {
-    textAlign: "center",
-    fontSize: 18,
-    lineHeight: 26,
-    fontStyle: "italic",
-    paddingHorizontal: 10,
-  },
-
-
-
-  /* ---- Greeting ---- */
   greeting: {
     fontSize: 30,
     fontWeight: "700",
@@ -344,8 +313,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginTop: 4,
   },
-
-  /* ---- Section Titles ---- */
   sectionTitle: {
     fontSize: 22,
     fontWeight: "800",
@@ -354,93 +321,74 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginTop: 2,
   },
-
   progressNumber: {
     fontSize: 15,
     fontWeight: "500",
     marginTop: 6,
   },
-
-  /* ---- Stats Row (Streak + Level) ---- */
   statsRow: {
     flexDirection: "row",
     gap: Spacing.md,
     marginTop: 20,
   },
-
   statCard: {
     flex: 1,
     padding: Spacing.md,
     borderRadius: BorderRadius.medium,
     borderWidth: 1,
-    height: 150,                     // ← same size for both cards
+    height: 150,
     justifyContent: "space-between",
   },
-
   statHeaderRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
   },
-
   statLabel: {
     fontSize: 13,
     fontWeight: "600",
   },
-
   statValue: {
     fontSize: 24,
     fontWeight: "700",
     marginTop: 8,
   },
-
   statSub: {
     fontSize: 13,
     opacity: 0.7,
     marginTop: 4,
   },
-
-  /* ---- TODAY’S LESSON (same spacing as Daily Practice) ---- */
   cardSection: {
-    marginTop: Spacing.xl,           // ← identical distance from title
+    marginTop: Spacing.xl,
   },
-
-  /* ---- Shared Card Style (Lesson & Practice) ---- */
   practiceCard: {
     padding: Spacing.lg,
     borderRadius: BorderRadius.large,
     borderWidth: 1,
     gap: Spacing.md,
-    minHeight: 140,                  // ← identical box height
+    minHeight: 140,
     justifyContent: "center",
-    marginTop: Spacing.sm,           // ← same spacing as practice section
+    marginTop: Spacing.sm,
   },
-
   practiceTitle: {
     fontSize: 18,
     fontWeight: "600",
   },
-
   practiceStats: {
     fontSize: 14,
     marginTop: 2,
   },
-
   practiceButtonText: {
     fontSize: 14,
     opacity: 0.8,
     marginTop: 6,
   },
-
-  /* ---- Completed Lesson (Great job box) ---- */
   comeBackText: {
     fontSize: 16,
     textAlign: "center",
     lineHeight: 22,
     fontWeight: "500",
   },
-
-  /* ---- Quote ---- */
   quoteContainer: {
     marginTop: Spacing.xl,
     paddingVertical: 16,
@@ -455,8 +403,6 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
     lineHeight: 22,
   },
-
-  /* ---- Modal ---- */
   modalOverlay: {
     position: "absolute",
     top: 0,
@@ -469,7 +415,6 @@ const styles = StyleSheet.create({
     padding: 24,
     zIndex: 999,
   },
-
   modalBox: {
     width: "85%",
     paddingVertical: 30,

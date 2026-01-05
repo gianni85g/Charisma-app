@@ -1,9 +1,12 @@
-import { useState, useEffect } from "react";
-import { View, StyleSheet, Pressable } from "react-native";
-import Animated, {
-  FadeIn,
-  FadeInUp,
-} from "react-native-reanimated";
+import { useState } from "react";
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  ScrollView,
+} from "react-native";
+import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
@@ -17,9 +20,9 @@ interface MultipleChoiceQuizProps {
 
 type AnswerState = "default" | "correct" | "incorrect" | "disabled";
 
-// ---------------------------------------------
-// 🔀 SHUFFLE OPTIONS FOR EACH QUESTION
-// ---------------------------------------------
+// --------------------------------------------------
+// SHUFFLE OPTIONS PER QUESTION
+// --------------------------------------------------
 function shuffleOptions(question: QuizQuestion) {
   const arr = question.options.map((text, index) => ({
     text,
@@ -32,12 +35,15 @@ function shuffleOptions(question: QuizQuestion) {
     const j = Math.floor(Math.random() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-
   return arr;
 }
 
-export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuizProps) {
+export function MultipleChoiceQuiz({
+  questions,
+  onComplete,
+}: MultipleChoiceQuizProps) {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shuffledOptions, setShuffledOptions] = useState(() =>
@@ -45,27 +51,28 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
   );
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
-  const [isComplete, setIsComplete] = useState(false);
   const [hasAnswered, setHasAnswered] = useState(false);
+  const [isComplete, setIsComplete] = useState(false);
 
   const currentQuestion = questions[currentIndex];
   const isLastQuestion = currentIndex === questions.length - 1;
 
-  const handleSelectAnswer = (optionIndex: number) => {
+  // --------------------------------------------------
+  // HANDLE ANSWER SELECTION
+  // --------------------------------------------------
+  const handleSelectAnswer = (index: number) => {
     if (hasAnswered) return;
 
-    setSelectedAnswer(optionIndex);
+    setSelectedAnswer(index);
     setHasAnswered(true);
 
-    if (shuffledOptions[optionIndex].isCorrect) {
+    if (shuffledOptions[index].isCorrect) {
       setScore((prev) => prev + 1);
     }
   };
 
-  const handleNextQuestion = () => {
+  const handleNext = () => {
     if (isLastQuestion) {
-      // just show the results screen
-      //Do not navigate awaz yet
       setIsComplete(true);
     } else {
       const next = currentIndex + 1;
@@ -85,25 +92,19 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
     setShuffledOptions(shuffleOptions(questions[0]));
   };
 
-  const getAnswerState = (optionIndex: number): AnswerState => {
+  const getAnswerState = (index: number): AnswerState => {
     if (!hasAnswered) return "default";
-    if (shuffledOptions[optionIndex].isCorrect) return "correct";
-    if (optionIndex === selectedAnswer) return "incorrect";
+    if (shuffledOptions[index].isCorrect) return "correct";
+    if (index === selectedAnswer) return "incorrect";
     return "disabled";
   };
 
   const getAnswerStyle = (state: AnswerState) => {
     switch (state) {
       case "correct":
-        return {
-          backgroundColor: theme.success + "20",
-          borderColor: theme.success,
-        };
+        return { backgroundColor: `${theme.success}20`, borderColor: theme.success };
       case "incorrect":
-        return {
-          backgroundColor: theme.error + "20",
-          borderColor: theme.error,
-        };
+        return { backgroundColor: `${theme.error}20`, borderColor: theme.error };
       case "disabled":
         return {
           backgroundColor: theme.backgroundSecondary,
@@ -131,14 +132,18 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
     }
   };
 
-  // ---------------------------------------------
-  //  QUIZ COMPLETE SCREEN — UPDATED
-  // ---------------------------------------------
+  // --------------------------------------------------
+  // COMPLETE SCREEN
+  // --------------------------------------------------
   if (isComplete) {
     return (
-      <Animated.View entering={FadeIn.duration(300)} style={styles.container}>
-        <View style={styles.resultContainer}>
-
+      <SafeAreaView
+        style={[
+          styles.container,
+          { backgroundColor: theme.backgroundDefault },
+        ]}
+      >
+        <Animated.View entering={FadeIn.duration(300)} style={styles.resultContainer}>
           <View style={[styles.scoreCircle, { borderColor: theme.primary }]}>
             <ThemedText style={[styles.scoreNumber, { color: theme.primary }]}>
               {score}
@@ -156,27 +161,23 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
             You answered {score} out of {questions.length} correctly.
           </ThemedText>
 
-          <ThemedText
-            style={[
-              styles.resultMessage,
-              { color: theme.textSecondary, marginTop: 10 },
-            ]}
-          >
-            Would you like to repeat the quiz?
-          </ThemedText>
-
           <Pressable
             style={[styles.restartButton, { backgroundColor: theme.primary }]}
             onPress={handleRestart}
           >
-            <Feather name="refresh-cw" size={18} color="#FFFFFF" />
+            <Feather name="refresh-cw" size={18} color="#FFF" />
             <ThemedText style={styles.restartButtonText}>Try Again</ThemedText>
           </Pressable>
 
           <Pressable
             style={[
               styles.restartButton,
-              { backgroundColor: theme.background, marginTop: 12, borderWidth: 1, borderColor: theme.border },
+              {
+                backgroundColor: theme.background,
+                borderWidth: 1,
+                borderColor: theme.border,
+                marginTop: Spacing.sm,
+              },
             ]}
             onPress={() => onComplete?.(score, questions.length)}
           >
@@ -184,40 +185,48 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
               Back to Lesson
             </ThemedText>
           </Pressable>
-
-        </View>
-      </Animated.View>
+        </Animated.View>
+      </SafeAreaView>
     );
   }
 
-  // ---------------------------------------------
-  //   QUESTION SCREEN
-  // ---------------------------------------------
+  // --------------------------------------------------
+  // QUESTION SCREEN (SCROLLABLE + FIXED BUTTON)
+  // --------------------------------------------------
   return (
-    <View style={styles.container}>
-      <View style={styles.progressHeader}>
-        <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
-          Question {currentIndex + 1} of {questions.length}
-        </ThemedText>
-        <View style={[styles.progressBar, { backgroundColor: theme.backgroundSecondary }]}>
-          <Animated.View
-            style={[
-              styles.progressFill,
-              {
-                backgroundColor: theme.primary,
-                width: `${((currentIndex + 1) / questions.length) * 100}%`,
-              },
-            ]}
-          />
-        </View>
-      </View>
-
-      <Animated.View
-        key={currentQuestion.id}
-        entering={FadeInUp.duration(300)}
-        style={styles.questionContainer}
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: theme.backgroundDefault }]}
+    >
+      <ScrollView
+        contentContainerStyle={{
+          padding: Spacing.md,
+          paddingBottom: 160, // Extra space so button never overlaps
+        }}
+        showsVerticalScrollIndicator={false}
       >
-        <View
+        {/* Progress Header */}
+        <View style={styles.progressHeader}>
+          <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+            Question {currentIndex + 1} of {questions.length}
+          </ThemedText>
+
+          <View style={[styles.progressBar, { backgroundColor: theme.backgroundSecondary }]}>
+            <Animated.View
+              style={[
+                styles.progressFill,
+                {
+                  backgroundColor: theme.primary,
+                  width: `${((currentIndex + 1) / questions.length) * 100}%`,
+                },
+              ]}
+            />
+          </View>
+        </View>
+
+        {/* Question Card */}
+        <Animated.View
+          key={currentQuestion.id}
+          entering={FadeInUp.duration(300)}
           style={[
             styles.questionCard,
             { backgroundColor: theme.background, borderColor: theme.border },
@@ -226,23 +235,24 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
           <ThemedText style={[styles.questionText, { color: theme.text }]}>
             {currentQuestion.question}
           </ThemedText>
-        </View>
+        </Animated.View>
 
+        {/* Options */}
         <View style={styles.optionsContainer}>
           {shuffledOptions.map((opt, index) => {
             const state = getAnswerState(index);
-            const answerStyle = getAnswerStyle(state);
+            const style = getAnswerStyle(state);
             const textColor = getAnswerTextColor(state);
 
             return (
-              <Animated.View key={index} entering={FadeInUp.delay(100 + index * 50)}>
+              <Animated.View key={index} entering={FadeInUp.delay(100 + index * 60)}>
                 <Pressable
                   style={[
                     styles.optionButton,
                     {
-                      backgroundColor: answerStyle.backgroundColor,
-                      borderColor: answerStyle.borderColor,
-                      opacity: answerStyle.opacity ?? 1,
+                      backgroundColor: style.backgroundColor,
+                      borderColor: style.borderColor,
+                      opacity: style.opacity ?? 1,
                     },
                   ]}
                   onPress={() => handleSelectAnswer(index)}
@@ -267,7 +277,7 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
                         {
                           color:
                             hasAnswered && (state === "correct" || state === "incorrect")
-                              ? "#FFFFFF"
+                              ? "#FFF"
                               : theme.primary,
                         },
                       ]}
@@ -291,33 +301,39 @@ export function MultipleChoiceQuiz({ questions, onComplete }: MultipleChoiceQuiz
             );
           })}
         </View>
-      </Animated.View>
+      </ScrollView>
 
+      {/* FIXED NEXT BUTTON (SAFE-AREA AWARE) */}
       {hasAnswered && (
-        <Animated.View entering={FadeInUp.duration(200)} style={styles.feedbackContainer}>
+        <View
+          style={[
+            styles.bottomButtonContainer,
+            { bottom: insets.bottom + 20 }, // ← CRITICAL FIX
+          ]}
+        >
           <Pressable
             style={[styles.nextButton, { backgroundColor: theme.primary }]}
-            onPress={handleNextQuestion}
+            onPress={handleNext}
           >
             <ThemedText style={styles.nextButtonText}>
               {isLastQuestion ? "See Results" : "Next Question"}
             </ThemedText>
-            <Feather name="arrow-right" size={18} color="#FFFFFF" />
+            <Feather name="arrow-right" size={18} color="#FFF" />
           </Pressable>
-        </Animated.View>
+        </View>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
-// ---------------------------------------------
+// --------------------------------------------------
 // STYLES
-// ---------------------------------------------
+// --------------------------------------------------
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: Spacing.md,
   },
+
   progressHeader: {
     marginBottom: Spacing.lg,
   },
@@ -335,9 +351,7 @@ const styles = StyleSheet.create({
     height: "100%",
     borderRadius: 2,
   },
-  questionContainer: {
-    flex: 1,
-  },
+
   questionCard: {
     padding: Spacing.lg,
     borderRadius: BorderRadius.large,
@@ -349,9 +363,11 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     lineHeight: 26,
   },
+
   optionsContainer: {
     gap: Spacing.sm,
   },
+
   optionButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -362,9 +378,9 @@ const styles = StyleSheet.create({
   optionLetter: {
     width: 28,
     height: 28,
-    borderRadius: 14,
     justifyContent: "center",
     alignItems: "center",
+    borderRadius: 14,
     marginRight: Spacing.sm,
   },
   optionLetterText: {
@@ -376,8 +392,11 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
   },
-  feedbackContainer: {
-    marginTop: Spacing.lg,
+
+  bottomButtonContainer: {
+    position: "absolute",
+    left: 20,
+    right: 20,
   },
   nextButton: {
     flexDirection: "row",
@@ -388,10 +407,11 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   nextButtonText: {
-    color: "#FFFFFF",
+    color: "#FFF",
     fontSize: 16,
     fontWeight: "600",
   },
+
   resultContainer: {
     flex: 1,
     justifyContent: "center",
@@ -433,10 +453,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     borderRadius: BorderRadius.medium,
     gap: Spacing.sm,
+    marginTop: Spacing.md,
   },
   restartButtonText: {
-    color: "#FFFFFF",
     fontSize: 16,
     fontWeight: "600",
+    color: "#FFF",
   },
 });

@@ -1,33 +1,29 @@
-export interface Flashcard {
-  id: number;
-  question: string;
-  answer: string;
-}
+import { Flashcard } from "./types";
 
 export const flashcards_day5: Flashcard[] = [
   {
     id: 1,
-    question: "What is a common sign of closed body language?",
-    answer: "Crossed arms, hidden hands, or hunched shoulders."
+    question: "What is one sign of closed posture?",
+    answer: "Crossed arms.",
   },
   {
     id: 2,
-    question: "What does open body language signal?",
-    answer: "Confidence, warmth, and willingness to engage."
+    question: "What is one sign of open posture?",
+    answer: "Relaxed, uncrossed arms with an open chest.",
   },
   {
     id: 3,
-    question: "How do you show openness when seated?",
-    answer: "Feet grounded, knees uncrossed, hands visible."
+    question: "How should you sit when listening?",
+    answer: "Feet grounded, knees uncrossed, leaning slightly forward.",
   },
   {
     id: 4,
-    question: "What is the goal of the closed-to-open transition?",
-    answer: "Shift smoothly from defensive posture into confident openness."
+    question: "What is the closed-to-open reset?",
+    answer: "Uncross arms, relax shoulders, open chest, and breathe.",
   },
   {
     id: 5,
-    question: "Why is open posture important?",
-    answer: "It helps others feel comfortable and trust you more."
-  }
+    question: "Why does open posture matter?",
+    answer: "It makes you look confident, warm, and easy to talk to.",
+  },
 ];

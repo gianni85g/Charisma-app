@@ -1,5 +1,13 @@
-import React from "react";
-import { View, StyleSheet, Pressable } from "react-native";
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+} from "react-native";
+
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -8,22 +16,28 @@ import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useNavigation } from "@react-navigation/native";
+
 import {
   getCharismaPoints,
   calculateCharismaLevel,
   getCharismaTitle,
 } from "@/logic/charismaPoints";
 
+// Enable animations on Android
+if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
+  UIManager.setLayoutAnimationEnabledExperimental(true);
+}
+
 export default function ProgressScreen() {
   const navigation = useNavigation<any>();
   const { userProgress, lessons } = useApp();
   const { theme } = useTheme();
 
-  const [points, setPoints] = React.useState(0);
-  const [level, setLevel] = React.useState(1);
-  const [title, setTitle] = React.useState("");
+  const [points, setPoints] = useState(0);
+  const [level, setLevel] = useState(1);
+  const [title, setTitle] = useState("");
 
-  React.useEffect(() => {
+  useEffect(() => {
     loadCharisma();
   }, []);
 
@@ -37,15 +51,40 @@ export default function ProgressScreen() {
     setTitle(t);
   }
 
+  // Completed lessons
   const completedLessons = (lessons || []).filter((l) =>
     userProgress.completedDays.includes(l.day)
   );
 
+  // MODULE STAGES
   const stages = [
     { id: 1, name: "Presence", start: 1, end: 10 },
     { id: 2, name: "Expression", start: 11, end: 20 },
     { id: 3, name: "Connection", start: 21, end: 30 },
   ];
+
+  // Collapsible state
+  const [openStages, setOpenStages] = useState({
+    1: true,
+    2: false,
+    3: false,
+  });
+
+  const toggleStage = (stageId: number) => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setOpenStages((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
+  };
+
+  // Group completed lessons by Stage
+  const groupedCompleted = (() => {
+    const obj: any = {};
+    stages.forEach((s) => (obj[s.id] = []));
+    completedLessons.forEach((lesson) => {
+      const stage = stages.find((s) => lesson.day >= s.start && lesson.day <= s.end);
+      if (stage) obj[stage.id].push(lesson);
+    });
+    return obj;
+  })();
 
   const safeNavigateToLesson = (day: number) => {
     navigation.navigate("Lesson", { day });
@@ -56,7 +95,12 @@ export default function ProgressScreen() {
       <View style={styles.container}>
 
         {/* OVERALL PROGRESS */}
-        <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+        <View
+          style={[
+            styles.card,
+            { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+          ]}
+        >
           <ThemedText style={styles.cardTitle}>Overall Progress</ThemedText>
 
           <ProgressBar
@@ -95,7 +139,7 @@ export default function ProgressScreen() {
           </View>
         </View>
 
-        {/* CHARISMA LEVEL CARD */}
+        {/* CHARISMA LEVEL */}
         <View
           style={[
             styles.charismaCard,
@@ -118,7 +162,7 @@ export default function ProgressScreen() {
           <ThemedText style={styles.charismaLevelValue}>{level}</ThemedText>
         </View>
 
-        {/* TRAINING PROGRESS */}
+        {/* TRAINING PROGRESS (same as before) */}
         <View style={styles.section}>
           <ThemedText style={styles.trainingTitle}>Training Progress</ThemedText>
 
@@ -128,7 +172,7 @@ export default function ProgressScreen() {
                 Stage {stage.id} — {stage.name} (Days {stage.start}–{stage.end})
               </ThemedText>
 
-              {/* ROWS OF 5 */}
+              {/* Rows of 5 */}
               {[0, 1].map((rowIndex) => (
                 <View key={rowIndex} style={styles.row}>
                   {Array.from({ length: 5 }).map((_, i) => {
@@ -181,55 +225,89 @@ export default function ProgressScreen() {
           ))}
         </View>
 
-        {/* COMPLETED LESSONS */}
-        {completedLessons.length > 0 && (
-          <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Completed Lessons</ThemedText>
+        {/* COLLAPSIBLE COMPLETED LESSONS */}
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionTitle}>Completed Lessons</ThemedText>
 
-            {completedLessons.map((lesson) => (
-              <Pressable
-                key={lesson.id}
-                onPress={() => safeNavigateToLesson(lesson.day)}
-                style={[
-                  styles.completedCard,
-                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                ]}
-              >
-                <View>
-                  <ThemedText style={styles.completedDay}>Day {lesson.day}</ThemedText>
-                  <ThemedText style={styles.completedTitle}>{lesson.title}</ThemedText>
-                </View>
+          {stages.map((stage) => {
+            const lessonsInStage = groupedCompleted[stage.id];
 
-                <Feather name="arrow-right" size={20} color={theme.textSecondary} />
-
-                <View
+            return (
+              <View key={stage.id}>
+                {/* Stage header */}
+                <Pressable
+                  onPress={() => toggleStage(stage.id)}
                   style={[
-                    styles.completedCheck,
-                    { borderColor: theme.success },
+                    styles.completedStageHeader,
+                    { borderColor: theme.border, backgroundColor: theme.backgroundDefault },
                   ]}
                 >
-                  <Feather name="check" size={14} color={theme.success} />
-                </View>
-              </Pressable>
-            ))}
-          </View>
-        )}
+                  <ThemedText style={[styles.completedStageTitle, { color: theme.text }]}>
+                    Stage {stage.id} — {stage.name}
+                  </ThemedText>
+
+                  <Feather
+                    name={openStages[stage.id] ? "chevron-up" : "chevron-down"}
+                    size={20}
+                    color={theme.text}
+                  />
+                </Pressable>
+
+                {/* Completed lessons under this stage */}
+                {openStages[stage.id] &&
+                  lessonsInStage.map((lesson) => (
+                    <Pressable
+                      key={lesson.day}
+                      onPress={() => safeNavigateToLesson(lesson.day)}
+                      style={[
+                        styles.completedCard,
+                        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                      ]}
+                    >
+                      <View>
+                        <ThemedText style={styles.completedDay}>Day {lesson.day}</ThemedText>
+                        <ThemedText style={styles.completedTitle}>{lesson.title}</ThemedText>
+                      </View>
+
+                      <Feather name="arrow-right" size={20} color={theme.textSecondary} />
+
+                      <View style={[styles.completedCheck, { borderColor: theme.success }]}>
+                        <Feather name="check" size={14} color={theme.success} />
+                      </View>
+                    </Pressable>
+                  ))}
+
+                {/* Empty section message */}
+                {openStages[stage.id] && lessonsInStage.length === 0 && (
+                  <ThemedText
+                    style={{
+                      fontSize: 13,
+                      color: theme.textSecondary,
+                      paddingVertical: 6,
+                      opacity: 0.6,
+                    }}
+                  >
+                    No completed lessons in this stage yet.
+                  </ThemedText>
+                )}
+              </View>
+            );
+          })}
+        </View>
       </View>
     </ScreenScrollView>
   );
 }
 
 /* ================== STYLES ================== */
-
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: Spacing.lg,
     paddingBottom: Spacing.lg,
-    paddingTop: 40,   // FIX: prevents top box clipping
+    paddingTop: 40,
     gap: Spacing.lg,
   },
 
-  /* CARD */
   card: {
     padding: Spacing.lg,
     borderRadius: 14,
@@ -243,7 +321,6 @@ const styles = StyleSheet.create({
   statValue: { fontSize: 22, fontWeight: "700" },
   statLabel: { fontSize: 12 },
 
-  /* CHARISMA CARD — visually consistent */
   charismaCard: {
     padding: Spacing.lg,
     borderRadius: 14,
@@ -258,7 +335,6 @@ const styles = StyleSheet.create({
   charismaPoints: { fontSize: 13, marginTop: 2 },
   charismaLevelValue: { fontSize: 30, fontWeight: "800" },
 
-  /* SECTION TITLES */
   section: { gap: Spacing.md },
 
   trainingTitle: {
@@ -267,14 +343,6 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
 
-  sectionTitle: {
-    fontSize: 22,
-    fontWeight: "800",
-    marginTop: 10,
-    marginBottom: 6,
-  },
-
-  stageHeader: { fontSize: 16, fontWeight: "600", marginBottom: 6 },
   stageBlock: { marginBottom: 8 },
 
   row: {
@@ -283,7 +351,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
 
-  /* DAY BOX */
   dayBox: {
     width: 50,
     height: 50,
@@ -309,7 +376,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
 
-  /* COMPLETED LESSONS — visually matches day-box system */
+  /* COLLAPSIBLE COMPLETED LESSONS */
+  completedStageHeader: {
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    marginTop: Spacing.md,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  completedStageTitle: {
+    fontSize: 18,
+    fontWeight: "700",
+  },
+
   completedCard: {
     borderWidth: 1,
     borderRadius: 10,
@@ -318,7 +400,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
+    marginTop: 8,
     position: "relative",
   },
 
@@ -344,7 +426,12 @@ const styles = StyleSheet.create({
   completedTitle: {
     fontSize: 17,
     fontWeight: "700",
-    lineHeight: 20,
     marginTop: 2,
+  },
+
+  sectionTitle: {
+    fontSize: 22,
+    fontWeight: "800",
+    marginBottom: 6,
   },
 });

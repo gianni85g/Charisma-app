@@ -4,7 +4,7 @@ export const day03: Lesson = {
   id: 3,
   day: 3,
   title: "Posture Mastery",
-  description: "Stand, sit, and walk with confident alignment that radiates calm, grounded presence.",
+  description: "Stand, sit, and walk with simple, confident posture that makes you look calm and strong.",
   content: "",
 
   videos: [
@@ -29,21 +29,21 @@ export const day03: Lesson = {
     {
       id: 1,
       title: "Standing Posture Mastery",
-      description: "Build the foundation of confident presence through tall, relaxed alignment.",
+      description: "Learn a simple way to stand tall and relaxed.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Before You Start",
-          text: "Imagine a string gently lifting the crown of your head upward. This creates natural length and confidence without stiffness.",
+          text: "Imagine a small string gently pulling the top of your head upward. This helps you stand taller in a natural way.",
         },
         {
           type: "bullets",
           title: "Core Principles",
           items: [
-            "Ground your feet: hip-width apart, weight evenly distributed.",
-            "Lengthen your spine: lift gently from your crown.",
-            "Open your chest: shoulders relaxed and rolled back.",
+            "Stand with feet hip-width apart and your weight balanced.",
+            "Lift your spine gently from the top of your head.",
+            "Open your chest and relax your shoulders.",
           ],
         },
         {
@@ -51,24 +51,24 @@ export const day03: Lesson = {
           title: "3-Minute Practice",
           items: [
             "Stand tall and breathe slowly for 30 seconds.",
-            "Check alignment from feet → hips → chest → head.",
-            "Walk 5–6 slow, deliberate steps while maintaining posture.",
+            "Check your posture: feet → hips → chest → head.",
+            "Walk 5–6 slow steps while keeping the same posture.",
           ],
         },
         {
           type: "paragraph",
           title: "Common Mistakes",
-          text: "Avoid over-arching your lower back, tensing shoulders, or freezing your posture. Aim for relaxed confidence—not stiffness.",
+          text: "Do not tighten your shoulders. Do not push your lower back too much. Do not freeze—stay relaxed.",
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Before a meeting, you reset your posture for 20 seconds. You instantly feel steadier, and others notice your calm presence.",
+          text: "Before a meeting, you stand tall for 20 seconds. You feel calmer, and people see you as more confident.",
         },
         {
           type: "paragraph",
           title: "Quick Reset (20 seconds)",
-          text: "Roll shoulders back → open chest → lift crown → breathe once.",
+          text: "Roll shoulders back → open chest → lift head → take one deep breath.",
         },
       ],
       videos: [
@@ -80,52 +80,52 @@ export const day03: Lesson = {
     },
 
     // ------------------------------------------------------------
-    // STEP 2 — Sitting Posture ("The Executive Seat")
+    // STEP 2 — Sitting Posture Mastery (The Executive Seat)
     // ------------------------------------------------------------
     {
       id: 2,
-      title: "Sitting Posture Mastery (The Executive Seat)",
-      description: "Sit in a posture that communicates presence, confidence, and engagement.",
+      title: "Sitting Posture: The Executive Seat",
+      description: "Sit in a way that shows confidence and attention.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Introducing the Executive Seat",
-          text: "The “Executive Seat” is a grounded, confident sitting posture used by leaders, speakers, and charismatic communicators. It signals presence without trying.",
+          title: "What Is the Executive Seat?",
+          text: "It is a simple sitting posture used by leaders. It helps you look focused, confident, and ready.",
         },
         {
           type: "bullets",
           title: "Core Principles",
           items: [
-            "Feet flat and grounded (not crossed).",
-            "Back tall, pelvis neutral—no slouching or leaning back.",
-            "Chest open, shoulders relaxed.",
-            "Hands visible (lap or armrests).",
+            "Keep your feet flat on the floor.",
+            "Sit tall with your back straight.",
+            "Relax your shoulders and open your chest.",
+            "Keep your hands visible on your lap or armrests.",
           ],
         },
         {
           type: "numbered",
           title: "3-Minute Practice",
           items: [
-            "Set the Executive Seat: feet flat, spine tall, shoulders soft.",
-            "Speak aloud for 1 minute while maintaining posture.",
-            "Notice how your voice sounds deeper and steadier.",
+            "Set the Executive Seat: feet flat, back tall, shoulders relaxed.",
+            "Speak for 1 minute while keeping this posture.",
+            "Notice how your voice sounds more steady and confident.",
           ],
         },
         {
           type: "paragraph",
           title: "Common Mistakes",
-          text: "Avoid collapsing your chest, crossing legs tightly, or leaning back too far. Small corrections create big changes.",
+          text: "Do not cross your legs tightly. Do not collapse your chest. Do not lean back too much.",
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "During a meeting, you shift into the Executive Seat. Suddenly you appear more engaged—and people respond with more attention.",
+          text: "During a meeting, you use the Executive Seat. People see you as more confident and engaged.",
         },
         {
           type: "paragraph",
           title: "Quick Reset (10 seconds)",
-          text: "Plant feet → sit tall → open chest → relaxed smile.",
+          text: "Plant feet → sit tall → open chest → small relaxed smile.",
         },
       ],
       videos: [
@@ -142,41 +142,41 @@ export const day03: Lesson = {
     {
       id: 3,
       title: "Walking Posture Mastery",
-      description: "Move with calm confidence before you even speak.",
+      description: "Walk in a way that feels calm, controlled, and confident.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Before You Start",
-          text: "Think of walking as moving your standing posture through space.",
+          text: "Walking posture is simply your standing posture moving through space.",
         },
         {
           type: "bullets",
           title: "Core Principles",
           items: [
-            "Eyes forward (avoid looking down).",
-            "Relaxed arms with natural swing.",
-            "Slow, deliberate steps—not rushed.",
+            "Look forward, not down.",
+            "Let your arms move naturally.",
+            "Walk with slow, controlled steps.",
           ],
         },
         {
           type: "numbered",
           title: "3-Minute Practice",
           items: [
-            "Walk across a room at a slow, steady pace.",
-            "Switch between slow and normal pace to feel the difference.",
-            "Practice entering a room with calm purpose.",
+            "Walk slowly across a room.",
+            "Try slow vs. normal pace and feel the difference.",
+            "Walk into a room with calm, steady steps.",
           ],
         },
         {
           type: "paragraph",
           title: "Common Mistakes",
-          text: "Avoid rushing, stiff arms, or hunched shoulders. Confidence = controlled, relaxed pace.",
+          text: "Do not rush. Do not tighten your arms. Do not hunch your shoulders.",
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "You enter a room with slow, grounded steps. People notice your calm confidence instantly.",
+          text: "You walk into a room with slow, steady steps. People feel your calm confidence immediately.",
         },
       ],
       videos: [
@@ -188,24 +188,24 @@ export const day03: Lesson = {
     },
 
     // ------------------------------------------------------------
-    // STEP 4 — Real-Life Posture Checkpoints
+    // STEP 4 — Posture Checkpoints
     // ------------------------------------------------------------
     {
       id: 4,
-      title: "Real-Life Posture Checkpoints",
-      description: "Use natural daily moments to reinforce your best posture.",
+      title: "Posture Checkpoints",
+      description: "Use small daily moments to correct your posture.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Turn posture into a habit with micro-corrections throughout the day.",
+          text: "Make good posture a natural daily habit.",
         },
         {
           type: "bullets",
-          title: "Posture Check Moments",
+          title: "When to Check",
           items: [
-            "After waking",
+            "After waking up",
             "Before a meeting or call",
             "During lunch",
             "Mid-afternoon reset",
@@ -216,12 +216,12 @@ export const day03: Lesson = {
         {
           type: "paragraph",
           title: "How to Practice",
-          text: "Pause for 10 seconds → check feet, spine, chest, shoulders → breathe → continue.",
+          text: "Pause for 10 seconds. Check: feet → spine → chest → shoulders → breathe → continue.",
         },
         {
           type: "paragraph",
-          title: "Feeling Target",
-          text: "You should feel: open chest, steady breath, soft shoulders, lifted head.",
+          title: "How You Should Feel",
+          text: "Open chest, calm breath, relaxed shoulders, tall head.",
         },
       ],
     },
@@ -232,17 +232,17 @@ export const day03: Lesson = {
     {
       id: 5,
       title: "Evening Reflection",
-      description: "Reinforce your posture mastery with awareness and review.",
+      description: "Think about how posture helped you today.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Reflection Prompts",
+          title: "Reflection Questions",
           items: [
-            "One moment standing posture boosted confidence",
-            "One moment sitting posture improved engagement",
-            "One moment your walking posture created positive presence",
-            "What posture habit will you focus on tomorrow?",
+            "When did standing tall help me feel confident?",
+            "When did sitting strong help me look engaged?",
+            "When did walking calmly help me feel centered?",
+            "What posture habit will I keep tomorrow?",
           ],
         },
       ],
@@ -250,18 +250,111 @@ export const day03: Lesson = {
   ],
 
   exercises: [
-    "Practice the Standing Alignment reset at least once.",
-    "Use the Executive Seat during one conversation.",
+    "Do the 3-minute standing practice once today.",
+    "Use the Executive Seat during one conversation or meeting.",
     "Try a 3-minute walking practice.",
+  ],
+
+// ------------------------------------------------------------
+  // FLASHCARDS FOR DAY 3
+  // ------------------------------------------------------------
+  flashcards: [
+    {
+      id: 1,
+      question: "What is the goal of good standing posture?",
+      answer: "To stand tall, relaxed, and confident without looking stiff.",
+    },
+    {
+      id: 2,
+      question: "What are two rules of the Executive Seat?",
+      answer: "Feet flat on the floor and back tall with relaxed shoulders.",
+    },
+    {
+      id: 3,
+      question: "How should you walk to show confidence?",
+      answer: "With slow, steady steps, eyes forward, and relaxed arms.",
+    },
+    {
+      id: 4,
+      question: "What is a posture checkpoint?",
+      answer: "A small moment where you quickly reset your posture.",
+    },
+    {
+      id: 5,
+      question: "How long does a quick posture reset take?",
+      answer: "About 10–20 seconds.",
+    },
+  ],
+
+  // ------------------------------------------------------------
+  // QUIZ FOR DAY 3
+  // ------------------------------------------------------------
+  quiz: [
+    {
+      id: 1,
+      question: "What helps you stand taller in a natural way?",
+      options: [
+        "Holding your breath",
+        "Imagining a string lifting the top of your head",
+        "Keeping knees locked tight",
+        "Looking down while standing",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Which is part of the Executive Seat?",
+      options: [
+        "Crossing your legs tightly",
+        "Leaning far back",
+        "Feet flat and back tall",
+        "Hiding your hands",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "How should confident walking look?",
+      options: [
+        "Fast and rushed",
+        "Slow, steady, and relaxed",
+        "With very stiff arms",
+        "Looking at the ground",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "When should you use posture checkpoints?",
+      options: [
+        "Only before bed",
+        "Only during exercise",
+        "At small moments throughout the day",
+        "Once per week",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "What is the benefit of good posture?",
+      options: [
+        "It makes you look distant",
+        "It makes you look stressed",
+        "It communicates calm confidence",
+        "It makes you tired quickly",
+      ],
+      correctAnswer: 2,
+    },
   ],
 
   habits: [
     {
       id: "day3_posture",
       title: "Daily Posture Alignment",
-      description: "Reset your posture 4–5 times per day using the 10-second posture reset.",
-      reflectivePrompt: "Did I check and correct my posture today?",
-      durationDays: 20,
+      description:
+        "Reset your posture 4–5 times per day using the 10-second posture check.",
+      reflectivePrompt: "Did I correct my posture today?",
+      durationDays: 6,
       day: 3,
     },
   ],

@@ -3,32 +3,28 @@ import { Flashcard } from "./types";
 export const flashcards_day6: Flashcard[] = [
   {
     id: 1,
-    question: "What is the main purpose of natural mirroring?",
+    question: "What is natural mirroring?",
     answer:
-      "To build comfort and rapport by subtly matching another person’s posture, voice, and overall energy."
+      "Gently matching someone's posture, gestures, or voice to create comfort and connection.",
   },
   {
     id: 2,
-    question: "How should physical mirroring be done?",
-    answer:
-      "Gently and with a short delay of 1–2 seconds, matching only 20–30% of the other person’s posture."
+    question: "How long should you wait before mirroring?",
+    answer: "About 2–3 seconds to keep it natural.",
   },
   {
     id: 3,
-    question: "What vocal elements can you mirror during a conversation?",
-    answer:
-      "You can mirror the other person’s speaking pace, volume, tone, and rhythm."
+    question: "What can you mirror in a conversation?",
+    answer: "Posture, gestures, speaking pace, tone, or energy.",
   },
   {
     id: 4,
-    question: "What is energy synchronization?",
-    answer:
-      "Matching someone's emotional energy level before gently guiding the interaction toward a calmer or more positive tone."
+    question: "What should you avoid when mirroring?",
+    answer: "Copying everything or using big movements.",
   },
   {
     id: 5,
-    question: "What type of behavior should you never mirror?",
-    answer:
-      "You should never mirror negative, aggressive, or disrespectful behaviors."
-  }
+    question: "What is the goal of mirroring?",
+    answer: "To build rapport and help the other person feel understood.",
+  },
 ];

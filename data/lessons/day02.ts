@@ -230,7 +230,7 @@ Then ask: “What has been the most stressful part?”`
       title: "3 warm-eye-contact conversations",
       description: "Use warm 3–4 second eye contact in three conversations.",
       reflectivePrompt: "Did I practice warm eye contact today?",
-      durationDays: 20,
+      durationDays: 6,
       day: 2,
     },
     {
@@ -238,7 +238,7 @@ Then ask: “What has been the most stressful part?”`
       title: "1 active listening conversation",
       description: "Let someone speak fully, reflect their message, and ask one open question.",
       reflectivePrompt: "Did I practice active listening today?",
-      durationDays: 20,
+      durationDays: 6,
       day: 2,
     }
   ]

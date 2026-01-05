@@ -1,9 +1,42 @@
-import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
+// ------------------------------------------------------
+// FAST FORWARD MODE (for testing)
+// ------------------------------------------------------
+import { advanceFakeDay } from "@/logic/habits/habitUtils";
+
+import React, {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useEffect,
+} from "react";
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { initializeScheduler } from "@/logic/scheduler";
-import { clearAllActiveHabits } from "@/logic/habitActivation";
-import { resetCharismaPoints } from "@/logic/charismaPoints";
+
+// Lessons
 import { ALL_LESSONS, Lesson } from "@/data/lessons";
+
+// Habit engine
+import {
+  loadActiveHabits,
+  saveActiveHabits,
+  addManualHabitInstance,
+  updateHabitCompletion as updateStoredCompletion,
+  restartHabitInstance
+} from "@/logic/habits/habitStorage";
+
+import {
+  calculateDayNumber,
+  isHabitExpired,
+  getTodayString,
+} from "@/logic/habits/habitUtils";
+
+import { activateLessonHabits } from "@/logic/habits/habitActivation";
+import { resetCharismaPoints } from "@/logic/charismaPoints";
+
+// ------------------------------------------------------
+// TYPES
+// ------------------------------------------------------
 
 interface UserProgress {
   completedDays: number[];
@@ -18,13 +51,39 @@ interface UserProgress {
 interface AppContextType {
   userProgress: UserProgress;
   lessons: Lesson[];
-  completeDay: (day: number, reflection: string) => void;
+
+  habitsToday: {
+    id: string;
+    title: string;
+    description: string;
+    completedToday: boolean;
+    day: number; // <-- ADDED
+  }[];
+
+  habitsMore: {
+    id: string;
+    title: string;
+    description: string;
+    day: number; // <-- ADDED
+  }[];
+
+  reloadHabits: () => Promise<void>;
+  addNewHabit: (habitId: string, durationDays: number) => Promise<void>; // <-- UPDATED
+
+  completeDay: (day: number, reflection: string) => Promise<void>;
+
   setUserName: (name: string) => void;
   setSelectedAvatar: (avatar: number) => void;
+
   completeOnboarding: () => void;
   hasCompletedOnboarding: boolean;
+
   resetProgress: () => void;
 }
+
+// ------------------------------------------------------
+// CONTEXT
+// ------------------------------------------------------
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
@@ -38,78 +97,132 @@ const initialProgress: UserProgress = {
   reflections: {},
 };
 
-export function AppProvider({ children }: { children: ReactNode }) {
-  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
-  const [userProgress, setUserProgress] = useState<UserProgress>(initialProgress);
+// ------------------------------------------------------
+// PROVIDER
+// ------------------------------------------------------
 
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [userProgress, setUserProgress] = useState<UserProgress>(initialProgress);
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
+
+  const [habitsToday, setHabitsToday] = useState<any[]>([]);
+  const [habitsMore, setHabitsMore] = useState<any[]>([]);
+
+  // ------------------------------------------------------
+  // LOAD HABITS ON FIRST APP LOAD
+  // ------------------------------------------------------
   useEffect(() => {
-    initializeScheduler().catch((error) => console.error("Error initializing scheduler:", error));
+    reloadHabits();
   }, []);
 
-  const calculateStreak = (completedDays: number[]): number => {
-    if (completedDays.length === 0) return 0;
+  // ------------------------------------------------------
+  // TRANSFORM ACTIVE HABITS INTO TODAY + MORE
+  // ------------------------------------------------------
+  const reloadHabits = async () => {
+    const active = await loadActiveHabits();
+    const todayStr = getTodayString();
 
-    const sorted = [...completedDays].sort((a, b) => b - a);
-    let streak = 1;
+    const todayList: any[] = [];
+    const moreList: any[] = [];
 
-    for (let i = 0; i < sorted.length - 1; i++) {
-      if (sorted[i] - sorted[i + 1] === 1) {
-        streak++;
+    for (const h of active) {
+      const expired = isHabitExpired(h, todayStr);
+      const dayNum = calculateDayNumber(h.startDate);
+
+      if (!expired) {
+        todayList.push({
+          id: h.id,
+          title: h.title,
+          description: h.description,
+          completedToday: h.completedDays.includes(todayStr),
+          day: h.day, // <-- ADDED
+        });
       } else {
-        break;
+        moreList.push({
+          id: h.id,
+          title: h.title,
+          description: h.description,
+          day: h.day, // <-- ADDED
+        });
       }
     }
 
-    return streak;
+    setHabitsToday(todayList);
+    setHabitsMore(moreList);
   };
 
-  const completeDay = (day: number, reflection: string) => {
+  // ------------------------------------------------------
+  // ADD HABIT FROM "MORE DAILY PRACTICES" → RESTART
+  // ------------------------------------------------------
+  const addNewHabit = async (habitId: string, durationDays: number) => {
+    const active = await loadActiveHabits();
+    const oldHabit = active.find((h) => h.id === habitId);
+    if (!oldHabit) return;
+
+    await restartHabitInstance(
+      habitId,
+      oldHabit.title,
+      oldHabit.description,
+      durationDays
+    );
+
+    await reloadHabits();
+  };
+
+  // ------------------------------------------------------
+  // COMPLETE A DAY → ACTIVATE HABITS + MOVE TO NEXT DAY
+  // ------------------------------------------------------
+  const completeDay = async (day: number, reflection: string) => {
+    console.log("Completing day:", day);
+
+    advanceFakeDay();
+    await activateLessonHabits(day);
+    await reloadHabits();
+
     setUserProgress((prev) => {
       const newCompleted = prev.completedDays.includes(day)
         ? prev.completedDays
         : [...prev.completedDays, day];
 
-      const newStreak = calculateStreak(newCompleted);
-      const newLongestStreak = Math.max(prev.longestStreak, newStreak);
+      const sorted = [...newCompleted].sort((a, b) => b - a);
+      let streak = 1;
+      for (let i = 0; i < sorted.length - 1; i++) {
+        if (sorted[i] - sorted[i + 1] === 1) streak++;
+        else break;
+      }
 
-      const nextDay = Math.min(
-        Math.max(...newCompleted, prev.currentDay) + 1,
-        30
-      );
+      const nextDay = Math.min(Math.max(...newCompleted) + 1, 30);
+
+      console.log("Next lesson unlocked:", nextDay);
 
       return {
         ...prev,
         completedDays: newCompleted,
         currentDay: nextDay,
-        streakCount: newStreak,
-        longestStreak: newLongestStreak,
+        streakCount: streak,
+        longestStreak: Math.max(prev.longestStreak, streak),
         reflections: { ...prev.reflections, [day]: reflection },
       };
     });
   };
 
-  const setUserName = (name: string) => {
+  const setUserName = (name: string) =>
     setUserProgress((prev) => ({ ...prev, userName: name }));
-  };
 
-  const setSelectedAvatar = (avatar: number) => {
+  const setSelectedAvatar = (avatar: number) =>
     setUserProgress((prev) => ({ ...prev, selectedAvatar: avatar }));
-  };
 
-  const completeOnboarding = () => {
-    setHasCompletedOnboarding(true);
-  };
+  const completeOnboarding = () => setHasCompletedOnboarding(true);
 
   const resetProgress = async () => {
     setUserProgress(initialProgress);
     setHasCompletedOnboarding(false);
-    await clearAllActiveHabits();
+
+    await saveActiveHabits([]);
     await resetCharismaPoints();
-    const keys = await AsyncStorage.getAllKeys();
-    const stepKeys = keys.filter(key => key.startsWith('day') && key.endsWith('-steps'));
-    if (stepKeys.length > 0) {
-      await AsyncStorage.multiRemove(stepKeys);
-    }
+
+    setHabitsToday([]);
+    setHabitsMore([]);
   };
 
   return (
@@ -117,11 +230,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       value={{
         userProgress,
         lessons: ALL_LESSONS,
+
+        habitsToday,
+        habitsMore,
+
+        reloadHabits,
+        addNewHabit,
+
         completeDay,
+
         setUserName,
         setSelectedAvatar,
+
         completeOnboarding,
         hasCompletedOnboarding,
+
         resetProgress,
       }}
     >
@@ -131,9 +254,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 }
 
 export function useApp() {
-  const context = useContext(AppContext);
-  if (!context) {
-    throw new Error("useApp must be used within AppProvider");
-  }
-  return context;
+  const ctx = useContext(AppContext);
+  if (!ctx) throw new Error("useApp must be used inside AppProvider");
+  return ctx;
 }

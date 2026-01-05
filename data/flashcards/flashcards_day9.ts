@@ -3,27 +3,27 @@ import { Flashcard } from "./types";
 export const flashcards_day9: Flashcard[] = [
   {
     id: 1,
-    question: "What is the goal of pre-interaction rituals?",
-    answer: "To prepare your mind and body for confident, present interactions."
+    question: "What is the purpose of a pre-interaction ritual?",
+    answer: "To lower stress and help you feel calm, focused, and ready."
   },
   {
     id: 2,
-    question: "What is an example of a clear intention?",
-    answer: "“I will listen with curiosity today.”"
+    question: "What is one step in the 18-second intention ritual?",
+    answer: "Take one slow breath to center yourself."
   },
   {
     id: 3,
-    question: "Why does visualization help?",
-    answer: "It primes your brain for calm, confident behavior."
+    question: "What intention could you set before an interaction?",
+    answer: "“I choose to be calm and present” or “I choose to listen fully.”"
   },
   {
     id: 4,
-    question: "What is a presence anchor?",
-    answer: "A quick gesture or breath that brings you back to presence."
+    question: "What does visualization help with?",
+    answer: "It prepares your mind by imagining the interaction going well."
   },
   {
     id: 5,
-    question: "How long can a quick ritual last?",
-    answer: "20–30 seconds."
+    question: "How many times should you use your ritual today?",
+    answer: "Three times."
   }
 ];

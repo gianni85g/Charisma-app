@@ -1,33 +1,29 @@
-export interface Flashcard {
-  id: number;
-  question: string;
-  answer: string;
-}
+import { Flashcard } from "./types";
 
 export const flashcards_day3: Flashcard[] = [
   {
     id: 1,
-    question: "What is the 'Charismatic Stand'?",
-    answer: "A tall, relaxed posture with open chest, soft knees, level hips, and shoulders back."
+    question: "What is the goal of the Charismatic standing posture?",
+    answer: "To stand tall, relaxed, and confident without looking stiff.",
   },
   {
     id: 2,
-    question: "What is the main rule for confident sitting posture?",
-    answer: "Feet flat, spine tall, shoulders relaxed, and hands resting calmly."
+    question: "What are two rules of the Executive Seat?",
+    answer: "Feet flat on the floor and back tall with relaxed shoulders.",
   },
   {
     id: 3,
-    question: "What defines the 'Purposeful Walk'?",
-    answer: "Slow, deliberate steps with eyes forward and natural arm swing."
+    question: "How should you walk to show confidence?",
+    answer: "With slow, steady steps, eyes forward, and relaxed arms.",
   },
   {
     id: 4,
-    question: "How often should you check your posture during the day?",
-    answer: "Set 4–5 posture checkpoints throughout the day."
+    question: "What is a posture checkpoint?",
+    answer: "A small moment where you quickly reset your posture.",
   },
   {
     id: 5,
-    question: "Why is posture important for charisma?",
-    answer: "Good posture communicates confidence, calm, and presence before you speak."
-  }
+    question: "How long does a quick posture reset take?",
+    answer: "About 10–20 seconds.",
+  },
 ];

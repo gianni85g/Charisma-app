@@ -1,15 +1,15 @@
 import { View, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import type { RouteProp, NavigationProp } from "@react-navigation/native";
-import { ScreenScrollView } from "@/components/ScreenScrollView";
-import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
 
 // ==========================================================
-// IMPORT QUIZ FILES (1–30)
+// 📚 IMPORT ALL QUIZ FILES (1–30)
 // ==========================================================
 
 import { quiz_day1 } from "@/data/quizzes/quiz_day1";
@@ -43,7 +43,10 @@ import { quiz_day28 } from "@/data/quizzes/quiz_day28";
 import { quiz_day29 } from "@/data/quizzes/quiz_day29";
 import { quiz_day30 } from "@/data/quizzes/quiz_day30";
 
-// Lookup table
+// ==========================================================
+// QUIZ LOOKUP TABLE
+// ==========================================================
+
 const quizMap: Record<number, any[]> = {
   1: quiz_day1,
   2: quiz_day2,
@@ -89,9 +92,15 @@ export default function QuizScreen() {
   const quizQuestions = quizMap[day] || [];
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.backgroundDefault }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.container, { backgroundColor: theme.backgroundDefault }]}
+    >
       {quizQuestions.length > 0 ? (
-        <MultipleChoiceQuiz questions={quizQuestions} onComplete={() => navigation.goBack()} />
+        <MultipleChoiceQuiz
+          questions={quizQuestions}
+          onComplete={() => navigation.goBack()}
+        />
       ) : (
         <View style={styles.emptyContainer}>
           <ThemedText style={[styles.emptyText, { color: theme.textSecondary }]}>
@@ -99,13 +108,18 @@ export default function QuizScreen() {
           </ThemedText>
         </View>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
+
+// ==========================================================
+// STYLES
+// ==========================================================
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    overflow: "visible", // important fix for bottom button
   },
   emptyContainer: {
     flex: 1,

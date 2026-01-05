@@ -3,57 +3,52 @@ import { QuizQuestion } from "./types";
 export const quiz_day10: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the goal of Week 1 Assessment Day?",
+    question: "What is the purpose of the Week 1 review?",
     options: [
-      "Learn advanced speaking skills",
-      "Evaluate and strengthen foundational presence skills",
-      "Practice memorizing scripts",
-      "Do high-pressure interactions"
+      "To repeat all lessons again",
+      "To understand your progress so far",
+      "To skip to Phase 3",
+      "To test your memory"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What is included in the Charisma Stack?",
-    options: [
-      "Posture, breath, smile, confidence recall",
-      "Talking fast and making jokes",
-      "Avoiding eye contact",
-      "Writing long notes"
-    ],
-    correctAnswer: 0
+    question: "How should you rate each skill?",
+    options: ["1–3 only", "Using numbers 1–5", "Using long descriptions", "With a yes/no answer"],
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "Why do real-world tests matter?",
+    question: "What is a presence booster?",
     options: [
-      "They show how natural and integrated your presence is",
-      "They help you memorize scripts",
-      "They increase anxiety",
-      "They replace reflection"
+      "A long meditation",
+      "Remembering a moment you did well",
+      "A fast breathing technique",
+      "A warm-up exercise"
     ],
-    correctAnswer: 0
+    correctAnswer: 1
   },
   {
     id: 4,
-    question: "What is one purpose of the morning celebration ritual?",
+    question: "Why choose one focus for next week?",
     options: [
-      "Boost your ego",
-      "Anchor confidence and acknowledge progress",
-      "Avoid difficult tasks",
-      "Distract yourself"
+      "To reduce practice time",
+      "Because focusing on one skill increases progress",
+      "Because other skills are not important",
+      "To avoid reflection"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "What should you reflect on at the end of Day 10?",
+    question: "Which of these can be a weekly focus?",
     options: [
-      "How others judged you",
-      "Your progress, challenges, and what you're excited about next",
-      "Everything you did wrong",
-      "How to impress others more"
+      "Grounding before speaking",
+      "Learning 100 new words",
+      "Writing long notes",
+      "Avoiding eye contact"
     ],
-    correctAnswer: 1
+    correctAnswer: 0
   }
 ];

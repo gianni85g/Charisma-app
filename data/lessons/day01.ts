@@ -446,7 +446,7 @@ By practicing these steps today, you're building the foundation for naturally ma
       title: "5-minute mindfulness meditation",
       description: "Sit, breathe slowly, and center your attention.",
       reflectivePrompt: "Did I practice mindful breathing today?",
-      durationDays: 20,
+      durationDays: 7,
       day: 1,
     },
     {
@@ -455,7 +455,7 @@ By practicing these steps today, you're building the foundation for naturally ma
       description:
         "Pause, take 3 deep breaths, set an intention to be fully present with the person.",
       reflectivePrompt: "Did I center myself before a conversation?",
-      durationDays: 20,
+      durationDays: 8,
       day: 1,
     },
     {
@@ -463,7 +463,7 @@ By practicing these steps today, you're building the foundation for naturally ma
       title: "2-minute power pose",
       description: "Stand tall, open posture, hold for 2 minutes.",
       reflectivePrompt: "Did I practice a power pose?",
-      durationDays: 20,
+      durationDays: 8,
       day: 1,
     },
     {
@@ -472,7 +472,7 @@ By practicing these steps today, you're building the foundation for naturally ma
       description:
         "Take one mindful breath during 3 natural moments, such as entering a room, sitting down, or checking your phone.",
       reflectivePrompt: "Did I apply my presence triggers?",
-      durationDays: 20,
+      durationDays: 8,
       day: 1,
     },
     {
@@ -481,7 +481,7 @@ By practicing these steps today, you're building the foundation for naturally ma
       description:
         "Capture short notes about moments where you were truly present.",
       reflectivePrompt: "Did I reflect on where I was present?",
-      durationDays: 20,
+      durationDays: 1,
       day: 1,
     },
   ],

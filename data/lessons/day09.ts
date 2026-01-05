@@ -1,224 +1,297 @@
+import { Lesson } from "./types";
+
 export const day09: Lesson = {
   id: 9,
   day: 9,
-  title: "Pre-Interaction Rituals & Intention Setting",
-  description: "Prepare your mind and body before interactions using simple rituals.",
+  title: "Pre-Interaction Rituals",
+  description:
+    "Use a simple ritual to feel calm, confident, and focused before conversations.",
   content: "",
 
   videos: [
     {
-      label: "Science of Performance Rituals (8 min)",
-      url: "https://www.youtube.com/watch?v=6TMlz7opIwM",
+      label: "Science of Performance Rituals",
+      url: "https://www.youtube.com/watch?v=6TMlz7opIwM"
     },
     {
-      label: "18-Second Intention Setting (5 min)",
-      url: "https://www.youtube.com/watch?v=ueJDrBgH1t4",
+      label: "Intention Setting (18 Seconds)",
+      url: "https://www.youtube.com/watch?v=ueJDrBgH1t4"
     },
     {
-      label: "Visualization for Goals (6 min)",
-      url: "https://www.youtube.com/watch?v=BsEkNunXtkw",
-    },
+      label: "Visualization for Goals",
+      url: "https://www.youtube.com/watch?v=BsEkNunXtkw"
+    }
   ],
 
   steps: [
+    // -------------------------------------------------------
+    // STEP 1 — Why Rituals Help
+    // -------------------------------------------------------
     {
       id: 1,
-      title: "Morning Intention Ritual",
-      description: "Set a clear emotional and behavioral intention for your day.",
+      title: "Why Rituals Help",
+      description:
+        "Learn how simple rituals calm your mind and prepare you for confident interactions.",
       content: "",
       structuredContent: [
-        {
-          type: "bullets",
-          title: "3 Steps",
-          items: [
-            "**Check-in:** Notice how your body and emotions feel.",
-            "**Choose intention:** e.g., “I will be warm and curious today.”",
-            "**Visualize:** See yourself acting with this intention.",
-          ],
-        },
-        {
-          type: "bullets",
-          title: "Video Support",
-          items: ["Watch the **18-second intention setting** video."],
-        },
-      ],
-    },
-
-    {
-      id: 2,
-      title: "Build Your 5-Minute Ritual",
-      description: "Create a simple repeatable pre-interaction routine.",
-      content: "",
-      structuredContent: [
-        {
-          type: "bullets",
-          title: "Template",
-          items: [
-            "1 minute: Relax shoulders and posture.",
-            "1 minute: Slow box breathing.",
-            "1 minute: Set intention (warmth, confidence, curiosity).",
-            "1 minute: Visualize first 10 seconds going smoothly.",
-            "1 minute: Activate your presence anchor.",
-          ],
-        },
         {
           type: "paragraph",
           title: "Goal",
-          text: "Use this ritual before key conversations today.",
+          text:
+            "Understand how rituals lower stress and help you enter conversations feeling calm and focused."
         },
-      ],
-    },
-
-    {
-      id: 3,
-      title: "Quick Ritual for Low-Stakes Moments",
-      description: "Use a 20–30 second ritual before simple interactions.",
-      content: "",
-      structuredContent: [
         {
-          type: "numbered",
-          title: "Steps",
-          items: [
-            "One slow breath.",
-            "Relax shoulders and jaw.",
-            "Repeat intention silently: “Be present.”",
-          ],
+          type: "paragraph",
+          title: "Why Rituals Work",
+          text:
+            "A small routine gives your mind a sense of control. It reduces nervousness, improves clarity, and helps you feel ready."
         },
-      ],
-    },
-
-    {
-      id: 4,
-      title: "Real-World Ritual Practice",
-      description: "Use your ritual before 3 real interactions today.",
-      content: "",
-      structuredContent: [
         {
           type: "bullets",
-          title: "Your Targets Today",
+          title: "Benefits of a Ritual",
           items: [
-            "One low-pressure conversation.",
-            "One work or social conversation.",
-            "One meaningful conversation.",
-          ],
+            "Reduces stress and tension",
+            "Improves focus and confidence",
+            "Helps you stay present",
+            "Creates a positive mindset before speaking"
+          ]
         },
+        {
+          type: "paragraph",
+          title: "Example",
+          text:
+            "Before a meeting, you take a breath, relax your shoulders, and set an intention. You instantly feel calmer."
+        }
       ],
+      videos: [
+        {
+          label: "Science of Performance Rituals",
+          url: "https://www.youtube.com/watch?v=6TMlz7opIwM"
+        }
+      ]
     },
 
+    // -------------------------------------------------------
+    // STEP 2 — Your Pre-Interaction Ritual (Combined Step)
+    // -------------------------------------------------------
     {
-      id: 5,
-      title: "Evening Ritual Review",
-      description: "Reflect on whether your rituals improved your interactions.",
+      id: 2,
+      title: "Your Pre-Interaction Ritual",
+      description: "A short routine to feel grounded before talking to someone.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Goal",
+          text:
+            "Use a simple ritual to enter conversations feeling calm, centered, and confident."
+        },
+        {
+          type: "paragraph",
+          title: "Why This Ritual Helps",
+          text:
+            "This quick routine lowers stress and prepares your mind and body. It helps you enter an interaction with warmth, clarity, and confidence. Even doing it for 20 seconds makes a difference."
+        },
+        {
+          type: "paragraph",
+          title: "What Visualization Is",
+          text:
+            "Visualization means imagining a positive version of the interaction before it happens. This helps your brain feel safer and more prepared, reducing worry and improving confidence."
+        },
+        {
+          type: "numbered",
+          title: "How to Practice (20–30 seconds)",
+          items: [
+            "Take one slow breath to calm your body.",
+            "Relax your shoulders and soften your face.",
+            "Set a simple intention (e.g., “I choose to be calm and present”).",
+            "Visualize the interaction going smoothly for 2–3 seconds."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text:
+            "Before speaking with a colleague, you pause for a moment. You breathe, relax your body, choose your intention, and imagine the conversation going well. You feel more confident and clear."
+        }
+      ],
+      videos: [
+        {
+          label: "Intention Setting (18 Seconds)",
+          url: "https://www.youtube.com/watch?v=ueJDrBgH1t4"
+        },
+        {
+          label: "Visualization for Goals",
+          url: "https://www.youtube.com/watch?v=BsEkNunXtkw"
+        }
+      ]
+    },
+
+
+    // -------------------------------------------------------
+    // STEP 3 — Use Your Ritual 3 Times Today
+    // -------------------------------------------------------
+    {
+      id: 3,
+      title: "Use Your Ritual 3 Times Today",
+      description:
+        "Strengthen your confidence by practicing your ritual in real conversations.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Goal",
+          text:
+            "Use your ritual before real interactions so it becomes automatic and natural."
+        },
+        {
+          type: "numbered",
+          title: "Your Task",
+          items: [
+            "Use your ritual before a small conversation (shop, café).",
+            "Use it before a work or friendly conversation.",
+            "Use it before an interaction that feels more important."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text:
+            "Before each conversation, you breathe, relax, set your intention, and visualize. Each interaction feels easier and more positive."
+        }
+      ]
+    },
+
+    // -------------------------------------------------------
+    // STEP 4 — Evening Reflection
+    // -------------------------------------------------------
+    {
+      id: 4,
+      title: "Evening Reflection",
+      description:
+        "Review how your ritual helped you stay calm and confident today.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
           title: "Reflection Questions",
           items: [
-            "Did the ritual help me feel calmer?",
-            "Did it improve connection?",
-            "Which component worked best?",
-            "What will I adjust tomorrow?",
-          ],
-        },
-      ],
-    },
+            "Which interaction felt best today?",
+            "Did the ritual help you feel calmer or more focused?",
+            "Where did you forget to use it?",
+            "How will you improve your ritual tomorrow?"
+          ]
+        }
+      ]
+    }
   ],
 
+  // -------------------------------------------------------
+  // HABIT
+  // -------------------------------------------------------
+  habits: [
+    {
+      id: "day9_ritual_practice",
+      title: "Use Your Ritual 3 Times",
+      description:
+        "Use your short pre-interaction ritual before three conversations today.",
+      reflectivePrompt: "Did I use my ritual 3 times today?",
+      durationDays: 6,
+      day: 9
+    }
+  ],
+
+  // -------------------------------------------------------
+  // FLASHCARDS
+  // -------------------------------------------------------
   flashcards: [
     {
       id: 1,
-      question: "What is the goal of pre-interaction rituals?",
-      answer: "To prepare your mind and body for confident, present interactions.",
+      question: "What is the main purpose of a pre-interaction ritual?",
+      answer:
+        "To help you feel calm, focused, and ready before conversations."
     },
     {
       id: 2,
-      question: "What is an example of a clear intention?",
-      answer: "“I will listen with curiosity today.”",
+      question:
+        "What is the first step of your pre-interaction ritual?",
+      answer: "Take one slow breath to calm your body."
     },
     {
       id: 3,
-      question: "Why does visualization help?",
-      answer: "It primes your brain for calm, confident behavior.",
+      question: "What is an example of a simple intention?",
+      answer: "“I choose to be calm and present.”"
     },
     {
       id: 4,
-      question: "What is a presence anchor?",
-      answer: "A quick gesture or breath that brings you back to presence.",
+      question: "What does visualization help you do?",
+      answer: "Imagine the interaction going smoothly."
     },
     {
       id: 5,
-      question: "How long can a quick ritual last?",
-      answer: "20–30 seconds.",
-    },
+      question: "How many times should you use your ritual today?",
+      answer: "Three times."
+    }
   ],
 
+  // -------------------------------------------------------
+  // QUIZ
+  // -------------------------------------------------------
   quiz: [
     {
       id: 1,
-      question: "What is the purpose of an intention?",
+      question:
+        "Why do pre-interaction rituals help?",
       options: [
-        "To control outcomes completely",
-        "To guide how you show up in an interaction",
-        "To impress others",
-        "To avoid emotional discomfort",
+        "They help you memorize scripts.",
+        "They reduce stress and improve focus.",
+        "They make conversations longer.",
+        "They help you control others."
       ],
-      correctAnswer: 1,
+      correctAnswer: 1
     },
     {
       id: 2,
-      question: "What is included in a 5-minute ritual?",
+      question:
+        "What is the first step in your pre-interaction ritual?",
       options: [
-        "Fast breathing and quick thinking",
-        "Intention, visualization, posture, breath, anchor",
-        "Checking your phone",
-        "Planning long speeches",
+        "Start talking immediately",
+        "Take one slow breath",
+        "Speak loudly",
+        "Look away"
       ],
-      correctAnswer: 1,
+      correctAnswer: 1
     },
     {
       id: 3,
-      question: "What is a quick ritual used for?",
+      question:
+        "Which is an example of a good intention?",
       options: [
-        "High-pressure moments only",
-        "Any small interaction where you want presence",
-        "Avoiding conversations",
-        "Impressing strangers",
+        "I hope nothing goes wrong",
+        "I want to talk more",
+        "I choose to be calm and present",
+        "I will impress everyone"
       ],
-      correctAnswer: 1,
+      correctAnswer: 2
     },
     {
       id: 4,
-      question: "Why practice rituals in real conversations?",
+      question:
+        "What does visualization help you do?",
       options: [
-        "To see how they work in real life",
-        "To memorize scripts",
-        "To avoid mistakes",
-        "To control other people",
+        "Predict the future",
+        "Imagine a smooth, positive interaction",
+        "Avoid conversations",
+        "Speak faster"
       ],
-      correctAnswer: 0,
+      correctAnswer: 1
     },
     {
       id: 5,
-      question: "What helps calm nerves quickly?",
-      options: [
-        "Overthinking the interaction",
-        "Slow breathing with relaxed posture",
-        "Talking fast",
-        "Avoiding eye contact",
-      ],
-      correctAnswer: 1,
-    },
-  ],
-
-  habits: [
-    {
-      id: "day9_ritual",
-      title: "Pre-Interaction Ritual Habit",
-      description: "Use a quick ritual before one interaction every day.",
-      reflectivePrompt: "Did I use my pre-interaction ritual today?",
-      durationDays: 20,
-      day: 9,
-    },
-  ],
+      question:
+        "How many times should you use your ritual today?",
+      options: ["1", "2", "3", "5"],
+      correctAnswer: 2
+    }
+  ]
 };

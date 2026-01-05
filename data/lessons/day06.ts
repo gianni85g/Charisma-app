@@ -5,318 +5,230 @@ export const day06: Lesson = {
   day: 6,
   title: "Natural Mirroring & Synchronization",
   description:
-    "Build instant rapport through subtle body mirroring, vocal matching, and energy alignment.",
-  content: "",
+    "Learn how to build instant connection by naturally matching posture, voice, and energy.",
 
-  // -----------------------------------------------------------
-  // ROOT-LEVEL VIDEOS (Recommended Videos section)
-  // -----------------------------------------------------------
+  // TOP-LEVEL RECOMMENDED VIDEOS
   videos: [
     {
-      label: "Core Mirroring (10 minutes)",
+      label: "Core Mirroring Basics (10 min)",
       url: "https://www.youtube.com/watch?v=GZ---hhNPX4",
     },
     {
-      label: "Vocal Mirroring – Tone & Pace (8 minutes)",
+      label: "Vocal Mirroring (8 min)",
       url: "https://www.youtube.com/watch?v=hs7il71k4e8",
     },
     {
-      label: "Mirroring Best Practices (2 minutes)",
+      label: "Mirroring Best Practices (2 min)",
       url: "https://www.youtube.com/watch?v=8qRBVJET2sA",
-    },
+    }
   ],
 
-  // -----------------------------------------------------------
-  // STEPS
-  // -----------------------------------------------------------
+  content: `## Daily Focus: Natural Mirroring & Synchronization
+**Time Required:** ~10–15 minutes
+
+Mirroring means gently matching someone's posture, gestures, or speaking style.
+When done subtly, it helps people feel understood and comfortable — without forcing anything.
+
+Today you will learn:
+- How to mirror body language naturally
+- How to match speaking pace and tone
+- How to apply mirroring in real conversations
+- How to stay authentic while building rapport
+`,
+
   steps: [
-    // --------------------------------------------------
-    // STEP 1 — Body Mirroring Foundations
-    // --------------------------------------------------
+    // -----------------------------------------------------
+    // STEP 1 — Body Language Mirroring
+    // -----------------------------------------------------
     {
       id: 1,
-      title: "Body Mirroring Foundations",
-      description: "Learn subtle physical mirroring to create comfort and connection.",
+      title: "Body Language Mirroring",
+      description: "Learn to match small parts of someone's posture and gestures in a natural way.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Build rapport by gently matching another person’s posture and movements in a natural, comfortable way.",
-        },
-        {
-          type: "bullets",
-          title: "What to Mirror",
-          items: [
-            "Posture (leaning forward/back)",
-            "Openness (arms open or relaxed)",
-            "Head angle (slightly tilted or neutral)",
-            "General pace of gestures",
-          ],
+          text:
+            "Understand how to mirror another person’s posture in a soft and natural way. This helps them feel comfortable and connected with you."
         },
         {
           type: "numbered",
-          title: "How to Practice (3 minutes)",
+          title: "How to Practice",
           items: [
-            "Sit or stand across from someone (or imagine a person).",
-            "Notice one posture feature—like leaning forward, hand position, or openness.",
-            "Match it at 20–30% intensity (never copy exactly).",
-            "After a few seconds, align one more element gently.",
-          ],
+            "Sit or stand in a relaxed and comfortable position.",
+            "Watch a short part of the mirroring video.",
+            "Choose ONE thing to mirror: their posture (straight, leaning forward), their gesture (a hand movement), or their head position (slight tilt).",
+            "Wait 2–3 seconds before matching it. Keep your movement small and natural.",
+            "Hold the mirrored posture for a few seconds, then return to relaxed position.",
+          ]
         },
         {
           type: "paragraph",
-          title: "Key Principle",
-          text: "Mirroring should feel soft and delayed by 1–2 seconds. If it feels like copying, reduce it.",
+          title: "Simple Rule",
+          text: "Mirror the general idea, not the exact movement. Copy the rhythm, not the details."
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Your friend leans slightly forward while talking. You also lean forward a bit after a moment. They feel more connected without knowing why.",
-        },
+          text:
+            "If the person leans forward while speaking, you also lean forward a little after 2–3 seconds. This creates a sense of comfort and understanding."
+        }
       ],
       videos: [
         {
-          label: "Core Mirroring (10 minutes)",
-          url: "https://www.youtube.com/watch?v=GZ---hhNPX4",
-        },
-      ],
+          label: "Core Mirroring Basics",
+          url: "https://www.youtube.com/watch?v=GZ---hhNPX4"
+        }
+      ]
     },
 
-    // --------------------------------------------------
-    // STEP 2 — Vocal Mirroring (Pace, Tone, Rhythm)
-    // --------------------------------------------------
+
+    // -----------------------------------------------------
+    // STEP 2 — Vocal Mirroring
+    // -----------------------------------------------------
     {
       id: 2,
       title: "Vocal Mirroring",
-      description: "Match someone's pace, tone, and rhythm to build instant comfort.",
+      description: "Match someone's pace, tone, or energy naturally.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Align your speaking style with the other person’s pace and tone so the interaction feels smooth and natural.",
-        },
-        {
-          type: "bullets",
-          title: "What to Listen For",
-          items: [
-            "Speaking pace (fast or slow)",
-            "Volume (soft or strong)",
-            "Tone (calm, playful, serious)",
-            "Pauses and rhythm",
-          ],
+          text: "Match one element of the other person’s voice — pace, tone, or energy.",
         },
         {
           type: "numbered",
-          title: "How to Practice (2–3 minutes)",
+          title: "How to Practice",
           items: [
-            "Choose a conversation today.",
-            "When the other person speaks, match their pace lightly.",
-            "Adjust your volume closer to theirs.",
-            "Use similar rhythm—short/long pauses, steady flow.",
+            "Watch a short part of the vocal mirroring video.",
+            "Choose one thing to mirror: pace, tone, or energy.",
+            "Practice repeating short sentences in that style.",
           ],
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Someone speaks slowly and softly. You slow your pace and lower your volume slightly. They feel at ease with you quickly.",
+          text: "If someone speaks slowly with a soft tone, you slow your pace and soften your tone.",
         },
       ],
       videos: [
         {
-          label: "Vocal Mirroring – Tone & Pace (8 minutes)",
+          label: "Vocal Mirroring",
           url: "https://www.youtube.com/watch?v=hs7il71k4e8",
         },
       ],
     },
 
-    // --------------------------------------------------
-    // STEP 3 — Energy & Emotional Synchronization
-    // --------------------------------------------------
+    // -----------------------------------------------------
+    // STEP 3 — Real-Life Mirroring Drill
+    // -----------------------------------------------------
     {
       id: 3,
-      title: "Energy Synchronization",
-      description: "Match the overall emotional energy for smoother interactions.",
+      title: "Real-Life Mirroring Drill",
+      description: "Use mirroring in 2–3 real conversations today.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Create comfort by matching someone’s emotional energy before gently guiding it upward or downward if needed.",
-        },
-        {
-          type: "bullets",
-          title: "Energy Levels to Notice",
-          items: [
-            "Calm vs. excited",
-            "Low energy vs. high energy",
-            "Serious vs. playful",
-            "Relaxed vs. tense",
-          ],
-        },
-        {
-          type: "paragraph",
-          title: "How to Practice",
-          text: "When someone is low-energy, start low, then slowly lift your energy over 30–60 seconds. If someone is anxious, match their speed briefly, then slow your pace to guide them into calm.",
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "A friend is stressed and speaking quickly. You respond at a similar pace at first, then gradually slow down. They naturally start slowing with you.",
-        },
-      ],
-    },
-
-    // --------------------------------------------------
-    // STEP 4 — Real Interaction Challenge + Best Practices
-    // --------------------------------------------------
-    {
-      id: 4,
-      title: "Real-Life Mirroring Challenge",
-      description: "Apply body, vocal, and energy mirroring in one real conversation.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use natural mirroring in a real conversation to build deeper rapport.",
+          text: "Practice mirroring naturally to build rapport.",
         },
         {
           type: "numbered",
-          title: "Your Challenge Today",
+          title: "How to Practice",
           items: [
-            "Choose one conversation (friend, colleague, family).",
-            "Mirror one posture element (like leaning or openness).",
-            "Mirror one vocal element (pace or volume).",
-            "Match their general energy level.",
-            "Keep all mirroring subtle and respectful.",
+            "Match one element at a time: posture, voice, gestures, or energy.",
+            "Wait 2–3 seconds before mirroring.",
+            "Keep movements small and natural.",
           ],
         },
         {
           type: "bullets",
-          title: "Best Practices",
+          title: "Avoid",
           items: [
-            "Never copy exactly—keep it soft.",
-            "Always stay 10–30% below their intensity.",
-            "Use a 1–2 second delay.",
-            "Do not mirror negative or aggressive behaviors.",
-            "Relax your face and keep breathing.",
+            "Copying everything exactly",
+            "Mirroring instantly",
+            "Using big or exaggerated movements",
           ],
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "During a conversation, you match their open posture, slow your voice to their pace, and keep the same calm energy. The connection deepens immediately.",
         },
       ],
       videos: [
         {
-          label: "Mirroring Best Practices (2 minutes)",
+          label: "Mirroring Best Practices",
           url: "https://www.youtube.com/watch?v=8qRBVJET2sA",
+        },
+      ],
+    },
+
+    // -----------------------------------------------------
+    // STEP 4 — Evening Reflection
+    // -----------------------------------------------------
+    {
+      id: 4,
+      title: "Evening Reflection",
+      description: "Review how mirroring changed your conversations today.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Reflection Questions",
+          items: [
+            "When did mirroring make the conversation easier?",
+            "What felt natural?",
+            "Did anything feel forced?",
+            "What will you try again tomorrow?",
+          ],
         },
       ],
     },
   ],
 
-  // -----------------------------------------------------------
-  // FLASHCARDS (5 items)
-  // -----------------------------------------------------------
+  // FLASHCARDS + QUIZ + HABITS stay unchanged
   flashcards: [
     {
       id: 1,
-      question: "What is the goal of natural mirroring?",
-      answer: "To build comfort and rapport by subtly matching posture, voice, and energy.",
+      question: "What is natural mirroring?",
+      answer: "Matching posture, gestures, or voice to create connection.",
     },
     {
       id: 2,
-      question: "How should mirroring be done?",
-      answer: "Gently and with a small delay—never copying exactly.",
+      question: "How long should you wait before mirroring?",
+      answer: "2–3 seconds.",
     },
     {
       id: 3,
-      question: "What vocal elements can you mirror?",
-      answer: "Pace, volume, tone, and rhythm.",
+      question: "What can you mirror?",
+      answer: "Posture, gestures, pace, tone, or energy.",
     },
     {
       id: 4,
-      question: "What is energy synchronization?",
-      answer: "Matching someone's emotional energy before gently guiding it.",
+      question: "What should you avoid when mirroring?",
+      answer: "Copying everything or using big movements.",
     },
     {
       id: 5,
-      question: "What should you avoid mirroring?",
-      answer: "Negative, aggressive, or disrespectful behaviors.",
+      question: "What is the goal of mirroring?",
+      answer: "To build rapport and make the other person feel understood.",
     },
   ],
 
-  // -----------------------------------------------------------
-  // QUIZ (5 questions)
-  // -----------------------------------------------------------
   quiz: [
-    {
-      id: 1,
-      question: "What is the main purpose of mirroring?",
-      options: [
-        "To control the conversation",
-        "To build natural comfort and rapport",
-        "To appear more confident",
-        "To impress others with your skills",
-      ],
-      correctAnswer: 1,
-    },
-    {
-      id: 2,
-      question: "How should physical mirroring be done?",
-      options: [
-        "Copying movements immediately",
-        "Matching intensity exactly",
-        "Softly and with a 1–2 second delay",
-        "Avoiding posture changes",
-      ],
-      correctAnswer: 2,
-    },
-    {
-      id: 3,
-      question: "Which vocal element should you mirror?",
-      options: ["Accent", "Pace", "Personal opinions", "Background sounds"],
-      correctAnswer: 1,
-    },
-    {
-      id: 4,
-      question: "What is the goal of energy synchronization?",
-      options: [
-        "To raise your energy higher than theirs",
-        "To match someone's emotional energy",
-        "To ignore the other person's vibe",
-        "To stay silent during the interaction",
-      ],
-      correctAnswer: 1,
-    },
-    {
-      id: 5,
-      question: "Which behavior should you *never* mirror?",
-      options: [
-        "Relaxed posture",
-        "Calm speaking pace",
-        "Aggressive or disrespectful behavior",
-        "A friendly smile",
-      ],
-      correctAnswer: 2,
-    },
+    { id: 1, question: "What is the purpose of natural mirroring?", options: ["Copying someone exactly", "Building connection", "Impressing others", "Controlling the conversation"], correctAnswer: 1 },
+    { id: 2, question: "How long should you wait before mirroring?", options: ["Immediately", "1 second", "2–3 seconds", "10 seconds"], correctAnswer: 2 },
+    { id: 3, question: "What can you mirror?", options: ["Posture, gestures, voice, energy", "Only posture", "Only gestures", "Only tone"], correctAnswer: 0 },
+    { id: 4, question: "What should you avoid?", options: ["Small adjustments", "Soft tone matching", "Copying everything", "Matching energy"], correctAnswer: 2 },
+    { id: 5, question: "What makes mirroring natural?", options: ["Instant copying", "Big movements", "Subtle delayed matching", "Copying every gesture"], correctAnswer: 2 }
   ],
 
-  // -----------------------------------------------------------
-  // HABITS (1)
-  // -----------------------------------------------------------
   habits: [
     {
       id: "day6_mirroring",
-      title: "1 real mirroring conversation",
-      description:
-        "Choose one person today and subtly mirror their posture, voice, and general energy.",
-      reflectivePrompt: "Did I practice natural mirroring today?",
-      durationDays: 20,
+      title: "Use Natural Mirroring",
+      description: "Match posture, pace, or tone in at least 2 conversations today.",
+      reflectivePrompt: "Did I use natural mirroring today?",
+      durationDays: 8,
       day: 6,
     },
   ],

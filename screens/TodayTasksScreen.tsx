@@ -1,187 +1,384 @@
-import { View, StyleSheet, Pressable } from "react-native";
-import { useState, useCallback } from "react";
-import { useFocusEffect } from "@react-navigation/native";
+// screens/TodayTasksScreen.tsx
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  Modal,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+} from "react-native";
+
+import { useState } from "react";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
-import { getActiveHabits, updateHabitCompletion, ActiveHabit } from "@/logic/habitActivation";
+import { useNavigation } from "@react-navigation/native";
+import { useHeaderHeight } from "@react-navigation/elements";
+
+import { useApp } from "@/context/AppContext";
+import { updateHabitCompletion } from "@/logic/habits/habitStorage";
 import { addCharismaPoints, removeCharismaPoints } from "@/logic/charismaPoints";
 
-interface TodayTask {
-  habitId: string;
-  title: string;
-  description: string;
-  dayNumber: number;
-  completed: boolean;
+// Enable animations on Android
+if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
+  UIManager.setLayoutAnimationEnabledExperimental(true);
 }
-
-const calculateDayNumber = (startDate: string): number => {
-  const start = new Date(startDate);
-  const today = new Date();
-  const diffTime = today.getTime() - start.getTime();
-  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
-  return diffDays;
-};
 
 export default function TodayTasksScreen() {
   const { theme } = useTheme();
-  const [tasks, setTasks] = useState<TodayTask[]>([]);
-  const [loading, setLoading] = useState(true);
+  const navigation = useNavigation();
+  const headerHeight = useHeaderHeight(); // SAFE HEADER SPACING FIX
 
-  useFocusEffect(
-    useCallback(() => {
-      loadTasks();
-    }, [])
-  );
+  const {
+    habitsToday,
+    habitsMore,
+    addNewHabit,
+    reloadHabits,
+  } = useApp();
 
-  const loadTasks = async () => {
-    setLoading(true);
-    const activeHabits = await getActiveHabits();
-    
-    const todayTasks: TodayTask[] = activeHabits
-      .filter((habit) => {
-        const dayNumber = calculateDayNumber(habit.startDate);
-        return dayNumber <= habit.durationDays;
-      })
-      .map((habit) => {
-        const dayNumber = calculateDayNumber(habit.startDate);
-        return {
-          habitId: habit.id,
-          title: habit.title,
-          description: habit.description,
-          dayNumber,
-          completed: habit.completedDays.includes(dayNumber),
-        };
-      });
-    
-    setTasks(todayTasks);
-    setLoading(false);
+  const [habitToAdd, setHabitToAdd] = useState<null | {
+    id: string;
+    title: string;
+    description: string;
+  }>(null);
+
+  const [selectedDuration, setSelectedDuration] = useState(3);
+
+  const [openStages, setOpenStages] = useState({
+    1: true,
+    2: false,
+    3: false,
+  });
+
+  const completedCount = habitsToday.filter((h) => h.completedToday).length;
+
+  const stages = [
+    { id: 1, name: "Presence", start: 1, end: 10 },
+    { id: 2, name: "Expression", start: 11, end: 20 },
+    { id: 3, name: "Connection", start: 21, end: 30 },
+  ];
+
+  const toggleStage = (stageId: number) => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setOpenStages((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
   };
 
-  const handleToggleTask = async (habitId: string, currentCompleted: boolean, dayNumber: number) => {
-    const newCompleted = !currentCompleted;
-    
-    await updateHabitCompletion(habitId, dayNumber, newCompleted);
-    
-    if (newCompleted) {
-      await addCharismaPoints(10);
-    } else {
-      await removeCharismaPoints(10);
-    }
-    
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.habitId === habitId ? { ...task, completed: newCompleted } : task
-      )
-    );
+  const groupedMoreHabits = (() => {
+    const obj: any = {};
+    stages.forEach((s) => (obj[s.id] = []));
+    habitsMore.forEach((habit) => {
+      const stage = stages.find((s) => habit.day >= s.start && habit.day <= s.end);
+      if (stage) obj[stage.id].push(habit);
+    });
+    return obj;
+  })();
+
+  const handleToggleHabit = async (habit: any) => {
+    const newCompleted = !habit.completedToday;
+    await updateHabitCompletion(habit.id, newCompleted);
+
+    if (newCompleted) await addCharismaPoints(10);
+    else await removeCharismaPoints(10);
+
+    await reloadHabits();
   };
 
-  const completedCount = tasks.filter((t) => t.completed).length;
-  const todayDate = new Date();
-  const formattedDate = todayDate.toLocaleDateString("en-US", {
+  const openAddHabit = (habit: any) => {
+    setHabitToAdd(habit);
+    setSelectedDuration(3);
+  };
+
+  const confirmAddHabit = async () => {
+    if (!habitToAdd) return;
+
+    await addNewHabit(habitToAdd.id, selectedDuration);
+
+    setHabitToAdd(null);
+    await reloadHabits();
+  };
+
+  const cancelAddHabit = () => setHabitToAdd(null);
+
+  const todayDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
   });
 
-  if (loading) {
-    return (
-      <ScreenScrollView>
-        <View style={[styles.container, { backgroundColor: theme.backgroundDefault }]}>
-          <ThemedText style={[styles.loadingText, { color: theme.textSecondary }]}>
-            Loading today's tasks...
-          </ThemedText>
-        </View>
-      </ScreenScrollView>
-    );
-  }
-
   return (
-    <ScreenScrollView>
-      <View style={[styles.container, { backgroundColor: theme.backgroundDefault }]}>
-        <View style={styles.header}>
-          <ThemedText style={styles.dateText}>{formattedDate}</ThemedText>
-          <View style={styles.progressBadge}>
-            <ThemedText style={[styles.progressText, { color: theme.buttonText }]}>
-              {completedCount}/{tasks.length}
+    <>
+      <ScreenScrollView noTopPadding>
+        <View
+          style={[
+            styles.container,
+            {
+              backgroundColor: theme.backgroundDefault,
+              paddingTop: headerHeight + 12, // HEADER SPACING
+            },
+          ]}
+        >
+          {/* HEADER */}
+          <View style={styles.header}>
+            <ThemedText style={[styles.dateText, { color: theme.text }]}>
+              {todayDate}
             </ThemedText>
-          </View>
-        </View>
 
-        {tasks.length === 0 ? (
-          <View style={styles.emptyContainer}>
-            <Feather name="inbox" size={48} color={theme.textSecondary} />
-            <ThemedText style={[styles.emptyText, { color: theme.textSecondary }]}>
-              No active habits today
-            </ThemedText>
-            <ThemedText style={[styles.emptySubtext, { color: theme.textSecondary }]}>
-              Start a lesson to begin building habits
-            </ThemedText>
+            <View style={[styles.progressBadge, { backgroundColor: theme.primary }]}>
+              <ThemedText style={styles.progressText}>
+                {completedCount}/{habitsToday.length}
+              </ThemedText>
+            </View>
           </View>
-        ) : (
-          <View style={styles.tasksContainer}>
-            <ThemedText style={[styles.instructionText, { color: theme.textSecondary }]}>
-              Self-reflect and check off each practice you completed today.
-            </ThemedText>
-            {tasks.map((task) => (
-              <Pressable
-                key={task.habitId}
+
+          {/* DAILY PRACTICES */}
+          <ThemedText style={[styles.sectionTitle, { color: theme.text }]}>
+            Daily Practices
+          </ThemedText>
+
+          {habitsToday.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Feather name="inbox" size={48} color={theme.textSecondary} />
+              <ThemedText style={[styles.emptyText, { color: theme.textSecondary }]}>
+                No active practices today
+              </ThemedText>
+            </View>
+          ) : (
+            habitsToday.map((habit) => (
+              <View
+                key={habit.id}
                 style={[
-                  styles.taskCard,
+                  styles.habitCard,
                   {
-                    backgroundColor: task.completed ? theme.success + "10" : theme.background,
-                    borderColor: task.completed ? theme.success : theme.border,
+                    backgroundColor: habit.completedToday
+                      ? theme.success + "15"
+                      : theme.background,
+                    borderColor: habit.completedToday ? theme.success : theme.border,
                   },
                 ]}
-                onPress={() => handleToggleTask(task.habitId, task.completed, task.dayNumber)}
               >
-                <View style={styles.taskContent}>
-                  <View style={styles.taskHeader}>
-                    <Pressable
+                <View style={styles.row}>
+                  {/* SINGLE PRESSABLE — checkbox only */}
+                  <Pressable
+                    style={[
+                      styles.checkbox,
+                      {
+                        backgroundColor: habit.completedToday
+                          ? theme.success
+                          : "transparent",
+                        borderColor: habit.completedToday ? theme.success : theme.border,
+                      },
+                    ]}
+                    onPress={() => handleToggleHabit(habit)}
+                  >
+                    {habit.completedToday && (
+                      <Feather name="check" size={16} color="#FFF" />
+                    )}
+                  </Pressable>
+
+                  <View style={styles.textContainer}>
+                    <ThemedText
                       style={[
-                        styles.checkbox,
+                        styles.taskTitle,
                         {
-                          backgroundColor: task.completed ? theme.success : "transparent",
-                          borderColor: task.completed ? theme.success : theme.border,
+                          color: habit.completedToday ? theme.textSecondary : theme.text,
+                          textDecorationLine: habit.completedToday ? "line-through" : "none",
                         },
                       ]}
-                      onPress={() => handleToggleTask(task.habitId, task.completed, task.dayNumber)}
                     >
-                      {task.completed && (
-                        <Feather name="check" size={16} color={theme.buttonText} />
-                      )}
-                    </Pressable>
-                    <View style={styles.taskTextContainer}>
+                      {habit.title}
+                    </ThemedText>
+
+                    <ThemedText
+                      style={[styles.taskDescription, { color: theme.textSecondary }]}
+                    >
+                      {habit.description}
+                    </ThemedText>
+
+                    <Pressable
+                      onPress={() =>
+                        navigation.navigate("Lesson", { day: habit.day } as never)
+                      }
+                    >
                       <ThemedText
-                        style={[
-                          styles.taskTitle,
-                          { color: task.completed ? theme.textSecondary : theme.text },
-                          task.completed && { textDecorationLine: "line-through" },
-                        ]}
+                        style={{
+                          marginTop: 4,
+                          fontSize: 12,
+                          fontWeight: "600",
+                          color: theme.primary,
+                          textDecorationLine: "underline",
+                        }}
                       >
-                        {task.title}
+                        From Day {habit.day}
                       </ThemedText>
-                    </View>
+                    </Pressable>
                   </View>
-                  <ThemedText
-                    style={[
-                      styles.taskDescription,
-                      { color: task.completed ? theme.textSecondary : theme.text },
-                    ]}
-                  >
-                    {task.description}
-                  </ThemedText>
                 </View>
+              </View>
+            ))
+          )}
+
+          {/* MORE PRACTICES */}
+          <ThemedText style={[styles.sectionTitle, { color: theme.text }]}>
+            More Daily Practices
+          </ThemedText>
+
+          <ThemedText style={[styles.subText, { color: theme.textSecondary }]}>
+            Choose any additional practice you’d like to focus on today.
+          </ThemedText>
+
+          {Object.keys(groupedMoreHabits).map((key) => {
+            const stageId = Number(key);
+            const stage = stages.find((s) => s.id === stageId);
+            const habits = groupedMoreHabits[stageId];
+
+            return (
+              <View key={stageId}>
+                <Pressable
+                  onPress={() => toggleStage(stageId)}
+                  style={[
+                    styles.stageHeader,
+                    { backgroundColor: theme.background, borderColor: theme.border },
+                  ]}
+                >
+                  <ThemedText style={[styles.stageTitle, { color: theme.text }]}>
+                    Stage {stageId} — {stage?.name}
+                  </ThemedText>
+                  <Feather
+                    name={openStages[stageId] ? "chevron-up" : "chevron-down"}
+                    size={20}
+                    color={theme.text}
+                  />
+                </Pressable>
+
+                {openStages[stageId] &&
+                  habits.map((habit) => (
+                    <Pressable
+                      key={habit.id}
+                      style={[
+                        styles.habitCard,
+                        { backgroundColor: theme.background, borderColor: theme.border },
+                      ]}
+                      onPress={() => openAddHabit(habit)}
+                    >
+                      <View style={styles.row}>
+                        <View style={[styles.addCircle, { borderColor: theme.primary }]}>
+                          <Feather name="plus" size={16} color={theme.primary} />
+                        </View>
+
+                        <View style={styles.textContainer}>
+                          <ThemedText style={[styles.taskTitle, { color: theme.text }]}>
+                            {habit.title}
+                          </ThemedText>
+
+                          <ThemedText
+                            style={[styles.taskDescription, { color: theme.textSecondary }]}
+                          >
+                            {habit.description}
+                          </ThemedText>
+
+                          <Pressable
+                            onPress={() =>
+                              navigation.navigate("Lesson", { day: habit.day } as never)
+                            }
+                          >
+                            <ThemedText
+                              style={{
+                                marginTop: 4,
+                                fontSize: 12,
+                                fontWeight: "600",
+                                color: theme.primary,
+                                textDecorationLine: "underline",
+                              }}
+                            >
+                              From Day {habit.day}
+                            </ThemedText>
+                          </Pressable>
+                        </View>
+                      </View>
+                    </Pressable>
+                  ))}
+
+                {openStages[stageId] && habits.length === 0 && (
+                  <ThemedText
+                    style={{
+                      fontSize: 13,
+                      color: theme.textSecondary,
+                      opacity: 0.6,
+                      paddingVertical: 4,
+                      paddingLeft: 6,
+                    }}
+                  >
+                    No habits available in this stage.
+                  </ThemedText>
+                )}
+              </View>
+            );
+          })}
+        </View>
+      </ScreenScrollView>
+
+      {/* ADD HABIT MODAL */}
+      <Modal transparent visible={!!habitToAdd} animationType="fade">
+        <View style={styles.modalBackdrop}>
+          <View style={[styles.modalBox, { backgroundColor: theme.background }]}>
+            <ThemedText style={[styles.modalTitle, { color: theme.text }]}>
+              How many days do you want to practice this?
+            </ThemedText>
+
+            <View style={styles.durationRow}>
+              {[1, 2, 3, 4, 5].map((d) => (
+                <Pressable
+                  key={d}
+                  style={[
+                    styles.durationButton,
+                    {
+                      borderColor: selectedDuration === d ? theme.primary : theme.border,
+                      backgroundColor:
+                        selectedDuration === d ? theme.primary + "15" : theme.background,
+                    },
+                  ]}
+                  onPress={() => setSelectedDuration(d)}
+                >
+                  <ThemedText
+                    style={{
+                      color: selectedDuration === d ? theme.primary : theme.text,
+                      fontWeight: selectedDuration === d ? "700" : "500",
+                    }}
+                  >
+                    {d} day{d > 1 ? "s" : ""}
+                  </ThemedText>
+                </Pressable>
+              ))}
+            </View>
+
+            <View style={styles.modalActions}>
+              <Pressable
+                style={[styles.modalButton, { borderColor: theme.border }]}
+                onPress={cancelAddHabit}
+              >
+                <ThemedText style={{ color: theme.text }}>Cancel</ThemedText>
               </Pressable>
-            ))}
+
+              <Pressable
+                style={[styles.modalButton, { backgroundColor: theme.primary }]}
+                onPress={confirmAddHabit}
+              >
+                <ThemedText style={{ color: "#FFF" }}>Add</ThemedText>
+              </Pressable>
+            </View>
           </View>
-        )}
-      </View>
-    </ScreenScrollView>
+        </View>
+      </Modal>
+    </>
   );
 }
+
+/* ============================================================
+   STYLES
+============================================================ */
 
 const styles = StyleSheet.create({
   container: {
@@ -189,64 +386,53 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     gap: Spacing.lg,
   },
+
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: Spacing.lg,
   },
+
   dateText: {
     fontSize: 24,
     fontWeight: "700",
   },
+
   progressBadge: {
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.medium,
-    backgroundColor: "#4F46E5",
   },
+
   progressText: {
-    fontSize: 14,
+    color: "#FFF",
     fontWeight: "600",
   },
-  emptyContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    minHeight: 300,
-    gap: Spacing.md,
-  },
-  emptyText: {
+
+  sectionTitle: {
     fontSize: 18,
-    fontWeight: "600",
-    textAlign: "center",
-  },
-  emptySubtext: {
-    fontSize: 14,
-    textAlign: "center",
-  },
-  tasksContainer: {
-    gap: Spacing.md,
-  },
-  instructionText: {
-    fontSize: 14,
-    textAlign: "center",
+    fontWeight: "700",
+    marginTop: Spacing.lg,
     marginBottom: Spacing.sm,
   },
-  taskCard: {
+
+  subText: {
+    fontSize: 13,
+    marginBottom: Spacing.md,
+  },
+
+  habitCard: {
     borderRadius: BorderRadius.large,
     borderWidth: 1,
-    padding: Spacing.lg,
-    gap: Spacing.md,
+    padding: Spacing.md,
+    marginBottom: Spacing.sm,
   },
-  taskContent: {
-    gap: Spacing.md,
-  },
-  taskHeader: {
+
+  row: {
     flexDirection: "row",
     gap: Spacing.md,
-    alignItems: "flex-start",
   },
+
   checkbox: {
     width: 24,
     height: 24,
@@ -254,23 +440,105 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 2,
+    marginTop: 4,
   },
-  taskTextContainer: {
+
+  textContainer: {
     flex: 1,
-    gap: Spacing.xs,
   },
+
   taskTitle: {
     fontSize: 16,
     fontWeight: "600",
   },
+
   taskDescription: {
     fontSize: 14,
     lineHeight: 20,
+    marginTop: 4,
   },
-  loadingText: {
+
+  emptyContainer: {
+    paddingVertical: 50,
+    alignItems: "center",
+  },
+
+  emptyText: {
     fontSize: 16,
+    marginTop: 8,
+  },
+
+  addCircle: {
+    width: 26,
+    height: 26,
+    borderWidth: 2,
+    borderRadius: 13,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 4,
+  },
+
+  stageHeader: {
+    marginTop: Spacing.md,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  stageTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+  },
+
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: "#00000066",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  modalBox: {
+    width: "85%",
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.large,
+  },
+
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    marginBottom: Spacing.md,
     textAlign: "center",
-    marginTop: Spacing.xl,
+  },
+
+  durationRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: Spacing.lg,
+  },
+
+  durationButton: {
+    flex: 1,
+    padding: Spacing.sm,
+    marginHorizontal: 4,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1.5,
+    alignItems: "center",
+  },
+
+  modalActions: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: Spacing.md,
+  },
+
+  modalButton: {
+    flex: 1,
+    paddingVertical: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    alignItems: "center",
   },
 });

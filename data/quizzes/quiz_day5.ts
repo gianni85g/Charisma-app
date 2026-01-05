@@ -1,64 +1,54 @@
-export interface QuizQuestion {
-  id: number;
-  question: string;
-  options: string[];
-  correctAnswer: number;
-}
+import { QuizQuestion } from "./types";
 
 export const quiz_day5: QuizQuestion[] = [
   {
     id: 1,
-    question: "What does closed body language often signal?",
-    options: [
-      "Confidence and trust",
-      "Defensiveness or discomfort",
-      "Relaxation and openness",
-      "Excitement"
-    ],
-    correctAnswer: 1 // B
+    question: "Which is a closed posture signal?",
+    options: ["Arms crossed", "Arms relaxed", "Chest open", "Feet uncrossed"],
+    correctAnswer: 0,
   },
   {
     id: 2,
-    question: "Which of the following is an example of open posture?",
+    question: "Which posture looks open and friendly?",
     options: [
-      "Arms crossed over chest",
-      "Hands hidden in pockets",
-      "Legs tightly crossed",
-      "Arms uncrossed, shoulders relaxed"
+      "Shoulders tight",
+      "Arms crossed",
+      "Chest open and shoulders relaxed",
+      "Looking down",
     ],
-    correctAnswer: 3 // D
+    correctAnswer: 2,
   },
   {
     id: 3,
-    question: "Why is open posture useful in conversations?",
+    question: "How should you sit when listening?",
     options: [
-      "It creates trust and helps others feel safe",
-      "It makes you appear intimidating",
-      "It hides your emotions",
-      "It shows that you disagree"
+      "Legs tightly crossed",
+      "Feet grounded with slight forward lean",
+      "Back curved and shoulders up",
+      "Hands hidden",
     ],
-    correctAnswer: 0 // A
+    correctAnswer: 1,
   },
   {
     id: 4,
-    question: "What should you do when you realize you’ve crossed your arms?",
+    question: "What is the first step of the closed-to-open reset?",
     options: [
-      "Hold the posture",
-      "Uncross smoothly and place hands visibly",
-      "Look down to reset",
-      "Step back from the conversation"
+      "Look at the ground",
+      "Notice if arms are crossed or shoulders tense",
+      "Raise your hands above your head",
+      "Move quickly",
     ],
-    correctAnswer: 1 // B
+    correctAnswer: 1,
   },
   {
     id: 5,
-    question: "Which posture cue increases perceived warmth?",
+    question: "What does open posture communicate?",
     options: [
-      "Looking down",
-      "Hunched shoulders",
-      "Open chest and relaxed shoulders",
-      "Hands hidden"
+      "Stress",
+      "Distance",
+      "Warmth and confidence",
+      "Disinterest",
     ],
-    correctAnswer: 2 // C
-  }
+    correctAnswer: 2,
+  },
 ];

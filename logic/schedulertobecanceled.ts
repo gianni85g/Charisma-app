@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getTodayDateString } from "@/logic/habits";
-import { getActiveHabits, ActiveHabit } from "@/logic/habitActivation";
+import { getActiveHabits, ActiveHabit } from "@/logic/habits/habitActivation";
 
 const LAST_GENERATED_KEY = "lastGeneratedDate";
 const TODAY_TASKS_KEY = "todayTasks";

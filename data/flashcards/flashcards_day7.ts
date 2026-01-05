@@ -1,29 +1,9 @@
 import { Flashcard } from "./types";
 
 export const flashcards_day7: Flashcard[] = [
-  {
-    id: 1,
-    question: "What is the purpose of grounding techniques?",
-    answer: "To bring your mind and body back to the present moment when emotions feel overwhelming.",
-  },
-  {
-    id: 2,
-    question: "How does the 5-4-3-2-1 technique help you?",
-    answer: "It uses your senses to interrupt stress and anchor you in the present moment.",
-  },
-  {
-    id: 3,
-    question: "What is box breathing?",
-    answer: "A 4-4-4-4 breathing pattern that calms your nervous system and reduces stress.",
-  },
-  {
-    id: 4,
-    question: "What does the STOP technique stand for?",
-    answer: "Stop, Take a breath, Observe, Proceed.",
-  },
-  {
-    id: 5,
-    question: "What is emotion labeling?",
-    answer: "Naming your emotion specifically to reduce intensity and increase self-awareness.",
-  }
+  { id: 1, question: "What is grounding?", answer: "A way to calm your mind and return to the present moment." },
+  { id: 2, question: "What does the 5-4-3-2-1 technique use?", answer: "Your five senses to reduce stress quickly." },
+  { id: 3, question: "What is box breathing?", answer: "Inhale 4s → hold 4s → exhale 4s → hold 4s." },
+  { id: 4, question: "What is the goal of muscle relaxation?", answer: "To release physical tension and reduce emotional stress." },
+  { id: 5, question: "What does S.T.O.P stand for?", answer: "Stop, Take a breath, Observe, Proceed." },
 ];
