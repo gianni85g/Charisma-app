@@ -17,10 +17,22 @@ import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useHeaderHeight } from "@react-navigation/elements";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
 import { useApp } from "@/context/AppContext";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
 import { addCharismaPoints, removeCharismaPoints } from "@/logic/charismaPoints";
+
+type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "TodayTasks">;
+
+interface HabitItem {
+  id: string;
+  title: string;
+  description: string;
+  day: number;
+  completedToday?: boolean;
+}
 
 // Enable animations on Android
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -29,7 +41,7 @@ if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental
 
 export default function TodayTasksScreen() {
   const { theme } = useTheme();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
   const headerHeight = useHeaderHeight(); // SAFE HEADER SPACING FIX
 
   const {
@@ -47,7 +59,7 @@ export default function TodayTasksScreen() {
 
   const [selectedDuration, setSelectedDuration] = useState(3);
 
-  const [openStages, setOpenStages] = useState({
+  const [openStages, setOpenStages] = useState<Record<number, boolean>>({
     1: true,
     2: false,
     3: false,
@@ -67,7 +79,7 @@ export default function TodayTasksScreen() {
   };
 
   const groupedMoreHabits = (() => {
-    const obj: any = {};
+    const obj: Record<number, HabitItem[]> = {};
     stages.forEach((s) => (obj[s.id] = []));
     habitsMore.forEach((habit) => {
       const stage = stages.find((s) => habit.day >= s.start && habit.day <= s.end);
@@ -76,7 +88,7 @@ export default function TodayTasksScreen() {
     return obj;
   })();
 
-  const handleToggleHabit = async (habit: any) => {
+  const handleToggleHabit = async (habit: HabitItem) => {
     const newCompleted = !habit.completedToday;
     await updateHabitCompletion(habit.id, newCompleted);
 
@@ -86,7 +98,7 @@ export default function TodayTasksScreen() {
     await reloadHabits();
   };
 
-  const openAddHabit = (habit: any) => {
+  const openAddHabit = (habit: HabitItem) => {
     setHabitToAdd(habit);
     setSelectedDuration(3);
   };
@@ -199,7 +211,7 @@ export default function TodayTasksScreen() {
 
                     <Pressable
                       onPress={() =>
-                        navigation.navigate("Lesson", { day: habit.day } as never)
+                        navigation.navigate("Lesson", { day: habit.day })
                       }
                     >
                       <ThemedText
@@ -232,7 +244,7 @@ export default function TodayTasksScreen() {
           {Object.keys(groupedMoreHabits).map((key) => {
             const stageId = Number(key);
             const stage = stages.find((s) => s.id === stageId);
-            const habits = groupedMoreHabits[stageId];
+            const habits = groupedMoreHabits[stageId] || [];
 
             return (
               <View key={stageId}>
@@ -254,7 +266,7 @@ export default function TodayTasksScreen() {
                 </Pressable>
 
                 {openStages[stageId] &&
-                  habits.map((habit) => (
+                  habits.map((habit: HabitItem) => (
                     <Pressable
                       key={habit.id}
                       style={[
@@ -281,7 +293,7 @@ export default function TodayTasksScreen() {
 
                           <Pressable
                             onPress={() =>
-                              navigation.navigate("Lesson", { day: habit.day } as never)
+                              navigation.navigate("Lesson", { day: habit.day })
                             }
                           >
                             <ThemedText

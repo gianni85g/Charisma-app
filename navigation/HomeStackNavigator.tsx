@@ -40,16 +40,9 @@ export default function HomeStackNavigator() {
           backgroundColor: theme.backgroundDefault,
         },
 
-        headerTitleContainerStyle: {
-          maxWidth: "100%",
-          paddingHorizontal: 12,
-        },
-
         headerTitleStyle: {
           fontSize: 20,
           fontWeight: "700",
-          flexWrap: "wrap",
-          textAlign: "center",
         },
 
         headerTitleAlign: "center",

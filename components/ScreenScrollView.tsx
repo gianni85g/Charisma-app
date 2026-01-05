@@ -1,8 +1,14 @@
-import React from "react";
-import { ScrollView, StyleSheet } from "react-native";
+import React, { ReactNode } from "react";
+import { ScrollView, StyleSheet, StyleProp, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export function ScreenScrollView({ children, contentContainerStyle, noTopPadding }: any) {
+interface ScreenScrollViewProps {
+  children: ReactNode;
+  contentContainerStyle?: StyleProp<ViewStyle>;
+  noTopPadding?: boolean;
+}
+
+export function ScreenScrollView({ children, contentContainerStyle, noTopPadding }: ScreenScrollViewProps) {
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "left", "right", "bottom"]}>
       <ScrollView

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   View,
   StyleSheet,
@@ -7,6 +7,7 @@ import {
   Platform,
   UIManager,
 } from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -16,6 +17,9 @@ import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { ProgressStackParamList } from "@/navigation/ProgressStackNavigator";
+import type { Lesson } from "@/data/lessons/types";
 
 import {
   getCharismaPoints,
@@ -27,13 +31,15 @@ import {
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
 
+type NavigationProp = NativeStackNavigationProp<ProgressStackParamList, "Progress">;
+
 // Enable animations on Android
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
 export default function ProgressScreen() {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp>();
   const { userProgress, lessons } = useApp();
   const { theme } = useTheme();
 
@@ -43,11 +49,32 @@ export default function ProgressScreen() {
 
   // Modal state
   const [lockedVisible, setLockedVisible] = useState(false);
-  const [lockMessage, setLockMessage] = useState("This lesson is locked.");
+  const [lockMode, setLockMode] = useState<"tomorrow" | "previous">("tomorrow");
 
-  useEffect(() => {
-    loadCharisma();
-  }, []);
+  // Pre-computed lock states for all lessons
+  const [lockStates, setLockStates] = useState<Record<number, boolean>>({});
+
+  // Reload charisma on screen focus
+  useFocusEffect(
+    useCallback(() => {
+      loadCharisma();
+      computeLockStates();
+    }, [userProgress.currentDay, userProgress.completedDays])
+  );
+
+  // Compute lock states for all 30 lessons
+  const computeLockStates = async () => {
+    const states: Record<number, boolean> = {};
+    for (let day = 1; day <= 30; day++) {
+      const isCompleted = userProgress.completedDays.includes(day);
+      if (isCompleted) {
+        states[day] = false; // Completed lessons are never locked
+      } else {
+        states[day] = await isLessonLocked(day, userProgress.currentDay);
+      }
+    }
+    setLockStates(states);
+  };
 
   async function loadCharisma() {
     const p = await getCharismaPoints();
@@ -72,7 +99,7 @@ export default function ProgressScreen() {
   ];
 
   // Collapsible
-  const [openStages, setOpenStages] = useState({ 1: true, 2: false, 3: false });
+  const [openStages, setOpenStages] = useState<Record<number, boolean>>({ 1: true, 2: false, 3: false });
 
   const toggleStage = (stageId: number) => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -81,7 +108,7 @@ export default function ProgressScreen() {
 
   // Group completed lessons
   const groupedCompleted = (() => {
-    const obj: any = {};
+    const obj: Record<number, Lesson[]> = {};
     stages.forEach((s) => (obj[s.id] = []));
     completedLessons.forEach((lesson) => {
       const stage = stages.find((s) => lesson.day >= s.start && lesson.day <= s.end);
@@ -93,7 +120,7 @@ export default function ProgressScreen() {
   // ==========================================
   // SAFE NAVIGATION WITH UPDATED MESSAGES
   // ==========================================
-  const safeNavigateToLesson = (day: number) => {
+  const safeNavigateToLesson = async (day: number) => {
     const isCompleted = userProgress.completedDays.includes(day);
     const current = userProgress.currentDay;
     const nextLesson = current + 1;
@@ -104,13 +131,13 @@ export default function ProgressScreen() {
       return;
     }
 
-    // 2. Check locked state
-    const locked = isLessonLocked(day, current);
+    // 2. Check locked state (use pre-computed or fetch async)
+    const locked = lockStates[day] ?? await isLessonLocked(day, current);
     if (locked) {
       if (day === nextLesson) {
-        setLockMessage("Unlocks tomorrow.");
+        setLockMode("tomorrow");
       } else {
-        setLockMessage("Complete previous lessons first.");
+        setLockMode("previous");
       }
       setLockedVisible(true);
       return;
@@ -125,7 +152,7 @@ export default function ProgressScreen() {
       {/* MODAL */}
       <LockedLessonModal
         visible={lockedVisible}
-        message={lockMessage}
+        mode={lockMode}
         onClose={() => setLockedVisible(false)}
       />
 
@@ -201,7 +228,7 @@ export default function ProgressScreen() {
 
             {stages.map((stage) => (
               <View key={stage.id} style={styles.stageBlock}>
-                <ThemedText style={[styles.stageHeader, { color: theme.text }]}>
+                <ThemedText style={[styles.stageTitleText, { color: theme.text }]}>
                   Stage {stage.id} — {stage.name} (Days {stage.start}–{stage.end})
                 </ThemedText>
 
@@ -213,7 +240,7 @@ export default function ProgressScreen() {
                       if (day > stage.end) return <View key={i} style={{ width: 48 }} />;
 
                       const isCompleted = userProgress.completedDays.includes(day);
-                      const locked = !isCompleted && isLessonLocked(day, userProgress.currentDay);
+                      const locked = !isCompleted && (lockStates[day] ?? true);
 
                       return (
                         <Pressable
@@ -265,10 +292,10 @@ export default function ProgressScreen() {
 
           {/* COMPLETED LESSONS */}
           <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Completed Lessons</ThemedText>
+            <ThemedText style={styles.completedSectionTitle}>Completed Lessons</ThemedText>
 
             {stages.map((stage) => {
-              const lessonsInStage = groupedCompleted[stage.id];
+              const lessonsInStage = groupedCompleted[stage.id] || [];
 
               return (
                 <View key={stage.id}>
@@ -294,7 +321,7 @@ export default function ProgressScreen() {
                   </Pressable>
 
                   {openStages[stage.id] &&
-                    lessonsInStage.map((lesson) => (
+                    lessonsInStage.map((lesson: Lesson) => (
                       <Pressable
                         key={lesson.day}
                         onPress={() => navigation.navigate("Lesson", { day: lesson.day })}
@@ -376,6 +403,16 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   stageBlock: { marginBottom: 8 },
+  stageTitleText: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginBottom: 10,
+  },
+  completedSectionTitle: {
+    fontSize: 22,
+    fontWeight: "800",
+    marginBottom: 6,
+  },
   row: {
     flexDirection: "row",
     gap: 10,

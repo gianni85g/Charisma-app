@@ -45,11 +45,14 @@ export default function LessonScreen() {
 
   // -------------------------------------------------------------
   // ❗ DAILY LOCK CHECK (prevents opening locked lessons)
-  // Uses async isLessonLocked for consistency with HomeScreen
+  // Completed lessons are always accessible; only check lock for incomplete ones
   // -------------------------------------------------------------
   useEffect(() => {
     const checkLockAndRedirect = async () => {
       if (!lesson) return;
+
+      // Completed lessons are always accessible (for review)
+      if (isLessonCompleted) return;
 
       const locked = await isLessonLocked(currentDay, userProgress.currentDay);
       
@@ -66,7 +69,7 @@ export default function LessonScreen() {
     };
 
     checkLockAndRedirect();
-  }, [currentDay, userProgress.currentDay]);
+  }, [currentDay, userProgress.currentDay, isLessonCompleted]);
 
   // -------------------------------------------------------------
   // LOAD SAVED STEP COMPLETION

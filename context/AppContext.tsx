@@ -30,6 +30,7 @@ import { resetCharismaPoints } from "@/logic/charismaPoints";
 import {
   saveLessonCompletionDate as saveGlobalCompletionDate,
   isLessonLocked,
+  clearLessonCompletionDate,
 } from "@/utils/lessonLock";
 
 // ------------------------------------------------------
@@ -298,6 +299,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     await saveActiveHabits([]);
     await resetCharismaPoints();
+    await clearLessonCompletionDate(); // Clear to allow Day 1 to be unlocked after reset
     await AsyncStorage.removeItem(PROGRESS_KEY);
     await AsyncStorage.removeItem(ONBOARDING_KEY);
 

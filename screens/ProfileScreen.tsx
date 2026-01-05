@@ -169,7 +169,7 @@ export default function ProfileScreen() {
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, styles.resetButton, { backgroundColor: theme.error }]}
+                style={[styles.modalButton, styles.confirmResetButton, { backgroundColor: theme.error }]}
                 onPress={confirmReset}
               >
                 <ThemedText style={[styles.resetButtonText, { color: "#fff" }]}>
@@ -207,7 +207,7 @@ export default function ProfileScreen() {
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, styles.resetButton, { backgroundColor: theme.primary }]}
+                style={[styles.modalButton, styles.confirmResetButton, { backgroundColor: theme.primary }]}
                 onPress={handleConfirmName}
               >
                 <ThemedText style={[styles.resetButtonText, { color: "#fff" }]}>
@@ -407,6 +407,9 @@ const styles = StyleSheet.create({
   resetButtonText: {
     fontSize: 16,
     fontWeight: "700",
+  },
+  confirmResetButton: {
+    // Used for reset/save button in modals
   },
 
   /* =========================

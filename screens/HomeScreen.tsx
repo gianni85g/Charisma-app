@@ -138,6 +138,7 @@ export default function HomeScreen() {
       {/* LOCKED LESSON MODAL */}
       <LockedLessonModal
         visible={lockedVisible}
+        mode="tomorrow"
         onClose={() => setLockedVisible(false)}
       />
 
