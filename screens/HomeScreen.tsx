@@ -25,6 +25,9 @@ import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 // NEW IMPORTS FOR LOCKED LESSONS
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
@@ -43,7 +46,7 @@ export default function HomeScreen() {
 
   // NEW STATE
   const [lockedVisible, setLockedVisible] = useState(false);
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null); // null = loading
 
   // Current day logic
   const completedDays = userProgress.completedDays || [];
@@ -70,8 +73,18 @@ export default function HomeScreen() {
     const points = await getCharismaPoints();
     const level = calculateCharismaLevel(points);
 
-    if (level > previousLevel) {
-      setShowLevelUp(true);
+    // Check if we've already shown this level's celebration (persistent)
+    try {
+      const storedLevel = await AsyncStorage.getItem(HIGHEST_SEEN_LEVEL_KEY);
+      const highestSeenLevel = storedLevel ? parseInt(storedLevel, 10) : 1;
+
+      if (level > highestSeenLevel) {
+        setShowLevelUp(true);
+        // Save new highest level so we don't show again
+        await AsyncStorage.setItem(HIGHEST_SEEN_LEVEL_KEY, String(level));
+      }
+    } catch (e) {
+      console.log("Error checking level-up state:", e);
     }
 
     setCharismaPoints(points);
@@ -90,8 +103,9 @@ export default function HomeScreen() {
     return "Good evening";
   };
 
-  // FIXED ASYNC LOCK CHECK
+  // FIXED ASYNC LOCK CHECK - reset to null on dependency change
   useEffect(() => {
+    setIsUnlocked(null); // Reset to loading state
     checkLockState();
   }, [nextDay, userProgress.currentDay]);
 
@@ -229,7 +243,7 @@ export default function HomeScreen() {
           <View style={styles.cardSection}>
             <ThemedText style={styles.sectionTitle}>Today’s Lesson</ThemedText>
 
-            {currentLesson && (
+            {currentLesson && isUnlocked !== null ? (
               <>
                 {isUnlocked && !isCompletedToday ? (
                   <Pressable
@@ -282,7 +296,7 @@ export default function HomeScreen() {
                   </Pressable>
                 )}
               </>
-            )}
+            ) : null}
           </View>
 
           {/* DAILY PRACTICE */}

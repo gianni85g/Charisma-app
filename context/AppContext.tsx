@@ -46,6 +46,7 @@ interface UserProgress {
   selectedAvatar: number;
   reflections: { [day: number]: string };
   lastCompletedDate: string | null;
+  completionDates: string[]; // Calendar dates when lessons were completed (YYYY-MM-DD)
 }
 
 interface AppContextType {
@@ -101,6 +102,7 @@ const initialProgress: UserProgress = {
   selectedAvatar: 1,
   reflections: {},
   lastCompletedDate: null,
+  completionDates: [],
 };
 
 // ------------------------------------------------------
@@ -245,19 +247,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ? prev.completedDays
         : [...prev.completedDays, day];
 
-      const sorted = [...newCompleted].sort((a, b) => b - a);
-      let streak = 1;
+      // Add today's date to completion dates (for calendar-based streak)
+      const newCompletionDates = prev.completionDates.includes(todayStr)
+        ? prev.completionDates
+        : [...prev.completionDates, todayStr];
 
-      for (let i = 0; i < sorted.length - 1; i++) {
-        if (sorted[i] - sorted[i + 1] === 1) streak++;
-        else break;
-      }
+      // Calculate streak based on CALENDAR days (consecutive real dates)
+      const streak = calculateCalendarStreak(newCompletionDates, todayStr);
 
       const nextDay = Math.min(Math.max(...newCompleted) + 1, 30);
 
       return {
         ...prev,
         completedDays: newCompleted,
+        completionDates: newCompletionDates,
         currentDay: nextDay,
         streakCount: streak,
         longestStreak: Math.max(prev.longestStreak, streak),
@@ -266,6 +269,49 @@ export function AppProvider({ children }: { children: ReactNode }) {
       };
     });
   };
+
+  // Helper: Calculate streak based on consecutive calendar days
+  // Uses local date parsing to avoid timezone issues
+  function calculateCalendarStreak(dates: string[], todayStr: string): number {
+    if (dates.length === 0) return 0;
+
+    // Parse date string as local date (avoid UTC parsing issues)
+    const parseLocalDate = (dateStr: string): Date => {
+      const [year, month, day] = dateStr.split('-').map(Number);
+      return new Date(year, month - 1, day, 0, 0, 0, 0);
+    };
+
+    // Get unique dates sorted descending (newest first)
+    const uniqueDates = [...new Set(dates)];
+    const sorted = uniqueDates.sort((a, b) => b.localeCompare(a));
+
+    const today = parseLocalDate(todayStr);
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+
+    // Streak must include today or yesterday to be active
+    if (!sorted.includes(todayStr) && !sorted.includes(yesterdayStr)) {
+      return 0;
+    }
+
+    // Count consecutive days backwards from the most recent date
+    let streak = 1;
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const current = parseLocalDate(sorted[i]);
+      const previous = parseLocalDate(sorted[i + 1]);
+      const diffMs = current.getTime() - previous.getTime();
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      if (diffDays === 1) {
+        streak++;
+      } else {
+        break;
+      }
+    }
+
+    return streak;
+  }
 
   // ------------------------------------------------------
   // LESSON UNLOCK CHECK (uses utils/lessonLock.ts)
@@ -302,6 +348,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await clearLessonCompletionDate(); // Clear to allow Day 1 to be unlocked after reset
     await AsyncStorage.removeItem(PROGRESS_KEY);
     await AsyncStorage.removeItem(ONBOARDING_KEY);
+    await AsyncStorage.removeItem("charisma30_highestSeenLevel"); // Reset level-up tracking
 
     setHabitsToday([]);
     setHabitsMore([]);
