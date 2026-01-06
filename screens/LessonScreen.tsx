@@ -90,14 +90,20 @@ export default function LessonScreen() {
 
   const toggleStep = useCallback(
     async (stepId: number) => {
+      let updatedSteps: number[] = [];
+      
       setCompletedSteps((prev) => {
-        const updated = prev.includes(stepId)
+        updatedSteps = prev.includes(stepId)
           ? prev.filter((id) => id !== stepId)
           : [...prev, stepId];
-
-        AsyncStorage.setItem(getStorageKey(currentDay), JSON.stringify(updated));
-        return updated;
+        return updatedSteps;
       });
+
+      try {
+        await AsyncStorage.setItem(getStorageKey(currentDay), JSON.stringify(updatedSteps));
+      } catch (e) {
+        console.log("Error saving step completion:", e);
+      }
     },
     [currentDay]
   );

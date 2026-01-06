@@ -3,9 +3,6 @@ import {
   View,
   StyleSheet,
   Pressable,
-  LayoutAnimation,
-  Platform,
-  UIManager,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 
@@ -33,10 +30,6 @@ import { LockedLessonModal } from "@/components/LockedLessonModal";
 
 type NavigationProp = NativeStackNavigationProp<ProgressStackParamList, "Progress">;
 
-// Enable animations on Android
-if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
 
 export default function ProgressScreen() {
   const navigation = useNavigation<NavigationProp>();
@@ -102,7 +95,6 @@ export default function ProgressScreen() {
   const [openStages, setOpenStages] = useState<Record<number, boolean>>({ 1: true, 2: false, 3: false });
 
   const toggleStage = (stageId: number) => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setOpenStages((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
   };
 
