@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet, Pressable, Modal } from "react-native";
 import React, { useState, useCallback, useEffect } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -80,8 +80,8 @@ export default function HomeScreen() {
   };
 
   const charismaTitle = getCharismaTitle(charismaLevel);
-  const todayIndex = (nextDay - 1) % QUOTES_ARCHIVE.length;
-  const quote = QUOTES_ARCHIVE[todayIndex];
+  const todayIndex = QUOTES_ARCHIVE.length > 0 ? (nextDay - 1) % QUOTES_ARCHIVE.length : 0;
+  const quote = QUOTES_ARCHIVE.length > 0 ? QUOTES_ARCHIVE[todayIndex] : "";
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -103,7 +103,12 @@ export default function HomeScreen() {
   return (
     <>
       {/* LEVEL UP MODAL */}
-      {showLevelUp && (
+      <Modal
+        visible={showLevelUp}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowLevelUp(false)}
+      >
         <View style={styles.modalOverlay}>
           <Animated.View
             entering={FadeIn.duration(300)}
@@ -133,7 +138,7 @@ export default function HomeScreen() {
             </Pressable>
           </Animated.View>
         </View>
-      )}
+      </Modal>
 
       {/* LOCKED LESSON MODAL */}
       <LockedLessonModal
