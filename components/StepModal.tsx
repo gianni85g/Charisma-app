@@ -1,4 +1,5 @@
-import { View, StyleSheet, Modal, Pressable, ScrollView, ImageSourcePropType } from "react-native";
+import { useState, useEffect, useCallback } from "react";
+import { View, StyleSheet, Modal, Pressable, ScrollView, ImageSourcePropType, BackHandler, Platform } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
 import { VideoButton } from "@/components/VideoButton";
@@ -14,10 +15,14 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, {
-  FadeIn,
-  FadeOut,
-  SlideInDown,
-  SlideOutDown,
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  withSpring,
+  runOnJS,
+  interpolate,
+  Extrapolation,
+  cancelAnimation,
 } from "react-native-reanimated";
 
 interface VideoInfo {
@@ -44,6 +49,8 @@ interface StepModalProps {
   onClose: () => void;
 }
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 export function StepModal({
   visible,
   stepNumber,
@@ -56,7 +63,72 @@ export function StepModal({
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
 
-  if (!visible) return null;
+  const [shouldRenderModal, setShouldRenderModal] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const progress = useSharedValue(0);
+
+  const handleOpenComplete = useCallback(() => {
+    setIsAnimating(false);
+  }, []);
+
+  const handleCloseComplete = useCallback(() => {
+    setIsAnimating(false);
+    setShouldRenderModal(false);
+  }, []);
+
+  const handleCloseCancelled = useCallback(() => {
+    setIsAnimating(false);
+  }, []);
+
+  useEffect(() => {
+    if (visible) {
+      cancelAnimation(progress);
+      setIsAnimating(true);
+      setShouldRenderModal(true);
+      progress.value = withSpring(1, { damping: 20, stiffness: 90 }, () => {
+        runOnJS(handleOpenComplete)();
+      });
+    } else if (shouldRenderModal) {
+      cancelAnimation(progress);
+      setIsAnimating(true);
+      progress.value = withTiming(0, { duration: 200 }, (finished) => {
+        if (finished) {
+          runOnJS(handleCloseComplete)();
+        } else {
+          runOnJS(handleCloseCancelled)();
+        }
+      });
+    }
+  }, [visible, shouldRenderModal]);
+
+  useEffect(() => {
+    if (Platform.OS === "android" && shouldRenderModal) {
+      const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
+        if (visible && !isAnimating) {
+          onClose();
+          return true;
+        }
+        return false;
+      });
+      return () => backHandler.remove();
+    }
+  }, [shouldRenderModal, visible, onClose, isAnimating]);
+
+  const overlayStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(progress.value, [0, 1], [0, 1], Extrapolation.CLAMP),
+  }));
+
+  const sheetStyle = useAnimatedStyle(() => {
+    const translateY = interpolate(
+      progress.value,
+      [0, 1],
+      [600, 0],
+      Extrapolation.CLAMP
+    );
+    return {
+      transform: [{ translateY }],
+    };
+  });
 
   const renderStructuredContent = () => {
     if (!structuredContent) return null;
@@ -109,25 +181,25 @@ export function StepModal({
     });
   };
 
+  if (!shouldRenderModal) return null;
+
   return (
     <Modal
-      visible={visible}
+      visible={shouldRenderModal}
       animationType="none"
       transparent={true}
       onRequestClose={onClose}
       statusBarTranslucent
     >
-      <Animated.View
-        entering={FadeIn.duration(250)}
-        exiting={FadeOut.duration(150)}
-        style={[styles.overlay, { backgroundColor: "rgba(0,0,0,0.6)" }]}
-      >
-        <Pressable style={styles.overlayPressable} onPress={onClose} />
+      <View style={styles.container}>
+        <AnimatedPressable
+          style={[styles.backdrop, { backgroundColor: "rgba(0,0,0,0.6)" }, overlayStyle]}
+          onPress={onClose}
+        />
         <Animated.View
-          entering={SlideInDown.springify().damping(20).stiffness(90)}
-          exiting={SlideOutDown.duration(200)}
           style={[
             styles.modalContainer,
+            sheetStyle,
             {
               backgroundColor: theme.background,
               paddingBottom: insets.bottom + Spacing.xl,
@@ -181,18 +253,18 @@ export function StepModal({
             <Button title="Got It" onPress={onClose} />
           </View>
         </Animated.View>
-      </Animated.View>
+      </View>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
-  overlay: {
+  container: {
     flex: 1,
     justifyContent: "flex-end",
   },
-  overlayPressable: {
-    flex: 1,
+  backdrop: {
+    ...StyleSheet.absoluteFillObject,
   },
   modalContainer: {
     maxHeight: "90%",
