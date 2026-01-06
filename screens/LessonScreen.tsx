@@ -38,24 +38,25 @@ export default function LessonScreen() {
 
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedStep, setSelectedStep] = useState<Step | null>(null);
+
+  // NEW: visible flag separated from selectedStep
+  const [stepModalVisible, setStepModalVisible] = useState(false);
+
   const [showCompletionModal, setShowCompletionModal] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
   const isLessonCompleted = userProgress.completedDays.includes(currentDay);
 
   // -------------------------------------------------------------
-  // ❗ DAILY LOCK CHECK (prevents opening locked lessons)
-  // Completed lessons are always accessible; only check lock for incomplete ones
+  // DAILY LOCK CHECK
   // -------------------------------------------------------------
   useEffect(() => {
     const checkLockAndRedirect = async () => {
       if (!lesson) return;
 
-      // Completed lessons are always accessible (for review)
       if (isLessonCompleted) return;
 
       const locked = await isLessonLocked(currentDay, userProgress.currentDay);
-      
       if (locked) {
         setTimeout(() => {
           Alert.alert(
@@ -72,7 +73,7 @@ export default function LessonScreen() {
   }, [currentDay, userProgress.currentDay, isLessonCompleted]);
 
   // -------------------------------------------------------------
-  // LOAD SAVED STEP COMPLETION
+  // LOAD SAVED STEPS
   // -------------------------------------------------------------
   useEffect(() => {
     loadCompletedSteps();
@@ -112,7 +113,6 @@ export default function LessonScreen() {
     try {
       await completeDay(currentDay, "");
       await new Promise((resolve) => setTimeout(resolve, 50));
-
       setShowCompletionModal(true);
     } catch (e) {
       console.error("Error completing lesson:", e);
@@ -130,6 +130,24 @@ export default function LessonScreen() {
   const handleContinue = () => {
     setShowCompletionModal(false);
     navigation.navigate("Home");
+  };
+
+  // -------------------------------------------------------------
+  // REQUIRED FIX → keep StepModal mounted
+  // -------------------------------------------------------------
+
+  const openStep = (step: Step) => {
+    setSelectedStep(step);
+    setStepModalVisible(true);
+  };
+
+  // Parent clears step ONLY after animation finishes
+  const handleStepModalCloseComplete = () => {
+    setSelectedStep(null);
+  };
+
+  const handleCloseStepModal = () => {
+    setStepModalVisible(false);
   };
 
   // -------------------------------------------------------------
@@ -155,7 +173,7 @@ export default function LessonScreen() {
     <>
       <ScreenScrollView>
         <View style={styles.container}>
-          {/* LESSON HEADER CARD */}
+          {/* HEADER */}
           <View
             style={[
               styles.card,
@@ -169,9 +187,7 @@ export default function LessonScreen() {
               Day {lesson.day}: {lesson.title}
             </ThemedText>
 
-            <ThemedText
-              style={[styles.description, { color: theme.textSecondary }]}
-            >
+            <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
               {lesson.description}
             </ThemedText>
           </View>
@@ -181,9 +197,7 @@ export default function LessonScreen() {
             <>
               <View style={styles.progressHeader}>
                 <ThemedText style={styles.sectionTitle}>Today's Steps</ThemedText>
-                <ThemedText
-                  style={[styles.progressText, { color: theme.textSecondary }]}
-                >
+                <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
                   {completedCount}/{totalSteps} completed
                 </ThemedText>
               </View>
@@ -197,7 +211,9 @@ export default function LessonScreen() {
                     description={step.description}
                     isCompleted={completedSteps.includes(step.id)}
                     onToggleComplete={() => toggleStep(step.id)}
-                    onLearnMore={() => setSelectedStep(step)}
+
+                    // FIX: do NOT unmount modal immediately
+                    onLearnMore={() => openStep(step)}
                     index={index}
                   />
                 ))}
@@ -205,7 +221,7 @@ export default function LessonScreen() {
             </>
           )}
 
-          {/* PRACTICE: FLASHCARDS + QUIZ */}
+          {/* PRACTICE BUTTONS */}
           {(hasFlashcards || hasQuiz) && (
             <View style={styles.reviewSection}>
               <ThemedText style={styles.sectionTitle}>Practice</ThemedText>
@@ -231,15 +247,8 @@ export default function LessonScreen() {
                       <Feather name="layers" size={20} color={theme.primary} />
                     </View>
                     <View style={styles.practiceTextContent}>
-                      <ThemedText style={[styles.practiceTitle, { color: theme.text }]}>
-                        Flashcards
-                      </ThemedText>
-                      <ThemedText
-                        style={[
-                          styles.practiceSubtitle,
-                          { color: theme.textSecondary },
-                        ]}
-                      >
+                      <ThemedText style={styles.practiceTitle}>Flashcards</ThemedText>
+                      <ThemedText style={[styles.practiceSubtitle, { color: theme.textSecondary }]}>
                         Review key concepts
                       </ThemedText>
                     </View>
@@ -269,15 +278,8 @@ export default function LessonScreen() {
                       <Feather name="check-circle" size={20} color={theme.primary} />
                     </View>
                     <View style={styles.practiceTextContent}>
-                      <ThemedText style={[styles.practiceTitle, { color: theme.text }]}>
-                        Quiz
-                      </ThemedText>
-                      <ThemedText
-                        style={[
-                          styles.practiceSubtitle,
-                          { color: theme.textSecondary },
-                        ]}
-                      >
+                      <ThemedText style={styles.practiceTitle}>Quiz</ThemedText>
+                      <ThemedText style={[styles.practiceSubtitle, { color: theme.textSecondary }]}>
                         Test your understanding
                       </ThemedText>
                     </View>
@@ -288,7 +290,7 @@ export default function LessonScreen() {
             </View>
           )}
 
-          {/* COMPLETED STATE */}
+          {/* COMPLETED */}
           {isLessonCompleted ? (
             <View
               style={[
@@ -320,20 +322,21 @@ export default function LessonScreen() {
         </View>
       </ScreenScrollView>
 
-      {/* Step Modal */}
-      {selectedStep && (
-        <StepModal
-          visible={true}
-          stepNumber={selectedStep.id}
-          title={selectedStep.title}
-          content={selectedStep.content}
-          structuredContent={selectedStep.structuredContent}
-          videos={selectedStep.videos}
-          onClose={() => setSelectedStep(null)}
-        />
-      )}
+      {/* ✔️ FIXED — Always mounted StepModal */}
+      <StepModal
+        visible={stepModalVisible && !!selectedStep}
+        stepNumber={selectedStep?.id ?? 0}
+        title={selectedStep?.title ?? ""}
+        content={selectedStep?.content ?? ""}
+        structuredContent={selectedStep?.structuredContent}
+        videos={selectedStep?.videos}
+        onClose={handleCloseStepModal}
 
-      {/* Completion Modal */}
+        // NEW: Called when animation finishes
+        onCloseComplete={handleStepModalCloseComplete}
+      />
+
+      {/* COMPLETION MODAL */}
       <CompletionModal
         visible={showCompletionModal}
         day={lesson.day}

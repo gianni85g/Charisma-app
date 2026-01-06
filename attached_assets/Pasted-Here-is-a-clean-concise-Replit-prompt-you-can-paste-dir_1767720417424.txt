@@ -1,0 +1,107 @@
+Here is a **clean, concise Replit prompt** you can paste directly into Replit.
+It explains which fixes are safe, which ones require clarification, and which ones should be delayed.
+It also asks Replit to proceed only with the **recommended** ones.
+
+---
+
+# ✅ **REPLIT PROMPT (copy & paste into Replit)**
+
+I have reviewed the action plan you generated.
+Before making changes, I need you to follow this clean implementation directive:
+
+---
+
+### **REQUIRED CHANGES — PLEASE IMPLEMENT NOW**
+
+These fixes are safe, low-risk, and will not impact the StepModal bug we already resolved:
+
+1. **Fix 2: Remove LayoutAnimation + Reanimated conflict warnings**
+
+   * Remove `UIManager.setLayoutAnimationEnabledExperimental(true)`
+   * Remove or replace `LayoutAnimation.configureNext()` in `toggleStage()`
+   * Do NOT rewrite the accordion; just remove the conflicting animation calls.
+
+2. **Fix 6: Improve AsyncStorage error handling in toggleStep**
+
+   * Move AsyncStorage writes outside the state setter
+   * Add try/catch
+   * Ensure UI remains responsive even if storage fails.
+
+3. **Fix 10: Quote array safety check**
+
+   * Add null guard so app does not crash if quote list is empty.
+
+4. **Fix 11: Level-Up modal z-index**
+
+   * Prefer using `<Modal>`
+   * Or ensure the overlay covers all UI areas.
+
+These changes do NOT affect lesson locking, modal logic, or any core functionality.
+Please implement them cleanly and minimally.
+
+---
+
+### **CHANGES THAT REQUIRE CLARIFICATION BEFORE PROCEEDING**
+
+These items affect app logic and user experience, so DO NOT implement them yet.
+
+Please first ask me clarifying questions before modifying these:
+
+1. **Fix 3: Streak calculation logic**
+
+   * Streak behavior depends on product decisions.
+   * Ask me to define the desired streak rules (calendar? lesson order? same-day behavior?).
+
+2. **Fix 5: Level-Up Modal Persistence**
+
+   * Requires defining expected user UX.
+   * Ask how many times the modal should show and in what cases.
+
+3. **Fix 7: HomeScreen lock state flash**
+
+   * Before adding a loading state, confirm the desired UI pattern.
+
+4. **Fix 8 & 9: TypeScript/type cleanup**
+
+   * These are not urgent and can be postponed.
+
+5. **Fix 4: AsyncStorage 30-call batch optimization**
+
+   * Only proceed if I confirm performance issues on real devices.
+
+---
+
+### **CHANGES TO DELAY — DO NOT IMPLEMENT FOR NOW**
+
+These items can be safely postponed:
+
+* Fix 3 (until clarified)
+* Fix 4 (performance optimization only)
+* Fix 5 (optional UX polish)
+* Fix 7–9 (cleanup work)
+
+---
+
+### **IMPORTANT: DO NOT TOUCH OR MODIFY**
+
+* StepModal open/close logic
+* Lesson lock logic
+* Animation structure inside StepModal
+* selectedStep lifecycle behavior
+
+These are now working correctly and must remain untouched.
+
+---
+
+### **CONFIRMATION**
+
+After implementing the **Required Changes**, please:
+
+1. Summarize exactly what files were modified
+2. Show the updated code snippets
+3. Ask me the required clarifying questions for Fix 3, 5, and 7
+
+---
+
+This is the full instruction.
+Please proceed.

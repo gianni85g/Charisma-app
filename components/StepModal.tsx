@@ -1,5 +1,15 @@
-import { useState, useEffect, useCallback } from "react";
-import { View, StyleSheet, Modal, Pressable, ScrollView, ImageSourcePropType, BackHandler, Platform } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  View,
+  StyleSheet,
+  Modal,
+  Pressable,
+  Animated,
+  ScrollView,
+  BackHandler,
+  Platform,
+} from "react-native";
+
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
 import { VideoButton } from "@/components/VideoButton";
@@ -11,45 +21,20 @@ import {
   Illustration,
 } from "@/components/ContentSection";
 import { Feather } from "@expo/vector-icons";
-import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  withSpring,
-  runOnJS,
-  interpolate,
-  Extrapolation,
-  cancelAnimation,
-} from "react-native-reanimated";
-
-interface VideoInfo {
-  url: string;
-  label?: string;
-}
-
-interface ContentBlock {
-  type: "paragraph" | "bullets" | "numbered" | "illustration";
-  title?: string;
-  text?: string;
-  items?: string[];
-  image?: ImageSourcePropType;
-  caption?: string;
-}
+import { Spacing, BorderRadius } from "@/constants/theme";
 
 interface StepModalProps {
   visible: boolean;
   stepNumber: number;
   title: string;
   content: string;
-  structuredContent?: ContentBlock[];
-  videos?: VideoInfo[];
+  structuredContent?: any[];
+  videos?: any[];
   onClose: () => void;
+  onCloseComplete?: () => void;
 }
-
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export function StepModal({
   visible,
@@ -59,191 +44,160 @@ export function StepModal({
   structuredContent,
   videos,
   onClose,
+  onCloseComplete = () => {},
 }: StepModalProps) {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
 
-  const [shouldRenderModal, setShouldRenderModal] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const progress = useSharedValue(0);
+  const [render, setRender] = useState(false);
 
-  const handleOpenComplete = useCallback(() => {
-    setIsAnimating(false);
-  }, []);
+  // Animation values
+  const opacity = useRef(new Animated.Value(0)).current;
+  const translateY = useRef(new Animated.Value(300)).current;
 
-  const handleCloseComplete = useCallback(() => {
-    setIsAnimating(false);
-    setShouldRenderModal(false);
-  }, []);
-
-  const handleCloseCancelled = useCallback(() => {
-    setIsAnimating(false);
-  }, []);
-
+  // Open / Close modal
   useEffect(() => {
     if (visible) {
-      cancelAnimation(progress);
-      setIsAnimating(true);
-      setShouldRenderModal(true);
-      progress.value = withSpring(1, { damping: 20, stiffness: 90 }, () => {
-        runOnJS(handleOpenComplete)();
-      });
-    } else if (shouldRenderModal) {
-      cancelAnimation(progress);
-      setIsAnimating(true);
-      progress.value = withTiming(0, { duration: 200 }, (finished) => {
-        if (finished) {
-          runOnJS(handleCloseComplete)();
-        } else {
-          runOnJS(handleCloseCancelled)();
-        }
+      setRender(true);
+
+      Animated.parallel([
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+        Animated.spring(translateY, {
+          toValue: 0,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else if (render) {
+      Animated.parallel([
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: 160,
+          useNativeDriver: true,
+        }),
+        Animated.timing(translateY, {
+          toValue: 300,
+          duration: 160,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setRender(false);
+        onCloseComplete();
       });
     }
-  }, [visible, shouldRenderModal]);
+  }, [visible]);
 
+  // Android back button
   useEffect(() => {
-    if (Platform.OS === "android" && shouldRenderModal) {
-      const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-        if (visible && !isAnimating) {
-          onClose();
-          return true;
-        }
-        return false;
-      });
-      return () => backHandler.remove();
-    }
-  }, [shouldRenderModal, visible, onClose, isAnimating]);
+    if (!render) return;
 
-  const overlayStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.value, [0, 1], [0, 1], Extrapolation.CLAMP),
-  }));
-
-  const sheetStyle = useAnimatedStyle(() => {
-    const translateY = interpolate(
-      progress.value,
-      [0, 1],
-      [600, 0],
-      Extrapolation.CLAMP
-    );
-    return {
-      transform: [{ translateY }],
-    };
-  });
-
-  const renderStructuredContent = () => {
-    if (!structuredContent) return null;
-
-    return structuredContent.map((block, index) => {
-      switch (block.type) {
-        case "paragraph":
-          return (
-            <ContentSection key={index} title={block.title}>
-              <Paragraph>{block.text || ""}</Paragraph>
-            </ContentSection>
-          );
-        case "bullets":
-          return (
-            <ContentSection key={index} title={block.title}>
-              <BulletList items={block.items || []} />
-            </ContentSection>
-          );
-        case "numbered":
-          return (
-            <ContentSection key={index} title={block.title}>
-              <NumberedList items={block.items || []} />
-            </ContentSection>
-          );
-        case "illustration":
-          return (
-            <ContentSection key={index} title={block.title}>
-              {block.image ? (
-                <Illustration source={block.image} caption={block.caption} />
-              ) : null}
-              {block.text ? <Paragraph>{block.text}</Paragraph> : null}
-            </ContentSection>
-          );
-        default:
-          return null;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (visible) {
+        onClose();
+        return true;
       }
+      return false;
     });
-  };
 
-  const renderLegacyContent = () => {
-    return content.split("\n\n").map((paragraph, index) => {
-      const cleanedParagraph = paragraph
-        .replace(/\*\*([^*]+)\*\*/g, "$1")
-        .trim();
-      return (
-        <ThemedText key={index} style={styles.paragraph}>
-          {cleanedParagraph}
-        </ThemedText>
-      );
-    });
-  };
+    return () => sub.remove();
+  }, [render, visible]);
 
-  if (!shouldRenderModal) return null;
+  if (!render) return null;
+
+  const renderLegacy = () =>
+    content.split("\n\n").map((p, i) => (
+      <Paragraph key={i}>{p.replace(/\*\*(.*?)\*\*/g, "$1")}</Paragraph>
+    ));
+
+  const renderStructured = (block: any, i: number) => {
+    switch (block.type) {
+      case "paragraph":
+        return (
+          <ContentSection key={i} title={block.title}>
+            <Paragraph>{block.text}</Paragraph>
+          </ContentSection>
+        );
+      case "bullets":
+        return (
+          <ContentSection key={i} title={block.title}>
+            <BulletList items={block.items} />
+          </ContentSection>
+        );
+      case "numbered":
+        return (
+          <ContentSection key={i} title={block.title}>
+            <NumberedList items={block.items} />
+          </ContentSection>
+        );
+      case "illustration":
+        return (
+          <ContentSection key={i} title={block.title}>
+            {block.image && <Illustration source={block.image} caption={block.caption} />}
+            {block.text && <Paragraph>{block.text}</Paragraph>}
+          </ContentSection>
+        );
+      default:
+        return null;
+    }
+  };
 
   return (
-    <Modal
-      visible={shouldRenderModal}
-      animationType="none"
-      transparent={true}
-      onRequestClose={onClose}
-      statusBarTranslucent
-    >
-      <View style={styles.container}>
-        <AnimatedPressable
-          style={[styles.backdrop, { backgroundColor: "rgba(0,0,0,0.6)" }, overlayStyle]}
-          onPress={onClose}
-        />
+    <Modal visible transparent animationType="none" statusBarTranslucent>
+      <View style={styles.root}>
+        {/* BACKDROP */}
+        <Animated.View
+          style={[styles.backdrop, { opacity }]}
+        >
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+        </Animated.View>
+
+        {/* BOTTOM SHEET */}
         <Animated.View
           style={[
-            styles.modalContainer,
-            sheetStyle,
+            styles.sheet,
             {
               backgroundColor: theme.background,
-              paddingBottom: insets.bottom + Spacing.xl,
+              paddingBottom: insets.bottom + 24,
+              transform: [{ translateY }],
             },
           ]}
         >
-          <View style={styles.handleBar}>
-            <View style={[styles.handle, { backgroundColor: theme.border }]} />
-          </View>
-
+          {/* HEADER */}
           <View style={[styles.header, { borderBottomColor: theme.border }]}>
-            <View style={styles.headerContent}>
-              <ThemedText style={[styles.stepLabel, { color: "#6B7280" }]}>
+            <View style={{ flex: 1 }}>
+              <ThemedText style={[styles.stepLabel, { color: theme.textSecondary }]}>
                 Step {stepNumber}
               </ThemedText>
               <ThemedText style={styles.title}>{title}</ThemedText>
             </View>
+
             <Pressable
               style={[styles.closeButton, { backgroundColor: theme.backgroundSecondary }]}
               onPress={onClose}
             >
-              <Feather name="x" size={20} color={theme.text} />
+              <Feather name="x" size={22} color={theme.text} />
             </Pressable>
           </View>
 
+          {/* CONTENT */}
           <ScrollView
-            style={styles.scrollView}
-            contentContainerStyle={styles.contentContainer}
             showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.content}
           >
-            {structuredContent ? renderStructuredContent() : renderLegacyContent()}
+            {structuredContent
+              ? structuredContent.map(renderStructured)
+              : renderLegacy()}
 
-            {videos && videos.length > 0 ? (
-              <View style={styles.videosContainer}>
-                <View style={[styles.videosDivider, { backgroundColor: theme.border }]} />
-                <ThemedText style={[styles.videosTitle, { color: theme.textSecondary }]}>
+            {videos?.length ? (
+              <View style={styles.videoSection}>
+                <ThemedText style={[styles.videoLabel, { color: theme.textSecondary }]}>
                   Video Resources
                 </ThemedText>
-                {videos.map((video, index) => (
-                  <VideoButton
-                    key={index}
-                    url={video.url}
-                    label={video.label || "Watch Guidance Video"}
-                  />
+                {videos.map((v, i) => (
+                  <VideoButton key={i} url={v.url} label={v.label} />
                 ))}
               </View>
             ) : null}
@@ -259,89 +213,60 @@ export function StepModal({
 }
 
 const styles = StyleSheet.create({
-  container: {
+  root: {
     flex: 1,
     justifyContent: "flex-end",
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(0,0,0,0.55)",
   },
-  modalContainer: {
+  sheet: {
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
     maxHeight: "90%",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-  },
-  handleBar: {
-    alignItems: "center",
-    paddingTop: Spacing.sm,
-    paddingBottom: Spacing.xs,
-  },
-  handle: {
-    width: 40,
-    height: 4,
-    borderRadius: 2,
   },
   header: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
     paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.md,
-    paddingBottom: Spacing.lg,
+    paddingTop: 22,
+    paddingBottom: 14,
     borderBottomWidth: 1,
-  },
-  headerContent: {
-    flex: 1,
-    gap: Spacing.xs,
+    flexDirection: "row",
+    alignItems: "center",
   },
   stepLabel: {
     fontSize: 13,
     fontWeight: "700",
     textTransform: "uppercase",
-    letterSpacing: 1,
   },
   title: {
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: "700",
-    lineHeight: 32,
+    marginTop: 4,
   },
   closeButton: {
-    width: 38,
-    height: 38,
-    borderRadius: BorderRadius.full,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     justifyContent: "center",
     alignItems: "center",
-    marginLeft: Spacing.md,
+    marginLeft: 12,
   },
-  scrollView: {
-    flex: 1,
-  },
-  contentContainer: {
+  content: {
     paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.xl,
-    paddingBottom: Spacing.lg,
+    paddingVertical: Spacing.xl,
     gap: Spacing.xl,
   },
-  paragraph: {
-    fontSize: 16,
-    lineHeight: 26,
-  },
-  videosContainer: {
+  videoSection: {
     gap: Spacing.md,
-    marginTop: Spacing.sm,
+    marginTop: Spacing.md,
   },
-  videosDivider: {
-    height: 1,
-    marginBottom: Spacing.sm,
-  },
-  videosTitle: {
+  videoLabel: {
     fontSize: 14,
     fontWeight: "600",
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
   },
   footer: {
     paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.md,
+    paddingTop: 10,
   },
 });
