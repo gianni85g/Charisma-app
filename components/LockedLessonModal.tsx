@@ -29,7 +29,7 @@ export function LockedLessonModal({
 
           <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
             {mode === "tomorrow"
-              ? "This lesson unlocks tomorrow after you complete today's lesson."
+              ? "This lesson unlocks tomorrow."
               : "Please complete previous lessons first."}
           </ThemedText>
 

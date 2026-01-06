@@ -8,12 +8,22 @@
     "scheme": "charisma30",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.charisma30.app"
+
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     },
+
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.charisma30.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+
     "android": {
       "package": "com.charisma30.app",
+      "permissions": [],
       "adaptiveIcon": {
         "backgroundColor": "#4F46E5",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -23,10 +33,12 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
+
     "web": {
       "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
+
     "plugins": [
       [
         "expo-splash-screen",
@@ -42,6 +54,7 @@
       ],
       "expo-web-browser"
     ],
+
     "experiments": {
       "reactCompiler": true
     }

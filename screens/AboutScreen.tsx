@@ -12,7 +12,7 @@ export default function AboutScreen() {
   const navigation = useNavigation();
 
   const sendFeedback = () => {
-    Linking.openURL("mailto:feedback@charisma.app?subject=App Feedback");
+    Linking.openURL("mailto:gianni85g@hotmail.it?subject=App Feedback");
   };
 
   const followOnX = () => {
