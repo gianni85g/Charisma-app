@@ -2,7 +2,7 @@
   "expo": {
     "name": "Charisma30",
     "slug": "charisma30",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "charisma30",
@@ -57,6 +57,14 @@
 
     "experiments": {
       "reactCompiler": true
-    }
+    },
+
+    "extra": {
+      "eas": {
+        "projectId": "a850624c-2223-4821-a7ee-8e169cb6d6cb"
+      }
+    },
+
+    "owner": "gianni85g"
   }
 }

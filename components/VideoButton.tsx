@@ -14,10 +14,8 @@ export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButton
 
   const handlePress = async () => {
     try {
-      const supported = await Linking.canOpenURL(url);
-      if (supported) {
-        await Linking.openURL(url);
-      }
+      // 🔴 FIX: do NOT use canOpenURL for https links on Android
+      await Linking.openURL(url);
     } catch (error) {
       console.log("Error opening video:", error);
     }
@@ -35,7 +33,9 @@ export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButton
       onPress={handlePress}
     >
       <Feather name="play-circle" size={20} color={theme.buttonText} />
-      <ThemedText style={[styles.label, { color: theme.buttonText }]}>{label}</ThemedText>
+      <ThemedText style={[styles.label, { color: theme.buttonText }]}>
+        {label}
+      </ThemedText>
     </Pressable>
   );
 }

@@ -1,0 +1,111 @@
+Home Screen UI Refactor (Build Mode)
+
+Context
+This is a UI-only refactor of the Home screen for the Charisma30 app (React Native + Expo).
+The Home design is frozen. A screenshot of the final Home design is attached and must be followed closely.
+
+⚠️ This change must be safe and incremental. Prioritize minimal diffs over refactoring or abstraction.
+
+Goal
+
+Update the Home screen layout to match the attached design while reusing all existing logic, state, and navigation.
+
+Do not modify:
+
+AppContext or data models
+
+Lesson locking logic
+
+Habit completion logic
+
+Streak or charisma calculations
+
+Navigation structure or routes
+
+Target Home Structure (Top → Bottom)
+
+Greeting
+
+“Good morning / afternoon / evening”
+
+Optional user name (if available)
+
+Display “Day X of 30”
+
+Daily Quote
+
+Static text
+
+No interaction
+
+Charisma Level Summary
+
+Current level number
+
+Level title
+
+Progress toward next level
+
+Reuse existing charisma points logic
+
+Today’s Lesson (Primary CTA)
+
+Single dominant card
+
+Lesson title + short description
+
+CTA: “Start Lesson”
+
+Must respect existing lesson lock behavior
+
+Daily Practice (Inline List)
+
+Show only active daily habits
+
+Checkbox interaction per habit
+
+Show completion progress (e.g. 2/3 completed)
+
+Reuse existing habit completion logic
+
+Secondary CTA
+
+Button or link at the end of the list
+
+Text: “More practices” or “Add from past lessons”
+
+Navigates to the existing task repository screen (TodayTasks)
+
+Implementation Notes
+
+This is a layout and composition change only
+
+Keep all hooks, state, and async logic as-is
+
+You may:
+
+Reorder sections
+
+Adjust spacing and card styles
+
+Extract small presentational components if helpful
+
+Do not introduce new screens or routes
+
+Acceptance Criteria
+
+Home screen fits comfortably on most phones with minimal scrolling
+
+Today’s Lesson and Daily Practice are clearly the focus
+
+No regressions in:
+
+Lesson unlock behavior
+
+Habit completion
+
+Navigation
+
+Code remains readable and close to the current structure
+
+If anything is unclear, ask before changing logic.

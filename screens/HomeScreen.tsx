@@ -3,29 +3,30 @@ import React, { useState, useCallback, useEffect } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
-import { ProgressBar } from "@/components/ProgressBar";
 import { useApp } from "@/context/AppContext";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
+import { LinearGradient } from "expo-linear-gradient";
 
 import {
   getCharismaPoints,
   calculateCharismaLevel,
   getCharismaTitle,
+  getPointsForNextLevel,
 } from "@/logic/charismaPoints";
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 
-// NEW IMPORTS FOR LOCKED LESSONS
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { updateHabitCompletion } from "@/logic/habits/habitStorage";
+import { addCharismaPoints, removeCharismaPoints } from "@/logic/charismaPoints";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -33,22 +34,18 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday } = useApp();
+  const { userProgress, lessons, habitsToday, reloadHabits } = useApp();
   const { theme } = useTheme();
 
-  const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
 
   const [charismaPoints, setCharismaPoints] = useState(0);
   const [charismaLevel, setCharismaLevel] = useState(1);
-  const [previousLevel, setPreviousLevel] = useState(1);
   const [showLevelUp, setShowLevelUp] = useState(false);
 
-  // NEW STATE
   const [lockedVisible, setLockedVisible] = useState(false);
-  const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null); // null = loading
+  const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null);
 
-  // Current day logic
   const completedDays = userProgress.completedDays || [];
   const nextDay =
     completedDays.length === 0
@@ -58,11 +55,9 @@ export default function HomeScreen() {
   const currentLesson = lessons?.find((l) => l.day === nextDay);
   const isCompletedToday = completedDays.includes(nextDay);
 
-  // Daily habit stats
   const tasksCompletedToday = habitsToday.filter((h) => h.completedToday).length;
   const totalTasksToday = habitsToday.length;
 
-  // Load charisma
   useFocusEffect(
     useCallback(() => {
       loadCharismaData();
@@ -73,14 +68,12 @@ export default function HomeScreen() {
     const points = await getCharismaPoints();
     const level = calculateCharismaLevel(points);
 
-    // Check if we've already shown this level's celebration (persistent)
     try {
       const storedLevel = await AsyncStorage.getItem(HIGHEST_SEEN_LEVEL_KEY);
       const highestSeenLevel = storedLevel ? parseInt(storedLevel, 10) : 1;
 
       if (level > highestSeenLevel) {
         setShowLevelUp(true);
-        // Save new highest level so we don't show again
         await AsyncStorage.setItem(HIGHEST_SEEN_LEVEL_KEY, String(level));
       }
     } catch (e) {
@@ -89,10 +82,10 @@ export default function HomeScreen() {
 
     setCharismaPoints(points);
     setCharismaLevel(level);
-    setPreviousLevel(level);
   };
 
   const charismaTitle = getCharismaTitle(charismaLevel);
+  const pointsToNext = getPointsForNextLevel(charismaPoints);
   const todayIndex = QUOTES_ARCHIVE.length > 0 ? (nextDay - 1) % QUOTES_ARCHIVE.length : 0;
   const quote = QUOTES_ARCHIVE.length > 0 ? QUOTES_ARCHIVE[todayIndex] : "";
 
@@ -103,15 +96,25 @@ export default function HomeScreen() {
     return "Good evening";
   };
 
-  // FIXED ASYNC LOCK CHECK - reset to null on dependency change
   useEffect(() => {
-    setIsUnlocked(null); // Reset to loading state
+    setIsUnlocked(null);
     checkLockState();
   }, [nextDay, userProgress.currentDay]);
 
   const checkLockState = async () => {
     const locked = await isLessonLocked(nextDay, userProgress.currentDay);
     setIsUnlocked(!locked);
+  };
+
+  const handleToggleHabit = async (habit: any) => {
+    const newCompleted = !habit.completedToday;
+    await updateHabitCompletion(habit.id, newCompleted);
+
+    if (newCompleted) await addCharismaPoints(10);
+    else await removeCharismaPoints(10);
+
+    await reloadHabits();
+    await loadCharismaData();
   };
 
   return (
@@ -137,7 +140,7 @@ export default function HomeScreen() {
               You reached Level {charismaLevel}
             </ThemedText>
             <ThemedText style={styles.modalSubtitle}>
-              “{charismaTitle}”
+              "{charismaTitle}"
             </ThemedText>
 
             <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
@@ -165,171 +168,151 @@ export default function HomeScreen() {
       <ScreenScrollView noTopPadding>
         <View style={[styles.container, { paddingTop: headerHeight + 12 }]}>
 
-          {/* GREETING */}
+          {/* DAY LABEL + GREETING */}
           <View>
+            <ThemedText style={[styles.dayLabel, { color: theme.primary }]}>
+              DAY {nextDay} OF 30
+            </ThemedText>
             <ThemedText style={styles.greeting}>
               {getGreeting()}
               {userProgress.userName ? `, ${userProgress.userName}` : ""}
             </ThemedText>
-            <ThemedText style={[styles.microcopy, { color: theme.textSecondary }]}>
-              Your presence journey continues.
-            </ThemedText>
           </View>
 
-          {/* JOURNEY CARD */}
-          <View style={styles.cardWrapper}>
-            <ThemedText style={styles.sectionTitle}>Your Journey</ThemedText>
-            <ThemedText style={[styles.sectionSubtitle, { color: theme.textSecondary }]}>
-              Small steps of progress every day.
-            </ThemedText>
+          {/* DAILY QUOTE */}
+          <ThemedText style={[styles.quoteText, { color: theme.textSecondary }]}>
+            "{quote}"
+          </ThemedText>
 
-            <View style={{ marginTop: Spacing.sm }}>
-              <ProgressBar
-                current={userProgress.completedDays.length}
-                total={30}
-                showLabel={false}
-              />
-              <ThemedText style={styles.progressNumber}>
-                {userProgress.completedDays.length}/30 Days
+          {/* CHARISMA LEVEL SECTION */}
+          <View style={styles.levelSection}>
+            <View style={styles.levelRow}>
+              <ThemedText style={[styles.levelNumber, { color: theme.primary }]}>
+                {charismaLevel}
+              </ThemedText>
+              <ThemedText style={[styles.levelLabel, { color: theme.textSecondary }]}>
+                LEVEL
               </ThemedText>
             </View>
-
-            {/* STATS */}
-            <View style={styles.statsRow}>
-              <View
-                style={[
-                  styles.statCard,
-                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                ]}
-              >
-                <View style={styles.statHeaderRow}>
-                  <Feather name="zap" size={20} color={theme.primary} />
-                  <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
-                    Streak
-                  </ThemedText>
-                </View>
-
-                <ThemedText style={styles.statValue}>
-                  {userProgress.streakCount}
-                </ThemedText>
-
-                <ThemedText style={[styles.statSub, { color: theme.textSecondary }]}>
-                  Days in a row showing up.
-                </ThemedText>
-              </View>
-
-              <View
-                style={[
-                  styles.statCard,
-                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                ]}
-              >
-                <View style={styles.statHeaderRow}>
-                  <Feather name="star" size={20} color={theme.primary} />
-                  <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
-                    Charisma Level
-                  </ThemedText>
-                </View>
-
-                <ThemedText style={styles.statValue}>{charismaLevel}</ThemedText>
-                <ThemedText style={[styles.statSub, { color: theme.textSecondary }]}>
-                  “{charismaTitle}”
-                </ThemedText>
-              </View>
+            <View style={[styles.levelDivider, { backgroundColor: theme.border }]} />
+            <ThemedText style={styles.levelTitle}>{charismaTitle}</ThemedText>
+            <View style={styles.levelStats}>
+              <ThemedText style={[styles.levelStatText, { color: theme.primary }]}>
+                {charismaPoints} points
+              </ThemedText>
+              <ThemedText style={[styles.levelStatText, { color: theme.textSecondary }]}>
+                {pointsToNext} to level {charismaLevel + 1}
+              </ThemedText>
             </View>
           </View>
 
-          {/* TODAY'S LESSON */}
-          <View style={styles.cardSection}>
-            <ThemedText style={styles.sectionTitle}>Today’s Lesson</ThemedText>
-
-            {currentLesson && isUnlocked !== null ? (
-              <>
-                {isUnlocked && !isCompletedToday ? (
-                  <Pressable
-                    onPress={() =>
-                      navigation.navigate("Lesson", { day: currentLesson.day })
-                    }
-                    style={[
-                      styles.practiceCard,
-                      {
-                        backgroundColor: theme.backgroundDefault,
-                        borderColor: theme.border,
-                      },
-                    ]}
+          {/* TODAY'S LESSON CARD */}
+          {currentLesson && isUnlocked !== null ? (
+            <>
+              {isUnlocked && !isCompletedToday ? (
+                <Pressable
+                  onPress={() => navigation.navigate("Lesson", { day: currentLesson.day })}
+                  style={styles.lessonCardContainer}
+                >
+                  <LinearGradient
+                    colors={["#7C3AED", "#4F46E5"]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.lessonCard}
                   >
-                    <ThemedText style={styles.practiceTitle}>
-                      Day {currentLesson.day} — {currentLesson.title}
+                    <ThemedText style={styles.lessonCardLabel}>TODAY'S LESSON</ThemedText>
+                    <ThemedText style={styles.lessonCardTitle}>
+                      {currentLesson.title}
                     </ThemedText>
-
-                    <ThemedText
-                      style={[styles.practiceStats, { color: theme.textSecondary }]}
-                    >
+                    <ThemedText style={styles.lessonCardDuration}>8 min</ThemedText>
+                    <ThemedText style={styles.lessonCardDescription}>
                       {currentLesson.description}
                     </ThemedText>
+                    <View style={styles.lessonButtonContainer}>
+                      <View style={styles.lessonButton}>
+                        <ThemedText style={styles.lessonButtonText}>Begin Lesson</ThemedText>
+                      </View>
+                    </View>
+                  </LinearGradient>
+                </Pressable>
+              ) : (
+                <Pressable
+                  onPress={() => setLockedVisible(true)}
+                  style={[styles.lockedCard, { backgroundColor: theme.backgroundSecondary }]}
+                >
+                  <Feather name="lock" size={26} color={theme.textSecondary} />
+                  <ThemedText style={[styles.lockedText, { color: theme.textSecondary }]}>
+                    Day {nextDay} unlocks tomorrow.
+                  </ThemedText>
+                </Pressable>
+              )}
+            </>
+          ) : null}
 
-                    <ThemedText
-                      style={[
-                        styles.practiceButtonText,
-                        { color: theme.textSecondary },
-                      ]}
-                    >
-                      Start Lesson
-                    </ThemedText>
-                  </Pressable>
-                ) : (
+          {/* DAILY PRACTICE SECTION */}
+          <View style={styles.practiceSection}>
+            <View style={styles.practiceHeader}>
+              <ThemedText style={[styles.practiceLabel, { color: theme.textSecondary }]}>
+                DAILY PRACTICE
+              </ThemedText>
+              <ThemedText style={[styles.practiceCount, { color: theme.textSecondary }]}>
+                {tasksCompletedToday}/{totalTasksToday}
+              </ThemedText>
+            </View>
+
+            {habitsToday.length > 0 ? (
+              <View style={styles.habitList}>
+                {habitsToday.map((habit) => (
                   <Pressable
-                    onPress={() => setLockedVisible(true)}
+                    key={habit.id}
+                    onPress={() => handleToggleHabit(habit)}
                     style={[
-                      styles.practiceCard,
-                      {
-                        backgroundColor: theme.backgroundDefault,
-                        borderColor: theme.border,
-                        opacity: 0.5,
-                      },
+                      styles.habitItem,
+                      { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
                     ]}
                   >
-                    <Feather name="lock" size={26} color={theme.textSecondary} />
-                    <ThemedText style={styles.comeBackText}>
-                      Day {nextDay} unlocks tomorrow.
+                    <View
+                      style={[
+                        styles.habitCheckbox,
+                        {
+                          borderColor: theme.primary,
+                          backgroundColor: habit.completedToday ? theme.primary : "transparent",
+                        },
+                      ]}
+                    >
+                      {habit.completedToday ? null : (
+                        <View style={[styles.habitCheckboxInner, { backgroundColor: theme.primary }]} />
+                      )}
+                    </View>
+                    <ThemedText
+                      style={[
+                        styles.habitTitle,
+                        habit.completedToday && { color: theme.textSecondary },
+                      ]}
+                    >
+                      {habit.title}
                     </ThemedText>
                   </Pressable>
-                )}
-              </>
-            ) : null}
-          </View>
+                ))}
+              </View>
+            ) : (
+              <View style={[styles.emptyHabits, { backgroundColor: theme.backgroundDefault }]}>
+                <ThemedText style={{ color: theme.textSecondary }}>
+                  Complete a lesson to unlock daily practices.
+                </ThemedText>
+              </View>
+            )}
 
-          {/* DAILY PRACTICE */}
-          <View style={{ marginTop: Spacing.lg }}>
-            <ThemedText style={styles.sectionTitle}>Daily Practice</ThemedText>
-
+            {/* VIEW PREVIOUS PRACTICES LINK */}
             <Pressable
               onPress={() => navigation.navigate("TodayTasks")}
-              style={[
-                styles.practiceCard,
-                { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-              ]}
+              style={styles.viewPracticesLink}
             >
-              <ThemedText style={styles.practiceTitle}>Quiet micro-habits</ThemedText>
-              <ThemedText style={[styles.practiceStats, { color: theme.textSecondary }]}>
-                {tasksCompletedToday}/{totalTasksToday} practices completed
+              <ThemedText style={[styles.viewPracticesText, { color: theme.primary }]}>
+                View previous practices
               </ThemedText>
-              <ThemedText style={[styles.practiceButtonText, { color: theme.textSecondary }]}>
-                Take a quiet moment to review.
-              </ThemedText>
+              <Feather name="chevron-right" size={16} color={theme.primary} />
             </Pressable>
-          </View>
-
-          {/* QUOTE */}
-          <View
-            style={[
-              styles.quoteContainer,
-              { backgroundColor: theme.backgroundSecondary },
-            ]}
-          >
-            <ThemedText style={[styles.quoteText, { color: theme.textSecondary }]}>
-              {quote.replace(/\.$/, "")}
-            </ThemedText>
           </View>
         </View>
       </ScreenScrollView>
@@ -337,113 +320,184 @@ export default function HomeScreen() {
   );
 }
 
-/* ------------------ STYLES ------------------ */
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.lg,
-    gap: Spacing.lg,
+    paddingBottom: Spacing.xl,
   },
-  cardWrapper: {
-    marginTop: Spacing.lg,
-  },
-  greeting: {
-    fontSize: 30,
-    fontWeight: "700",
-  },
-  microcopy: {
-    fontSize: 16,
-    marginTop: 4,
-  },
-  sectionTitle: {
-    fontSize: 22,
-    fontWeight: "800",
-  },
-  sectionSubtitle: {
-    fontSize: 14,
-    marginTop: 2,
-  },
-  progressNumber: {
-    fontSize: 15,
-    fontWeight: "500",
-    marginTop: 6,
-  },
-  statsRow: {
-    flexDirection: "row",
-    gap: Spacing.md,
-    marginTop: 20,
-  },
-  statCard: {
-    flex: 1,
-    padding: Spacing.md,
-    borderRadius: BorderRadius.medium,
-    borderWidth: 1,
-    height: 150,
-    justifyContent: "space-between",
-  },
-  statHeaderRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  statLabel: {
+  dayLabel: {
     fontSize: 13,
     fontWeight: "600",
+    letterSpacing: 1.5,
+    marginBottom: 4,
   },
-  statValue: {
-    fontSize: 24,
+  greeting: {
+    fontSize: 28,
     fontWeight: "700",
-    marginTop: 8,
   },
-  statSub: {
-    fontSize: 13,
-    opacity: 0.7,
-    marginTop: 4,
+  quoteText: {
+    fontSize: 15,
+    fontStyle: "italic",
+    lineHeight: 22,
+    marginTop: Spacing.md,
   },
-  cardSection: {
+  levelSection: {
+    alignItems: "center",
     marginTop: Spacing.xl,
+    marginBottom: Spacing.md,
   },
-  practiceCard: {
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.large,
-    borderWidth: 1,
-    gap: Spacing.md,
-    minHeight: 140,
-    justifyContent: "center",
-    marginTop: Spacing.sm,
+  levelRow: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: 8,
   },
-  practiceTitle: {
+  levelNumber: {
+    fontSize: 48,
+    fontWeight: "300",
+  },
+  levelLabel: {
+    fontSize: 14,
+    fontWeight: "600",
+    letterSpacing: 1,
+  },
+  levelDivider: {
+    width: 120,
+    height: 1,
+    marginVertical: 8,
+  },
+  levelTitle: {
     fontSize: 18,
     fontWeight: "600",
   },
-  practiceStats: {
-    fontSize: 14,
-    marginTop: 2,
+  levelStats: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
+    marginTop: Spacing.md,
   },
-  practiceButtonText: {
-    fontSize: 14,
-    opacity: 0.8,
-    marginTop: 6,
-  },
-  comeBackText: {
-    fontSize: 16,
-    textAlign: "center",
-    lineHeight: 22,
+  levelStatText: {
+    fontSize: 13,
     fontWeight: "500",
   },
-  quoteContainer: {
-    marginTop: Spacing.xl,
-    paddingVertical: 16,
-    paddingHorizontal: 22,
-    borderRadius: 999,
-    alignSelf: "center",
-    maxWidth: "90%",
+  lessonCardContainer: {
+    marginTop: Spacing.lg,
+    borderRadius: BorderRadius.large,
+    overflow: "hidden",
   },
-  quoteText: {
-    textAlign: "center",
-    fontSize: 16,
-    fontStyle: "italic",
+  lessonCard: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.large,
+  },
+  lessonCardLabel: {
+    fontSize: 12,
+    fontWeight: "600",
+    letterSpacing: 1,
+    color: "rgba(255,255,255,0.7)",
+    marginBottom: 8,
+  },
+  lessonCardTitle: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#fff",
+  },
+  lessonCardDuration: {
+    fontSize: 14,
+    color: "rgba(255,255,255,0.8)",
+    marginTop: 4,
+  },
+  lessonCardDescription: {
+    fontSize: 15,
+    color: "rgba(255,255,255,0.9)",
     lineHeight: 22,
+    marginTop: Spacing.md,
+  },
+  lessonButtonContainer: {
+    marginTop: Spacing.lg,
+  },
+  lessonButton: {
+    backgroundColor: "#fff",
+    paddingVertical: 14,
+    borderRadius: BorderRadius.medium,
+    alignItems: "center",
+  },
+  lessonButtonText: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#1F2937",
+  },
+  lockedCard: {
+    marginTop: Spacing.lg,
+    padding: Spacing.xl,
+    borderRadius: BorderRadius.large,
+    alignItems: "center",
+    gap: Spacing.sm,
+  },
+  lockedText: {
+    fontSize: 16,
+    fontWeight: "500",
+    textAlign: "center",
+  },
+  practiceSection: {
+    marginTop: Spacing.xl,
+  },
+  practiceHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: Spacing.md,
+  },
+  practiceLabel: {
+    fontSize: 12,
+    fontWeight: "600",
+    letterSpacing: 1.5,
+  },
+  practiceCount: {
+    fontSize: 14,
+    fontWeight: "500",
+  },
+  habitList: {
+    gap: Spacing.sm,
+  },
+  habitItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    gap: Spacing.md,
+  },
+  habitCheckbox: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  habitCheckboxInner: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  habitTitle: {
+    fontSize: 15,
+    flex: 1,
+  },
+  emptyHabits: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.medium,
+    alignItems: "center",
+  },
+  viewPracticesLink: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: Spacing.lg,
+    gap: 4,
+  },
+  viewPracticesText: {
+    fontSize: 15,
+    fontWeight: "500",
   },
   modalOverlay: {
     position: "absolute",

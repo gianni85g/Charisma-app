@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, Linking, Alert } from "react-native";
+import { View, StyleSheet, Pressable, Alert } from "react-native";
 import { useState, useEffect, useCallback } from "react";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -7,6 +7,7 @@ import { Button } from "@/components/Button";
 import { StepCard } from "@/components/StepCard";
 import { StepModal } from "@/components/StepModal";
 import { CompletionModal } from "@/components/CompletionModal";
+import { VideoButton } from "@/components/VideoButton"; // ✅ FIX 1
 
 import { useApp } from "@/context/AppContext";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
@@ -38,10 +39,7 @@ export default function LessonScreen() {
 
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedStep, setSelectedStep] = useState<Step | null>(null);
-
-  // NEW: visible flag separated from selectedStep
   const [stepModalVisible, setStepModalVisible] = useState(false);
-
   const [showCompletionModal, setShowCompletionModal] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -52,9 +50,7 @@ export default function LessonScreen() {
   // -------------------------------------------------------------
   useEffect(() => {
     const checkLockAndRedirect = async () => {
-      if (!lesson) return;
-
-      if (isLessonCompleted) return;
+      if (!lesson || isLessonCompleted) return;
 
       const locked = await isLessonLocked(currentDay, userProgress.currentDay);
       if (locked) {
@@ -91,7 +87,7 @@ export default function LessonScreen() {
   const toggleStep = useCallback(
     async (stepId: number) => {
       let updatedSteps: number[] = [];
-      
+
       setCompletedSteps((prev) => {
         updatedSteps = prev.includes(stepId)
           ? prev.filter((id) => id !== stepId)
@@ -100,7 +96,10 @@ export default function LessonScreen() {
       });
 
       try {
-        await AsyncStorage.setItem(getStorageKey(currentDay), JSON.stringify(updatedSteps));
+        await AsyncStorage.setItem(
+          getStorageKey(currentDay),
+          JSON.stringify(updatedSteps)
+        );
       } catch (e) {
         console.log("Error saving step completion:", e);
       }
@@ -138,16 +137,11 @@ export default function LessonScreen() {
     navigation.navigate("Home");
   };
 
-  // -------------------------------------------------------------
-  // REQUIRED FIX → keep StepModal mounted
-  // -------------------------------------------------------------
-
   const openStep = (step: Step) => {
     setSelectedStep(step);
     setStepModalVisible(true);
   };
 
-  // Parent clears step ONLY after animation finishes
   const handleStepModalCloseComplete = () => {
     setSelectedStep(null);
   };
@@ -155,10 +149,6 @@ export default function LessonScreen() {
   const handleCloseStepModal = () => {
     setStepModalVisible(false);
   };
-
-  // -------------------------------------------------------------
-  // RENDER
-  // -------------------------------------------------------------
 
   if (!lesson) {
     return (
@@ -192,8 +182,9 @@ export default function LessonScreen() {
             <ThemedText style={styles.title}>
               Day {lesson.day}: {lesson.title}
             </ThemedText>
-
-            <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.description, { color: theme.textSecondary }]}
+            >
               {lesson.description}
             </ThemedText>
           </View>
@@ -202,8 +193,12 @@ export default function LessonScreen() {
           {totalSteps > 0 && (
             <>
               <View style={styles.progressHeader}>
-                <ThemedText style={styles.sectionTitle}>Today's Steps</ThemedText>
-                <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+                <ThemedText style={styles.sectionTitle}>
+                  Today's Steps
+                </ThemedText>
+                <ThemedText
+                  style={[styles.progressText, { color: theme.textSecondary }]}
+                >
                   {completedCount}/{totalSteps} completed
                 </ThemedText>
               </View>
@@ -217,8 +212,6 @@ export default function LessonScreen() {
                     description={step.description}
                     isCompleted={completedSteps.includes(step.id)}
                     onToggleComplete={() => toggleStep(step.id)}
-
-                    // FIX: do NOT unmount modal immediately
                     onLearnMore={() => openStep(step)}
                     index={index}
                   />
@@ -227,7 +220,7 @@ export default function LessonScreen() {
             </>
           )}
 
-          {/* PRACTICE BUTTONS */}
+          {/* PRACTICE */}
           {(hasFlashcards || hasQuiz) && (
             <View style={styles.reviewSection}>
               <ThemedText style={styles.sectionTitle}>Practice</ThemedText>
@@ -241,24 +234,42 @@ export default function LessonScreen() {
                       borderColor: theme.border,
                     },
                   ]}
-                  onPress={() => navigation.navigate("Flashcards", { day: currentDay })}
+                  onPress={() =>
+                    navigation.navigate("Flashcards", { day: currentDay })
+                  }
                 >
                   <View style={styles.practiceButtonContent}>
                     <View
                       style={[
                         styles.practiceIcon,
-                        { backgroundColor: getColorWithAlpha(theme.primary, 0.1) },
+                        {
+                          backgroundColor: getColorWithAlpha(
+                            theme.primary,
+                            0.1
+                          ),
+                        },
                       ]}
                     >
                       <Feather name="layers" size={20} color={theme.primary} />
                     </View>
                     <View style={styles.practiceTextContent}>
-                      <ThemedText style={styles.practiceTitle}>Flashcards</ThemedText>
-                      <ThemedText style={[styles.practiceSubtitle, { color: theme.textSecondary }]}>
+                      <ThemedText style={styles.practiceTitle}>
+                        Flashcards
+                      </ThemedText>
+                      <ThemedText
+                        style={[
+                          styles.practiceSubtitle,
+                          { color: theme.textSecondary },
+                        ]}
+                      >
                         Review key concepts
                       </ThemedText>
                     </View>
-                    <Feather name="chevron-right" size={20} color={theme.textSecondary} />
+                    <Feather
+                      name="chevron-right"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
                   </View>
                 </Pressable>
               )}
@@ -272,31 +283,68 @@ export default function LessonScreen() {
                       borderColor: theme.border,
                     },
                   ]}
-                  onPress={() => navigation.navigate("Quiz", { day: currentDay })}
+                  onPress={() =>
+                    navigation.navigate("Quiz", { day: currentDay })
+                  }
                 >
                   <View style={styles.practiceButtonContent}>
                     <View
                       style={[
                         styles.practiceIcon,
-                        { backgroundColor: getColorWithAlpha(theme.primary, 0.1) },
+                        {
+                          backgroundColor: getColorWithAlpha(
+                            theme.primary,
+                            0.1
+                          ),
+                        },
                       ]}
                     >
-                      <Feather name="check-circle" size={20} color={theme.primary} />
+                      <Feather
+                        name="check-circle"
+                        size={20}
+                        color={theme.primary}
+                      />
                     </View>
                     <View style={styles.practiceTextContent}>
                       <ThemedText style={styles.practiceTitle}>Quiz</ThemedText>
-                      <ThemedText style={[styles.practiceSubtitle, { color: theme.textSecondary }]}>
+                      <ThemedText
+                        style={[
+                          styles.practiceSubtitle,
+                          { color: theme.textSecondary },
+                        ]}
+                      >
                         Test your understanding
                       </ThemedText>
                     </View>
-                    <Feather name="chevron-right" size={20} color={theme.textSecondary} />
+                    <Feather
+                      name="chevron-right"
+                      size={20}
+                      color={theme.textSecondary}
+                    />
                   </View>
                 </Pressable>
               )}
             </View>
           )}
 
-          {/* COMPLETED */}
+          {/* LESSON VIDEOS */}
+          {lesson.videos?.length ? (
+            <View style={{ gap: Spacing.md }}>
+              <ThemedText style={styles.sectionTitle}>
+                Video Resources
+              </ThemedText>
+
+              {lesson.videos.map((video, index) => (
+                <VideoButton
+                  key={index}
+                  url={video.url}
+                  label={video.label}
+                />
+              ))}
+            </View>
+          ) : null}
+
+          {/* COMPLETE */}
           {isLessonCompleted ? (
             <View
               style={[
@@ -308,7 +356,9 @@ export default function LessonScreen() {
               ]}
             >
               <Feather name="check-circle" size={20} color={theme.success} />
-              <ThemedText style={[styles.completedText, { color: theme.success }]}>
+              <ThemedText
+                style={[styles.completedText, { color: theme.success }]}
+              >
                 Lesson completed — practices added to Daily Practice
               </ThemedText>
             </View>
@@ -328,7 +378,6 @@ export default function LessonScreen() {
         </View>
       </ScreenScrollView>
 
-      {/* ✔️ FIXED — Always mounted StepModal */}
       <StepModal
         visible={stepModalVisible && !!selectedStep}
         stepNumber={selectedStep?.id ?? 0}
@@ -337,12 +386,9 @@ export default function LessonScreen() {
         structuredContent={selectedStep?.structuredContent}
         videos={selectedStep?.videos}
         onClose={handleCloseStepModal}
-
-        // NEW: Called when animation finishes
         onCloseComplete={handleStepModalCloseComplete}
       />
 
-      {/* COMPLETION MODAL */}
       <CompletionModal
         visible={showCompletionModal}
         day={lesson.day}
@@ -358,20 +404,37 @@ const styles = StyleSheet.create({
   container: { padding: Spacing.lg, gap: Spacing.xl },
   center: { flex: 1, justifyContent: "center", alignItems: "center" },
 
-  card: { padding: Spacing.lg, borderRadius: BorderRadius.large, borderWidth: 1, gap: Spacing.md },
+  card: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.large,
+    borderWidth: 1,
+    gap: Spacing.md,
+  },
 
   title: { fontSize: 24, fontWeight: "600" },
   description: { fontSize: 16, lineHeight: 24 },
 
-  progressHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  progressHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
   sectionTitle: { fontSize: 18, fontWeight: "600" },
   progressText: { fontSize: 14 },
 
   stepsContainer: { gap: Spacing.md },
 
   reviewSection: { gap: Spacing.md },
-  practiceButton: { padding: Spacing.md, borderRadius: BorderRadius.medium, borderWidth: 1 },
-  practiceButtonContent: { flexDirection: "row", alignItems: "center", gap: Spacing.md },
+  practiceButton: {
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+  },
+  practiceButtonContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.md,
+  },
 
   practiceIcon: {
     width: 44,
