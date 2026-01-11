@@ -1,22 +1,16 @@
-import React, { useState, useEffect, useCallback } from "react";
-import {
-  View,
-  StyleSheet,
-  Pressable,
-} from "react-native";
-import { useFocusEffect } from "@react-navigation/native";
+import React, { useState, useCallback } from "react";
+import { View, StyleSheet, Pressable } from "react-native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Feather } from "@expo/vector-icons";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
-import { ProgressBar } from "@/components/ProgressBar";
-import { Feather } from "@expo/vector-icons";
+import { LockedLessonModal } from "@/components/LockedLessonModal";
+
 import { useApp } from "@/context/AppContext";
-import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { useNavigation } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import type { ProgressStackParamList } from "@/navigation/ProgressStackNavigator";
-import type { Lesson } from "@/data/lessons/types";
+import { Spacing, BorderRadius } from "@/constants/theme";
 
 import {
   getCharismaPoints,
@@ -24,124 +18,136 @@ import {
   getCharismaTitle,
 } from "@/logic/charismaPoints";
 
-// LOCK SYSTEM
 import { isLessonLocked } from "@/utils/lessonLock";
-import { LockedLessonModal } from "@/components/LockedLessonModal";
+import type { ProgressStackParamList } from "@/navigation/ProgressStackNavigator";
+import type { Lesson } from "@/data/lessons/types";
 
-type NavigationProp = NativeStackNavigationProp<ProgressStackParamList, "Progress">;
+type NavigationProp = NativeStackNavigationProp<
+  ProgressStackParamList,
+  "Progress"
+>;
 
+const LEVEL_TITLES: Record<number, string> = {
+  1: "The First Step",
+  2: "The Emerging Presence",
+  3: "The Conversationalist",
+  4: "The Confident Connector",
+  5: "The Magnetic Leader",
+};
 
 export default function ProgressScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { userProgress, lessons } = useApp();
   const { theme } = useTheme();
 
+  const completedDays = userProgress.completedDays ?? [];
+  const currentDay = Math.min(completedDays.length + 1, 30);
+
   const [points, setPoints] = useState(0);
   const [level, setLevel] = useState(1);
-  const [title, setTitle] = useState("");
 
-  // Modal state
   const [lockedVisible, setLockedVisible] = useState(false);
-  const [lockMode, setLockMode] = useState<"tomorrow" | "previous">("tomorrow");
+  const [lockMode, setLockMode] =
+    useState<"tomorrow" | "previous">("tomorrow");
 
-  // Pre-computed lock states for all lessons
   const [lockStates, setLockStates] = useState<Record<number, boolean>>({});
 
-  // Reload charisma on screen focus
   useFocusEffect(
     useCallback(() => {
       loadCharisma();
       computeLockStates();
-    }, [userProgress.currentDay, userProgress.completedDays])
+    }, [userProgress.currentDay, completedDays])
   );
-
-  // Compute lock states for all 30 lessons
-  const computeLockStates = async () => {
-    const states: Record<number, boolean> = {};
-    for (let day = 1; day <= 30; day++) {
-      const isCompleted = userProgress.completedDays.includes(day);
-      if (isCompleted) {
-        states[day] = false; // Completed lessons are never locked
-      } else {
-        states[day] = await isLessonLocked(day, userProgress.currentDay);
-      }
-    }
-    setLockStates(states);
-  };
 
   async function loadCharisma() {
     const p = await getCharismaPoints();
     const lvl = calculateCharismaLevel(p);
-    const t = getCharismaTitle(lvl);
-
     setPoints(p);
     setLevel(lvl);
-    setTitle(t);
   }
 
-  // Completed lessons
-  const completedLessons = (lessons || []).filter((l) =>
-    userProgress.completedDays.includes(l.day)
-  );
-
-  // Stages
-  const stages = [
-    { id: 1, name: "Presence", start: 1, end: 10 },
-    { id: 2, name: "Expression", start: 11, end: 20 },
-    { id: 3, name: "Connection", start: 21, end: 30 },
-  ];
-
-  // Collapsible
-  const [openStages, setOpenStages] = useState<Record<number, boolean>>({ 1: true, 2: false, 3: false });
-
-  const toggleStage = (stageId: number) => {
-    setOpenStages((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
+  const computeLockStates = async () => {
+    const states: Record<number, boolean> = {};
+    for (let day = 1; day <= 30; day++) {
+      const completed = completedDays.includes(day);
+      states[day] = completed
+        ? false
+        : await isLessonLocked(day, userProgress.currentDay);
+    }
+    setLockStates(states);
   };
 
-  // Group completed lessons
-  const groupedCompleted = (() => {
-    const obj: Record<number, Lesson[]> = {};
-    stages.forEach((s) => (obj[s.id] = []));
-    completedLessons.forEach((lesson) => {
-      const stage = stages.find((s) => lesson.day >= s.start && lesson.day <= s.end);
-      if (stage) obj[stage.id].push(lesson);
-    });
-    return obj;
-  })();
+  const stages = [
+    {
+      id: 1,
+      name: "Presence",
+      color: "#10B981",
+      start: 1,
+      end: 10,
+      description: "Awareness, attention, grounding, calm confidence",
+    },
+    {
+      id: 2,
+      name: "Expression",
+      color: "#6366F1",
+      start: 11,
+      end: 20,
+      description: "Voice, clarity, emotional expression, assertiveness",
+    },
+    {
+      id: 3,
+      name: "Connection",
+      color: "#CBD5E1",
+      start: 21,
+      end: 30,
+      description: "Empathy, listening, social flow, relational confidence",
+    },
+  ];
 
-  // ==========================================
-  // SAFE NAVIGATION WITH UPDATED MESSAGES
-  // ==========================================
+  const currentStage =
+    stages.find((s) => currentDay >= s.start && currentDay <= s.end) ??
+    stages[0];
+
+  const lessonsByStage = (stage: typeof stages[number]) =>
+    (lessons || []).filter(
+      (l) => l.day >= stage.start && l.day <= stage.end
+    );
+
+  const isStageCompleted = (stage: typeof stages[number]) => {
+    for (let day = stage.start; day <= stage.end; day++) {
+      if (!completedDays.includes(day)) return false;
+    }
+    return true;
+  };
+
+  const getStageStatus = (stage: typeof stages[number]) => {
+    if (isStageCompleted(stage)) return "Completed";
+    if (currentDay >= stage.start && currentDay <= stage.end) return "In Progress";
+    return "Locked";
+  };
+
   const safeNavigateToLesson = async (day: number) => {
-    const isCompleted = userProgress.completedDays.includes(day);
-    const current = userProgress.currentDay;
-    const nextLesson = current + 1;
-
-    // 1. Completed lessons must always open
-    if (isCompleted) {
+    const completed = completedDays.includes(day);
+    if (completed) {
       navigation.navigate("Lesson", { day });
       return;
     }
 
-    // 2. Check locked state (use pre-computed or fetch async)
-    const locked = lockStates[day] ?? await isLessonLocked(day, current);
+    // Use cached lock state if available, otherwise check async
+    const locked = lockStates[day] ?? await isLessonLocked(day, userProgress.currentDay);
     if (locked) {
-      if (day === nextLesson) {
-        setLockMode("tomorrow");
-      } else {
-        setLockMode("previous");
-      }
+      setLockMode(
+        day === userProgress.currentDay + 1 ? "tomorrow" : "previous"
+      );
       setLockedVisible(true);
       return;
     }
 
-    // 3. If not locked, navigate
     navigation.navigate("Lesson", { day });
   };
 
   return (
     <>
-      {/* MODAL */}
       <LockedLessonModal
         visible={lockedVisible}
         mode={lockMode}
@@ -150,198 +156,325 @@ export default function ProgressScreen() {
 
       <ScreenScrollView>
         <View style={styles.container}>
-          {/* OVERALL PROGRESS */}
+          {/* HEADER */}
+          <View>
+            <ThemedText style={[styles.kicker, { color: theme.primary }]}>
+              YOUR JOURNEY
+            </ThemedText>
+            <ThemedText style={styles.title}>Progress</ThemedText>
+            <ThemedText
+              style={[styles.subtitle, { color: theme.textSecondary }]}
+            >
+              A reflection of how far you've come
+            </ThemedText>
+          </View>
+
+          {/* OVERVIEW CARD */}
           <View
             style={[
               styles.card,
               { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
             ]}
           >
-            <ThemedText style={styles.cardTitle}>Overall Progress</ThemedText>
+            <View style={styles.dayRow}>
+              <ThemedText style={styles.dayLabel}>Day</ThemedText>
+              <ThemedText style={styles.dayValue}>{currentDay}</ThemedText>
+              <ThemedText style={styles.dayTotal}>of 30</ThemedText>
+            </View>
 
-            <ProgressBar
-              current={userProgress.completedDays.length}
-              total={30}
-              showLabel={false}
-            />
-
-            <View style={styles.stats}>
-              <View style={styles.stat}>
-                <ThemedText style={styles.statValue}>
-                  {Math.round((userProgress.completedDays.length / 30) * 100)}%
-                </ThemedText>
-                <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
-                  Complete
-                </ThemedText>
+            {/* PROGRESS BAR - Three fixed-width phase segments */}
+            <View style={styles.progressTrack}>
+              {/* Presence phase (days 1-10) */}
+              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+                <View 
+                  style={[
+                    styles.progressFill, 
+                    { 
+                      backgroundColor: "#10B981", 
+                      width: `${Math.min(currentDay, 10) * 10}%` 
+                    }
+                  ]} 
+                />
               </View>
-
-              <View style={styles.stat}>
-                <ThemedText style={styles.statValue}>{userProgress.streakCount}</ThemedText>
-                <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
-                  Current Streak
-                </ThemedText>
+              {/* Expression phase (days 11-20) */}
+              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+                <View 
+                  style={[
+                    styles.progressFill, 
+                    { 
+                      backgroundColor: "#6366F1", 
+                      width: `${Math.max(0, Math.min(currentDay - 10, 10)) * 10}%` 
+                    }
+                  ]} 
+                />
               </View>
-
-              <View style={styles.stat}>
-                <ThemedText style={styles.statValue}>{userProgress.longestStreak}</ThemedText>
-                <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
-                  Longest Streak
-                </ThemedText>
+              {/* Connection phase (days 21-30) */}
+              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+                <View 
+                  style={[
+                    styles.progressFill, 
+                    { 
+                      backgroundColor: "#94A3B8", 
+                      width: `${Math.max(0, Math.min(currentDay - 20, 10)) * 10}%` 
+                    }
+                  ]} 
+                />
               </View>
             </View>
+
+            {/* PHASE DOTS */}
+            <View style={styles.phaseRow}>
+              {stages.map((s) => (
+                <View key={s.id} style={styles.phaseItem}>
+                  <View
+                    style={[
+                      styles.phaseDot,
+                      { backgroundColor: s.id === currentStage.id ? s.color : "#CBD5E1" },
+                    ]}
+                  />
+                  <ThemedText
+                    style={[
+                      styles.phaseLabel,
+                      { color: s.id === currentStage.id ? s.color : theme.textSecondary },
+                    ]}
+                  >
+                    {s.name}
+                  </ThemedText>
+                </View>
+              ))}
+            </View>
+
+            <View style={styles.divider} />
+
+            <ThemedText style={styles.currentPhaseLabel}>
+              Current Phase
+            </ThemedText>
+            <ThemedText style={[styles.currentPhaseName, { color: currentStage.color }]}>
+              {currentStage.name}
+            </ThemedText>
+            <ThemedText style={styles.currentPhaseDesc}>
+              {currentStage.description}
+            </ThemedText>
           </View>
 
-          {/* CHARISMA LEVEL */}
+          {/* STREAK CARD */}
           <View
             style={[
-              styles.charismaCard,
+              styles.streakCard,
               { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
             ]}
           >
-            <View style={styles.charismaLeft}>
-              <Feather name="star" size={22} color={theme.primary} />
-              <View>
-                <ThemedText style={styles.charismaLabel}>Charisma Level</ThemedText>
-                <ThemedText style={[styles.charismaTitle, { color: theme.textSecondary }]}>
-                  {title}
-                </ThemedText>
-                <ThemedText style={[styles.charismaPoints, { color: theme.textSecondary }]}>
-                  {points} points earned
-                </ThemedText>
-              </View>
+            <View style={styles.streakBlock}>
+              <ThemedText style={styles.streakLabel}>Current Streak</ThemedText>
+              <ThemedText style={styles.streakValue}>
+                {userProgress.streakCount}{" "}
+                <ThemedText style={styles.streakUnit}>days</ThemedText>
+              </ThemedText>
             </View>
 
-            <ThemedText style={styles.charismaLevelValue}>{level}</ThemedText>
+            <View style={styles.streakDivider} />
+
+            <View style={styles.streakBlock}>
+              <ThemedText style={styles.streakLabel}>Best Streak</ThemedText>
+              <ThemedText style={styles.streakValue}>
+                {userProgress.longestStreak}{" "}
+                <ThemedText style={styles.streakUnit}>days</ThemedText>
+              </ThemedText>
+            </View>
           </View>
 
-          {/* TRAINING PROGRESS */}
-          <View style={styles.section}>
-            <ThemedText style={styles.trainingTitle}>Training Progress</ThemedText>
+          {/* CHARISMA EVOLUTION */}
+          <View>
+            <ThemedText style={styles.sectionTitle}>
+              Charisma Evolution
+            </ThemedText>
 
-            {stages.map((stage) => (
-              <View key={stage.id} style={styles.stageBlock}>
-                <ThemedText style={[styles.stageTitleText, { color: theme.text }]}>
-                  Stage {stage.id} — {stage.name} (Days {stage.start}–{stage.end})
-                </ThemedText>
+            <View style={styles.timeline}>
+              {[5, 4, 3, 2, 1].map((lvl, index) => {
+                const unlocked = lvl <= level;
+                const isCurrent = lvl === level;
+                const isLast = lvl === 1;
+                const levelTitle = LEVEL_TITLES[lvl] || getCharismaTitle(lvl);
 
-                {/* 2 rows of 5 lessons */}
-                {[0, 1].map((rowIndex) => (
-                  <View key={rowIndex} style={styles.row}>
-                    {Array.from({ length: 5 }).map((_, i) => {
-                      const day = stage.start + rowIndex * 5 + i;
-                      if (day > stage.end) return <View key={i} style={{ width: 48 }} />;
+                return (
+                  <View key={lvl} style={styles.evolutionRow}>
+                    {/* Timeline connector line */}
+                    {!isLast && (
+                      <View
+                        style={[
+                          styles.evolutionLine,
+                          { backgroundColor: unlocked ? theme.primary : "#E5E7EB" },
+                        ]}
+                      />
+                    )}
 
-                      const isCompleted = userProgress.completedDays.includes(day);
-                      const locked = !isCompleted && (lockStates[day] ?? true);
+                    {/* Level indicator */}
+                    <View
+                      style={[
+                        styles.evolutionDot,
+                        {
+                          backgroundColor: isCurrent
+                            ? theme.primary
+                            : unlocked
+                            ? theme.primary
+                            : "#F8FAFC",
+                          borderColor: unlocked ? theme.primary : "#E5E7EB",
+                        },
+                      ]}
+                    >
+                      {isCurrent ? (
+                        <Feather name="star" size={14} color="#fff" />
+                      ) : unlocked ? (
+                        <Feather name="check" size={14} color="#fff" />
+                      ) : (
+                        <Feather name="lock" size={12} color="#94A3B8" />
+                      )}
+                    </View>
 
-                      return (
-                        <Pressable
-                          key={day}
-                          onPress={() => safeNavigateToLesson(day)}
+                    {/* Level info */}
+                    <View style={styles.evolutionInfo}>
+                      <View style={styles.evolutionLevelRow}>
+                        <ThemedText
                           style={[
-                            styles.dayBox,
-                            {
-                              opacity: locked ? 0.4 : 1,
-                              backgroundColor: isCompleted
-                                ? theme.success
-                                : day === userProgress.currentDay + 1
-                                ? theme.primary + "20"
-                                : theme.backgroundDefault,
-                              borderColor:
-                                day === userProgress.currentDay + 1
-                                  ? theme.primary
-                                  : theme.border,
-                              borderWidth: 1,
-                            },
+                            styles.evolutionLevelText,
+                            !unlocked && styles.evolutionLevelMuted,
+                            isCurrent && { color: theme.text },
                           ]}
                         >
-                          {/* Completed check mark */}
-                          {isCompleted && (
-                            <View style={[styles.checkIconSmall, { borderColor: theme.success }]}>
-                              <Feather name="check" size={14} color={theme.success} />
-                            </View>
+                          Level {lvl}
+                        </ThemedText>
+                        {isCurrent && (
+                          <View style={[styles.currentBadge, { backgroundColor: theme.primary }]}>
+                            <ThemedText style={styles.currentBadgeText}>Current</ThemedText>
+                          </View>
+                        )}
+                      </View>
+                      <ThemedText
+                        style={[
+                          styles.evolutionTitle,
+                          !unlocked && styles.evolutionTitleMuted,
+                        ]}
+                      >
+                        {levelTitle}
+                      </ThemedText>
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* YOUR JOURNEY */}
+          <View>
+            <ThemedText style={styles.sectionTitle}>
+              Your Journey
+            </ThemedText>
+
+            {stages.map((stage) => {
+              const stageCompleted = isStageCompleted(stage);
+              const stageStatus = getStageStatus(stage);
+              const stageLessons = lessonsByStage(stage);
+
+              return (
+                <View key={stage.id} style={styles.stageSection}>
+                  {/* Stage Header */}
+                  <View style={styles.stageHeaderRow}>
+                    {stageCompleted && (
+                      <Feather name="check" size={16} color={theme.primary} style={{ marginRight: 8 }} />
+                    )}
+                    <ThemedText
+                      style={[
+                        styles.stageName,
+                        { 
+                          color: stageCompleted ? theme.primary : stage.color,
+                          opacity: stageStatus === "Locked" ? 0.5 : 1,
+                        },
+                      ]}
+                    >
+                      {stage.name}
+                    </ThemedText>
+                    <ThemedText 
+                      style={[
+                        styles.stageInfo,
+                        stageStatus === "Locked" && { opacity: 0.5 },
+                      ]}
+                    >
+                      Days {stage.start}–{stage.end} · {stageStatus}
+                    </ThemedText>
+                  </View>
+
+                  {/* Lessons */}
+                  <View style={styles.lessonsContainer}>
+                    {stageLessons.map((lesson: Lesson, idx: number) => {
+                      const completed = completedDays.includes(lesson.day);
+                      const locked = !completed && lockStates[lesson.day];
+                      const isLastLesson = idx === stageLessons.length - 1;
+
+                      return (
+                        <View key={lesson.day} style={styles.lessonWrapper}>
+                          {/* Timeline connector */}
+                          {!isLastLesson && (
+                            <View
+                              style={[
+                                styles.lessonTimeline,
+                                { backgroundColor: completed ? theme.primary : "#E5E7EB" },
+                              ]}
+                            />
                           )}
 
-                          <ThemedText
+                          <Pressable
+                            onPress={() => safeNavigateToLesson(lesson.day)}
                             style={[
-                              styles.dayNumber,
+                              styles.lessonRow,
                               {
-                                color: isCompleted ? "#FFF" : theme.text,
-                                fontWeight: day === userProgress.currentDay + 1 ? "800" : "700",
+                                opacity: locked ? 0.5 : 1,
+                                backgroundColor: theme.backgroundDefault,
+                                borderColor: theme.border,
                               },
                             ]}
                           >
-                            {day}
-                          </ThemedText>
-                        </Pressable>
+                            {/* Status indicator */}
+                            <View
+                              style={[
+                                styles.lessonStatusDot,
+                                {
+                                  backgroundColor: completed
+                                    ? theme.primary
+                                    : locked
+                                    ? "#E5E7EB"
+                                    : stage.color,
+                                  borderColor: completed
+                                    ? theme.primary
+                                    : locked
+                                    ? "#CBD5E1"
+                                    : stage.color,
+                                },
+                              ]}
+                            >
+                              {completed ? (
+                                <Feather name="check" size={12} color="#fff" />
+                              ) : locked ? (
+                                <Feather name="lock" size={10} color="#94A3B8" />
+                              ) : null}
+                            </View>
+
+                            {/* Lesson content */}
+                            <View style={styles.lessonContent}>
+                              <ThemedText style={[styles.lessonDay, { color: theme.textSecondary }]}>
+                                Day {lesson.day}
+                              </ThemedText>
+                              <ThemedText style={styles.lessonTitle}>
+                                {lesson.title}
+                              </ThemedText>
+                              <ThemedText style={[styles.lessonDuration, { color: theme.textSecondary }]}>
+                                5 min
+                              </ThemedText>
+                            </View>
+                          </Pressable>
+                        </View>
                       );
                     })}
                   </View>
-                ))}
-              </View>
-            ))}
-          </View>
-
-          {/* COMPLETED LESSONS */}
-          <View style={styles.section}>
-            <ThemedText style={styles.completedSectionTitle}>Completed Lessons</ThemedText>
-
-            {stages.map((stage) => {
-              const lessonsInStage = groupedCompleted[stage.id] || [];
-
-              return (
-                <View key={stage.id}>
-                  <Pressable
-                    onPress={() => toggleStage(stage.id)}
-                    style={[
-                      styles.completedStageHeader,
-                      {
-                        borderColor: theme.border,
-                        backgroundColor: theme.backgroundDefault,
-                      },
-                    ]}
-                  >
-                    <ThemedText style={[styles.completedStageTitle, { color: theme.text }]}>
-                      Stage {stage.id} — {stage.name}
-                    </ThemedText>
-
-                    <Feather
-                      name={openStages[stage.id] ? "chevron-up" : "chevron-down"}
-                      size={20}
-                      color={theme.text}
-                    />
-                  </Pressable>
-
-                  {openStages[stage.id] &&
-                    lessonsInStage.map((lesson: Lesson) => (
-                      <Pressable
-                        key={lesson.day}
-                        onPress={() => navigation.navigate("Lesson", { day: lesson.day })}
-                        style={[
-                          styles.completedCard,
-                          {
-                            backgroundColor: theme.backgroundDefault,
-                            borderColor: theme.border,
-                          },
-                        ]}
-                      >
-                        <View>
-                          <ThemedText style={styles.completedDay}>Day {lesson.day}</ThemedText>
-                          <ThemedText style={styles.completedTitle}>{lesson.title}</ThemedText>
-                        </View>
-
-                        <Feather name="arrow-right" size={20} color={theme.textSecondary} />
-
-                        <View
-                          style={[
-                            styles.completedCheck,
-                            { borderColor: theme.success },
-                          ]}
-                        >
-                          <Feather name="check" size={14} color={theme.success} />
-                        </View>
-                      </Pressable>
-                    ))}
                 </View>
               );
             })}
@@ -352,136 +485,203 @@ export default function ProgressScreen() {
   );
 }
 
-/* ------------------ STYLES ------------------ */
-
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.lg,
     paddingTop: 40,
-    gap: Spacing.lg,
+    paddingBottom: Spacing.xl,
+    gap: Spacing.xl,
   },
+
+  kicker: { fontSize: 13, letterSpacing: 1.5, fontWeight: "600" },
+  title: { fontSize: 32, fontWeight: "700" },
+  subtitle: { fontSize: 15, marginTop: 4 },
+
   card: {
     padding: Spacing.lg,
-    borderRadius: 14,
+    borderRadius: 24,
     borderWidth: 1,
-    gap: Spacing.md,
   },
-  cardTitle: { fontSize: 20, fontWeight: "700" },
-  stats: { flexDirection: "row", justifyContent: "space-around" },
-  stat: { alignItems: "center" },
-  statValue: { fontSize: 22, fontWeight: "700" },
-  statLabel: { fontSize: 12 },
 
-  charismaCard: {
-    padding: Spacing.lg,
-    borderRadius: 14,
-    borderWidth: 1,
+  dayRow: { flexDirection: "row", alignItems: "baseline", gap: 6 },
+  dayLabel: { fontSize: 16, color: "#94A3B8" },
+  dayValue: { fontSize: 42, fontWeight: "700" },
+  dayTotal: { fontSize: 16, color: "#94A3B8" },
+
+  progressTrack: {
+    flexDirection: "row",
+    height: 8,
+    borderRadius: 4,
+    overflow: "hidden",
+    marginTop: Spacing.md,
+    gap: 2,
+  },
+  progressPhase: {
+    flex: 1,
+    height: "100%",
+    borderRadius: 4,
+    overflow: "hidden",
+  },
+  progressFill: {
+    height: "100%",
+    borderRadius: 4,
+  },
+  progressSegment: { height: "100%" },
+
+  phaseRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
+    marginTop: Spacing.md,
   },
-  charismaLeft: { flexDirection: "row", gap: 12, alignItems: "center" },
-  charismaLabel: { fontSize: 16, fontWeight: "700" },
-  charismaTitle: { fontSize: 14, marginTop: 2 },
-  charismaPoints: { fontSize: 13, marginTop: 2 },
-  charismaLevelValue: { fontSize: 30, fontWeight: "800" },
+  phaseItem: { alignItems: "center", flex: 1 },
+  phaseDot: { width: 8, height: 8, borderRadius: 4, marginBottom: 4 },
+  phaseLabel: { fontSize: 12, fontWeight: "600" },
 
-  section: { gap: Spacing.md },
+  divider: {
+    height: 1,
+    backgroundColor: "#E5E7EB",
+    marginVertical: Spacing.md,
+  },
 
-  trainingTitle: {
-    fontSize: 22,
-    fontWeight: "800",
-    marginBottom: 6,
-  },
-  stageBlock: { marginBottom: 8 },
-  stageTitleText: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 10,
-  },
-  completedSectionTitle: {
-    fontSize: 22,
-    fontWeight: "800",
-    marginBottom: 6,
-  },
-  row: {
+  currentPhaseLabel: { fontSize: 12, color: "#64748B" },
+  currentPhaseName: { fontSize: 18, fontWeight: "700", marginTop: 2 },
+  currentPhaseDesc: { fontSize: 14, color: "#475569", marginTop: 4 },
+
+  streakCard: {
     flexDirection: "row",
-    gap: 10,
-    marginBottom: 8,
+    borderRadius: 20,
+    borderWidth: 1,
+    paddingVertical: Spacing.md,
   },
+  streakBlock: { flex: 1, alignItems: "center" },
+  streakLabel: { fontSize: 13, color: "#64748B" },
+  streakValue: { fontSize: 26, fontWeight: "700" },
+  streakUnit: { fontSize: 14, color: "#94A3B8" },
+  streakDivider: { width: 1, backgroundColor: "#E5E7EB" },
 
-  dayBox: {
-    width: 50,
-    height: 50,
-    borderRadius: 10,
-    alignItems: "center",
-    justifyContent: "center",
+  sectionTitle: { fontSize: 22, fontWeight: "800", marginBottom: Spacing.md },
+
+  timeline: { gap: 0 },
+
+  evolutionRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingBottom: 20,
     position: "relative",
   },
-  dayNumber: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 20,
-  },
-  checkIconSmall: {
+  evolutionLine: {
     position: "absolute",
-    top: -4,
-    right: -4,
-    backgroundColor: "white",
-    borderRadius: 12,
-    padding: 2,
-    borderWidth: 1,
+    left: 13,
+    top: 28,
+    bottom: 0,
+    width: 2,
+  },
+  evolutionDot: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 2,
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 1,
+  },
+  evolutionInfo: {
+    marginLeft: 12,
+    flex: 1,
+  },
+  evolutionLevelRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  evolutionLevelText: {
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  evolutionLevelMuted: {
+    color: "#94A3B8",
+  },
+  evolutionTitle: {
+    fontSize: 14,
+    color: "#475569",
+    marginTop: 2,
+  },
+  evolutionTitleMuted: {
+    color: "#CBD5E1",
+  },
+  currentBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+  },
+  currentBadgeText: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#fff",
   },
 
-  completedStageHeader: {
+  stageSection: {
+    marginBottom: Spacing.xl,
+  },
+  stageHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.sm,
+  },
+  stageName: {
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  stageInfo: {
+    fontSize: 14,
+    color: "#64748B",
+    marginLeft: 8,
+  },
+
+  lessonsContainer: {
+    marginLeft: 4,
+  },
+  lessonWrapper: {
+    position: "relative",
+  },
+  lessonTimeline: {
+    position: "absolute",
+    left: 10,
+    top: 22,
+    bottom: -8,
+    width: 2,
+  },
+  lessonRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
     padding: Spacing.md,
     borderRadius: BorderRadius.medium,
     borderWidth: 1,
-    marginTop: Spacing.md,
-    flexDirection: "row",
-    justifyContent: "space-between",
+    marginBottom: 8,
+    marginLeft: 0,
+  },
+  lessonStatusDot: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
     alignItems: "center",
-  },
-  completedStageTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-
-  completedCard: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: 8,
-    position: "relative",
-  },
-
-  completedCheck: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
     justifyContent: "center",
-    alignItems: "center",
-    position: "absolute",
-    top: -4,
-    right: -4,
-    backgroundColor: "white",
-    borderWidth: 1,
+    marginRight: 12,
   },
-
-  completedDay: {
-    fontSize: 16,
+  lessonContent: {
+    flex: 1,
+  },
+  lessonDay: {
+    fontSize: 13,
+  },
+  lessonTitle: {
+    fontSize: 15,
     fontWeight: "600",
-    opacity: 0.9,
-  },
-
-  completedTitle: {
-    fontSize: 17,
-    fontWeight: "700",
     marginTop: 2,
+  },
+  lessonDuration: {
+    fontSize: 13,
+    marginTop: 4,
   },
 });

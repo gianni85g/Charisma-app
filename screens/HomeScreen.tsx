@@ -275,15 +275,15 @@ export default function HomeScreen() {
                       style={[
                         styles.habitCheckbox,
                         {
-                          borderColor: theme.primary,
+                          borderColor: habit.completedToday ? theme.primary : theme.border,
                           backgroundColor: habit.completedToday ? theme.primary : "transparent",
                         },
                       ]}
                     >
-                      {habit.completedToday ? null : (
-                        <View style={[styles.habitCheckboxInner, { backgroundColor: theme.primary }]} />
-                      )}
-                    </View>
+                      {habit.completedToday && (
+                          <Feather name="check" size={14} color="#fff" />
+                        )}
+                      </View>
                     <ThemedText
                       style={[
                         styles.habitTitle,
