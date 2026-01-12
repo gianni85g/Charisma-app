@@ -112,11 +112,12 @@ export default function HomeScreen() {
   const handleToggleHabit = async (habit: any) => {
     const newCompleted = !habit.completedToday;
     await updateHabitCompletion(habit.id, newCompleted);
-    await reloadHabits();
 
     if (newCompleted) {
-      const currentCompleted = habitsToday.filter((h) => h.completedToday).length;
-      const newCompletedCount = currentCompleted + 1;
+      const alreadyCompleted = habitsToday.filter(
+        (h: any) => h.id !== habit.id && h.completedToday
+      ).length;
+      const newCompletedCount = alreadyCompleted + 1;
       const totalTasks = habitsToday.length;
 
       if (newCompletedCount === totalTasks && totalTasks > 0) {
@@ -127,6 +128,8 @@ export default function HomeScreen() {
         }
       }
     }
+
+    await reloadHabits();
   };
 
   return (

@@ -93,11 +93,12 @@ export default function TodayTasksScreen() {
   const handleToggleHabit = async (habit: HabitItem) => {
     const newCompleted = !habit.completedToday;
     await updateHabitCompletion(habit.id, newCompleted);
-    await reloadHabits();
 
     if (newCompleted) {
-      const currentCompleted = habitsToday.filter((h) => h.completedToday).length;
-      const newCompletedCount = currentCompleted + 1;
+      const alreadyCompleted = habitsToday.filter(
+        (h) => h.id !== habit.id && h.completedToday
+      ).length;
+      const newCompletedCount = alreadyCompleted + 1;
       const totalTasks = habitsToday.length;
 
       if (newCompletedCount === totalTasks && totalTasks > 0) {
@@ -107,6 +108,8 @@ export default function TodayTasksScreen() {
         }
       }
     }
+
+    await reloadHabits();
   };
 
   const openAddHabit = (habit: HabitItem) => {
