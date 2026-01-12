@@ -11,9 +11,11 @@ import {
   addLessonPoints,
   resetCharisma,
   evaluateDailyTasks,
+  evaluateDailyTasksOnce,
   getLastDailyEvalDate,
   markDailyEvaluationDone,
   type DailyTaskStatus,
+  type DailyEvalResult,
 } from "@/logic/charismaPoints";
 
 // Lessons
@@ -80,6 +82,8 @@ interface AppContextType {
 
   completeDay: (day: number, reflection: string) => Promise<void>;
   isLessonUnlocked: (day: number) => Promise<boolean>;
+
+  checkAndAwardDailyBonus: () => Promise<DailyEvalResult>;
 
   setUserName: (name: string) => void;
   setSelectedAvatar: (avatar: number) => void;
@@ -348,6 +352,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const isLessonUnlocked = async (day: number) =>
     !(await isLessonLocked(day, userProgress.currentDay));
 
+  const checkAndAwardDailyBonus = async (): Promise<DailyEvalResult> => {
+    return await evaluateDailyTasksOnce();
+  };
+
   const setUserName = (name: string) =>
     setUserProgress((p) => ({ ...p, userName: name }));
 
@@ -388,6 +396,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         addNewHabit,
         completeDay,
         isLessonUnlocked,
+        checkAndAwardDailyBonus,
         setUserName,
         setSelectedAvatar,
         completeOnboarding,

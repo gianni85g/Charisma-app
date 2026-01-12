@@ -152,6 +152,46 @@ export async function addLessonPoints(
 
 export type DailyTaskStatus = "all" | "some" | "none";
 
+export interface DailyEvalResult {
+  awarded: boolean;
+  delta: number;
+  newTotal: number;
+}
+
+function getTodayDateStr(): string {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export async function evaluateDailyTasksOnce(): Promise<DailyEvalResult> {
+  try {
+    const todayStr = getTodayDateStr();
+    const lastEval = await getLastDailyEvalDate();
+
+    if (lastEval === todayStr) {
+      const currentTotal = await getTotalCharismaScore();
+      return { awarded: false, delta: 0, newTotal: currentTotal };
+    }
+
+    const currentTotal = await getTotalCharismaScore();
+    const lessonFloor = await getLessonPoints();
+    const delta = POINTS_PER_DAILY_BONUS;
+    const newTotal = Math.max(currentTotal + delta, lessonFloor);
+
+    await AsyncStorage.setItem(TOTAL_SCORE_KEY, String(newTotal));
+    await AsyncStorage.setItem(LAST_DAILY_EVAL_KEY, todayStr);
+
+    return { awarded: true, delta, newTotal };
+  } catch (error) {
+    console.error("Error in evaluateDailyTasksOnce:", error);
+    const currentTotal = await getTotalCharismaScore();
+    return { awarded: false, delta: 0, newTotal: currentTotal };
+  }
+}
+
 export async function evaluateDailyTasks(
   status: DailyTaskStatus
 ): Promise<number> {
