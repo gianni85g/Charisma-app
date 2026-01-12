@@ -19,6 +19,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 
 import { useApp } from "@/context/AppContext";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
@@ -41,13 +42,14 @@ if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental
 export default function TodayTasksScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
-  const headerHeight = useHeaderHeight(); // SAFE HEADER SPACING FIX
+  const headerHeight = useHeaderHeight();
 
   const {
     habitsToday,
     habitsMore,
     addNewHabit,
     reloadHabits,
+    checkAndAwardDailyBonus,
   } = useApp();
 
   const [habitToAdd, setHabitToAdd] = useState<null | {
@@ -57,6 +59,7 @@ export default function TodayTasksScreen() {
   }>(null);
 
   const [selectedDuration, setSelectedDuration] = useState(3);
+  const [showCelebration, setShowCelebration] = useState(false);
 
   const [openStages, setOpenStages] = useState<Record<number, boolean>>({
     1: true,
@@ -91,6 +94,19 @@ export default function TodayTasksScreen() {
     const newCompleted = !habit.completedToday;
     await updateHabitCompletion(habit.id, newCompleted);
     await reloadHabits();
+
+    if (newCompleted) {
+      const currentCompleted = habitsToday.filter((h) => h.completedToday).length;
+      const newCompletedCount = currentCompleted + 1;
+      const totalTasks = habitsToday.length;
+
+      if (newCompletedCount === totalTasks && totalTasks > 0) {
+        const result = await checkAndAwardDailyBonus();
+        if (result.awarded) {
+          setShowCelebration(true);
+        }
+      }
+    }
   };
 
   const openAddHabit = (habit: HabitItem) => {
@@ -117,6 +133,41 @@ export default function TodayTasksScreen() {
 
   return (
     <>
+      {/* DAILY COMPLETION CELEBRATION */}
+      <Modal
+        visible={showCelebration}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowCelebration(false)}
+      >
+        <View style={styles.celebrationOverlay}>
+          <Animated.View
+            entering={FadeIn.duration(300)}
+            style={[styles.celebrationBox, { backgroundColor: theme.backgroundDefault }]}
+          >
+            <Animated.View entering={ZoomIn.delay(80)}>
+              <Feather name="award" size={52} color={theme.success} />
+            </Animated.View>
+
+            <ThemedText style={styles.celebrationTitle}>Daily Practice Complete!</ThemedText>
+            <ThemedText style={[styles.celebrationPoints, { color: theme.success }]}>
+              +10 Charisma
+            </ThemedText>
+
+            <ThemedText style={[styles.celebrationText, { color: theme.textSecondary }]}>
+              You showed up today. Keep building the habit.
+            </ThemedText>
+
+            <Pressable
+              onPress={() => setShowCelebration(false)}
+              style={[styles.celebrationButton, { backgroundColor: theme.primary }]}
+            >
+              <ThemedText style={styles.celebrationButtonText}>Continue</ThemedText>
+            </Pressable>
+          </Animated.View>
+        </View>
+      </Modal>
+
       <ScreenScrollView noTopPadding>
         <View
           style={[
@@ -547,5 +598,52 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium,
     borderWidth: 1,
     alignItems: "center",
+  },
+
+  celebrationOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.6)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  celebrationBox: {
+    width: "85%",
+    padding: Spacing.xl,
+    borderRadius: BorderRadius.large,
+    alignItems: "center",
+  },
+
+  celebrationTitle: {
+    fontSize: 22,
+    fontWeight: "700",
+    marginTop: Spacing.md,
+    textAlign: "center",
+  },
+
+  celebrationPoints: {
+    fontSize: 28,
+    fontWeight: "800",
+    marginTop: Spacing.sm,
+  },
+
+  celebrationText: {
+    fontSize: 14,
+    textAlign: "center",
+    marginTop: Spacing.md,
+    lineHeight: 20,
+  },
+
+  celebrationButton: {
+    marginTop: Spacing.lg,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.xl,
+    borderRadius: BorderRadius.medium,
+  },
+
+  celebrationButtonText: {
+    color: "#FFF",
+    fontWeight: "600",
+    fontSize: 16,
   },
 });

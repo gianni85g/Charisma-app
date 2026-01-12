@@ -32,7 +32,7 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, reloadHabits } = useApp();
+  const { userProgress, lessons, habitsToday, reloadHabits, checkAndAwardDailyBonus } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
 
@@ -43,6 +43,7 @@ export default function HomeScreen() {
 
   const [lockedVisible, setLockedVisible] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null);
+  const [showCelebration, setShowCelebration] = useState(false);
 
   const completedDays = userProgress.completedDays || [];
   const nextDay =
@@ -112,6 +113,20 @@ export default function HomeScreen() {
     const newCompleted = !habit.completedToday;
     await updateHabitCompletion(habit.id, newCompleted);
     await reloadHabits();
+
+    if (newCompleted) {
+      const currentCompleted = habitsToday.filter((h) => h.completedToday).length;
+      const newCompletedCount = currentCompleted + 1;
+      const totalTasks = habitsToday.length;
+
+      if (newCompletedCount === totalTasks && totalTasks > 0) {
+        const result = await checkAndAwardDailyBonus();
+        if (result.awarded) {
+          setShowCelebration(true);
+          loadCharismaData();
+        }
+      }
+    }
   };
 
   return (
@@ -158,6 +173,41 @@ export default function HomeScreen() {
         mode="tomorrow"
         onClose={() => setLockedVisible(false)}
       />
+
+      {/* DAILY COMPLETION CELEBRATION */}
+      <Modal
+        visible={showCelebration}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowCelebration(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <Animated.View
+            entering={FadeIn.duration(300)}
+            style={[styles.modalBox, { backgroundColor: theme.backgroundDefault }]}
+          >
+            <Animated.View entering={ZoomIn.delay(80)}>
+              <Feather name="award" size={52} color={theme.success} />
+            </Animated.View>
+
+            <ThemedText style={styles.modalTitle}>Daily Practice Complete!</ThemedText>
+            <ThemedText style={[styles.celebrationPoints, { color: theme.success }]}>
+              +10 Charisma
+            </ThemedText>
+
+            <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
+              You showed up today. Keep building the habit.
+            </ThemedText>
+
+            <Pressable
+              onPress={() => setShowCelebration(false)}
+              style={[styles.modalButton, { backgroundColor: theme.primary }]}
+            >
+              <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
+            </Pressable>
+          </Animated.View>
+        </View>
+      </Modal>
 
       {/* MAIN SCROLL */}
       <ScreenScrollView noTopPadding>
@@ -548,5 +598,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
     color: "#fff",
+  },
+  celebrationPoints: {
+    fontSize: 28,
+    fontWeight: "800",
+    marginTop: 4,
   },
 });
