@@ -1,0 +1,129 @@
+Design and fix a simple, robust scoring system where:
+
+Lessons and daily tasks both contribute to progression
+
+There are exactly 5 levels
+
+Users can accumulate score over time
+
+Score can decrease gently if the user stops practicing
+
+No point farming is possible
+
+UI indicators (especially “points to next level”) behave correctly
+
+I want you to analyze the current logic and propose a clean implementation plan, file by file.
+Do not implement yet.
+
+🧠 Desired Scoring Model (Authoritative)
+1. Single Source of Truth
+
+There must be one real score:
+
+totalCharismaScore
+
+
+No split logic in the UI.
+Levels, progress bars, and displays must all derive from this value.
+
+2. Lesson Points (Permanent)
+
+Each completed lesson: +10 points
+
+30 lessons total → 300 guaranteed points
+
+Lesson points never decrease
+
+3. Daily Task Evaluation (Simple & Elastic)
+
+Tasks are not rewarded per toggle.
+
+Instead, evaluate the final state of the day once per day:
+
+Daily task status	Score effect
+All tasks completed	+10
+Some tasks completed	0
+No tasks completed	−10
+
+Rules:
+
+The daily penalty must never reduce the score below lesson points
+
+Evaluation happens once per calendar day
+
+Store a lastDailyEvaluationDate to prevent farming or re-toggling exploits
+
+4. Gentle Score Decay
+
+If on a given day the user:
+
+does not complete a lesson
+
+and does not complete all tasks
+
+→ apply the −10 daily decay
+
+This creates a living score that:
+
+can grow across days
+
+slowly declines if the user disengages
+
+never erases core lesson progress
+
+5. Levels (Exactly 5)
+
+Levels depend on totalCharismaScore (not lesson-only):
+
+Level	Minimum score
+1	0
+2	80
+3	160
+4	260
+5	400+
+
+Notes:
+
+Level 5 is not a cap
+
+Users can exceed 400 and keep accumulating score
+
+Level remains 5 once reached
+
+🐞 Critical Bug to Fix (Very Important)
+
+There is a current UI bug:
+
+The “points to next level” indicator does not decrease when points increase
+(e.g. it stays at “50 to level 2” even when total points go from 30 → 45)
+
+This must be fixed.
+
+Expected behavior:
+
+pointsToNextLevel = nextLevelThreshold - totalCharismaScore
+
+
+Common causes to check:
+
+Using lessonPoints instead of totalCharismaScore
+
+Cached or stale values
+
+UI using a different getter than the logic layer
+
+Please explicitly include this fix in your plan.
+
+📁 Files Likely Involved (for your analysis)
+
+logic/charismaPoints.ts
+
+context/AppContext.tsx (lesson completion)
+
+screens/HomeScreen.tsx
+
+screens/ProgressScreen.tsx
+
+Habit storage / daily evaluation logic
+
+Do not touch unrelated files unless strictly necessary.

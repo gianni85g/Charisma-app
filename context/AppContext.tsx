@@ -7,6 +7,14 @@ import React, {
 } from "react";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  addLessonPoints,
+  resetCharisma,
+  evaluateDailyTasks,
+  getLastDailyEvalDate,
+  markDailyEvaluationDone,
+  type DailyTaskStatus,
+} from "@/logic/charismaPoints";
 
 // Lessons
 import { ALL_LESSONS, Lesson } from "@/data/lessons";
@@ -15,7 +23,7 @@ import { ALL_LESSONS, Lesson } from "@/data/lessons";
 import {
   loadActiveHabits,
   saveActiveHabits,
-  restartHabitInstance
+  restartHabitInstance,
 } from "@/logic/habits/habitStorage";
 
 import {
@@ -24,9 +32,8 @@ import {
 } from "@/logic/habits/habitUtils";
 
 import { activateLessonHabits } from "@/logic/habits/habitActivation";
-import { resetCharismaPoints } from "@/logic/charismaPoints";
 
-// Lesson lock utilities (single-key system)
+// Lesson lock utilities
 import {
   saveLessonCompletionDate as saveGlobalCompletionDate,
   isLessonLocked,
@@ -46,7 +53,7 @@ interface UserProgress {
   selectedAvatar: number;
   reflections: { [day: number]: string };
   lastCompletedDate: string | null;
-  completionDates: string[]; // Calendar dates when lessons were completed (YYYY-MM-DD)
+  completionDates: string[];
 }
 
 interface AppContextType {
@@ -72,7 +79,6 @@ interface AppContextType {
   addNewHabit: (habitId: string, durationDays: number) => Promise<void>;
 
   completeDay: (day: number, reflection: string) => Promise<void>;
-
   isLessonUnlocked: (day: number) => Promise<boolean>;
 
   setUserName: (name: string) => void;
@@ -110,82 +116,131 @@ const initialProgress: UserProgress = {
 // ------------------------------------------------------
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [userProgress, setUserProgress] = useState<UserProgress>(initialProgress);
-  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
+  const [userProgress, setUserProgress] =
+    useState<UserProgress>(initialProgress);
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] =
+    useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   const [habitsToday, setHabitsToday] = useState<any[]>([]);
   const [habitsMore, setHabitsMore] = useState<any[]>([]);
 
   // ------------------------------------------------------
-  // LOAD USER PROGRESS ON MOUNT
+  // LOAD USER PROGRESS & DAILY EVALUATION
   // ------------------------------------------------------
+
   useEffect(() => {
     loadUserProgress();
     loadOnboardingState();
-    reloadHabits();
+    reloadHabits().then(() => {
+      runDailyEvaluation();
+    });
   }, []);
+
+  const runDailyEvaluation = async () => {
+    const todayStr = getTodayString();
+    const lastEval = await getLastDailyEvalDate();
+
+    if (lastEval === todayStr) return;
+
+    const formatDate = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+    const parseDate = (s: string) => {
+      const [y, m, d] = s.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    };
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let startDate: Date;
+    if (lastEval) {
+      startDate = parseDate(lastEval);
+      startDate.setDate(startDate.getDate() + 1);
+    } else {
+      startDate = new Date(today);
+      startDate.setDate(startDate.getDate() - 1);
+    }
+
+    const active = await loadActiveHabits();
+
+    const yesterdayDate = new Date(today);
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterdayStr = formatDate(yesterdayDate);
+
+    const evalDate = new Date(startDate);
+    while (evalDate < today) {
+      const evalStr = formatDate(evalDate);
+      const isYesterday = evalStr === yesterdayStr;
+
+      if (isYesterday) {
+        const habitsForDate = active.filter((h) => {
+          const hStart = new Date(h.startDate);
+          const hEnd = new Date(hStart);
+          hEnd.setDate(hStart.getDate() + h.durationDays);
+          return evalDate >= hStart && evalDate < hEnd;
+        });
+
+        if (habitsForDate.length > 0) {
+          const completedCount = habitsForDate.filter((h) =>
+            h.completedDays.includes(evalStr)
+          ).length;
+
+          let status: DailyTaskStatus = "some";
+          if (completedCount === habitsForDate.length) {
+            status = "all";
+          } else if (completedCount === 0) {
+            status = "none";
+          }
+
+          await evaluateDailyTasks(status);
+        }
+      } else {
+        await evaluateDailyTasks("none");
+      }
+
+      await markDailyEvaluationDone(evalStr);
+      evalDate.setDate(evalDate.getDate() + 1);
+    }
+  };
 
   const loadUserProgress = async () => {
     try {
       const stored = await AsyncStorage.getItem(PROGRESS_KEY);
       if (stored) {
-        const parsed = JSON.parse(stored);
-        setUserProgress({
-          ...initialProgress,
-          ...parsed,
-        });
+        setUserProgress({ ...initialProgress, ...JSON.parse(stored) });
       }
-    } catch (e) {
-      console.log("Error loading user progress:", e);
     } finally {
       setIsLoading(false);
     }
   };
 
   const loadOnboardingState = async () => {
-    try {
-      const stored = await AsyncStorage.getItem(ONBOARDING_KEY);
-      if (stored === "true") {
-        setHasCompletedOnboarding(true);
-      }
-    } catch (e) {
-      console.log("Error loading onboarding state:", e);
-    }
+    const stored = await AsyncStorage.getItem(ONBOARDING_KEY);
+    if (stored === "true") setHasCompletedOnboarding(true);
   };
 
-  // ------------------------------------------------------
-  // SAVE USER PROGRESS ON CHANGE
-  // ------------------------------------------------------
   useEffect(() => {
     if (!isLoading) {
-      saveUserProgress();
+      AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(userProgress));
     }
   }, [userProgress, isLoading]);
 
-  const saveUserProgress = async () => {
-    try {
-      await AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(userProgress));
-    } catch (e) {
-      console.log("Error saving user progress:", e);
-    }
-  };
+  // ------------------------------------------------------
+  // HABITS
+  // ------------------------------------------------------
 
-  // ------------------------------------------------------
-  // LOAD HABITS
-  // ------------------------------------------------------
   const reloadHabits = async () => {
     const active = await loadActiveHabits();
     const todayStr = getTodayString();
 
-    const todayList: any[] = [];
-    const moreList: any[] = [];
+    const today: any[] = [];
+    const more: any[] = [];
 
     for (const h of active) {
-      const expired = isHabitExpired(h, todayStr);
-
-      if (!expired) {
-        todayList.push({
+      if (!isHabitExpired(h, todayStr)) {
+        today.push({
           id: h.id,
           title: h.title,
           description: h.description,
@@ -193,7 +248,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           day: h.day,
         });
       } else {
-        moreList.push({
+        more.push({
           id: h.id,
           title: h.title,
           description: h.description,
@@ -202,22 +257,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    setHabitsToday(todayList);
-    setHabitsMore(moreList);
+    setHabitsToday(today);
+    setHabitsMore(more);
   };
 
-  // ------------------------------------------------------
-  // ADD HABIT FROM "MORE PRACTICES"
-  // ------------------------------------------------------
   const addNewHabit = async (habitId: string, durationDays: number) => {
     const active = await loadActiveHabits();
-    const oldHabit = active.find((h) => h.id === habitId);
-    if (!oldHabit) return;
+    const old = active.find((h) => h.id === habitId);
+    if (!old) return;
 
     await restartHabitInstance(
       habitId,
-      oldHabit.title,
-      oldHabit.description,
+      old.title,
+      old.description,
       durationDays
     );
 
@@ -225,42 +277,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   // ------------------------------------------------------
-  // COMPLETE A LESSON
+  // COMPLETE LESSON (FINAL, SINGLE SOURCE)
   // ------------------------------------------------------
+
   const completeDay = async (day: number, reflection: string) => {
-    console.log("Completing day:", day);
-
-    // Activate habits for this lesson
     await activateLessonHabits(day);
-
-    // Save completion date for unlock logic (single-key system)
+    await addLessonPoints(day); // +10 permanent lesson points (idempotent)
     await saveGlobalCompletionDate();
-
-    // Reload habits list
     await reloadHabits();
 
     const todayStr = getTodayString();
 
-    // Update progress
     setUserProgress((prev) => {
-      const newCompleted = prev.completedDays.includes(day)
+      const completed = prev.completedDays.includes(day)
         ? prev.completedDays
         : [...prev.completedDays, day];
 
-      // Add today's date to completion dates (for calendar-based streak)
-      const newCompletionDates = prev.completionDates.includes(todayStr)
+      const dates = prev.completionDates.includes(todayStr)
         ? prev.completionDates
         : [...prev.completionDates, todayStr];
 
-      // Calculate streak based on CALENDAR days (consecutive real dates)
-      const streak = calculateCalendarStreak(newCompletionDates, todayStr);
-
-      const nextDay = Math.min(Math.max(...newCompleted) + 1, 30);
+      const streak = calculateCalendarStreak(dates, todayStr);
+      const nextDay = Math.min(Math.max(...completed) + 1, 30);
 
       return {
         ...prev,
-        completedDays: newCompleted,
-        completionDates: newCompletionDates,
+        completedDays: completed,
+        completionDates: dates,
         currentDay: nextDay,
         streakCount: streak,
         longestStreak: Math.max(prev.longestStreak, streak),
@@ -270,73 +313,50 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  // Helper: Calculate streak based on consecutive calendar days
-  // Uses local date parsing to avoid timezone issues
-  function calculateCalendarStreak(dates: string[], todayStr: string): number {
-    if (dates.length === 0) return 0;
+  // ------------------------------------------------------
+  // HELPERS
+  // ------------------------------------------------------
 
-    // Parse date string as local date (avoid UTC parsing issues)
-    const parseLocalDate = (dateStr: string): Date => {
-      const [year, month, day] = dateStr.split('-').map(Number);
-      return new Date(year, month - 1, day, 0, 0, 0, 0);
+  function calculateCalendarStreak(dates: string[], todayStr: string): number {
+    if (!dates.length) return 0;
+
+    const parse = (d: string) => {
+      const [y, m, day] = d.split("-").map(Number);
+      return new Date(y, m - 1, day);
     };
 
-    // Get unique dates sorted descending (newest first)
-    const uniqueDates = [...new Set(dates)];
-    const sorted = uniqueDates.sort((a, b) => b.localeCompare(a));
-
-    const today = parseLocalDate(todayStr);
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
-
-    // Streak must include today or yesterday to be active
-    if (!sorted.includes(todayStr) && !sorted.includes(yesterdayStr)) {
-      return 0;
-    }
-
-    // Count consecutive days backwards from the most recent date
+    const sorted = [...new Set(dates)].sort((a, b) => b.localeCompare(a));
     let streak = 1;
-    for (let i = 0; i < sorted.length - 1; i++) {
-      const current = parseLocalDate(sorted[i]);
-      const previous = parseLocalDate(sorted[i + 1]);
-      const diffMs = current.getTime() - previous.getTime();
-      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
 
-      if (diffDays === 1) {
-        streak++;
-      } else {
-        break;
-      }
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const diff =
+        (parse(sorted[i]).getTime() -
+          parse(sorted[i + 1]).getTime()) /
+        86400000;
+
+      if (diff === 1) streak++;
+      else break;
     }
 
     return streak;
   }
 
   // ------------------------------------------------------
-  // LESSON UNLOCK CHECK (uses utils/lessonLock.ts)
+  // UTILITIES
   // ------------------------------------------------------
-  const isLessonUnlocked = async (day: number) => {
-    const locked = await isLessonLocked(day, userProgress.currentDay);
-    return !locked;
-  };
 
-  // ------------------------------------------------------
-  // USER PROFILE + RESET
-  // ------------------------------------------------------
+  const isLessonUnlocked = async (day: number) =>
+    !(await isLessonLocked(day, userProgress.currentDay));
+
   const setUserName = (name: string) =>
-    setUserProgress((prev) => ({ ...prev, userName: name }));
+    setUserProgress((p) => ({ ...p, userName: name }));
 
   const setSelectedAvatar = (avatar: number) =>
-    setUserProgress((prev) => ({ ...prev, selectedAvatar: avatar }));
+    setUserProgress((p) => ({ ...p, selectedAvatar: avatar }));
 
   const completeOnboarding = async () => {
     setHasCompletedOnboarding(true);
-    try {
-      await AsyncStorage.setItem(ONBOARDING_KEY, "true");
-    } catch (e) {
-      console.log("Error saving onboarding state:", e);
-    }
+    await AsyncStorage.setItem(ONBOARDING_KEY, "true");
   };
 
   const resetProgress = async () => {
@@ -344,11 +364,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setHasCompletedOnboarding(false);
 
     await saveActiveHabits([]);
-    await resetCharismaPoints();
-    await clearLessonCompletionDate(); // Clear to allow Day 1 to be unlocked after reset
-    await AsyncStorage.removeItem(PROGRESS_KEY);
-    await AsyncStorage.removeItem(ONBOARDING_KEY);
-    await AsyncStorage.removeItem("charisma30_highestSeenLevel"); // Reset level-up tracking
+    await resetCharisma();
+    await clearLessonCompletionDate();
+
+    await AsyncStorage.multiRemove([
+      PROGRESS_KEY,
+      ONBOARDING_KEY,
+      "charisma30_highestSeenLevel",
+    ]);
 
     setHabitsToday([]);
     setHabitsMore([]);
@@ -359,22 +382,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       value={{
         userProgress,
         lessons: ALL_LESSONS,
-
         habitsToday,
         habitsMore,
-
         reloadHabits,
         addNewHabit,
-
         completeDay,
         isLessonUnlocked,
-
         setUserName,
         setSelectedAvatar,
-
         completeOnboarding,
         hasCompletedOnboarding,
-
         resetProgress,
       }}
     >

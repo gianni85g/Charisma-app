@@ -13,9 +13,10 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 
 import {
-  getCharismaPoints,
+  getTotalCharismaScore,
   calculateCharismaLevel,
   getCharismaTitle,
+  CHARISMA_LEVEL_TITLES,
 } from "@/logic/charismaPoints";
 
 import { isLessonLocked } from "@/utils/lessonLock";
@@ -26,14 +27,6 @@ type NavigationProp = NativeStackNavigationProp<
   ProgressStackParamList,
   "Progress"
 >;
-
-const LEVEL_TITLES: Record<number, string> = {
-  1: "The First Step",
-  2: "The Emerging Presence",
-  3: "The Conversationalist",
-  4: "The Confident Connector",
-  5: "The Magnetic Leader",
-};
 
 export default function ProgressScreen() {
   const navigation = useNavigation<NavigationProp>();
@@ -60,11 +53,13 @@ export default function ProgressScreen() {
   );
 
   async function loadCharisma() {
-    const p = await getCharismaPoints();
-    const lvl = calculateCharismaLevel(p);
-    setPoints(p);
-    setLevel(lvl);
+    const totalScore = await getTotalCharismaScore();
+    const currentLevel = calculateCharismaLevel(totalScore);
+
+    setPoints(totalScore);
+    setLevel(currentLevel);
   }
+
 
   const computeLockStates = async () => {
     const states: Record<number, boolean> = {};
@@ -294,7 +289,7 @@ export default function ProgressScreen() {
                 const unlocked = lvl <= level;
                 const isCurrent = lvl === level;
                 const isLast = lvl === 1;
-                const levelTitle = LEVEL_TITLES[lvl] || getCharismaTitle(lvl);
+                const levelTitle = CHARISMA_LEVEL_TITLES[lvl] || getCharismaTitle(lvl);
 
                 return (
                   <View key={lvl} style={styles.evolutionRow}>

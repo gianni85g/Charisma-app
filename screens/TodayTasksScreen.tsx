@@ -22,7 +22,6 @@ import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
 import { useApp } from "@/context/AppContext";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
-import { addCharismaPoints, removeCharismaPoints } from "@/logic/charismaPoints";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "TodayTasks">;
 
@@ -91,10 +90,6 @@ export default function TodayTasksScreen() {
   const handleToggleHabit = async (habit: HabitItem) => {
     const newCompleted = !habit.completedToday;
     await updateHabitCompletion(habit.id, newCompleted);
-
-    if (newCompleted) await addCharismaPoints(10);
-    else await removeCharismaPoints(10);
-
     await reloadHabits();
   };
 

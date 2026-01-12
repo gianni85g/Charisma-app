@@ -14,19 +14,17 @@ import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 
 import {
-  getCharismaPoints,
+  getTotalCharismaScore,
   calculateCharismaLevel,
   getCharismaTitle,
   getPointsForNextLevel,
 } from "@/logic/charismaPoints";
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
-
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
-import { addCharismaPoints, removeCharismaPoints } from "@/logic/charismaPoints";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -36,11 +34,11 @@ export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { userProgress, lessons, habitsToday, reloadHabits } = useApp();
   const { theme } = useTheme();
-
   const headerHeight = useHeaderHeight();
 
   const [charismaPoints, setCharismaPoints] = useState(0);
   const [charismaLevel, setCharismaLevel] = useState(1);
+  const [pointsToNext, setPointsToNext] = useState(0);
   const [showLevelUp, setShowLevelUp] = useState(false);
 
   const [lockedVisible, setLockedVisible] = useState(false);
@@ -65,8 +63,13 @@ export default function HomeScreen() {
   );
 
   const loadCharismaData = async () => {
-    const points = await getCharismaPoints();
-    const level = calculateCharismaLevel(points);
+    const totalScore = await getTotalCharismaScore();
+    const level = calculateCharismaLevel(totalScore);
+    const nextPoints = getPointsForNextLevel(totalScore);
+
+    setCharismaPoints(totalScore);
+    setCharismaLevel(level);
+    setPointsToNext(nextPoints);
 
     try {
       const storedLevel = await AsyncStorage.getItem(HIGHEST_SEEN_LEVEL_KEY);
@@ -79,14 +82,13 @@ export default function HomeScreen() {
     } catch (e) {
       console.log("Error checking level-up state:", e);
     }
-
-    setCharismaPoints(points);
-    setCharismaLevel(level);
   };
 
   const charismaTitle = getCharismaTitle(charismaLevel);
-  const pointsToNext = getPointsForNextLevel(charismaPoints);
-  const todayIndex = QUOTES_ARCHIVE.length > 0 ? (nextDay - 1) % QUOTES_ARCHIVE.length : 0;
+
+  const todayIndex =
+    QUOTES_ARCHIVE.length > 0 ? (nextDay - 1) % QUOTES_ARCHIVE.length : 0;
+
   const quote = QUOTES_ARCHIVE.length > 0 ? QUOTES_ARCHIVE[todayIndex] : "";
 
   const getGreeting = () => {
@@ -109,12 +111,7 @@ export default function HomeScreen() {
   const handleToggleHabit = async (habit: any) => {
     const newCompleted = !habit.completedToday;
     await updateHabitCompletion(habit.id, newCompleted);
-
-    if (newCompleted) await addCharismaPoints(10);
-    else await removeCharismaPoints(10);
-
     await reloadHabits();
-    await loadCharismaData();
   };
 
   return (
@@ -139,9 +136,7 @@ export default function HomeScreen() {
             <ThemedText style={styles.modalLevel}>
               You reached Level {charismaLevel}
             </ThemedText>
-            <ThemedText style={styles.modalSubtitle}>
-              "{charismaTitle}"
-            </ThemedText>
+            <ThemedText style={styles.modalSubtitle}>"{charismaTitle}"</ThemedText>
 
             <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
               Keep showing up — your presence is evolving.
@@ -167,7 +162,6 @@ export default function HomeScreen() {
       {/* MAIN SCROLL */}
       <ScreenScrollView noTopPadding>
         <View style={[styles.container, { paddingTop: headerHeight + 12 }]}>
-
           {/* DAY LABEL + GREETING */}
           <View>
             <ThemedText style={[styles.dayLabel, { color: theme.primary }]}>
@@ -211,7 +205,9 @@ export default function HomeScreen() {
             <>
               {isUnlocked && !isCompletedToday ? (
                 <Pressable
-                  onPress={() => navigation.navigate("Lesson", { day: currentLesson.day })}
+                  onPress={() =>
+                    navigation.navigate("Lesson", { day: currentLesson.day })
+                  }
                   style={styles.lessonCardContainer}
                 >
                   <LinearGradient
@@ -230,7 +226,9 @@ export default function HomeScreen() {
                     </ThemedText>
                     <View style={styles.lessonButtonContainer}>
                       <View style={styles.lessonButton}>
-                        <ThemedText style={styles.lessonButtonText}>Begin Lesson</ThemedText>
+                        <ThemedText style={styles.lessonButtonText}>
+                          Begin Lesson
+                        </ThemedText>
                       </View>
                     </View>
                   </LinearGradient>
@@ -238,7 +236,10 @@ export default function HomeScreen() {
               ) : (
                 <Pressable
                   onPress={() => setLockedVisible(true)}
-                  style={[styles.lockedCard, { backgroundColor: theme.backgroundSecondary }]}
+                  style={[
+                    styles.lockedCard,
+                    { backgroundColor: theme.backgroundSecondary },
+                  ]}
                 >
                   <Feather name="lock" size={26} color={theme.textSecondary} />
                   <ThemedText style={[styles.lockedText, { color: theme.textSecondary }]}>
@@ -280,10 +281,8 @@ export default function HomeScreen() {
                         },
                       ]}
                     >
-                      {habit.completedToday && (
-                          <Feather name="check" size={14} color="#fff" />
-                        )}
-                      </View>
+                      {habit.completedToday && <Feather name="check" size={14} color="#fff" />}
+                    </View>
                     <ThemedText
                       style={[
                         styles.habitTitle,

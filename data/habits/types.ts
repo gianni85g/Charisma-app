@@ -1,3 +1,4 @@
+
 export interface HabitDefinition {
   id: string;
   title: string;
@@ -26,6 +27,9 @@ export interface ActiveHabit {
 
   // Dates the user completed the habit (YYYY-MM-DD strings)
   completedDays: string[];
+
+  // ✅ NEW — prevents double reward farming
+  lastRewardedDate?: string;
 
   // Derived in UI — NOT stored, but convenient for screens
   completedToday?: boolean;
