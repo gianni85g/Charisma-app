@@ -1,0 +1,273 @@
+Deep Lesson Structure & Curriculum Analysis
+Context
+
+I have a 30-day learning program organized across multiple folders:
+
+lessons/ → daily lesson definitions (content, steps, structuredContent, videos)
+
+habits/ → habits linked to specific days
+
+quizzes/ → quizzes per day or week
+
+flashcards/ → flashcards per day
+
+Each day represents one lesson, composed of multiple instructional elements.
+
+Task
+
+Analyze the curriculum day by day, correlating information across:
+
+Lesson content
+
+Lesson steps and structuredContent
+
+Videos
+
+Habits
+
+Quizzes
+
+Flashcards
+
+Your goal is not to change code, but to produce a detailed analytical report that helps me restructure and rewrite the lesson content more clearly and consistently.
+
+What to Analyze for EACH Day
+
+For every day, analyze both WHAT is taught and HOW it is taught.
+
+1. Lesson Structure Analysis
+
+Identify and describe:
+
+How many steps the lesson has
+
+The purpose of each step (e.g. awareness, practice, reflection)
+
+Whether steps follow a logical progression
+
+If any steps overlap conceptually with other days
+
+For each step, briefly state:
+
+Step title
+
+Core action or learning goal
+
+Whether it is internal (awareness) or external (behavior)
+
+2. Content Breakdown
+
+Identify:
+
+Main Topic of the day (one sentence)
+
+Primary Learning Objective
+
+Secondary Topics introduced implicitly or explicitly
+
+Concepts that feel:
+
+Premature
+
+Repeated
+
+Out of scope for that day
+
+3. Videos Analysis
+
+For each day:
+
+List the videos used
+
+Identify what each video teaches
+
+Evaluate:
+
+Whether the video aligns with the day’s main topic
+
+Whether it introduces concepts that belong to later days
+
+Whether it duplicates lesson text
+
+Flag videos that:
+
+Overcomplicate the lesson
+
+Shift tone (too motivational / too technical)
+
+Could be moved to another day
+
+4. Habits Mapping
+
+For each day:
+
+List linked habits
+
+Identify:
+
+What behavior each habit reinforces
+
+Whether the habit matches the lesson’s main objective
+
+If there are too many habits for one day
+
+Assess habit load:
+
+Light / Medium / Heavy
+
+5. Quiz Analysis
+
+For each day or week:
+
+Identify what the quiz is actually testing
+
+Determine whether questions assess:
+
+Understanding
+
+Memorization
+
+Application
+
+Flag:
+
+Quizzes that feel too heavy for early days
+
+Questions that test secondary or future topics
+
+6. Flashcards Analysis
+
+For each day:
+
+Identify key concepts reinforced by flashcards
+
+Check alignment with:
+
+Main topic
+
+Step content
+
+Flag redundancy or overload
+
+7. Skill Classification
+
+Classify the lesson into one primary category (and optionally one secondary):
+
+Internal awareness
+
+Somatic / body-based skills
+
+Nonverbal communication
+
+Emotional regulation
+
+Interpersonal connection
+
+Integration
+
+Reflection / assessment
+
+8. Content Load Assessment
+
+Assess overall load for the day:
+
+Light / Medium / Heavy
+
+Consider:
+
+Number of steps
+
+Number of habits
+
+Cognitive vs behavioral effort
+
+Emotional demand
+
+Required Output Format (Very Important)
+
+Use this exact structure for each day:
+
+Day X
+
+Main Topic:
+
+Primary Learning Objective:
+
+Lesson Steps Overview:
+
+Step 1:
+
+Step 2:
+
+Step 3:
+
+Secondary Topics Introduced:
+
+Videos Used & Purpose:
+
+Habits Reinforced:
+
+Quiz Focus:
+
+Flashcard Focus:
+
+Primary Skill Category:
+
+Content Load:
+
+Issues / Observations:
+
+Final Summary Section
+
+After analyzing all days, include:
+
+Curriculum Map
+
+List of main topics across the 30 days
+
+Which days support each topic
+
+Structural Patterns
+
+Common step patterns
+
+Inconsistencies in lesson design
+
+Redundancy & Overload Report
+
+Topics repeated too often
+
+Days that are too heavy or too light
+
+Restructuring Recommendations
+
+Which days should be simplified
+
+Which concepts should move earlier or later
+
+Suggestions to align lessons with a clear progression
+
+Constraints
+
+Do NOT rewrite lesson text
+
+Do NOT modify code
+
+Do NOT optimize for gamification
+
+Focus on learning design, clarity, and pacing
+
+Be critical, precise, and constructive
+
+Tone
+
+Analytical
+
+Curriculum-design oriented
+
+Clear and structured
+
+No marketing language
+
+End Goal
+I want a precise understanding of how each lesson is structured and what it actually teaches, so I can later rewrite the content with clearer intent, better pacing, and less overload.

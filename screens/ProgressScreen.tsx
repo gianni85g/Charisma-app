@@ -462,7 +462,7 @@ export default function ProgressScreen() {
                                 {lesson.title}
                               </ThemedText>
                               <ThemedText style={[styles.lessonDuration, { color: theme.textSecondary }]}>
-                                5 min
+                                {lesson.estimatedDurationMinutes ?? 5} min
                               </ThemedText>
                             </View>
                           </Pressable>

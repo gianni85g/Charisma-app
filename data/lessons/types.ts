@@ -50,6 +50,7 @@ export interface Lesson {
   day: number;
   title: string;
   description: string;
+  estimatedDurationMinutes: number; // 👈 AGGIUNTA
   content: string;
   exercise?: string;
   exercises?: string[];

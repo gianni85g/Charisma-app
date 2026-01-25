@@ -5,6 +5,7 @@ export const day03: Lesson = {
   day: 3,
   title: "Posture Mastery",
   description: "Stand, sit, and walk with simple, confident posture that makes you look calm and strong.",
+  estimatedDurationMinutes: 15,
   content: "",
 
   videos: [
@@ -354,7 +355,7 @@ export const day03: Lesson = {
       description:
         "Reset your posture 4–5 times per day using the 10-second posture check.",
       reflectivePrompt: "Did I correct my posture today?",
-      durationDays: 6,
+      durationDays: 1,
       day: 3,
     },
   ],

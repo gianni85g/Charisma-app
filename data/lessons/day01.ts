@@ -4,485 +4,335 @@ export const day01: Lesson = {
   id: 1,
   day: 1,
   title: "Foundations of Presence",
-  description:
-    "Mindful presence and basic nonverbal skills—your charisma starts here.",
-  content: `## Daily Focus: Mindful Presence & Basic Nonverbal Skills
-**Time Required:** ~10–15 minutes
+  description: "Learning what being present actually feels like through simple awareness practices.",
+  estimatedDurationMinutes: 15,
 
----
+  content: `
+## Daily Focus: Presence as Awareness
 
-### **Step 1: 5-Minute Morning Mindfulness (Presence Meditation)**
-**Goal:** Start your day grounded and attentive.
+**Time Required:** ~10–15 minutes spread throughout the day
 
-**How to practice:**
-1. Find a quiet spot and sit comfortably.
-2. Close your eyes and focus on your breath.
-3. For 5 minutes:
-   - Inhale slowly for 4 seconds.
-   - Exhale slowly for 6 seconds.
-   - Notice body sensations.
-   - When the mind wanders, gently return to the breath.
+Today is about noticing your internal experience: breath, body, and attention.
+There is nothing to fix or perform.
 
-**Example:**  
-Before a busy day, this meditation helps you feel calmer and more attentive. In your first conversation, you naturally feel more present and connected.
+Presence begins with attention to what is already here.
+`,
 
----
-
-### **Step 2: 60-Second Centering Before Interactions**
-**Goal:** Reset your focus before conversations.
-
-**How to practice:**
-- Pause for 1 minute before entering a conversation.
-- Take 3 slow breaths.
-- Set a simple intention: "I am fully present with this person."
-
-**Example:**  
-Before a meeting, you take a breath and set your intention. You enter calmer and more engaged.
-
----
-
-### **Step 3: Power Pose (2-Minute Confidence Boost)**
-**Goal:** Instantly elevate confidence through posture.
-
-**How to practice:**
-- Stand tall with feet shoulder-width apart.
-- Choose one of the poses:
-  - Superhero pose (hands on hips)
-  - Victory pose (arms raised in a V)
-- Hold for 2 minutes with deep breaths.
-
-**Example:**  
-Before a social event, you try a power pose. You immediately feel more assured and open as you greet people.
-
----
-
-### **Step 4: Set 3 Presence Triggers**
-**Goal:** Build habits that bring you back to the present moment.
-
-**How to practice:**
-- Choose 3 daily cues:
-  - Opening a door
-  - Sitting at your desk
-  - Checking your phone
-- Each time the trigger happens:
-  - Take one slow breath.
-  - Relax your body.
-  - Reconnect with your surroundings.
-
-**Example:**  
-Every time you sit down to work (trigger), you pause, breathe, and refocus.
-
----
-
-### **Step 5: Evening Reflection**
-**Goal:** Strengthen awareness by reviewing your progress.
-
-**How to practice:**
-- Write down 3 interactions where you were fully present.
-- Note what worked and where you got distracted.
-
-**Example:**  
-You notice your most engaging conversation happened after taking a mindful breath.
-
----
-
-## **Day 1 Checklist**
-- [ ] 5-minute mindfulness meditation  
-- [ ] 60-second centering before 1+ conversations  
-- [ ] 2-minute power pose  
-- [ ] 3 daily presence triggers  
-- [ ] Evening reflection (3 present interactions)
-
-By practicing these steps today, you're building the foundation for naturally magnetic presence.`,
   exercises: [
-    "Do the 5-minute morning mindfulness meditation.",
-    "Use the 60-second centering practice before at least one conversation.",
-    "Hold a 2-minute power pose of your choice.",
-    "Choose and apply 3 presence triggers throughout the day.",
-    "Write down 3 interactions where you felt fully present.",
+    "Notice your breath and body for a few quiet minutes.",
+    "Pause briefly before one interaction and take a single breath.",
+    "Practice a power pose for two minutes.",
+    "Use everyday moments to gently return attention to the present.",
+    "Notice moments when you felt most here."
   ],
+
   videos: [
     {
-      label: "Mindfulness Practice – How to Be Present",
-      url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc",
+      label: "Guided meditation for presence",
+      url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc"
     },
     {
-      label: "Power Pose, Superhero Style",
-      url: "https://www.youtube.com/watch?v=qWuvUifntAc",
+      label: "Posture example",
+      url: "https://www.youtube.com/watch?v=qWuvUifntAc"
     },
     {
-      label: "Victory & Power Pose Sequence",
-      url: "https://www.youtube.com/watch?v=nfr80ZGZtHs",
-    },
+      label: "Power pose and body awareness talk",
+      url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
+    }
   ],
+
   steps: [
     {
       id: 1,
       title: "Mindfulness Meditation",
-      description:
-        "Start your day grounded with a 5-minute breathing meditation.",
+      description: "A short practice to notice breath, body, and attention.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Start your day grounded and attentive. This practice creates a calm foundation that enhances your presence in every interaction.",
+          text: "Begin the day by noticing what is happening in your body and mind. This builds a reference point for presence."
         },
         {
           type: "numbered",
           title: "How to Practice",
           items: [
-            "Find a quiet spot and sit comfortably with your back straight.",
-            "Close your eyes and bring attention to your breath.",
-            "Inhale slowly for 4 seconds, feeling your chest expand.",
-            "Exhale slowly for 6 seconds, releasing any tension.",
-            "Continue for 5 minutes, noticing body sensations.",
-            "When your mind wanders, gently guide it back to your breath.",
-          ],
+            "Sit comfortably in a quiet place.",
+            "Bring attention to your breathing.",
+            "Inhale slowly, then exhale slowly.",
+            "Notice physical sensations and mental activity.",
+            "When attention wanders, gently return to the breath.",
+            "Continue for about five minutes."
+          ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "Before a busy day, this meditation helps you feel calmer and more attentive. In your first conversation, you naturally feel more present and connected. People notice you're fully engaged.",
-        },
-        {
-          type: "bullets",
-          title: "Tips",
-          items: [
-            "Set a gentle timer so you don't watch the clock.",
-            "If your mind wanders, that's completely normal—just gently return to your breath.",
-            "Try to do this before checking your phone or emails.",
-            "Start with 3 minutes if 5 feels too long.",
-          ],
-        },
+          title: "Orientation",
+          text: "There is no need to relax or focus perfectly. Simply notice what being here feels like."
+        }
       ],
       videos: [
         {
           url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc",
-          label: "Guided Meditation for Presence",
-        },
-      ],
+          label: "Guided meditation for presence"
+        }
+      ]
     },
+
     {
       id: 2,
       title: "Centering Breath",
-      description:
-        "Reset your focus with 60 seconds of intentional breathing before conversations.",
+      description: "A brief pause to return attention to the present.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Reset your focus before conversations. This quick practice transitions your mind from distraction to presence.",
+          text: "Use one breath to reconnect with the present moment before an interaction."
         },
         {
           type: "numbered",
           title: "How to Practice",
           items: [
-            "Pause for 1 minute before entering a conversation.",
-            "Take 3 slow, deep breaths.",
-            'Set a simple intention: "I am fully present with this person."',
-          ],
+            "Pause briefly before a conversation or task.",
+            "Take one slow breath.",
+            "Notice your body and surroundings."
+          ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "Before a meeting, you take a breath and set your intention. You enter calmer and more engaged. Others feel your focused attention.",
-        },
-        {
-          type: "bullets",
-          title: "When to Use This",
-          items: [
-            "Before important meetings or calls",
-            "When switching between tasks",
-            "Before difficult conversations",
-            "When you notice your mind racing",
-          ],
-        },
-        {
-          type: "paragraph",
-          title: "The Power of Intention",
-          text: 'Setting an intention creates a mental anchor. By saying "I am fully present," you prime your brain to focus on the person in front of you rather than distractions.',
-        },
-      ],
+          title: "Orientation",
+          text: "This is not about calming yourself. It is about noticing where your attention is."
+        }
+      ]
     },
+
     {
       id: 3,
       title: "Power Pose",
-      description:
-        "Boost your confidence instantly with a 2-minute power posture.",
+      description: "Use an open, expansive posture to notice shifts in confidence and internal state.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Instantly elevate confidence through posture. Your body language affects not only how others perceive you, but how you feel about yourself.",
+          text: "Explore how posture can influence how confident and steady you feel inside."
         },
         {
-          type: "illustration",
-          title: "The Poses",
-          image: require("@/assets/illustrations/power_pose.png"),
-          caption: "Superhero pose (left) and Victory pose (right)",
-          text: "Stand tall with feet shoulder-width apart. Choose either the Superhero pose with hands on hips, or the Victory pose with arms raised in a V shape. Hold for 2 minutes while breathing deeply.",
+          type: "numbered",
+          title: "How to Practice",
+          items: [
+            "Stand tall with your feet shoulder-width apart.",
+            "Choose one posture: hands on hips with chest open (Superhero pose), or arms raised in a V shape (Victory pose).",
+            "Hold the posture for 2 minutes while breathing slowly and deeply.",
+            "You may practice in front of a mirror to help maintain an open posture."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Orientation",
+          text: "This exercise is often called a power pose. Here, it is not about performing confidence for others, but about noticing how your body feels when it is open and upright."
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Before a social event, you try a power pose in private. You immediately feel more assured and open as you greet people. Your confidence is visible.",
+          text: "Before a social event, you try a power pose in private. As you stand openly, you notice feeling more grounded and ready as you enter the room."
         },
         {
           type: "paragraph",
-          title: "The Science",
-          text: "Research shows that expansive postures can increase testosterone and decrease cortisol, making you feel more confident and less stressed.",
+          title: "Why This Helps",
+          text: "Holding an open posture can shift how your body feels from closed or guarded to more open and steady. This awareness can support confidence, but the goal is simply to notice the effect."
         },
         {
           type: "bullets",
           title: "Best Times to Practice",
           items: [
             "Before presentations or interviews",
-            "In private before entering a social gathering",
-            "When you need a quick confidence boost",
-            "In the morning as part of your routine",
-          ],
-        },
+            "In private before entering a social situation",
+            "When you want to feel more grounded",
+            "As part of a morning routine"
+          ]
+        }
       ],
       videos: [
         {
           url: "https://www.youtube.com/watch?v=qWuvUifntAc",
-          label: "Power Pose Technique",
+          label: "Posture example"
         },
         {
-          url: "https://www.youtube.com/watch?v=nfr80ZGZtHs",
-          label: "The Science of Body Language",
-        },
-      ],
+          url: "https://www.youtube.com/watch?v=C4ACeoqEjeA",
+          label: "Power pose and body awareness talk"
+        }
+      ]
     },
+
     {
       id: 4,
       title: "Presence Triggers",
-      description:
-        "Set 3 daily cues that remind you to return to the present moment.",
+      description: "Use everyday moments as reminders to return attention to now.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Build habits that bring you back to the present moment. By linking mindfulness to everyday actions, you create automatic reminders throughout your day.",
+          text: "Link presence to normal daily activities."
         },
         {
           type: "numbered",
           title: "How to Practice",
           items: [
-            "Choose 3 daily cues (like opening a door, sitting at your desk, or checking your phone).",
-            "Each time the trigger happens, take one slow breath.",
-            "Relax your shoulders and body.",
-            "Reconnect with your surroundings for a moment.",
-          ],
+            "Choose two or three ordinary moments.",
+            "When the moment happens, take one breath.",
+            "Notice your body and surroundings."
+          ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "Every time you sit down to work (trigger), you pause, breathe, and refocus. This small habit transforms scattered moments into opportunities for presence.",
-        },
-        {
-          type: "paragraph",
-          title: "Why Triggers Work",
-          text: "By linking presence practice to existing habits, you create automatic reminders throughout your day. This builds consistent mindfulness without requiring willpower.",
-        },
-        {
-          type: "bullets",
-          title: "Suggested Triggers",
-          items: [
-            "Waiting for your computer to start",
-            "Before eating a meal",
-            "When you hear your phone ring",
-            "Entering a room or building",
-          ],
-        },
-      ],
+          title: "Orientation",
+          text: "These moments are reminders, not tasks. Nothing needs to change."
+        }
+      ]
     },
+
     {
       id: 5,
       title: "Evening Reflection",
-      description:
-        "Review your day and note 3 moments where you felt fully present.",
+      description: "Notice when presence appeared during the day.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Strengthen awareness by reviewing your progress. Reflection helps you recognize patterns and celebrate wins, building motivation for continued growth.",
+          text: "Recognize what presence felt like today."
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "Reflection",
           items: [
-            "Write down 3 interactions where you were fully present.",
-            "Note what worked well in those moments.",
-            "Identify where you got distracted and why.",
-          ],
+            "Recall one or two moments when you felt most present.",
+            "Notice what you were aware of in those moments.",
+            "Observe without judging."
+          ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "You notice your most engaging conversation happened after taking a mindful breath. This insight helps you prepare better for tomorrow.",
-        },
-        {
-          type: "numbered",
-          title: "Reflection Questions",
-          items: [
-            "When did I feel most connected to someone today?",
-            "What helped me stay present in those moments?",
-            "When did my mind wander, and what distracted me?",
-            "How can I apply what I learned tomorrow?",
-          ],
-        },
-        {
-          type: "bullets",
-          title: "Benefits of Reflection",
-          items: [
-            "Reinforces positive behaviors",
-            "Builds self-awareness",
-            "Helps identify patterns",
-            "Creates motivation for continued practice",
-          ],
-        },
-      ],
-    },
+          title: "Orientation",
+          text: "Reflection builds familiarity with presence, not evaluation."
+        }
+      ]
+    }
   ],
+
   flashcards: [
     {
       id: 1,
-      question:
-        "What is the main purpose of the 5-minute morning mindfulness routine?",
-      answer:
-        "To center yourself, become calm and present, and lay the foundation for attentive and magnetic interactions.",
+      question: "What does 'presence' mean in this lesson?",
+      answer: "Presence means paying attention to what is happening right now in your body, breath, and mind."
     },
     {
       id: 2,
-      question: "How do you perform a power pose?",
-      answer:
-        "Stand tall with feet shoulder-width apart, place hands on hips or raise arms overhead in a V, and hold for two minutes while breathing deeply.",
+      question: "How is presence different from performance?",
+      answer: "Presence is about noticing your experience, not trying to appear confident or say the right thing."
     },
     {
       id: 3,
-      question: "What is a presence trigger?",
-      answer:
-        "A daily cue (like entering a room or starting a meeting) that reminds you to pause, breathe, and return to the present moment.",
+      question: "What is internal awareness?",
+      answer: "Internal awareness is noticing sensations, breathing, and mental activity as they happen."
     },
     {
       id: 4,
-      question:
-        "What should you do for 60 seconds before an important conversation?",
-      answer:
-        "Pause, take three deep breaths, and set the intention to be fully present.",
+      question: "What is a power pose in this lesson?",
+      answer: "A power pose is an open, expansive posture used to notice how posture affects your internal state."
     },
     {
       id: 5,
-      question: "What is the goal of the evening reflection?",
-      answer:
-        "To reinforce your practice by noting three moments where you maintained presence.",
-    },
+      question: "Why does reflection support presence?",
+      answer: "Reflection helps you recognize what presence feels like so it becomes easier to notice again."
+    }
   ],
 
   quiz: [
     {
       id: 1,
-      question:
-        "What is the main purpose of the 5-minute morning mindfulness routine?",
+      question: "Which description best matches being present?",
       options: [
-        "To wake up faster and feel energized",
-        "To center yourself and lay the foundation for present, magnetic interactions",
-        "To plan your schedule for the day",
-        "To exercise your body before breakfast",
+        "Trying to make a good impression",
+        "Paying attention to what you feel and notice right now",
+        "Thinking ahead about what to say",
+        "Avoiding distractions completely"
       ],
-      correctAnswer: 1, // B
+      correctAnswer: 1
     },
     {
       id: 2,
-      question: "How long should you hold a power pose for maximum effect?",
-      options: ["30 seconds", "1 minute", "2 minutes", "5 minutes"],
-      correctAnswer: 2, // C
+      question: "In this lesson, confidence is best understood as:",
+      options: [
+        "A personality trait",
+        "Something you perform with body language",
+        "A possible result of feeling grounded and aware",
+        "The main goal of presence practice"
+      ],
+      correctAnswer: 2
     },
     {
       id: 3,
-      question: "What is a presence trigger?",
+      question: "Why focus on the breath?",
       options: [
-        "A notification on your phone",
-        "A stressful situation that demands attention",
-        "A daily cue that reminds you to pause, breathe, and return to the present",
-        "An alarm that wakes you up",
+        "To control emotions",
+        "To relax deeply",
+        "To anchor attention in something immediate",
+        "To improve breathing technique"
       ],
-      correctAnswer: 2, // C
+      correctAnswer: 2
     },
     {
       id: 4,
-      question:
-        "What should you do for 60 seconds before an important conversation?",
+      question: "Which attitude best supports learning presence?",
       options: [
-        "Review your talking points",
-        "Check your phone for messages",
-        "Practice what you want to say out loud",
-        "Pause, take three deep breaths, and set the intention to be fully present",
+        "Judging yourself when distracted",
+        "Trying to stay focused all the time",
+        "Calm curiosity about what you notice",
+        "Forcing the mind to be quiet"
       ],
-      correctAnswer: 3, // D
+      correctAnswer: 2
     },
     {
       id: 5,
-      question: "What is the goal of the evening reflection exercise?",
+      question: "Why does this lesson emphasize internal awareness first?",
       options: [
-        "To reinforce your practice by noting moments where you maintained presence",
-        "To plan tomorrow's activities",
-        "To identify what went wrong during the day",
-        "To write down everything that happened",
+        "Because social skills are unimportant",
+        "Because presence creates a personal reference point",
+        "Because posture does not matter",
+        "Because habits should be avoided"
       ],
-      correctAnswer: 0, // A
-    },
+      correctAnswer: 1
+    }
   ],
 
   habits: [
     {
-      id: "day1_mindfulness",
-      title: "5-minute mindfulness meditation",
-      description: "Sit, breathe slowly, and center your attention.",
-      reflectivePrompt: "Did I practice mindful breathing today?",
-      durationDays: 7,
-      day: 1,
+      id: "day1_presence_check",
+      title: "Daily presence check",
+      description: "Once a day, pause to notice your breath, body, and attention.",
+      reflectivePrompt: "What did being present feel like in my body today?",
+      durationDays: 5,
+      day: 1
     },
     {
-      id: "day1_centering",
-      title: "60-second centering before conversations",
-      description:
-        "Pause, take 3 deep breaths, set an intention to be fully present with the person.",
-      reflectivePrompt: "Did I center myself before a conversation?",
-      durationDays: 8,
-      day: 1,
+      id: "day1_centering_breath",
+      title: "One centering breath",
+      description: "Take one slow breath before an interaction or task.",
+      reflectivePrompt: "What did I notice after taking one conscious breath?",
+      durationDays: 3,
+      day: 1
     },
     {
-      id: "day1_powerpose",
-      title: "2-minute power pose",
-      description: "Stand tall, open posture, hold for 2 minutes.",
-      reflectivePrompt: "Did I practice a power pose?",
-      durationDays: 8,
-      day: 1,
-    },
-    {
-      id: "day1_triggers",
-      title: "Use 3 presence triggers",
-      description:
-        "Take one mindful breath during 3 natural moments, such as entering a room, sitting down, or checking your phone.",
-      reflectivePrompt: "Did I apply my presence triggers?",
-      durationDays: 8,
-      day: 1,
-    },
-    {
-      id: "day1_reflection",
-      title: "Daily presence reflection",
-      description:
-        "Capture short notes about moments where you were truly present.",
-      reflectivePrompt: "Did I reflect on where I was present?",
-      durationDays: 1,
-      day: 1,
-    },
-  ],
+      id: "day1_power_pose",
+      title: "Power pose practice",
+      description: "Hold an open, expansive posture for two minutes and notice how your body feels.",
+      reflectivePrompt: "What changed in my body or attention during the power pose?",
+      durationDays: 3,
+      day: 1
+    }
+  ]
 };

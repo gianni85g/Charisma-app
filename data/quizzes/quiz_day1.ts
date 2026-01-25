@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day1: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the main purpose of the 5-minute morning mindfulness routine?",
+    question: "Which description best matches being present?",
     options: [
-      "To wake up faster and feel energized",
-      "To center yourself and lay the foundation for present, magnetic interactions",
-      "To plan your schedule for the day",
-      "To exercise your body before breakfast"
+      "Trying to make a good impression",
+      "Paying attention to what you feel and notice right now",
+      "Thinking ahead about what to say",
+      "Avoiding distractions completely"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "How long should you hold a power pose for maximum effect?",
+    question: "In this lesson, confidence is best understood as:",
     options: [
-      "30 seconds",
-      "1 minute",
-      "2 minutes",
-      "5 minutes"
+      "A personality trait",
+      "Something you perform with body language",
+      "A possible result of feeling grounded and aware",
+      "The main goal of presence practice"
     ],
     correctAnswer: 2
   },
   {
     id: 3,
-    question: "What is a presence trigger?",
+    question: "Why focus on the breath?",
     options: [
-      "A notification on your phone",
-      "A stressful situation that demands attention",
-      "A daily cue that reminds you to pause, breathe, and return to the present",
-      "An alarm that wakes you up"
+      "To control emotions",
+      "To relax deeply",
+      "To anchor attention in something immediate",
+      "To improve breathing technique"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "What should you do for 60 seconds before an important conversation?",
+    question: "Which attitude best supports learning presence?",
     options: [
-      "Review your talking points",
-      "Check your phone for messages",
-      "Pause, take three deep breaths, and set the intention to be fully present",
-      "Practice what you want to say out loud"
+      "Judging yourself when distracted",
+      "Trying to stay focused all the time",
+      "Calm curiosity about what you notice",
+      "Forcing the mind to be quiet"
     ],
     correctAnswer: 2
   },
   {
     id: 5,
-    question: "What is the goal of the evening reflection exercise?",
+    question: "Why does this lesson emphasize internal awareness first?",
     options: [
-      "To plan tomorrow's activities",
-      "To identify what went wrong during the day",
-      "To reinforce your practice by noting moments where you maintained presence",
-      "To write down everything that happened"
+      "Because social skills are unimportant",
+      "Because presence creates a personal reference point",
+      "Because posture does not matter",
+      "Because habits should be avoided"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   }
 ];

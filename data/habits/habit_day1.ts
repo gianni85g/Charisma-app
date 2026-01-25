@@ -2,45 +2,27 @@ import { HabitDefinition } from "./types";
 
 export const habit_day1: HabitDefinition[] = [
   {
-    id: "day1_mindfulness",
-    title: "5-minute mindfulness meditation",
-    description: "Sit, breathe slowly, and center your attention.",
-    reflectivePrompt: "Did I practice mindful breathing today?",
+    id: "day1_presence_check",
+    title: "Daily presence check",
+    description: "Once a day, pause to notice your breath, body, and attention.",
+    reflectivePrompt: "What did being present feel like in my body today?",
     durationDays: 5,
-    day: 1,
+    day: 1
   },
   {
-    id: "day1_centering",
-    title: "60-second centering before conversations",
-    description:
-      "Pause, take 3 deep breaths, set an intention to be fully present with the person.",
-    reflectivePrompt: "Did I center myself before a conversation?",
-    durationDays: 7,
-    day: 1,
-  },
-  {
-    id: "day1_powerpose",
-    title: "2-minute power pose",
-    description: "Stand tall, open posture, hold for 2 minutes.",
-    reflectivePrompt: "Did I practice a power pose?",
-    durationDays: 5,
-    day: 1,
-  },
-  {
-    id: "day1_triggers",
-    title: "Use 3 presence triggers",
-    description:
-      "Take one mindful breath during 3 natural moments, such as entering a room, sitting down, or checking your phone.",
-    reflectivePrompt: "Did I apply my presence triggers?",
-    durationDays: 7,
-    day: 1,
-  },
-  {
-    id: "day1_reflection",
-    title: "Daily presence reflection",
-    description: "Capture short notes about moments where you were truly present.",
-    reflectivePrompt: "Did I reflect on where I was present?",
+    id: "day1_centering_breath",
+    title: "One centering breath",
+    description: "Take one slow breath before an interaction or task.",
+    reflectivePrompt: "What did I notice after taking one conscious breath?",
     durationDays: 3,
-    day: 1,
+    day: 1
   },
+  {
+    id: "day1_power_pose",
+    title: "Power pose practice",
+    description: "Hold an open, expansive posture for two minutes and notice how your body feels.",
+    reflectivePrompt: "What changed in my body or attention during the power pose?",
+    durationDays: 3,
+    day: 1
+  }
 ];

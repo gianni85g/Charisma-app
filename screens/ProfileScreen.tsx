@@ -29,11 +29,9 @@ export default function ProfileScreen() {
   const navigation = useNavigation();
 
   const [showResetModal, setShowResetModal] = useState(false);
-
   const [showNameModal, setShowNameModal] = useState(false);
-  const [tempName, setTempName] = useState(userProgress.userName);
-
   const [showAvatarModal, setShowAvatarModal] = useState(false);
+  const [tempName, setTempName] = useState(userProgress.userName);
 
   const handleConfirmName = () => {
     setUserName(tempName.trim());
@@ -45,20 +43,13 @@ export default function ProfileScreen() {
     setShowAvatarModal(false);
   };
 
-  const handleResetProgress = () => {
-    setShowResetModal(true);
-  };
-
-  const confirmReset = () => {
-    resetProgress();
-    setShowResetModal(false);
-  };
-
   return (
     <ScreenScrollView>
       <View style={styles.container}>
 
-        {/* PROFILE CARD */}
+        {/* ======================
+           PROFILE CARD
+        ======================= */}
         <View
           style={[
             styles.profileCard,
@@ -87,25 +78,12 @@ export default function ProfileScreen() {
           </ThemedText>
         </View>
 
-        {/* SETTINGS */}
+        {/* ======================
+           ACCOUNT
+        ======================= */}
         <View style={styles.section}>
-          <ThemedText style={styles.sectionTitle}>Settings</ThemedText>
+          <ThemedText style={styles.sectionTitle}>Account</ThemedText>
 
-          {/* Notifications Placeholder */}
-          <Pressable
-            style={[
-              styles.settingItem,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-            ]}
-          >
-            <Feather name="bell" size={20} color={theme.text} />
-            <ThemedText style={styles.settingText}>Notifications</ThemedText>
-            <ThemedText style={[styles.settingValue, { color: theme.textSecondary }]}>
-              Off
-            </ThemedText>
-          </Pressable>
-
-          {/* Navigate to About */}
           <Pressable
             style={[
               styles.settingItem,
@@ -114,21 +92,25 @@ export default function ProfileScreen() {
             onPress={() => navigation.navigate("About" as never)}
           >
             <Feather name="info" size={20} color={theme.text} />
-            <ThemedText style={styles.settingText}>About</ThemedText>
+            <ThemedText style={styles.settingText}>
+              About Charisma30
+            </ThemedText>
             <Feather name="chevron-right" size={20} color={theme.textSecondary} />
           </Pressable>
         </View>
 
-        {/* ADVANCED */}
+        {/* ======================
+           DANGER ZONE
+        ======================= */}
         <View style={styles.section}>
-          <ThemedText style={styles.sectionTitle}>Advanced</ThemedText>
+          <ThemedText style={styles.sectionTitle}>Danger Zone</ThemedText>
 
           <Pressable
             style={[
               styles.settingItem,
               { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
             ]}
-            onPress={handleResetProgress}
+            onPress={() => setShowResetModal(true)}
           >
             <Feather name="refresh-cw" size={20} color={theme.error} />
             <ThemedText style={[styles.settingText, { color: theme.error }]}>
@@ -137,7 +119,9 @@ export default function ProfileScreen() {
           </Pressable>
         </View>
 
-        {/* FOOTER */}
+        {/* ======================
+           FOOTER
+        ======================= */}
         <View style={styles.footer}>
           <ThemedText style={[styles.version, { color: theme.textSecondary }]}>
             Charisma v1.0.0
@@ -145,7 +129,9 @@ export default function ProfileScreen() {
         </View>
       </View>
 
-      {/* RESET MODAL */}
+      {/* ======================
+         RESET MODAL
+      ======================= */}
       <Modal visible={showResetModal} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
@@ -162,15 +148,26 @@ export default function ProfileScreen() {
 
             <View style={styles.modalButtons}>
               <Pressable
-                style={[styles.modalButton, styles.cancelButton, { borderColor: theme.border }]}
+                style={[
+                  styles.modalButton,
+                  styles.cancelButton,
+                  { borderColor: theme.border },
+                ]}
                 onPress={() => setShowResetModal(false)}
               >
                 <ThemedText style={styles.cancelButtonText}>Cancel</ThemedText>
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, styles.confirmResetButton, { backgroundColor: theme.error }]}
-                onPress={confirmReset}
+                style={[
+                  styles.modalButton,
+                  styles.confirmResetButton,
+                  { backgroundColor: theme.error },
+                ]}
+                onPress={() => {
+                  resetProgress();
+                  setShowResetModal(false);
+                }}
               >
                 <ThemedText style={[styles.resetButtonText, { color: "#fff" }]}>
                   Reset
@@ -181,7 +178,9 @@ export default function ProfileScreen() {
         </View>
       </Modal>
 
-      {/* EDIT NAME MODAL */}
+      {/* ======================
+         EDIT NAME MODAL
+      ======================= */}
       <Modal visible={showNameModal} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
@@ -200,14 +199,22 @@ export default function ProfileScreen() {
 
             <View style={styles.modalButtons}>
               <Pressable
-                style={[styles.modalButton, styles.cancelButton, { borderColor: theme.border }]}
+                style={[
+                  styles.modalButton,
+                  styles.cancelButton,
+                  { borderColor: theme.border },
+                ]}
                 onPress={() => setShowNameModal(false)}
               >
                 <ThemedText style={styles.cancelButtonText}>Cancel</ThemedText>
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, styles.confirmResetButton, { backgroundColor: theme.primary }]}
+                style={[
+                  styles.modalButton,
+                  styles.confirmResetButton,
+                  { backgroundColor: theme.primary },
+                ]}
                 onPress={handleConfirmName}
               >
                 <ThemedText style={[styles.resetButtonText, { color: "#fff" }]}>
@@ -219,7 +226,9 @@ export default function ProfileScreen() {
         </View>
       </Modal>
 
-      {/* AVATAR MODAL */}
+      {/* ======================
+         AVATAR MODAL
+      ======================= */}
       <Modal visible={showAvatarModal} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
@@ -253,6 +262,7 @@ export default function ProfileScreen() {
     </ScreenScrollView>
   );
 }
+
 
 /* =============== STYLES OMITTED FOR BREVITY — SAME AS BEFORE =============== */
 const styles = StyleSheet.create({

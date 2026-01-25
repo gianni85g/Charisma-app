@@ -3,243 +3,233 @@ import { Lesson } from "./types";
 export const day02: Lesson = {
   id: 2,
   day: 2,
-  title: "Eye Contact & Active Listening",
+  title: "Listening Presence & Eye Contact",
   description:
-    "Build connection through warm eye contact and simple active listening habits.",
+    "Notice how attention feels when it stays with another person, and how eye contact reflects that attention.",
 
-  // TOP-LEVEL VIDEOS (required to show Recommended Videos section)
+  estimatedDurationMinutes: 15,
+
   videos: [
     {
       label: "Eye Contact Practice – Difficulty Levels",
       url: "https://www.youtube.com/watch?v=aZmlS7n7Re4",
-    }
+    },
   ],
 
-  content: "",
+  content: `## Daily Focus: Where Is My Attention When Someone Speaks?
+**Time Required:** ~10–15 minutes
+
+Today is mainly about listening.
+
+When attention stays with another person, presence is felt.
+Eye contact is explored as one way that attention becomes visible.
+
+There is nothing to perform.
+Just notice what changes when attention rests with someone else.`,
 
   steps: [
-    // --------------------------------------------------
-    // STEP 1 — Eye Contact Training (Mirror + Video)
-    // --------------------------------------------------
     {
       id: 1,
-      title: "Eye Contact Training",
-      description: "Practice warm, relaxed eye contact with a simple mirror drill and guided video.",
+      title: "Eye Contact as a Reflection of Attention",
+      description:
+        "Notice how eye contact changes when attention is relaxed and available.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Get comfortable making warm, natural eye contact without staring or looking away too fast."
+          text: "Eye contact often shows where attention already is. This step helps you feel the difference between sharing attention and trying to look present.",
         },
         {
           type: "numbered",
-          title: "Mirror Drill (3–4 minutes)",
+          title: "Mirror Practice (3–4 minutes)",
           items: [
-            "Stand in front of a mirror with relaxed shoulders.",
-            "Look into your own eyes as if greeting a friend.",
-            "Hold your gaze for 3–4 seconds, then glance to the side briefly.",
-            "Return to the eyes and repeat calmly.",
-          ]
+            "Stand in front of a mirror and let your shoulders relax.",
+            "Bring attention to the feeling of meeting someone you trust.",
+            "Look into your eyes for a few seconds.",
+            "Allow a natural glance away, then return calmly.",
+          ],
         },
         {
           type: "paragraph",
-          title: "Key Point",
-          text: 'Think “warm attention,” not “laser beam.” Your face stays relaxed, and a light friendly expression helps.'
+          title: "Key Idea",
+          text: "You are not holding a gaze. When attention is calm, eye contact moves easily.",
         },
         {
           type: "paragraph",
-          title: "Guided Video Drill",
-          text: "Use the guided video to practice holding eye contact with a face on screen. Stay relaxed and breathe normally."
+          title: "Optional Video",
+          text: "You can use the video to notice how eye contact feels when attention stays relaxed.",
         },
       ],
       videos: [
         {
           label: "Eye Contact Practice – Difficulty Levels",
           url: "https://www.youtube.com/watch?v=aZmlS7n7Re4",
-        }
-      ]
+        },
+      ],
     },
 
-    // --------------------------------------------------
-    // STEP 2 — Real-Life Eye Contact Challenge
-    // --------------------------------------------------
     {
       id: 2,
-      title: "Real-Life Eye Contact Challenge",
-      description: "Use warm eye contact with real people in 3 conversations today.",
+      title: "Listening Without Moving Ahead",
+      description:
+        "Notice what happens when attention stays with the speaker.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Practice real-world eye contact using the 3–4 second rule and natural small glances away."
+          text: "Listening presence grows when attention stays with the other person instead of planning what to say next.",
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to Notice",
           items: [
-            "Choose 3 conversations today (shop, colleague, friend).",
-            "When they start speaking, look at their eyes.",
-            "Hold eye contact for 3–4 seconds, then glance briefly to the side or down.",
-            "Aim for ~70% eye contact while listening, ~50% while speaking."
-          ]
+            "Be in one conversation today.",
+            "As the person speaks, notice if your mind starts preparing a reply.",
+            "When you notice this, gently return attention to their words and tone.",
+            "Let the person finish before responding.",
+          ],
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "At a shop or at work, make eye contact as the other person speaks. People often respond with more warmth or engagement."
-        }
-      ]
+          title: "What You Might Notice",
+          text: "You may feel slower or quieter. This often means attention is truly listening.",
+        },
+      ],
     },
 
-    // --------------------------------------------------
-    // STEP 3 — Basic Active Listening Habit
-    // --------------------------------------------------
     {
       id: 3,
-      title: "Basic Active Listening",
-      description: "Use reflection and one open question in a short conversation.",
+      title: "Simple Reflection",
+      description:
+        "Let the other person feel that attention was received.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Goal",
-          text: "Show presence by letting someone speak fully, reflecting their message, and asking one open question."
+          text: "Reflection shows that listening happened. It does not need to be clever or detailed.",
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to Respond",
           items: [
-            "Choose one 5–10 minute conversation today.",
-            "Face the person with an open posture.",
-            "Let them finish speaking before you respond.",
-            "Reflect their message in one sentence (e.g., “Sounds like…”).",
-            "Ask one open question (“What…?”, “How…?”, “Why…?”)."
-          ]
+            "After the person finishes, reflect their message in one simple sentence.",
+            "Use easy words, such as “It sounds like…”.",
+            "If it feels natural, ask one open question.",
+          ],
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: `Friend: “Work has been stressful.”  
-You: “Sounds like things have been intense for you.”  
-Then ask: “What has been the most stressful part?”`
-        }
-      ]
-    }
+          title: "Reminder",
+          text: "Simple responses often feel the most present.",
+        },
+      ],
+    },
   ],
 
-  // --------------------------------------------------
-  // FLASHCARDS (5 items)
-  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
-      question: "How long should warm eye contact usually last?",
-      answer: "About 3–4 seconds before a short glance away."
+      question: "What is the main focus of this lesson?",
+      answer:
+        "Keeping attention with the speaker.",
     },
     {
       id: 2,
-      question: "What is the goal of the mirror eye contact drill?",
-      answer: "To practice relaxed, warm eye contact without staring."
+      question: "What does eye contact reflect?",
+      answer:
+        "Where attention is directed.",
     },
     {
       id: 3,
-      question: "What is the real-life challenge for today?",
-      answer: "Use warm eye contact in 3 conversations."
+      question: "What often pulls attention away while listening?",
+      answer:
+        "Planning what to say next.",
     },
     {
       id: 4,
-      question: "What is the first step in active listening?",
-      answer: "Let the person finish speaking without interrupting."
+      question: "What does simple reflection show?",
+      answer:
+        "That the speaker was heard.",
     },
     {
       id: 5,
-      question: "What should you add after reflecting someone's words?",
-      answer: "Ask one open question."
-    }
+      question: "What feeling can appear during real listening?",
+      answer:
+        "Slowness or quietness.",
+    },
   ],
 
-  // --------------------------------------------------
-  // QUIZ (5 questions) — Correct answers: B, D, A, B, C
-  // --------------------------------------------------
   quiz: [
     {
       id: 1,
-      question: "What is the purpose of the mirror eye contact drill?",
+      question: "What is the core practice of this lesson?",
       options: [
-        "To practice staring longer",
-        "To learn warm, relaxed eye contact",        // B
-        "To avoid looking at people",
-        "To check your posture"
+        "Strong eye contact",
+        "Looking confident",
+        "Keeping attention with the speaker",
+        "Talking more",
       ],
-      correctAnswer: 1
+      correctAnswer: 2,
     },
     {
       id: 2,
-      question: "How long should you normally hold eye contact?",
+      question: "What should happen when you notice planning a reply?",
       options: [
-        "1 second",
-        "10 seconds",
-        "3–4 seconds",                              
-        "Until the person looks away"                // D
+        "Speak quickly",
+        "Force focus",
+        "Return attention to the speaker",
+        "End the conversation",
       ],
-      correctAnswer: 3
+      correctAnswer: 2,
     },
     {
       id: 3,
-      question: "What is the goal of active listening?",
+      question: "Why is eye contact included in this lesson?",
       options: [
-        "To show presence and understand the person", // A
-        "To speak more than usual",
-        "To give quick answers",
-        "To plan your reply early"
+        "To show dominance",
+        "To appear confident",
+        "To reflect attention",
+        "To control interaction",
       ],
-      correctAnswer: 0
+      correctAnswer: 2,
     },
     {
       id: 4,
-      question: "What should you do after someone finishes speaking?",
+      question: "Which response feels most present?",
       options: [
-        "Change the topic",
-        "Reflect what they said in one sentence",     // B
-        "Look away quickly",
-        "Interrupt with your opinion"
+        "“That reminds me of my story…”",
+        "“It sounds like that was difficult.”",
+        "“You should fix it this way.”",
+        "“Anyway, my opinion is…”",
       ],
-      correctAnswer: 1
+      correctAnswer: 1,
     },
     {
       id: 5,
-      question: "What is one good open question?",
+      question: "What often shows that listening is real?",
       options: [
-        "“Did you like it?”",
-        "“Is it okay?”",
-        "“What made you feel that way?”",            // C
-        "“Are you sure?”"
+        "Feeling impressive",
+        "Speaking more",
+        "Feeling slower and calmer",
+        "Leading the conversation",
       ],
-      correctAnswer: 2
-    }
+      correctAnswer: 2,
+    },
   ],
 
-  // --------------------------------------------------
-  // HABITS (added to daily practice after completing lesson)
-  // --------------------------------------------------
   habits: [
     {
-      id: "day2_eyecontact_real",
-      title: "3 warm-eye-contact conversations",
-      description: "Use warm 3–4 second eye contact in three conversations.",
-      reflectivePrompt: "Did I practice warm eye contact today?",
-      durationDays: 6,
+      id: "day2_listening",
+      title: "One attentive conversation",
+      description:
+        "Let one person speak while attention stays with them, without preparing a reply.",
+      reflectivePrompt:
+        "Did my attention stay with the speaker, and did eye contact follow naturally?",
+      durationDays: 3,
       day: 2,
     },
-    {
-      id: "day2_listening",
-      title: "1 active listening conversation",
-      description: "Let someone speak fully, reflect their message, and ask one open question.",
-      reflectivePrompt: "Did I practice active listening today?",
-      durationDays: 6,
-      day: 2,
-    }
-  ]
+  ],
 };

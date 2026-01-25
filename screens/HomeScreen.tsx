@@ -317,15 +317,16 @@ export default function HomeScreen() {
             {habitsToday.length > 0 ? (
               <View style={styles.habitList}>
                 {habitsToday.map((habit) => (
-                  <Pressable
+                  <View
                     key={habit.id}
-                    onPress={() => handleToggleHabit(habit)}
                     style={[
                       styles.habitItem,
                       { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
                     ]}
                   >
-                    <View
+                    {/* Checkbox ONLY */}
+                    <Pressable
+                      onPress={() => handleToggleHabit(habit)}
                       style={[
                         styles.habitCheckbox,
                         {
@@ -334,18 +335,42 @@ export default function HomeScreen() {
                         },
                       ]}
                     >
-                      {habit.completedToday && <Feather name="check" size={14} color="#fff" />}
+                      {habit.completedToday && (
+                        <Feather name="check" size={14} color="#fff" />
+                      )}
+                    </Pressable>
+
+                    
+                    <View style={{ flex: 1 }}>
+                      <ThemedText
+                        style={[
+                          styles.habitTitle,
+                          habit.completedToday && { color: theme.textSecondary },
+                        ]}
+                      >
+                        {habit.title}
+                      </ThemedText>
+
+                      {/* Lesson link — aligned with TodayTasksScreen */}
+                      <Pressable
+                        onPress={() => navigation.navigate("Lesson", { day: habit.day })}
+                      >
+                        <ThemedText
+                          style={{
+                            marginTop: 4,
+                            fontSize: 10,
+                            fontWeight: "500",
+                            color: theme.primary,
+                            textDecorationLine: "underline",
+                          }}
+                        >
+                          From Day {habit.day}
+                        </ThemedText>
+                      </Pressable>
                     </View>
-                    <ThemedText
-                      style={[
-                        styles.habitTitle,
-                        habit.completedToday && { color: theme.textSecondary },
-                      ]}
-                    >
-                      {habit.title}
-                    </ThemedText>
-                  </Pressable>
+                  </View>
                 ))}
+
               </View>
             ) : (
               <View style={[styles.emptyHabits, { backgroundColor: theme.backgroundDefault }]}>

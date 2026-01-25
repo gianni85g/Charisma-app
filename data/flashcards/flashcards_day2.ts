@@ -7,27 +7,32 @@ export interface Flashcard {
 export const flashcards_day2: Flashcard[] = [
   {
     id: 1,
-    question: "How long should you keep eye contact?",
-    answer: "About 3–4 seconds."
+    question: "What does eye contact represent in this lesson?",
+    answer:
+      "Eye contact reflects where attention is directed, not confidence or dominance.",
   },
   {
     id: 2,
-    question: "How much eye contact should you keep when listening?",
-    answer: "Around 70%."
+    question: "What commonly pulls attention away during conversations?",
+    answer:
+      "Preparing a reply while the other person is still speaking.",
   },
   {
     id: 3,
-    question: "What is a soft gaze?",
-    answer: "Looking gently without staring."
+    question: "What is active listening primarily about?",
+    answer:
+      "Keeping attention with the speaker rather than performing responses.",
   },
   {
     id: 4,
-    question: "What are the 4 steps of active listening?",
-    answer: "Open body → Don’t interrupt → Repeat → Ask an open question."
+    question: "What does reflection communicate to the other person?",
+    answer:
+      "That their message was heard and understood.",
   },
   {
     id: 5,
-    question: "Why do we reflect in the evening?",
-    answer: "To see progress and learn from the day."
-  }
+    question: "What feeling often accompanies real listening?",
+    answer:
+      "Slowness, quietness, or reduced mental chatter.",
+  },
 ];

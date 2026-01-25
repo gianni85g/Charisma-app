@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day2: QuizQuestion[] = [
   {
     id: 1,
-    question: "How long should you hold eye contact before looking away?",
+    question: "Which behavior best shows listening presence?",
     options: [
-      "Less than 1 second",   // A
-      "3–4 seconds",          // B
-      "10 seconds",           // C
-      "As long as possible"   // D
+      "Maintaining unbroken eye contact",
+      "Planning a clever response",
+      "Letting the speaker finish and staying attentive",
+      "Asking many questions quickly",
     ],
-    correctAnswer: 1 // B
+    correctAnswer: 2,
   },
   {
     id: 2,
-    question: "What makes active listening strong and clear?",
+    question: "What should you do when you notice yourself preparing a reply?",
     options: [
-      "Speaking more than the other person",           // A
-      "Looking away often",                            // B
-      "Giving fast advice",                            // C
-      "Repeat their idea + ask an open question"       // D
+      "Interrupt to clarify",
+      "Force yourself to stay focused",
+      "Gently return attention to the speaker",
+      "Stop the conversation",
     ],
-    correctAnswer: 3 // D
+    correctAnswer: 2,
   },
   {
     id: 3,
-    question: "Why do we use the mirror drill?",
+    question: "Why is reflection useful?",
     options: [
-      "To practice relaxed eye contact",   // A
-      "To check our appearance",           // B
-      "To fix our posture",                // C
-      "To memorize facial expressions"     // D
+      "It shows intelligence",
+      "It fills silence",
+      "It signals understanding",
+      "It controls the conversation",
     ],
-    correctAnswer: 0 // A
+    correctAnswer: 2,
   },
   {
     id: 4,
-    question: "How much eye contact should you keep while speaking?",
+    question: "Which response reflects presence?",
     options: [
-      "10%",           // A
-      "About 50%",     // B
-      "80%",           // C
-      "Never look away" // D
+      "“That reminds me of something similar…”",
+      "“Sounds like that was stressful for you.”",
+      "“You should try to fix it this way.”",
+      "“Anyway, what I think is…”",
     ],
-    correctAnswer: 1 // B
+    correctAnswer: 1,
   },
   {
     id: 5,
-    question: "Why do we reflect in the evening?",
+    question: "What is a sign you are truly listening?",
     options: [
-      "To judge ourselves harshly",        // A
-      "To make a long to-do list",         // B
-      "To see progress and learn from the day", // C
-      "To prepare tomorrow’s clothes"      // D
+      "You feel confident",
+      "You speak more",
+      "You feel slightly slower and quieter",
+      "You control the conversation",
     ],
-    correctAnswer: 2 // C
-  }
+    correctAnswer: 2,
+  },
 ];

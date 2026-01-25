@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day1: Flashcard[] = [
   {
     id: 1,
-    question: "What is the main purpose of the 5-minute morning mindfulness routine?",
-    answer: "To center yourself, become calm and present, and lay the foundation for attentive and magnetic interactions."
+    question: "What does 'presence' mean in this lesson?",
+    answer: "Presence means paying attention to what is happening right now in your body, breath, and mind."
   },
   {
     id: 2,
-    question: "How do you perform a power pose?",
-    answer: "Stand tall with feet shoulder-width apart, place hands on hips or raise arms overhead in a V, and hold for two minutes while breathing deeply."
+    question: "How is presence different from performance?",
+    answer: "Presence is about noticing your experience, not trying to appear confident or say the right thing."
   },
   {
     id: 3,
-    question: "What is a presence trigger?",
-    answer: "A daily cue (like entering a room or starting a meeting) that reminds you to pause, breathe, and return to the present moment."
+    question: "What is internal awareness?",
+    answer: "Internal awareness is noticing sensations, breathing, and mental activity as they happen."
   },
   {
     id: 4,
-    question: "What should you do for 60 seconds before an important conversation?",
-    answer: "Pause, take three deep breaths, and set the intention to be fully present."
+    question: "What is a power pose in this lesson?",
+    answer: "A power pose is an open, expansive posture used to notice how posture affects your internal state."
   },
   {
     id: 5,
-    question: "What is the goal of the evening reflection?",
-    answer: "To reinforce your practice by noting three moments where you maintained presence."
+    question: "Why does reflection support presence?",
+    answer: "Reflection helps you recognize what presence feels like so it becomes easier to notice again."
   }
 ];
