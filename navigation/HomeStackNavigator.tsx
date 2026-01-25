@@ -10,6 +10,8 @@ import QuizScreen from "@/screens/QuizScreen";
 import TodayTasksScreen from "@/screens/TodayTasksScreen";
 import HabitSelectionScreen from "@/screens/HabitSelectionScreen";
 import AboutScreen from "@/screens/AboutScreen";
+import DevLessonBrowserScreen from "@/screens/DevLessonBrowserScreen";
+import { AUTHOR_MODE } from "@/constants/devConfig";
 
 import { HeaderTitle } from "@/components/HeaderTitle";
 import { useTheme } from "@/hooks/useTheme";
@@ -24,6 +26,7 @@ export type HomeStackParamList = {
   TodayTasks: undefined;
   HabitSelection: { day: number };
   About: undefined;
+  DevLessonBrowser: undefined;
 };
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
@@ -113,6 +116,15 @@ export default function HomeStackNavigator() {
         component={AboutScreen}
         options={{ title: "About Charisma" }}
       />
+
+      {/* DEV LESSON BROWSER - Only visible in author mode */}
+      {AUTHOR_MODE && (
+        <Stack.Screen
+          name="DevLessonBrowser"
+          component={DevLessonBrowserScreen}
+          options={{ title: "Author Mode - All Lessons" }}
+        />
+      )}
     </Stack.Navigator>
   );
 }

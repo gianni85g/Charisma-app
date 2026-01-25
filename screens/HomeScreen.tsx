@@ -24,6 +24,7 @@ import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
@@ -215,6 +216,20 @@ export default function HomeScreen() {
       {/* MAIN SCROLL */}
       <ScreenScrollView noTopPadding>
         <View style={[styles.container, { paddingTop: headerHeight + 12 }]}>
+          {/* AUTHOR MODE BANNER */}
+          {AUTHOR_MODE && (
+            <Pressable
+              onPress={() => navigation.navigate("DevLessonBrowser")}
+              style={styles.authorModeBanner}
+            >
+              <Feather name="code" size={18} color="#D97706" />
+              <ThemedText style={styles.authorModeText}>
+                Author Mode - Tap to browse all lessons
+              </ThemedText>
+              <Feather name="chevron-right" size={18} color="#D97706" />
+            </Pressable>
+          )}
+
           {/* DAY LABEL + GREETING */}
           <View>
             <ThemedText style={[styles.dayLabel, { color: theme.primary }]}>
@@ -631,5 +646,23 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "800",
     marginTop: 4,
+  },
+  authorModeBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.sm,
+    padding: Spacing.md,
+    backgroundColor: "#FEF3C7",
+    borderColor: "#F59E0B",
+    borderWidth: 1,
+    borderRadius: BorderRadius.medium,
+    marginBottom: Spacing.md,
+  },
+  authorModeText: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#92400E",
+    flex: 1,
   },
 });

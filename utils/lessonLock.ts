@@ -1,12 +1,14 @@
 // utils/lessonLock.ts
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { AUTHOR_MODE } from "@/constants/devConfig";
 
 /*
 Rule:
 - A lesson unlocks ONLY on the day after the previous one was completed.
 - Example:
     Complete Day 1 on Jan 10 → Day 2 unlocks on Jan 11.
+- AUTHOR_MODE: When enabled, all lessons are unlocked for content review.
 */
 
 const LAST_COMPLETION_DATE_KEY = "lastLessonCompletionDate";
@@ -52,6 +54,9 @@ export async function clearLessonCompletionDate() {
  * - Next lesson unlocks the day AFTER completing the previous one
  */
 export async function isLessonLocked(lessonDay: number, currentDay: number) {
+  // Author mode bypasses all lesson locks for content review
+  if (AUTHOR_MODE) return false;
+
   // Day 1 is never locked
   if (lessonDay === 1) return false;
 

@@ -23,6 +23,7 @@ import { Step } from "@/data/lessons/types";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { isLessonLocked } from "@/utils/lessonLock";
+import { AUTHOR_MODE } from "@/constants/devConfig";
 
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 
@@ -112,6 +113,15 @@ export default function LessonScreen() {
   // -------------------------------------------------------------
   const handleComplete = async () => {
     if (isProcessing || isLessonCompleted) return;
+
+    // In author mode, skip completion to avoid affecting user progress
+    if (AUTHOR_MODE) {
+      Alert.alert(
+        "Author Mode",
+        "Lesson completion is disabled in author mode. Progress will not be saved."
+      );
+      return;
+    }
 
     setIsProcessing(true);
 

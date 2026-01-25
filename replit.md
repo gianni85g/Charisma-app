@@ -207,6 +207,18 @@ Lesson {
 ### Utility Functions
 - **getColorWithAlpha** (`utils/color.ts`): Safely converts any color format (hex, rgb, rgba) to rgba with specified alpha. Handles short hex (#RGB), long hex (#RRGGBB), hex with alpha (#RRGGBBAA), rgb(), and rgba() formats with graceful fallbacks.
 
+### Developer Tools
+
+**Author Mode** (`constants/devConfig.ts`): A developer-only feature for reviewing lesson content without progression restrictions.
+- Enable by setting `AUTHOR_MODE = __DEV__ && true` in `constants/devConfig.ts`
+- When enabled:
+  - All 30 lessons are unlocked and accessible
+  - A banner appears on HomeScreen with link to browse all lessons
+  - Lesson completion is blocked to prevent affecting user progress
+  - No points are awarded, no habits unlocked, no progress persisted
+- Entry point: DevLessonBrowserScreen (accessible via HomeScreen banner)
+- Isolated and removable - does not affect production builds
+
 ### Notable Architectural Decisions
 
 **No Authentication:** Single-user app with local-only data storage. This simplifies the architecture but means no cross-device sync or backup capabilities.
