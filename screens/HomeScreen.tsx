@@ -324,69 +324,68 @@ export default function HomeScreen() {
               <ThemedText style={[styles.practiceLabel, { color: theme.textSecondary }]}>
                 DAILY PRACTICE
               </ThemedText>
-              <ThemedText style={[styles.practiceCount, { color: theme.primary }]}>
+              <ThemedText style={[styles.practiceCount, { color: theme.textSecondary }]}>
                 {tasksCompletedToday}/{totalTasksToday}
               </ThemedText>
             </View>
 
             {habitsToday.length > 0 ? (
               <View style={styles.habitList}>
-                {habitsToday.map((habit) => {
-                  const lessonForHabit = lessons?.find((l) => l.day === habit.day);
-                  const lessonTitle = lessonForHabit?.title ?? "";
-                  return (
+                {habitsToday.map((habit) => (
+                  <View
+                    key={habit.id}
+                    style={[
+                      styles.habitItem,
+                      { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                    ]}
+                  >
+                    {/* Checkbox ONLY */}
                     <Pressable
-                      key={habit.id}
                       onPress={() => handleToggleHabit(habit)}
                       style={[
-                        styles.habitItem,
-                        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                        styles.habitCheckbox,
+                        {
+                          borderColor: habit.completedToday ? theme.primary : theme.border,
+                          backgroundColor: habit.completedToday ? theme.primary : "transparent",
+                        },
                       ]}
                     >
-                      <View style={styles.habitRadio}>
-                        <View
-                          style={[
-                            styles.habitRadioOuter,
-                            {
-                              borderColor: habit.completedToday ? theme.primary : theme.border,
-                            },
-                          ]}
-                        >
-                          {habit.completedToday ? (
-                            <View
-                              style={[
-                                styles.habitRadioInner,
-                                { backgroundColor: theme.primary },
-                              ]}
-                            />
-                          ) : null}
-                        </View>
-                      </View>
-
-                      <View style={styles.habitContent}>
-                        <ThemedText
-                          style={[
-                            styles.habitTitle,
-                            { color: habit.completedToday ? theme.primary : theme.text },
-                          ]}
-                        >
-                          {habit.title}
-                        </ThemedText>
-                        <ThemedText
-                          style={[styles.habitDescription, { color: theme.textSecondary }]}
-                        >
-                          {habit.description}
-                        </ThemedText>
-                        <View style={styles.habitMeta}>
-                          <Feather name="arrow-up" size={12} color={theme.textSecondary} style={{ opacity: 0.6 }} />
-                          <ThemedText style={[styles.habitMetaText, { color: theme.textSecondary }]}>
-                            Day {habit.day} · {lessonTitle}
-                          </ThemedText>
-                        </View>
-                      </View>
+                      {habit.completedToday && (
+                        <Feather name="check" size={14} color="#fff" />
+                      )}
                     </Pressable>
-                  );
-                })}
+
+                    
+                    <View style={{ flex: 1 }}>
+                      <ThemedText
+                        style={[
+                          styles.habitTitle,
+                          habit.completedToday && { color: theme.textSecondary },
+                        ]}
+                      >
+                        {habit.title}
+                      </ThemedText>
+
+                      {/* Lesson link — aligned with TodayTasksScreen */}
+                      <Pressable
+                        onPress={() => navigation.navigate("Lesson", { day: habit.day })}
+                      >
+                        <ThemedText
+                          style={{
+                            marginTop: 4,
+                            fontSize: 10,
+                            fontWeight: "500",
+                            color: theme.primary,
+                            textDecorationLine: "underline",
+                          }}
+                        >
+                          From Day {habit.day}
+                        </ThemedText>
+                      </Pressable>
+                    </View>
+                  </View>
+                ))}
+
               </View>
             ) : (
               <View style={[styles.emptyHabits, { backgroundColor: theme.backgroundDefault }]}>
@@ -396,14 +395,15 @@ export default function HomeScreen() {
               </View>
             )}
 
+            {/* VIEW PREVIOUS PRACTICES LINK */}
             <Pressable
               onPress={() => navigation.navigate("TodayTasks")}
               style={styles.viewPracticesLink}
             >
-              <ThemedText style={[styles.viewPracticesText, { color: theme.textSecondary }]}>
+              <ThemedText style={[styles.viewPracticesText, { color: theme.primary }]}>
                 View previous practices
               </ThemedText>
-              <Feather name="chevron-right" size={16} color={theme.textSecondary} />
+              <Feather name="chevron-right" size={16} color={theme.primary} />
             </Pressable>
           </View>
         </View>
@@ -548,52 +548,32 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   habitList: {
-    gap: Spacing.md,
+    gap: Spacing.sm,
   },
   habitItem: {
     flexDirection: "row",
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.large,
+    alignItems: "center",
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
     borderWidth: 1,
     gap: Spacing.md,
   },
-  habitRadio: {
-    paddingTop: 3,
-  },
-  habitRadioOuter: {
+  habitCheckbox: {
     width: 22,
     height: 22,
     borderRadius: 11,
     borderWidth: 2,
-    alignItems: "center" as const,
-    justifyContent: "center" as const,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  habitRadioInner: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  habitContent: {
-    flex: 1,
+  habitCheckboxInner: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
   habitTitle: {
-    fontSize: 16,
-    fontWeight: "600" as const,
-  },
-  habitDescription: {
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 6,
-  },
-  habitMeta: {
-    flexDirection: "row" as const,
-    alignItems: "center" as const,
-    gap: 4,
-    marginTop: 12,
-  },
-  habitMetaText: {
-    fontSize: 12,
-    fontWeight: "500" as const,
+    fontSize: 15,
+    flex: 1,
   },
   emptyHabits: {
     padding: Spacing.lg,
