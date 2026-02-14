@@ -149,7 +149,7 @@ export default function ProgressScreen() {
         onClose={() => setLockedVisible(false)}
       />
 
-      <ScreenScrollView>
+      <ScreenScrollView noTopPadding>
         <View style={styles.container}>
           {/* HEADER */}
           <View>
@@ -483,7 +483,7 @@ export default function ProgressScreen() {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: Spacing.md,
-    paddingTop: 32,
+    paddingTop: Spacing.md,
     paddingBottom: Spacing.lg,
     gap: Spacing.md,
   },
