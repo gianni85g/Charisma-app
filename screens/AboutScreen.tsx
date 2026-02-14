@@ -6,10 +6,64 @@ import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
+import Constants from "expo-constants";
+
+type RowItem = {
+  icon: keyof typeof Feather.glyphMap;
+  iconColor: string;
+  iconBg: string;
+  label: string;
+  onPress: () => void;
+};
+
+function GroupedCard({
+  items,
+  theme,
+}: {
+  items: RowItem[];
+  theme: ReturnType<typeof useTheme>["theme"];
+}) {
+  return (
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+      ]}
+    >
+      {items.map((item, idx) => (
+        <React.Fragment key={item.label}>
+          <Pressable
+            style={styles.row}
+            onPress={item.onPress}
+            android_ripple={{ color: "rgba(0,0,0,0.04)" }}
+          >
+            <View
+              style={[styles.iconCircle, { backgroundColor: item.iconBg }]}
+            >
+              <Feather name={item.icon} size={16} color={item.iconColor} />
+            </View>
+            <ThemedText style={styles.rowLabel}>{item.label}</ThemedText>
+          </Pressable>
+          {idx < items.length - 1 && (
+            <View
+              style={[
+                styles.rowDivider,
+                { backgroundColor: theme.border },
+              ]}
+            />
+          )}
+        </React.Fragment>
+      ))}
+    </View>
+  );
+}
 
 export default function AboutScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation();
+
+  const appVersion =
+    Constants.expoConfig?.version ?? Constants.manifest?.version ?? "1.0.0";
 
   const sendFeedback = () => {
     Linking.openURL("mailto:gianni85g@hotmail.it?subject=App Feedback");
@@ -21,72 +75,89 @@ export default function AboutScreen() {
 
   const shareApp = () => {
     Share.share({
-      message: "Try Charisma — the 30-day training to elevate your presence and communication.",
+      message:
+        "Try Charisma — the 30-day training to elevate your presence and communication.",
     });
   };
+
+  const communityItems: RowItem[] = [
+    {
+      icon: "mail",
+      iconColor: theme.primary,
+      iconBg: `${theme.primary}14`,
+      label: "Send Feedback",
+      onPress: sendFeedback,
+    },
+    {
+      icon: "twitter",
+      iconColor: "#1A1A2E",
+      iconBg: "#F1F5F9",
+      label: "Follow on X",
+      onPress: followOnX,
+    },
+    {
+      icon: "share-2",
+      iconColor: "#10B981",
+      iconBg: "#ECFDF5",
+      label: "Share App",
+      onPress: shareApp,
+    },
+  ];
+
+  const legalItems: RowItem[] = [
+    {
+      icon: "file-text",
+      iconColor: "#64748B",
+      iconBg: "#F1F5F9",
+      label: "Terms of Service",
+      onPress: () => navigation.navigate("Terms" as never),
+    },
+    {
+      icon: "shield",
+      iconColor: "#64748B",
+      iconBg: "#F1F5F9",
+      label: "Privacy Policy",
+      onPress: () => navigation.navigate("Privacy" as never),
+    },
+  ];
 
   return (
     <ScreenScrollView>
       <View style={styles.container}>
-
-        {/* APP DESCRIPTION */}
-        <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-          <ThemedText style={styles.title}>About Charisma</ThemedText>
-          <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
-            Charisma is a structured 30-day journey designed to help you build presence, confidence,
-            emotional intelligence, and communication mastery through daily lessons and exercises.
+        <View
+          style={[
+            styles.card,
+            {
+              backgroundColor: theme.backgroundDefault,
+              borderColor: theme.border,
+            },
+          ]}
+        >
+          <ThemedText style={styles.aboutTitle}>About Charisma</ThemedText>
+          <ThemedText
+            style={[styles.aboutDesc, { color: theme.textSecondary }]}
+          >
+            Charisma is a structured 30-day journey designed to help you build
+            presence, confidence, emotional intelligence, and communication
+            mastery through daily lessons and exercises.
           </ThemedText>
         </View>
 
-        {/* CONNECT */}
-        <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-
-          <Pressable style={styles.row} onPress={sendFeedback}>
-            <Feather name="mail" size={22} color={theme.primary} />
-            <ThemedText style={[styles.link, { color: theme.primary }]}>
-              Send Feedback
-            </ThemedText>
-          </Pressable>
-
-          <Pressable style={styles.row} onPress={followOnX}>
-            <Feather name="twitter" size={22} color={theme.primary} />
-            <ThemedText style={[styles.link, { color: theme.primary }]}>
-              Follow on X
-            </ThemedText>
-          </Pressable>
-
-          <Pressable style={styles.row} onPress={shareApp}>
-            <Feather name="share-2" size={22} color={theme.primary} />
-            <ThemedText style={[styles.link, { color: theme.primary }]}>
-              Share App
-            </ThemedText>
-          </Pressable>
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionHeader}>Community</ThemedText>
+          <GroupedCard items={communityItems} theme={theme} />
         </View>
 
-        {/* LEGAL */}
-        <View style={[styles.card, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-
-          <Pressable style={styles.row} onPress={() => navigation.navigate("Terms" as never)}>
-            <Feather name="file-text" size={20} color={theme.primary} />
-            <ThemedText style={[styles.link, { color: theme.primary }]}>
-              Terms of Service
-            </ThemedText>
-          </Pressable>
-
-          <Pressable style={styles.row} onPress={() => navigation.navigate("Privacy" as never)}>
-            <Feather name="shield" size={20} color={theme.primary} />
-            <ThemedText style={[styles.link, { color: theme.primary }]}>
-              Privacy Policy
-            </ThemedText>
-          </Pressable>
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionHeader}>Legal</ThemedText>
+          <GroupedCard items={legalItems} theme={theme} />
         </View>
 
         <View style={styles.footer}>
           <ThemedText style={[styles.version, { color: theme.textSecondary }]}>
-            Charisma v1.0.0
+            Charisma v{appVersion}
           </ThemedText>
         </View>
-
       </View>
     </ScreenScrollView>
   );
@@ -94,35 +165,60 @@ export default function AboutScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    padding: Spacing.lg,
+    padding: Spacing.md,
     gap: Spacing.lg,
   },
   card: {
-    padding: Spacing.lg,
     borderRadius: BorderRadius.large,
     borderWidth: 1,
-    gap: Spacing.md,
+    overflow: "hidden",
   },
-  title: {
-    fontSize: 22,
+  aboutTitle: {
+    fontSize: 20,
     fontWeight: "700",
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.md,
   },
-  description: {
-    fontSize: 15,
-    lineHeight: 22,
+  aboutDesc: {
+    fontSize: 14,
+    lineHeight: 21,
+    paddingHorizontal: Spacing.md,
+    paddingBottom: Spacing.md,
+    paddingTop: 6,
+  },
+  section: {
+    gap: 8,
+  },
+  sectionHeader: {
+    fontSize: 17,
+    fontWeight: "700",
+    paddingLeft: 4,
   },
   row: {
     flexDirection: "row",
     alignItems: "center",
-    gap: Spacing.md,
+    paddingVertical: 14,
+    paddingHorizontal: Spacing.md,
+    gap: 12,
   },
-  link: {
-    fontSize: 16,
-    fontWeight: "600",
+  iconCircle: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  rowLabel: {
+    fontSize: 15,
+    fontWeight: "500",
+  },
+  rowDivider: {
+    height: StyleSheet.hairlineWidth,
+    marginLeft: 58,
   },
   footer: {
     alignItems: "center",
-    marginTop: Spacing.lg,
+    marginTop: 4,
   },
   version: {
     fontSize: 13,
