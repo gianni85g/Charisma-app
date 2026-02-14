@@ -5,7 +5,7 @@ export const habit_day3: HabitDefinition[] = [
     id: "day3_aligned_posture",
     title: "Hold an aligned posture",
     description:
-      "Throughout the day, notice when you stand or walk and reset into a tall, open posture.",
+      "Throughout the day, reset to a tall, open stance.",
     reflectivePrompt:
       "When did I notice myself slouching?",
     durationDays: 5,
@@ -15,7 +15,7 @@ export const habit_day3: HabitDefinition[] = [
     id: "day3_power_primer",
     title: "Use the Power Pose",
     description:
-      "Before one challenging moment today, hold a power pose for 60–120 seconds in private.",
+      "Before a challenge, hold a power pose for 2 minutes.",
     reflectivePrompt:
       "How did my body feel after the power pose?",
     durationDays: 5,

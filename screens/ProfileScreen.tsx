@@ -162,25 +162,23 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.section}>
-          <ThemedText style={styles.sectionTitle}>Valuta l'app</ThemedText>
+          <ThemedText style={styles.sectionTitle}>Rate the App</ThemedText>
           <ProfileCardItem
             icon="star"
             iconColor="#F59E0B"
             iconBgColor="#FEF3C7"
-            title="Rate the App"
-            subtitle="Leave a review and share your experience"
+            title="Leave a review and share your experience"
             onPress={handleRateApp}
           />
         </View>
 
         <View style={styles.section}>
-          <ThemedText style={styles.sectionTitle}>Sostieni lo sviluppo</ThemedText>
+          <ThemedText style={styles.sectionTitle}>Support Development</ThemedText>
           <ProfileCardItem
             icon="coffee"
             iconColor="#E45735"
             iconBgColor="#FEE2E2"
-            title="Support Development"
-            subtitle="A voluntary contribution that does not unlock additional content or features"
+            title="A voluntary contribution that does not unlock additional content or features"
             trailingIcon="external-link"
             onPress={handleSupport}
           />

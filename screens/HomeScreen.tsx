@@ -331,11 +331,9 @@ export default function HomeScreen() {
                         {lastLesson.description}
                       </ThemedText>
 
-                      <View style={[styles.completedMessage, { backgroundColor: theme.backgroundSecondary }]}>
-                        <ThemedText style={[styles.completedMessageText, { color: theme.textSecondary }]}>
-                          Well done! You’ve completed today’s lesson. Practice the techniques throughout your day. A new lesson unlocks tomorrow.
-                        </ThemedText>
-                      </View>
+                      <View style={[styles.completedMessage, { backgroundColor: theme.backgroundSecondary }]}> <ThemedText style={[styles.completedMessageText, { color: theme.textSecondary }]}>Well done!  
+                        Practice the techniques throughout your day. A new lesson unlocks tomorrow. </ThemedText> </View>
+
 
                       <Pressable
                         onPress={() => navigation.navigate("Lesson", { day: lastLesson.day })}
