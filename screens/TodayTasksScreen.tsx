@@ -52,8 +52,8 @@ export default function TodayTasksScreen() {
   });
 
   const stages = [
-    { id: 1, name: "Foundation Skills", start: 1, end: 10 },
-    { id: 2, name: "Building Presence", start: 11, end: 20 },
+    { id: 1, name: "Presence", start: 1, end: 10 },
+    { id: 2, name: "Expression", start: 11, end: 20 },
     { id: 3, name: "Connection", start: 21, end: 30 },
   ];
 

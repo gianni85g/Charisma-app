@@ -6,11 +6,14 @@ import {
   Image,
   Modal,
   TextInput,
+  Linking,
 } from "react-native";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
+import Constants from "expo-constants";
+import * as StoreReview from "expo-store-review";
 
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
@@ -23,6 +26,65 @@ const AVATARS = [
   require("@/assets/images/avatars/user_avatar_preset_3.png"),
 ];
 
+const BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/charisma30";
+
+interface ProfileCardItemProps {
+  icon: keyof typeof Feather.glyphMap;
+  iconColor?: string;
+  iconBgColor?: string;
+  title: string;
+  subtitle?: string;
+  titleColor?: string;
+  trailingIcon?: keyof typeof Feather.glyphMap;
+  onPress: () => void;
+}
+
+function ProfileCardItem({
+  icon,
+  iconColor,
+  iconBgColor,
+  title,
+  subtitle,
+  titleColor,
+  trailingIcon = "chevron-right",
+  onPress,
+}: ProfileCardItemProps) {
+  const { theme } = useTheme();
+  return (
+    <Pressable
+      style={[
+        styles.settingItem,
+        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+      ]}
+      onPress={onPress}
+    >
+      <View
+        style={[
+          styles.iconCircle,
+          { backgroundColor: iconBgColor ?? theme.backgroundSecondary },
+        ]}
+      >
+        <Feather
+          name={icon}
+          size={18}
+          color={iconColor ?? theme.text}
+        />
+      </View>
+      <View style={styles.settingContent}>
+        <ThemedText style={[styles.settingText, titleColor ? { color: titleColor } : undefined]}>
+          {title}
+        </ThemedText>
+        {subtitle ? (
+          <ThemedText style={[styles.settingSubtext, { color: theme.textSecondary }]}>
+            {subtitle}
+          </ThemedText>
+        ) : null}
+      </View>
+      <Feather name={trailingIcon} size={18} color={theme.textSecondary} />
+    </Pressable>
+  );
+}
+
 export default function ProfileScreen() {
   const { userProgress, resetProgress, setUserName, setSelectedAvatar } = useApp();
   const { theme } = useTheme();
@@ -32,6 +94,8 @@ export default function ProfileScreen() {
   const [showNameModal, setShowNameModal] = useState(false);
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [tempName, setTempName] = useState(userProgress.userName);
+
+  const appVersion = Constants.expoConfig?.version ?? Constants.manifest?.version ?? "1.0.0";
 
   const handleConfirmName = () => {
     setUserName(tempName.trim());
@@ -43,13 +107,24 @@ export default function ProfileScreen() {
     setShowAvatarModal(false);
   };
 
+  const handleRateApp = async () => {
+    try {
+      const available = await StoreReview.isAvailableAsync();
+      if (available) {
+        await StoreReview.requestReview();
+      }
+    } catch {
+      // Fallback or silently fail on unsupported platforms
+    }
+  };
+
+  const handleSupport = () => {
+    Linking.openURL(BUY_ME_A_COFFEE_URL);
+  };
+
   return (
     <ScreenScrollView>
       <View style={styles.container}>
-
-        {/* ======================
-           PROFILE CARD
-        ======================= */}
         <View
           style={[
             styles.profileCard,
@@ -67,9 +142,8 @@ export default function ProfileScreen() {
             <ThemedText style={styles.name}>
               {userProgress.userName || "Charisma Learner"}
             </ThemedText>
-
             <Pressable onPress={() => setShowNameModal(true)}>
-              <Feather name="edit-2" size={18} color={theme.textSecondary} />
+              <Feather name="edit-2" size={16} color={theme.textSecondary} />
             </Pressable>
           </View>
 
@@ -78,60 +152,59 @@ export default function ProfileScreen() {
           </ThemedText>
         </View>
 
-        {/* ======================
-           ACCOUNT
-        ======================= */}
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>Account</ThemedText>
-
-          <Pressable
-            style={[
-              styles.settingItem,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-            ]}
+          <ProfileCardItem
+            icon="info"
+            title="About Charisma30"
             onPress={() => navigation.navigate("About" as never)}
-          >
-            <Feather name="info" size={20} color={theme.text} />
-            <ThemedText style={styles.settingText}>
-              About Charisma30
-            </ThemedText>
-            <Feather name="chevron-right" size={20} color={theme.textSecondary} />
-          </Pressable>
+          />
         </View>
 
-        {/* ======================
-           DANGER ZONE
-        ======================= */}
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionTitle}>Valuta l'app</ThemedText>
+          <ProfileCardItem
+            icon="star"
+            iconColor="#F59E0B"
+            iconBgColor="#FEF3C7"
+            title="Valuta l'app"
+            subtitle="Rate the app and leave a review"
+            onPress={handleRateApp}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <ThemedText style={styles.sectionTitle}>Sostieni lo sviluppo</ThemedText>
+          <ProfileCardItem
+            icon="coffee"
+            iconColor="#E45735"
+            iconBgColor="#FEE2E2"
+            title="Sostieni lo sviluppo"
+            subtitle="Does not grant access to any digital content or service"
+            trailingIcon="external-link"
+            onPress={handleSupport}
+          />
+        </View>
+
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>Danger Zone</ThemedText>
-
-          <Pressable
-            style={[
-              styles.settingItem,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-            ]}
+          <ProfileCardItem
+            icon="refresh-cw"
+            iconColor={theme.error}
+            iconBgColor={theme.error + "15"}
+            title="Reset Progress"
+            titleColor={theme.error}
             onPress={() => setShowResetModal(true)}
-          >
-            <Feather name="refresh-cw" size={20} color={theme.error} />
-            <ThemedText style={[styles.settingText, { color: theme.error }]}>
-              Reset Progress
-            </ThemedText>
-          </Pressable>
+          />
         </View>
 
-        {/* ======================
-           FOOTER
-        ======================= */}
         <View style={styles.footer}>
           <ThemedText style={[styles.version, { color: theme.textSecondary }]}>
-            Charisma v1.0.0
+            Charisma v{appVersion}
           </ThemedText>
         </View>
       </View>
 
-      {/* ======================
-         RESET MODAL
-      ======================= */}
       <Modal visible={showResetModal} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
@@ -161,7 +234,6 @@ export default function ProfileScreen() {
               <Pressable
                 style={[
                   styles.modalButton,
-                  styles.confirmResetButton,
                   { backgroundColor: theme.error },
                 ]}
                 onPress={() => {
@@ -178,9 +250,6 @@ export default function ProfileScreen() {
         </View>
       </Modal>
 
-      {/* ======================
-         EDIT NAME MODAL
-      ======================= */}
       <Modal visible={showNameModal} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
@@ -212,7 +281,6 @@ export default function ProfileScreen() {
               <Pressable
                 style={[
                   styles.modalButton,
-                  styles.confirmResetButton,
                   { backgroundColor: theme.primary },
                 ]}
                 onPress={handleConfirmName}
@@ -226,9 +294,6 @@ export default function ProfileScreen() {
         </View>
       </Modal>
 
-      {/* ======================
-         AVATAR MODAL
-      ======================= */}
       <Modal visible={showAvatarModal} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
@@ -263,17 +328,11 @@ export default function ProfileScreen() {
   );
 }
 
-
-/* =============== STYLES OMITTED FOR BREVITY — SAME AS BEFORE =============== */
 const styles = StyleSheet.create({
   container: {
     padding: Spacing.lg,
-    gap: Spacing.lg,
+    gap: Spacing.md,
   },
-
-  /* =========================
-     PROFILE CARD
-  ========================== */
   profileCard: {
     padding: Spacing.xl,
     borderRadius: BorderRadius.large,
@@ -281,81 +340,68 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: Spacing.md,
   },
-
   avatar: {
     width: 86,
     height: 86,
     borderRadius: BorderRadius.full,
   },
-
   nameRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
   },
-
   name: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "700",
   },
-
   subtitle: {
     fontSize: 14,
     marginTop: 2,
   },
-
-  /* =========================
-     SECTIONS
-  ========================== */
   section: {
-    gap: Spacing.md,
-    marginTop: Spacing.md,
+    gap: 8,
+    marginTop: Spacing.sm,
   },
-
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: "700",
     marginBottom: 2,
   },
-
-  /* =========================
-     SETTING ITEMS
-  ========================== */
   settingItem: {
     flexDirection: "row",
     alignItems: "center",
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.md,
-    borderRadius: BorderRadius.medium,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
-    gap: Spacing.md,
+    gap: 12,
   },
-
-  settingText: {
+  iconCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  settingContent: {
     flex: 1,
-    fontSize: 16,
-    fontWeight: "500",
   },
-
-  settingValue: {
-    fontSize: 14,
+  settingText: {
+    fontSize: 15,
+    fontWeight: "600",
   },
-
-  /* =========================
-     FOOTER
-  ========================== */
+  settingSubtext: {
+    fontSize: 12,
+    lineHeight: 17,
+    marginTop: 2,
+  },
   footer: {
     alignItems: "center",
-    paddingTop: Spacing.xl,
+    paddingTop: Spacing.lg,
   },
-
   version: {
     fontSize: 13,
   },
-
-  /* =========================
-     MODALS — GENERAL
-  ========================== */
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.45)",
@@ -363,7 +409,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: Spacing.lg,
   },
-
   modalContent: {
     width: "100%",
     maxWidth: 350,
@@ -372,31 +417,26 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: Spacing.md,
   },
-
   modalIcon: {
     marginBottom: Spacing.sm,
   },
-
   modalTitle: {
     fontSize: 20,
     fontWeight: "700",
     textAlign: "center",
   },
-
   modalMessage: {
     fontSize: 14,
     textAlign: "center",
     lineHeight: 20,
     opacity: 0.8,
   },
-
   modalButtons: {
     flexDirection: "row",
     gap: Spacing.md,
     marginTop: Spacing.md,
     width: "100%",
   },
-
   modalButton: {
     flex: 1,
     paddingVertical: Spacing.md,
@@ -404,27 +444,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   cancelButton: {
     borderWidth: 1,
   },
-
   cancelButtonText: {
     fontSize: 16,
     fontWeight: "500",
   },
-
   resetButtonText: {
     fontSize: 16,
     fontWeight: "700",
   },
-  confirmResetButton: {
-    // Used for reset/save button in modals
-  },
-
-  /* =========================
-     NAME INPUT FIELD
-  ========================== */
   input: {
     width: "100%",
     borderWidth: 1,
@@ -433,17 +463,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "500",
   },
-
-  /* =========================
-     AVATAR PICKER
-  ========================== */
   avatarRow: {
     flexDirection: "row",
     justifyContent: "center",
     gap: 22,
     marginVertical: Spacing.md,
   },
-
   avatarOption: {
     width: 74,
     height: 74,
