@@ -33,7 +33,7 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, reloadHabits, checkAndAwardDailyBonus } = useApp();
+  const { userProgress, lessons, habitsToday, habitsLoaded, reloadHabits, checkAndAwardDailyBonus } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
 
@@ -440,13 +440,13 @@ export default function HomeScreen() {
                   );
                 })}
               </View>
-            ) : (
+            ) : habitsLoaded ? (
               <View style={[styles.emptyHabits, { backgroundColor: theme.backgroundDefault }]}>
                 <ThemedText style={{ color: theme.textSecondary }}>
                   Complete a lesson to unlock daily practices.
                 </ThemedText>
               </View>
-            )}
+            ) : null}
 
             {/* VIEW PREVIOUS PRACTICES LINK */}
             <Pressable

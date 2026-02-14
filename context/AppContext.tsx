@@ -77,6 +77,7 @@ interface AppContextType {
     day: number;
   }[];
 
+  habitsLoaded: boolean;
   reloadHabits: () => Promise<void>;
   addNewHabit: (habitId: string, durationDays: number) => Promise<void>;
 
@@ -128,6 +129,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const [habitsToday, setHabitsToday] = useState<any[]>([]);
   const [habitsMore, setHabitsMore] = useState<any[]>([]);
+  const [habitsLoaded, setHabitsLoaded] = useState(false);
 
   // ------------------------------------------------------
   // LOAD USER PROGRESS & DAILY EVALUATION
@@ -279,6 +281,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     setHabitsToday(today);
     setHabitsMore(more);
+    setHabitsLoaded(true);
   };
 
   const addNewHabit = async (habitId: string, durationDays: number) => {
@@ -407,6 +410,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         lessons: ALL_LESSONS,
         habitsToday,
         habitsMore,
+        habitsLoaded,
         reloadHabits,
         addNewHabit,
         completeDay,
