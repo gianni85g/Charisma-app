@@ -167,8 +167,8 @@ export default function ProfileScreen() {
             icon="star"
             iconColor="#F59E0B"
             iconBgColor="#FEF3C7"
-            title="Valuta l'app"
-            subtitle="Rate the app and leave a review"
+            title="Rate the App"
+            subtitle="Leave a review and share your experience"
             onPress={handleRateApp}
           />
         </View>
@@ -179,8 +179,8 @@ export default function ProfileScreen() {
             icon="coffee"
             iconColor="#E45735"
             iconBgColor="#FEE2E2"
-            title="Sostieni lo sviluppo"
-            subtitle="Does not grant access to any digital content or service"
+            title="Support Development"
+            subtitle="A voluntary contribution that does not unlock additional content or features"
             trailingIcon="external-link"
             onPress={handleSupport}
           />

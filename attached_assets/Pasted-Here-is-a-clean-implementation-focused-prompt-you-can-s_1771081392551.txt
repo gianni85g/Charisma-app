@@ -1,0 +1,105 @@
+Here is a clean, implementation-focused prompt you can send to Replit:
+
+---
+
+## Title: Refine Progress screen — improve visual cleanliness and spacing
+
+## Prompt:
+
+The Progress screen already matches the current structure (see screenshot).
+I do NOT want to redesign it.
+
+I want to refine it visually to make it:
+
+* Cleaner
+* More minimal
+* Better balanced
+* More premium
+
+Focus on typography scale, spacing, and visual density.
+
+---
+
+## What to Improve
+
+### 1️⃣ Typography
+
+* Slightly reduce oversized headings (e.g., “Progress”, big day number).
+* Improve hierarchy between:
+
+  * Section label (YOUR JOURNEY)
+  * Main title (Progress)
+  * Subtitles
+* Ensure large numbers (Day 5, streak values) are bold but not dominating.
+* Reduce visual heaviness of secondary labels (e.g., “Current Phase”, “Current Streak”).
+
+Avoid dramatic font changes — refine proportions only.
+
+---
+
+### 2️⃣ Spacing & Layout Density
+
+* Reduce excessive vertical spacing.
+* Optimize padding inside cards.
+* Make cards slightly more compact.
+* Reduce empty space between sections.
+* Keep comfortable breathing room but eliminate unnecessary height.
+
+The screen should feel tighter and intentional — not stretched.
+
+---
+
+### 3️⃣ Card Refinement
+
+For:
+
+* Day progress card
+* Streak card
+* Charisma Evolution timeline
+
+Ensure:
+
+* Consistent internal padding
+* Aligned text baselines
+* Balanced margins
+* Cleaner divider usage
+* No visually heavy empty areas
+
+---
+
+### 4️⃣ Visual Weight Optimization
+
+* Reduce color intensity if needed (especially strong greens/blues).
+* Make inactive states more subtle.
+* Keep active state clear but not loud.
+
+---
+
+## Important Constraints
+
+* Do NOT change logic.
+* Do NOT change navigation.
+* Do NOT remove sections.
+* Do NOT change data structure.
+* Do NOT redesign the system.
+* Only refine spacing, font sizes, and proportions.
+
+---
+
+## Goal
+
+The Progress screen should feel:
+
+* Structured
+* Calm
+* Premium
+* Efficient
+* Clean like a high-end productivity app
+
+Return:
+
+* Updated styles
+* Any minor layout adjustments
+* Short explanation of spacing and typography decisions
+
+Keep the structure exactly as it is — improve only visual precision.
