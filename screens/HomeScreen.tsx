@@ -301,6 +301,56 @@ export default function HomeScreen() {
                     </View>
                   </LinearGradient>
                 </Pressable>
+              ) : completedDays.length > 0 ? (
+                (() => {
+                  const lastDay = Math.max(...completedDays);
+                  const lastLesson = lessons?.find((l) => l.day === lastDay);
+                  return lastLesson ? (
+                    <View
+                      style={[
+                        styles.completedCard,
+                        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                      ]}
+                    >
+                      <View style={styles.completedCardHeader}>
+                        <ThemedText style={[styles.lessonCardLabelDark, { color: theme.primary }]}>
+                          TODAY'S LESSON
+                        </ThemedText>
+                        <View style={styles.completedBadge}>
+                          <Feather name="check-circle" size={14} color={theme.success} />
+                          <ThemedText style={[styles.completedBadgeText, { color: theme.success }]}>
+                            Completed
+                          </ThemedText>
+                        </View>
+                      </View>
+
+                      <ThemedText style={styles.completedCardTitle}>
+                        {lastLesson.title}
+                      </ThemedText>
+                      <ThemedText style={[styles.completedCardDuration, { color: theme.textSecondary }]}>
+                        8 min
+                      </ThemedText>
+                      <ThemedText style={[styles.completedCardDesc, { color: theme.textSecondary }]}>
+                        {lastLesson.description}
+                      </ThemedText>
+
+                      <View style={[styles.completedMessage, { backgroundColor: theme.backgroundSecondary }]}>
+                        <ThemedText style={[styles.completedMessageText, { color: theme.textSecondary }]}>
+                          Great work! You've completed today's lesson. Practice the techniques throughout your day. A new lesson unlocks tomorrow.
+                        </ThemedText>
+                      </View>
+
+                      <Pressable
+                        onPress={() => navigation.navigate("Lesson", { day: lastLesson.day })}
+                        style={[styles.reviewButton, { borderColor: theme.border }]}
+                      >
+                        <ThemedText style={styles.reviewButtonText}>
+                          Review Lesson
+                        </ThemedText>
+                      </Pressable>
+                    </View>
+                  ) : null;
+                })()
               ) : (
                 <Pressable
                   onPress={() => setLockedVisible(true)}
@@ -430,51 +480,51 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   greeting: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "700",
   },
   quoteText: {
     fontSize: 13,
     fontStyle: "italic",
-    lineHeight: 19,
-    marginTop: Spacing.sm,
+    lineHeight: 18,
+    marginTop: 6,
   },
   levelSection: {
     alignItems: "center",
-    marginTop: Spacing.lg,
-    marginBottom: Spacing.sm,
+    marginTop: Spacing.md,
+    marginBottom: 4,
   },
   levelRow: {
     flexDirection: "row",
     alignItems: "baseline",
-    gap: 6,
+    gap: 5,
   },
   levelNumber: {
-    fontSize: 40,
+    fontSize: 36,
     fontWeight: "300",
   },
   levelLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "600",
     letterSpacing: 1,
   },
   levelDivider: {
-    width: 100,
+    width: 90,
     height: 1,
-    marginVertical: 6,
+    marginVertical: 5,
   },
   levelTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
   },
   levelStats: {
     flexDirection: "row",
     justifyContent: "space-between",
     width: "100%",
-    marginTop: Spacing.sm,
+    marginTop: 6,
   },
   levelStatText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "500",
   },
   lessonCardContainer: {
@@ -520,6 +570,66 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   lessonButtonText: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#1F2937",
+  },
+  completedCard: {
+    marginTop: Spacing.md,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.large,
+    borderWidth: 1,
+  },
+  completedCardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  lessonCardLabelDark: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1,
+  },
+  completedBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  completedBadgeText: {
+    fontSize: 13,
+    fontWeight: "500",
+  },
+  completedCardTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  completedCardDuration: {
+    fontSize: 13,
+    marginTop: 2,
+  },
+  completedCardDesc: {
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 8,
+  },
+  completedMessage: {
+    marginTop: 12,
+    padding: 12,
+    borderRadius: BorderRadius.medium,
+  },
+  completedMessageText: {
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  reviewButton: {
+    marginTop: 12,
+    paddingVertical: 11,
+    borderRadius: BorderRadius.medium,
+    alignItems: "center",
+    borderWidth: 1,
+  },
+  reviewButtonText: {
     fontSize: 15,
     fontWeight: "600",
     color: "#1F2937",
