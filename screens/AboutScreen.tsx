@@ -7,9 +7,22 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
 import Constants from "expo-constants";
+import Svg, { Path } from "react-native-svg";
+
+function XIcon({ size = 16, color = "#000" }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+        fill={color}
+      />
+    </Svg>
+  );
+}
 
 type RowItem = {
-  icon: keyof typeof Feather.glyphMap;
+  icon?: keyof typeof Feather.glyphMap;
+  customIcon?: React.ReactNode;
   iconColor: string;
   iconBg: string;
   label: string;
@@ -40,7 +53,9 @@ function GroupedCard({
             <View
               style={[styles.iconCircle, { backgroundColor: item.iconBg }]}
             >
-              <Feather name={item.icon} size={16} color={item.iconColor} />
+              {item.customIcon ? item.customIcon : (
+                <Feather name={item.icon!} size={16} color={item.iconColor} />
+              )}
             </View>
             <ThemedText style={styles.rowLabel}>{item.label}</ThemedText>
           </Pressable>
@@ -89,7 +104,7 @@ export default function AboutScreen() {
       onPress: sendFeedback,
     },
     {
-      icon: "twitter",
+      customIcon: <XIcon size={16} color="#1A1A2E" />,
       iconColor: "#1A1A2E",
       iconBg: "#F1F5F9",
       label: "Follow on X",
@@ -126,7 +141,7 @@ export default function AboutScreen() {
       <View style={styles.container}>
         <View
           style={[
-            styles.card,
+            styles.aboutCard,
             {
               backgroundColor: theme.backgroundDefault,
               borderColor: theme.border,
@@ -168,23 +183,23 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     gap: Spacing.lg,
   },
+  aboutCard: {
+    borderRadius: BorderRadius.large,
+    borderWidth: 1,
+    padding: Spacing.md,
+  },
   card: {
     borderRadius: BorderRadius.large,
     borderWidth: 1,
-    overflow: "hidden",
   },
   aboutTitle: {
     fontSize: 20,
     fontWeight: "700",
-    paddingHorizontal: Spacing.md,
-    paddingTop: Spacing.md,
   },
   aboutDesc: {
     fontSize: 14,
     lineHeight: 21,
-    paddingHorizontal: Spacing.md,
-    paddingBottom: Spacing.md,
-    paddingTop: 6,
+    marginTop: 6,
   },
   section: {
     gap: 8,
