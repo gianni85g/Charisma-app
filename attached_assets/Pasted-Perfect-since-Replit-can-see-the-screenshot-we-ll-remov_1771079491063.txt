@@ -1,0 +1,145 @@
+Perfect — since Replit can see the screenshot, we’ll remove hardcoded sizes and instead instruct it to visually match proportions.
+
+Here is the revised prompt:
+
+---
+
+## 🎯 PROMPT — Refine Today Practices Screen to Match Screenshot Exactly
+
+Use the attached screenshot as the visual reference.
+
+Update the **Today Practices screen** so that spacing, typography, proportions, and visual weight match the screenshot exactly.
+
+Do NOT change logic or functionality.
+Only adjust visual design.
+
+---
+
+## 1️⃣ Overall Screen
+
+* Match the **background tone** from the screenshot (very light neutral gray).
+* Ensure generous horizontal padding.
+* The screen must feel airy and breathable.
+* Remove any visual heaviness (no thick borders, no harsh shadows).
+
+The entire layout should feel clean and premium.
+
+---
+
+## 2️⃣ Section Headers
+
+For sections like:
+
+* Foundation Skills
+* Days 1–10
+
+Ensure:
+
+* Clear visual hierarchy between title and subtitle.
+* Title slightly stronger and darker.
+* Subtitle softer and lighter.
+* Proper vertical spacing above and below the section block.
+* Chevron aligned and subtle.
+
+Match the exact visual rhythm shown in the screenshot.
+
+---
+
+## 3️⃣ Practice Cards
+
+Each task card must visually match the screenshot:
+
+* Rounded corners.
+* Soft elevation (very subtle shadow).
+* Clean white surface.
+* Generous internal padding.
+* Comfortable spacing between cards.
+
+Cards must NOT feel cramped or dense.
+
+---
+
+## 4️⃣ Card Content Layout
+
+Inside each card:
+
+### Checkbox Circle
+
+* Subtle outline.
+* Balanced with text.
+* Not too large or too small.
+* Vertically aligned with title.
+
+### Task Title
+
+* Prominent but not oversized.
+* Clear hierarchy above description.
+* Strong enough to lead the card visually.
+
+### Description Text
+
+* Softer gray than title.
+* Good line spacing.
+* Comfortable reading width.
+* No crowding.
+
+### Source Label (e.g., “Day 1 · First Impressions”)
+
+* Light tone.
+* Secondary emphasis.
+* Slight separation from description.
+
+Match visual density from screenshot exactly.
+
+---
+
+## 5️⃣ Divider Line
+
+* Very subtle.
+* Light gray.
+* Thin.
+* Only enough to separate content.
+* Should almost disappear visually.
+
+---
+
+## 6️⃣ “Add to Routine” Button
+
+Must match screenshot exactly:
+
+* Full width inside card.
+* Rounded.
+* Gradient style.
+* Strong but clean.
+* No heavy shadow.
+* Clear text contrast.
+* Proper spacing above and below.
+
+The button should feel modern and confident, not bulky.
+
+---
+
+## 7️⃣ Cleanliness & Proportion Rules
+
+Match:
+
+* Text weight hierarchy
+* Vertical rhythm
+* Breathing space
+* Alignment precision
+* Visual calmness
+
+Avoid:
+
+* Tight stacking
+* Large empty awkward gaps
+* Thick shadows
+* Strong borders
+* Oversized fonts
+* Visual noise
+
+The final result should visually feel almost identical to the screenshot in tone, balance, and spacing.
+
+---
+
+If you'd like, I can now also write a second prompt specifically to refine only the **Today Tasks section**, separate from the Practice Library.

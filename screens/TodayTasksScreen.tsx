@@ -1,4 +1,3 @@
-// screens/TodayTasksScreen.tsx
 import {
   View,
   StyleSheet,
@@ -19,6 +18,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+import { LinearGradient } from "expo-linear-gradient";
 
 import { useApp } from "@/context/AppContext";
 
@@ -31,7 +31,6 @@ interface HabitItem {
   day: number;
 }
 
-// Enable layout animations on Android
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
@@ -41,7 +40,7 @@ export default function TodayTasksScreen() {
   const navigation = useNavigation<NavigationProp>();
   const headerHeight = useHeaderHeight();
 
-  const { habitsMore, addNewHabit, reloadHabits } = useApp();
+  const { habitsMore, addNewHabit, reloadHabits, lessons } = useApp();
 
   const [habitToAdd, setHabitToAdd] = useState<HabitItem | null>(null);
   const [selectedDuration, setSelectedDuration] = useState(3);
@@ -87,133 +86,113 @@ export default function TodayTasksScreen() {
     await reloadHabits();
   };
 
+  const getLessonTitle = (day: number) => {
+    const lesson = lessons?.find((l: any) => l.day === day);
+    return lesson?.title ?? "";
+  };
+
   return (
     <>
       <ScreenScrollView noTopPadding>
         <View
           style={[
             styles.container,
-            {
-              backgroundColor: theme.backgroundDefault,
-              paddingTop: headerHeight + 12,
-            },
+            { paddingTop: headerHeight + 12 },
           ]}
         >
-          {/* HEADER */}
-          <View>
-            <ThemedText
-              style={{ fontSize: 12, fontWeight: "600", color: theme.textSecondary }}
-            >
+          <View style={styles.headerBlock}>
+            <ThemedText style={[styles.headerLabel, { color: theme.primary }]}>
               YOUR COLLECTION
             </ThemedText>
-
             <ThemedText style={[styles.title, { color: theme.text }]}>
               Practice Library
             </ThemedText>
-
-            <ThemedText
-              style={[styles.subtitle, { color: theme.textSecondary }]}
-            >
+            <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
               Browse your unlocked practices and add them to your daily routine
-              whenever you’re ready.
+              whenever you're ready.
             </ThemedText>
           </View>
 
-          {/* STAGES */}
           {stages.map((stage) => {
             const habits = groupedHabits[stage.id] || [];
 
             return (
-              <View key={stage.id}>
+              <View key={stage.id} style={styles.stageBlock}>
                 <Pressable
                   onPress={() => toggleStage(stage.id)}
-                  style={[
-                    styles.stageHeader,
-                    { backgroundColor: theme.background, borderColor: theme.border },
-                  ]}
+                  style={styles.stageHeader}
                 >
                   <View>
                     <ThemedText style={[styles.stageTitle, { color: theme.text }]}>
                       {stage.name}
                     </ThemedText>
-                    <ThemedText
-                      style={{ fontSize: 12, color: theme.textSecondary }}
-                    >
+                    <ThemedText style={[styles.stageSubtitle, { color: theme.textSecondary }]}>
                       Days {stage.start}–{stage.end}
                     </ThemedText>
                   </View>
-
                   <Feather
                     name={openStages[stage.id] ? "chevron-up" : "chevron-down"}
-                    size={20}
-                    color={theme.text}
+                    size={18}
+                    color={theme.textSecondary}
                   />
                 </Pressable>
 
-                {openStages[stage.id] &&
-                  habits.map((habit) => (
-                    <View
-                      key={habit.id}
-                      style={[
-                        styles.habitCard,
-                        { backgroundColor: theme.background, borderColor: theme.border },
-                      ]}
-                    >
-                      <ThemedText
-                        style={[styles.taskTitle, { color: theme.text }]}
-                      >
-                        {habit.title}
-                      </ThemedText>
-
-                      <ThemedText
-                        style={[styles.taskDescription, { color: theme.textSecondary }]}
-                      >
-                        {habit.description}
-                      </ThemedText>
-
-                      <Pressable
-                        onPress={() =>
-                          navigation.navigate("Lesson", { day: habit.day })
-                        }
-                      >
-                        <ThemedText
-                          style={{
-                            marginTop: 6,
-                            fontSize: 12,
-                            fontWeight: "600",
-                            color: theme.primary,
-                          }}
+                {openStages[stage.id] && (
+                  <View style={styles.cardList}>
+                    {habits.map((habit) => {
+                      const lessonTitle = getLessonTitle(habit.day);
+                      return (
+                        <View
+                          key={habit.id}
+                          style={[
+                            styles.habitCard,
+                            { backgroundColor: theme.background },
+                          ]}
                         >
-                          ↑ From Day {habit.day}
-                        </ThemedText>
-                      </Pressable>
+                          <View style={styles.cardRow}>
+                            <View style={[styles.circle, { borderColor: theme.border }]} />
+                            <View style={styles.cardContent}>
+                              <ThemedText style={[styles.taskTitle, { color: theme.text }]}>
+                                {habit.title}
+                              </ThemedText>
+                              <ThemedText style={[styles.taskDescription, { color: theme.textSecondary }]}>
+                                {habit.description}
+                              </ThemedText>
+                              <Pressable
+                                onPress={() => navigation.navigate("Lesson", { day: habit.day })}
+                              >
+                                <ThemedText style={[styles.sourceLabel, { color: theme.textSecondary }]}>
+                                  {"↑ "}Day {habit.day}
+                                  {lessonTitle ? ` · ${lessonTitle}` : ""}
+                                </ThemedText>
+                              </Pressable>
+                            </View>
+                          </View>
 
-                      <Pressable
-                        style={[
-                          styles.addButton,
-                          { backgroundColor: theme.primary },
-                        ]}
-                        onPress={() => openAddHabit(habit)}
-                      >
-                        <ThemedText style={styles.addButtonText}>
-                          Add to Routine
-                        </ThemedText>
-                      </Pressable>
-                    </View>
-                  ))}
+                          <View style={[styles.divider, { backgroundColor: theme.border }]} />
 
-                {openStages[stage.id] && habits.length === 0 && (
-                  <ThemedText
-                    style={{
-                      fontSize: 13,
-                      color: theme.textSecondary,
-                      opacity: 0.6,
-                      paddingVertical: 8,
-                      paddingLeft: 4,
-                    }}
-                  >
-                    No practices unlocked in this stage yet.
-                  </ThemedText>
+                          <Pressable onPress={() => openAddHabit(habit)}>
+                            <LinearGradient
+                              colors={["#7C3AED", "#4F46E5"]}
+                              start={{ x: 0, y: 0 }}
+                              end={{ x: 1, y: 0 }}
+                              style={styles.addButton}
+                            >
+                              <ThemedText style={styles.addButtonText}>
+                                Add to Routine
+                              </ThemedText>
+                            </LinearGradient>
+                          </Pressable>
+                        </View>
+                      );
+                    })}
+
+                    {habits.length === 0 && (
+                      <ThemedText style={[styles.emptyText, { color: theme.textSecondary }]}>
+                        No practices unlocked in this stage yet.
+                      </ThemedText>
+                    )}
+                  </View>
                 )}
               </View>
             );
@@ -221,7 +200,6 @@ export default function TodayTasksScreen() {
         </View>
       </ScreenScrollView>
 
-      {/* ADD HABIT MODAL */}
       <Modal transparent visible={!!habitToAdd} animationType="fade">
         <View style={styles.modalBackdrop}>
           <View style={[styles.modalBox, { backgroundColor: theme.background }]}>
@@ -251,6 +229,7 @@ export default function TodayTasksScreen() {
                       color:
                         selectedDuration === d ? theme.primary : theme.text,
                       fontWeight: selectedDuration === d ? "700" : "500",
+                      fontSize: 13,
                     }}
                   >
                     {d} day{d > 1 ? "s" : ""}
@@ -264,14 +243,14 @@ export default function TodayTasksScreen() {
                 style={[styles.modalButton, { borderColor: theme.border }]}
                 onPress={() => setHabitToAdd(null)}
               >
-                <ThemedText style={{ color: theme.text }}>Cancel</ThemedText>
+                <ThemedText style={{ color: theme.text, fontWeight: "500" }}>Cancel</ThemedText>
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, { backgroundColor: theme.primary }]}
+                style={[styles.modalButton, { backgroundColor: theme.primary, borderColor: theme.primary }]}
                 onPress={confirmAddHabit}
               >
-                <ThemedText style={{ color: "#FFF" }}>Add</ThemedText>
+                <ThemedText style={{ color: "#FFF", fontWeight: "600" }}>Add</ThemedText>
               </Pressable>
             </View>
           </View>
@@ -281,118 +260,146 @@ export default function TodayTasksScreen() {
   );
 }
 
-/* ============================================================
-   STYLES
-============================================================ */
-
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    padding: Spacing.lg,
-    gap: Spacing.lg,
+    paddingHorizontal: 20,
+    paddingBottom: Spacing.xl,
   },
-
+  headerBlock: {
+    marginBottom: 8,
+  },
+  headerLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1.5,
+    marginBottom: 4,
+  },
   title: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "700",
-    marginTop: 4,
   },
-
   subtitle: {
     fontSize: 14,
     marginTop: 6,
     lineHeight: 20,
   },
-
+  stageBlock: {
+    marginTop: 24,
+  },
   stageHeader: {
-    marginTop: Spacing.lg,
-    padding: Spacing.md,
-    borderRadius: BorderRadius.medium,
-    borderWidth: 1,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    paddingBottom: 6,
   },
-
   stageTitle: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: "700",
   },
-
+  stageSubtitle: {
+    fontSize: 12,
+    marginTop: 1,
+  },
+  cardList: {
+    marginTop: 10,
+    gap: 12,
+  },
   habitCard: {
-    borderRadius: BorderRadius.large,
-    borderWidth: 1,
-    padding: Spacing.md,
-    marginTop: Spacing.sm,
+    borderRadius: 16,
+    padding: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
   },
-
+  cardRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 12,
+  },
+  circle: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    marginTop: 2,
+  },
+  cardContent: {
+    flex: 1,
+  },
   taskTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
+    lineHeight: 21,
   },
-
   taskDescription: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 19,
     marginTop: 4,
   },
-
+  sourceLabel: {
+    fontSize: 12,
+    marginTop: 6,
+    opacity: 0.7,
+  },
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    marginVertical: 14,
+  },
   addButton: {
-    marginTop: Spacing.md,
-    paddingVertical: Spacing.md,
+    paddingVertical: 13,
     borderRadius: BorderRadius.medium,
     alignItems: "center",
   },
-
   addButtonText: {
     color: "#FFF",
     fontWeight: "600",
-    fontSize: 15,
+    fontSize: 14,
   },
-
+  emptyText: {
+    fontSize: 13,
+    opacity: 0.5,
+    paddingVertical: 8,
+    paddingLeft: 2,
+  },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: "#00000066",
+    backgroundColor: "#00000044",
     justifyContent: "center",
     alignItems: "center",
   },
-
   modalBox: {
     width: "85%",
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.large,
+    padding: 22,
+    borderRadius: 20,
   },
-
   modalTitle: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: "600",
     marginBottom: Spacing.md,
     textAlign: "center",
   },
-
   durationRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: Spacing.lg,
   },
-
   durationButton: {
     flex: 1,
-    padding: Spacing.sm,
-    marginHorizontal: 4,
+    padding: 8,
+    marginHorizontal: 3,
     borderRadius: BorderRadius.medium,
     borderWidth: 1.5,
     alignItems: "center",
   },
-
   modalActions: {
     flexDirection: "row",
-    gap: Spacing.md,
+    gap: Spacing.sm,
   },
-
   modalButton: {
     flex: 1,
-    paddingVertical: Spacing.md,
+    paddingVertical: 12,
     borderRadius: BorderRadius.medium,
     borderWidth: 1,
     alignItems: "center",

@@ -454,7 +454,7 @@ export default function HomeScreen() {
               style={styles.viewPracticesLink}
             >
               <ThemedText style={[styles.viewPracticesText, { color: theme.primary }]}>
-                View previous practices
+                View Previous Practices
               </ThemedText>
               <Feather name="chevron-right" size={16} color={theme.primary} />
             </Pressable>
