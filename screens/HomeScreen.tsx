@@ -215,7 +215,7 @@ export default function HomeScreen() {
 
       {/* MAIN SCROLL */}
       <ScreenScrollView noTopPadding>
-        <View style={[styles.container, { paddingTop: headerHeight + 12 }]}>
+        <View style={[styles.container, { paddingTop: headerHeight + 8 }]}>
           {/* AUTHOR MODE BANNER */}
           {AUTHOR_MODE && (
             <Pressable
@@ -324,68 +324,74 @@ export default function HomeScreen() {
               <ThemedText style={[styles.practiceLabel, { color: theme.textSecondary }]}>
                 DAILY PRACTICE
               </ThemedText>
-              <ThemedText style={[styles.practiceCount, { color: theme.textSecondary }]}>
+              <ThemedText style={[styles.practiceCount, { color: theme.primary }]}>
                 {tasksCompletedToday}/{totalTasksToday}
               </ThemedText>
             </View>
 
             {habitsToday.length > 0 ? (
               <View style={styles.habitList}>
-                {habitsToday.map((habit) => (
-                  <View
-                    key={habit.id}
-                    style={[
-                      styles.habitItem,
-                      { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                    ]}
-                  >
-                    {/* Checkbox ONLY */}
+                {habitsToday.map((habit) => {
+                  const habitLesson = lessons?.find((l) => l.day === habit.day);
+                  const lessonTitle = habitLesson?.title ?? "";
+                  return (
                     <Pressable
+                      key={habit.id}
                       onPress={() => handleToggleHabit(habit)}
                       style={[
-                        styles.habitCheckbox,
-                        {
-                          borderColor: habit.completedToday ? theme.primary : theme.border,
-                          backgroundColor: habit.completedToday ? theme.primary : "transparent",
-                        },
+                        styles.habitItem,
+                        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
                       ]}
                     >
-                      {habit.completedToday && (
-                        <Feather name="check" size={14} color="#fff" />
-                      )}
-                    </Pressable>
-
-                    
-                    <View style={{ flex: 1 }}>
-                      <ThemedText
-                        style={[
-                          styles.habitTitle,
-                          habit.completedToday && { color: theme.textSecondary },
-                        ]}
-                      >
-                        {habit.title}
-                      </ThemedText>
-
-                      {/* Lesson link — aligned with TodayTasksScreen */}
-                      <Pressable
-                        onPress={() => navigation.navigate("Lesson", { day: habit.day })}
-                      >
-                        <ThemedText
-                          style={{
-                            marginTop: 4,
-                            fontSize: 10,
-                            fontWeight: "500",
-                            color: theme.primary,
-                            textDecorationLine: "underline",
-                          }}
+                      <View style={styles.habitIndicator}>
+                        <View
+                          style={[
+                            styles.habitCircleOuter,
+                            {
+                              borderColor: habit.completedToday ? theme.primary : theme.border,
+                            },
+                          ]}
                         >
-                          From Day {habit.day}
-                        </ThemedText>
-                      </Pressable>
-                    </View>
-                  </View>
-                ))}
+                          {habit.completedToday ? (
+                            <View
+                              style={[
+                                styles.habitCircleInner,
+                                { backgroundColor: theme.primary },
+                              ]}
+                            />
+                          ) : null}
+                        </View>
+                      </View>
 
+                      <View style={styles.habitContent}>
+                        <ThemedText
+                          style={[
+                            styles.habitTitle,
+                            { color: habit.completedToday ? theme.primary : theme.text },
+                          ]}
+                        >
+                          {habit.title}
+                        </ThemedText>
+
+                        <ThemedText
+                          style={[styles.habitDescription, { color: theme.textSecondary }]}
+                        >
+                          {habit.description}
+                        </ThemedText>
+
+                        <Pressable
+                          onPress={() => navigation.navigate("Lesson", { day: habit.day })}
+                          style={styles.habitLessonLink}
+                        >
+                          <ThemedText style={[styles.habitLessonText, { color: theme.primary }]}>
+                            {"↑ "}Day {habit.day}
+                            {lessonTitle ? ` · ${lessonTitle}` : ""}
+                          </ThemedText>
+                        </Pressable>
+                      </View>
+                    </Pressable>
+                  );
+                })}
               </View>
             ) : (
               <View style={[styles.emptyHabits, { backgroundColor: theme.backgroundDefault }]}>
@@ -414,169 +420,189 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.xl,
+    paddingHorizontal: Spacing.md,
+    paddingBottom: Spacing.lg,
   },
   dayLabel: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: "600",
     letterSpacing: 1.5,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   greeting: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: "700",
   },
   quoteText: {
-    fontSize: 15,
+    fontSize: 13,
     fontStyle: "italic",
-    lineHeight: 22,
-    marginTop: Spacing.md,
+    lineHeight: 19,
+    marginTop: Spacing.sm,
   },
   levelSection: {
     alignItems: "center",
-    marginTop: Spacing.xl,
-    marginBottom: Spacing.md,
+    marginTop: Spacing.lg,
+    marginBottom: Spacing.sm,
   },
   levelRow: {
     flexDirection: "row",
     alignItems: "baseline",
-    gap: 8,
+    gap: 6,
   },
   levelNumber: {
-    fontSize: 48,
+    fontSize: 40,
     fontWeight: "300",
   },
   levelLabel: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: "600",
     letterSpacing: 1,
   },
   levelDivider: {
-    width: 120,
+    width: 100,
     height: 1,
-    marginVertical: 8,
+    marginVertical: 6,
   },
   levelTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "600",
   },
   levelStats: {
     flexDirection: "row",
     justifyContent: "space-between",
     width: "100%",
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm,
   },
   levelStatText: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: "500",
   },
   lessonCardContainer: {
-    marginTop: Spacing.lg,
+    marginTop: Spacing.md,
     borderRadius: BorderRadius.large,
     overflow: "hidden",
   },
   lessonCard: {
-    padding: Spacing.lg,
+    padding: Spacing.md,
+    paddingBottom: Spacing.lg,
     borderRadius: BorderRadius.large,
   },
   lessonCardLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "600",
     letterSpacing: 1,
     color: "rgba(255,255,255,0.7)",
-    marginBottom: 8,
+    marginBottom: 6,
   },
   lessonCardTitle: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "700",
     color: "#fff",
   },
   lessonCardDuration: {
-    fontSize: 14,
+    fontSize: 13,
     color: "rgba(255,255,255,0.8)",
-    marginTop: 4,
+    marginTop: 3,
   },
   lessonCardDescription: {
-    fontSize: 15,
+    fontSize: 14,
     color: "rgba(255,255,255,0.9)",
-    lineHeight: 22,
-    marginTop: Spacing.md,
+    lineHeight: 20,
+    marginTop: Spacing.sm,
   },
   lessonButtonContainer: {
-    marginTop: Spacing.lg,
+    marginTop: Spacing.md,
   },
   lessonButton: {
     backgroundColor: "#fff",
-    paddingVertical: 14,
+    paddingVertical: 12,
     borderRadius: BorderRadius.medium,
     alignItems: "center",
   },
   lessonButtonText: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
     color: "#1F2937",
   },
   lockedCard: {
-    marginTop: Spacing.lg,
-    padding: Spacing.xl,
+    marginTop: Spacing.md,
+    padding: Spacing.lg,
     borderRadius: BorderRadius.large,
     alignItems: "center",
-    gap: Spacing.sm,
+    gap: Spacing.xs,
   },
   lockedText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "500",
     textAlign: "center",
   },
   practiceSection: {
-    marginTop: Spacing.xl,
+    marginTop: Spacing.lg,
   },
   practiceHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   practiceLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "600",
     letterSpacing: 1.5,
   },
   practiceCount: {
     fontSize: 14,
-    fontWeight: "500",
+    fontWeight: "600",
   },
   habitList: {
     gap: Spacing.sm,
   },
   habitItem: {
     flexDirection: "row",
-    alignItems: "center",
-    padding: Spacing.md,
-    borderRadius: BorderRadius.medium,
+    alignItems: "flex-start",
+    padding: 14,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
-    gap: Spacing.md,
+    gap: 12,
   },
-  habitCheckbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
+  habitIndicator: {
+    paddingTop: 3,
+  },
+  habitCircleOuter: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
     borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
   },
-  habitCheckboxInner: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+  habitCircleInner: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  habitContent: {
+    flex: 1,
   },
   habitTitle: {
     fontSize: 15,
-    flex: 1,
+    fontWeight: "500",
+  },
+  habitDescription: {
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: 3,
+  },
+  habitLessonLink: {
+    marginTop: 8,
+  },
+  habitLessonText: {
+    fontSize: 12,
+    fontWeight: "400",
+    opacity: 0.7,
   },
   emptyHabits: {
-    padding: Spacing.lg,
+    padding: Spacing.md,
     borderRadius: BorderRadius.medium,
     alignItems: "center",
   },
@@ -584,11 +610,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: Spacing.lg,
+    marginTop: Spacing.md,
     gap: 4,
   },
   viewPracticesText: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "500",
   },
   modalOverlay: {
@@ -605,45 +631,45 @@ const styles = StyleSheet.create({
   },
   modalBox: {
     width: "85%",
-    paddingVertical: 30,
-    paddingHorizontal: 22,
-    borderRadius: 24,
+    paddingVertical: 28,
+    paddingHorizontal: 20,
+    borderRadius: 22,
     alignItems: "center",
-    gap: 12,
+    gap: 10,
   },
   modalTitle: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "700",
-    marginTop: 12,
+    marginTop: 10,
   },
   modalLevel: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "600",
     marginTop: 4,
   },
   modalSubtitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontStyle: "italic",
   },
   modalText: {
-    fontSize: 14,
+    fontSize: 13,
     textAlign: "center",
-    lineHeight: 20,
-    marginTop: 6,
+    lineHeight: 18,
+    marginTop: 4,
   },
   modalButton: {
-    marginTop: 20,
+    marginTop: 16,
     paddingVertical: 10,
-    paddingHorizontal: 26,
+    paddingHorizontal: 24,
     borderRadius: 999,
   },
   modalButtonText: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
     color: "#fff",
   },
   celebrationPoints: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "800",
     marginTop: 4,
   },
@@ -652,15 +678,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: Spacing.sm,
-    padding: Spacing.md,
+    padding: Spacing.sm,
     backgroundColor: "#FEF3C7",
     borderColor: "#F59E0B",
     borderWidth: 1,
     borderRadius: BorderRadius.medium,
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   authorModeText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "600",
     color: "#92400E",
     flex: 1,
