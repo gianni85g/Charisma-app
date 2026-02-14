@@ -47,10 +47,7 @@ export default function HomeScreen() {
   const [showCelebration, setShowCelebration] = useState(false);
 
   const completedDays = userProgress.completedDays || [];
-  const nextDay =
-    completedDays.length === 0
-      ? 1
-      : Math.min(Math.max(...completedDays) + 1, 30);
+  const nextDay = userProgress.currentDay || 1;
 
   const currentLesson = lessons?.find((l) => l.day === nextDay);
   const isCompletedToday = completedDays.includes(nextDay);

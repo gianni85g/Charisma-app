@@ -213,7 +213,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const stored = await AsyncStorage.getItem(PROGRESS_KEY);
       if (stored) {
-        setUserProgress({ ...initialProgress, ...JSON.parse(stored) });
+        const parsed = { ...initialProgress, ...JSON.parse(stored) };
+        const todayStr = getTodayString();
+        const completed = parsed.completedDays || [];
+
+        if (
+          completed.length > 0 &&
+          parsed.lastCompletedDate &&
+          parsed.lastCompletedDate !== todayStr
+        ) {
+          const maxCompleted = Math.max(...completed);
+          const advancedDay = Math.min(maxCompleted + 1, 30);
+          if (parsed.currentDay < advancedDay) {
+            parsed.currentDay = advancedDay;
+          }
+        }
+
+        setUserProgress(parsed);
       }
     } finally {
       setIsLoading(false);
@@ -302,13 +318,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
         : [...prev.completionDates, todayStr];
 
       const streak = calculateCalendarStreak(dates, todayStr);
-      const nextDay = Math.min(Math.max(...completed) + 1, 30);
 
       return {
         ...prev,
         completedDays: completed,
         completionDates: dates,
-        currentDay: nextDay,
+        currentDay: day,
         streakCount: streak,
         longestStreak: Math.max(prev.longestStreak, streak),
         reflections: { ...prev.reflections, [day]: reflection },
