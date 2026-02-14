@@ -10,9 +10,9 @@ interface ScreenScrollViewProps {
 
 export function ScreenScrollView({ children, contentContainerStyle, noTopPadding }: ScreenScrollViewProps) {
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top", "left", "right", "bottom"]}>
+    <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
+        contentInsetAdjustmentBehavior="never"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.content,

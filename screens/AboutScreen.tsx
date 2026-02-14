@@ -195,6 +195,7 @@ const styles = StyleSheet.create({
   aboutTitle: {
     fontSize: 20,
     fontWeight: "700",
+    lineHeight: 28,
   },
   aboutDesc: {
     fontSize: 14,
