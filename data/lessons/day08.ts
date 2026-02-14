@@ -3,201 +3,239 @@ import { Lesson } from "./types";
 export const day08: Lesson = {
   id: 8,
   day: 8,
-  title: "Presence Integration",
+  title: "Voice, Pace & Endings",
   description:
-    "Bring together your core presence skills—posture, breathing, expression, and attention.",
-  content: "",
+    "Use breath, pacing, and silence to command attention without raising your volume.",
 
-  videos: [
-    {
-      label: "Power Posing for Confidence (Amy Cuddy)",
-      url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
-    },
-    {
-      label: "Mindfulness Meditation",
-      url: "https://www.youtube.com/watch?v=-2zdUXve6fQ"
-    },
-    {
-      label: "Daily Presence Boost",
-      url: "https://www.youtube.com/watch?v=ZToicYcHIOU"
-    }
-  ],
+  estimatedDurationMinutes: 20,
 
+  // --------------------------------------------------
+  // INTRO CONTENT
+  // --------------------------------------------------
+  content: `## Daily Focus: Calm Vocal Authority
+**Time Required:** ~15–20 minutes
+
+You do not need to speak louder to sound confident.
+
+You need control of breath.
+You need control of pace.
+You need control of silence.
+
+Today is about using breath and pauses to create authority naturally.`,
+
+  // --------------------------------------------------
+  // STEPS
+  // --------------------------------------------------
   steps: [
-    // --------------------------------------------------
-    // STEP 1 — Combined Morning Presence Reset
-    // --------------------------------------------------
     {
       id: 1,
-      title: "Morning Presence Reset",
+      title: "Breath-Paced Delivery",
       description:
-        "Align your body, emotions, and attention so you start the day grounded and calm.",
+        "Speak one phrase per exhale to avoid sounding rushed.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text:
-            "Use a short, simple routine to connect your posture, breath, and mindset, helping you begin the day centered and confident."
-        },
-        {
-          type: "numbered",
-          title: "How to Practice (2–3 minutes)",
-          items: [
-            "Stand tall with relaxed shoulders and open chest.",
-            "Keep a soft, natural smile.",
-            "Take 3 slow breaths using box breathing (4-4-4-4).",
-            "Notice how you feel emotionally.",
-            "Bring your focus to the present moment.",
-            "Set a simple intention: “Today I choose to be present and warm.”"
-          ]
+          title: "What It Is",
+          text: "Matching your speech to your natural breathing rhythm. One short phrase per exhale.",
         },
         {
           type: "paragraph",
-          title: "Example",
-          text:
-            "You wake up feeling rushed. After this reset, your shoulders relax, your breathing slows, and you feel centered."
-        }
-      ],
-      videos: [
-        {
-          label: "Daily Presence Boost",
-          url: "https://www.youtube.com/watch?v=ZToicYcHIOU"
+          title: "Goal",
+          text: "To sound grounded and composed instead of rushed.",
         },
         {
-          label: "Power Posing for Confidence (Amy Cuddy)",
-          url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
-        }
-      ]
+          type: "numbered",
+          title: "How to Do It",
+          items: [
+            "Relax your jaw slightly.",
+            "Take a quiet inhale.",
+            "Speak one short sentence on the exhale.",
+            "Pause and wait for the next natural inhale.",
+          ],
+        },
+      ],
     },
 
-
-    // --------------------------------------------------
-    // STEP 2 — Mindful Interaction Practice
-    // --------------------------------------------------
     {
       id: 2,
-      title: "Mindful Interaction Practice",
-      description: "Practice full presence in three real conversations today.",
+      title: "The 80% Speed Rule",
+      description:
+        "Slow your speaking speed to improve clarity.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
+          title: "What It Is",
+          text: "Speaking at about 80% of your nervous speed.",
+        },
+        {
+          type: "paragraph",
           title: "Goal",
-          text:
-            "Apply your presence skills during real interactions—calm posture, warm expression, relaxed breathing, and focused attention."
+          text: "To make your message easier to follow.",
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to Do It",
           items: [
-            "Choose 3 short conversations today (barista, colleague, friend).",
-            "Before each interaction, take one slow breath.",
-            "Use warm eye contact and open body language.",
-            "Listen fully before responding.",
-            "Speak calmly and naturally."
-          ]
+            "Record yourself saying a short introduction.",
+            "Repeat it and add a small pause after commas.",
+            "Focus on finishing words clearly.",
+          ],
         },
         {
           type: "paragraph",
           title: "Example",
-          text:
-            "At the supermarket, you slow down, smile, and listen for a moment. The conversation feels relaxed and friendly."
-        }
-      ]
+          text: "When you slow down slightly, people interrupt less and listen more carefully.",
+        },
+      ],
     },
 
-    // --------------------------------------------------
-    // STEP 3 — Presence in Daily Activities
-    // --------------------------------------------------
     {
       id: 3,
-      title: "Presence in Daily Activities",
-      description: "Stay present during simple parts of your day.",
+      title: "Land the Last Word",
+      description:
+        "Use downward inflection to sound certain.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text:
-            "Train your mind to stay present during normal activities, not only during conversations."
-        },
-        {
-          type: "numbered",
-          title: "Choose One Activity Today",
-          items: [
-            "Mindful walking: Notice your steps, posture, and breath.",
-            "Mindful eating: Pay attention to taste and texture.",
-            "Mindful listening: Give someone full attention."
-          ]
+          title: "What It Is",
+          text: "Lowering your pitch slightly at the end of a sentence.",
         },
         {
           type: "paragraph",
-          title: "Example",
-          text:
-            "During a short walk, you notice your posture and surroundings. Your mind becomes calmer and clearer."
-        }
+          title: "Goal",
+          text: "To sound confident instead of unsure.",
+        },
+        {
+          type: "numbered",
+          title: "How to Do It",
+          items: [
+            "Say the word 'Finish.'",
+            "Lower the pitch slightly at the end.",
+            "Complete the final syllable before breathing again.",
+          ],
+        },
       ],
       videos: [
         {
-          label: "Mindfulness Meditation",
-          url: "https://www.youtube.com/watch?v=-2zdUXve6fQ"
-        }
-      ]
+          label: "What is Uptalk",
+          url: "https://www.youtube.com/watch?v=HEfMwri22SM",
+        },
+      ],
     },
 
-    // --------------------------------------------------
-    // STEP 4 — Evening Presence Reflection
-    // --------------------------------------------------
     {
       id: 4,
-      title: "Evening Presence Reflection",
-      description: "Look back at your day to strengthen awareness and consistency.",
+      title: "Kill the Fillers (The Power Gap)",
+      description:
+        "Replace filler words with silence.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "What It Is",
+          text: "Removing words like 'um,' 'ah,' or 'like' and using silence instead.",
+        },
+        {
+          type: "paragraph",
+          title: "Goal",
+          text: "To remove vocal clutter and strengthen your message.",
+        },
+        {
+          type: "numbered",
+          title: "How to Do It",
+          items: [
+            "Identify your most common filler word.",
+            "When you feel it coming, close your lips.",
+            "Pause one second before continuing.",
+            "If needed, say 'One moment' instead of a filler.",
+          ],
+        },
+      ],
+      videos: [
+        {
+          label: "Stop Filler Words: Speak Clearly",
+          url: "https://www.youtube.com/shorts/a1kiIw4zJUk",
+        },
+      ],
+    },
+
+    {
+      id: 5,
+      title: "Evening Reflection",
+      description:
+        "Notice how breath and silence changed your presence.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Reflection Questions",
+          title: "Reflective Questions",
           items: [
-            "When did I feel most present today?",
-            "Which skill felt the easiest or most natural?",
-            "Where did I lose presence, and why?",
-            "What one thing will I improve tomorrow?"
-          ]
-        }
-      ]
-    }
+            "Where did breath-paced delivery change the interaction?",
+            "Did I land the last word clearly?",
+            "Did I replace fillers with silence?",
+            "What one vocal cue will I emphasize tomorrow?",
+          ],
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "When you paused instead of using fillers, interruptions decreased.",
+        },
+      ],
+    },
   ],
+
+  // --------------------------------------------------
+  // LESSON RESOURCES (repeated)
+  // --------------------------------------------------
+  videos: [
+    {
+      label: "What is Uptalk",
+      url: "https://www.youtube.com/watch?v=HEfMwri22SM",
+    },
+    {
+      label: "Stop Filler Words: Speak Clearly",
+      url: "https://www.youtube.com/shorts/a1kiIw4zJUk",
+    },
+  ],
+
   // --------------------------------------------------
   // FLASHCARDS
   // --------------------------------------------------
   flashcards: [
     {
       id: 1,
-      question: "What is the goal of the Morning Presence Reset?",
+      question: "What is breath-paced delivery?",
       answer:
-        "To align your posture, breath, emotions, and attention so you start the day calm and centered."
+        "Speaking one phrase per exhale.",
     },
     {
       id: 2,
-      question: "What is one step of the Morning Presence Reset?",
-      answer: "Take 3 slow breaths using box breathing (4-4-4-4)."
+      question: "What is the 80% speed rule?",
+      answer:
+        "Speak slightly slower than your nervous speed.",
     },
     {
       id: 3,
-      question: "What should you do before each mindful interaction?",
-      answer: "Take one slow breath to center yourself."
+      question: "What does landing the last word mean?",
+      answer:
+        "Lowering your pitch at the end of a sentence.",
     },
     {
       id: 4,
-      question: "Name one presence activity you can choose for today.",
-      answer: "Mindful walking, mindful eating, or mindful listening."
+      question: "What should replace filler words?",
+      answer:
+        "Silence.",
     },
     {
       id: 5,
-      question: "What is one evening reflection question?",
-      answer: "When did I feel most present today?"
-    }
+      question: "Why does slowing down increase authority?",
+      answer:
+        "Clarity signals confidence and control.",
+    },
   ],
 
   // --------------------------------------------------
@@ -206,64 +244,74 @@ export const day08: Lesson = {
   quiz: [
     {
       id: 1,
-      question: "What is the purpose of the Morning Presence Reset?",
+      question: "Breath-paced delivery helps you avoid sounding:",
       options: [
-        "To plan your day",
-        "To align your body, breath, and attention",
-        "To increase physical energy",
-        "To practice speaking skills"
+        "Confident",
+        "Clear",
+        "Rushed",
+        "Calm",
       ],
-      correctAnswer: 1
+      correctAnswer: 2,
     },
     {
       id: 2,
-      question: "Which breathing technique is part of the Morning Reset?",
+      question: "The 80% rule improves:",
       options: [
-        "4-7-8 breathing",
-        "Deep sigh breathing",
-        "Box breathing (4-4-4-4)",
-        "Fast breathing cycles"
+        "Volume",
+        "Clarity",
+        "Vocabulary",
+        "Pitch",
       ],
-      correctAnswer: 2
+      correctAnswer: 1,
     },
     {
       id: 3,
-      question: "How many mindful interactions should you practice today?",
-      options: ["1", "2", "3", "5"],
-      correctAnswer: 2
+      question: "Downward inflection makes you sound:",
+      options: [
+        "Unsure",
+        "Questioning",
+        "Certain",
+        "Faster",
+      ],
+      correctAnswer: 2,
     },
     {
       id: 4,
-      question: "Which of these is a presence activity?",
+      question: "Fillers weaken your message because they:",
       options: [
-        "Watching TV",
-        "Mindful walking",
-        "Checking notifications",
-        "Multitasking"
+        "Add clarity",
+        "Increase energy",
+        "Create vocal clutter",
+        "Raise authority",
       ],
-      correctAnswer: 1
+      correctAnswer: 2,
     },
     {
       id: 5,
-      question: "Which question belongs to the evening reflection?",
+      question: "Silence can signal:",
       options: [
-        "What did I eat today?",
-        "How many people did I talk to?",
-        "When did I feel most present today?",
-        "Did I complete all my tasks?"
+        "Confusion",
+        "Confidence",
+        "Nervousness",
+        "Weakness",
       ],
-      correctAnswer: 2
-    }
+      correctAnswer: 1,
+    },
   ],
 
+  // --------------------------------------------------
+  // HABITS
+  // --------------------------------------------------
   habits: [
     {
-      id: "day8_presence_moments",
-      title: "3 Presence Moments",
-      description: "Practice being fully present in three short interactions today.",
-      reflectivePrompt: "Did I practice three presence moments today?",
+      id: "day8_vocal_control",
+      title: "The One-Phrase Habit",
+      description:
+        "Speak one phrase per exhale in conversations today.",
+      reflectivePrompt:
+        "Did I control my breath and avoid rushing?",
       durationDays: 5,
-      day: 8
-    }
-  ]
+      day: 8,
+    },
+  ],
 };

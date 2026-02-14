@@ -3,295 +3,337 @@ import { Lesson } from "./types";
 export const day10: Lesson = {
   id: 10,
   day: 10,
-  title: "Week 1 Assessment",
+  title: "Presence Mastery & The Confidence Switch",
   description:
-    "Review your growth, identify strengths, and choose one focus for the next phase.",
-  content: "",
+    "Create a confidence switch using short rituals and review your first week of growth.",
 
-  videos: [
-    {
-      label: "Discover Your Charisma Type",
-      url: "https://www.youtube.com/watch?v=Takobi8jsEI"
-    },
-    {
-      label: "Power Posing Review",
-      url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
-    },
-    {
-      label: "Integration Meditation",
-      url: "https://www.youtube.com/watch?v=GGn1Vhdv0jw"
-    }
-  ],
+  estimatedDurationMinutes: 20,
 
+  content: `## Core Focus
+Creating a "switch" for confidence using short rituals and auditing your first week of growth.`,
+
+  // --------------------------------------------------
+  // STEPS
+  // --------------------------------------------------
   steps: [
-    // -------------------------------------------------------
-    // STEP 1 — Morning Presence Boost
-    // -------------------------------------------------------
     {
       id: 1,
-      title: "Morning Presence Boost",
-      description: "Start your day with confidence and calm.",
+      title: "The Power of the Ritual",
+      description:
+        "A ritual is a repeatable set of physical actions that tells your brain: \"It is time to be calm and focused.\"",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
+          title: "What it is",
           text:
-            "Use a short routine to activate your presence and prepare for your week review."
-        },
-        {
-          type: "numbered",
-          title: "How to Practice (2 minutes)",
-          items: [
-            "Stand tall, open your chest, and relax your shoulders.",
-            "Hold a power pose for 20–30 seconds.",
-            "Take 3 slow breaths.",
-            "Say one intention: “I review my growth with clarity and honesty.”"
-          ]
+            "A ritual is a repeatable set of physical actions that tells your brain: \"It is time to be calm and focused.\"",
         },
         {
           type: "paragraph",
-          title: "Example",
+          title: "Goal",
           text:
-            "You begin your day with a short grounding moment. Your mind feels clearer as you start your Week 1 review."
-        }
-      ],
-      videos: [
+            "Shift from \"autopilot\" to a state of high presence in under 20 seconds.",
+        },
         {
-          label: "Power Posing Review",
-          url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
-        }
-      ]
+          type: "numbered",
+          title: "How to do it",
+          items: [
+            "Check your current state: Are your shoulders up? Is your breath shallow?",
+            "Commit to the \"Switch\": Realize that 15 seconds of preparation changes the next 15 minutes of interaction.",
+            "Keep it invisible: Choose movements that are subtle so you can do them anywhere.",
+          ],
+        },
+      ],
+      
     },
 
-    // -------------------------------------------------------
-    // STEP 2 — Your Week 1 Progress Review
-    // -------------------------------------------------------
     {
       id: 2,
-      title: "Your Week 1 Progress Review",
+      title: "Build Your 15-Second Ritual",
       description:
-        "Evaluate your progress in each core skill from Days 1–9.",
+        "A personal \"cheat code\" consisting of a breath, a release, and a mental intention.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
+          title: "What it is",
+          text:
+            "A personal \"cheat code\" consisting of a breath, a release, and a mental intention.",
+        },
+        {
+          type: "paragraph",
           title: "Goal",
           text:
-            "Understand your growth so far and identify what is improving and what still needs practice."
+            "Create a fast, reliable routine to use before any conversation.",
         },
         {
           type: "numbered",
-          title: "Rate Each Skill (1–5)",
+          title: "How to do it",
           items: [
-            "Mindful Presence (Day 1)",
-            "Eye Contact (Day 2)",
-            "Posture (Day 3)",
-            "Facial Expression (Day 4)",
-            "Open Body Language (Day 5)",
-            "Mirroring & Synchronization (Day 6)",
-            "Grounding & Emotional Regulation (Day 7)",
-            "Presence Integration (Day 8)",
-            "Pre-Interaction Ritual (Day 9)"
-          ]
+            "Physical Release: Take one slow breath. As you exhale, drop your shoulders and un-clench your jaw.",
+            "Mental Intent: Say one word to yourself (e.g., \"Steady,\" \"Warm,\" or \"Clear\").",
+            "Vocal Map: Visualize yourself \"landing\" the last word of your very first sentence.",
+          ],
         },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text:
-            "Use simple numbers: 1 = needs work, 3 = improving, 5 = strong and natural."
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "You realize your posture improved a lot, but grounding still needs practice. This helps you choose your next focus."
-        }
       ],
-      videos: [
-        {
-          label: "Discover Your Charisma Type",
-          url: "https://www.youtube.com/watch?v=Takobi8jsEI"
-        }
-      ]
     },
 
-    // -------------------------------------------------------
-    // STEP 3 — Your Presence Booster
-    // -------------------------------------------------------
     {
       id: 3,
-      title: "Presence Booster",
+      title: "The \"3-Rep\" Challenge",
       description:
-        "A short exercise to strengthen your confidence and clarity.",
+        "Applying your new ritual in three different \"pressure\" levels today.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
+          title: "What it is",
           text:
-            "Feel more confident and connected by reviewing the best moments of your week."
-        },
-        {
-          type: "numbered",
-          title: "How to Practice (2 minutes)",
-          items: [
-            "Think of one interaction this week where you felt present or confident.",
-            "Describe what you did well.",
-            "Imagine doing the same thing again today.",
-            "Feel the confidence from that moment."
-          ]
+            "Applying your new ritual in three different \"pressure\" levels today.",
         },
         {
           type: "paragraph",
-          title: "Example",
+          title: "Goal",
           text:
-            "You remember a moment of strong eye contact and warm expression. This memory boosts your confidence."
-        }
+            "Prove to yourself that the ritual works in both easy and difficult moments.",
+        },
+        {
+          type: "numbered",
+          title: "How to do it",
+          items: [
+            "Low Stakes: Use the ritual before a casual interaction (e.g., a grocery cashier).",
+            "Medium Stakes: Use it before a call with a friend or colleague.",
+            "High Stakes: Use it before a meeting or a conversation where you usually feel nervous.",
+          ],
+        },
+      ],
+    },
+
+    {
+      id: 4,
+      title: "Cue-Based Ritual",
+      description:
+        "Linking your ritual to everyday physical triggers so it fires automatically.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "What it is",
+          text:
+            "Linking your ritual to everyday physical triggers so it fires automatically.",
+        },
+        {
+          type: "paragraph",
+          title: "Goal",
+          text:
+            "Use environmental cues to trigger your \"Pre-Game\" state change.",
+        },
+        {
+          type: "numbered",
+          title: "How to do it",
+          items: [
+            "Pick 3 Cues: Touching a doorknob, a calendar alert, or the phone ringing.",
+            "The Trigger: The moment you hit the cue, run a \"micro-version\" of your ritual (breathe, drop shoulders, think of your first line).",
+            "The Pause: Count to one before you start speaking.",
+          ],
+        },
+      ],
+    },
+
+    {
+      id: 5,
+      title: "Presence Mastery: Part 1 Review",
+      description:
+        "A simple behavioral audit to guide your progress for the next phase.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "What it is",
+          text:
+            "A simple behavioral audit to guide your progress for the next phase.",
+        },
+        {
+          type: "paragraph",
+          title: "Rate Yourself (1–5)",
+          text:
+            "Give each skill a score from 1 (Needs Work) to 5 (Strong and Natural).",
+        },
+        {
+          type: "numbered",
+          title: "Your Presence Skills",
+          items: [
+            "Presence",
+            "Eye Contact",
+            "Posture",
+            "Facial Warmth",
+            "Active Listening",
+            "Grounding",
+            "Voice Pace & Endings",
+          ],
+        },
+        {
+          type: "paragraph",
+          title: "Evidence",
+          text:
+            "Note one \"Win\" from this week (e.g., \"I landed the last word in my big meeting\").",
+        },
+        {
+          type: "paragraph",
+          title: "Select Focus",
+          text:
+            "Choose the skill with the lowest score as your primary focus for next week.",
+        },
+        {
+          type: "paragraph",
+          title: "If-Then Plan",
+          text:
+            "\"If the phone rings, then I will breathe and relax my jaw.\"",
+        },
+        {
+          type: "paragraph",
+          title: "Inspiration",
+          text:
+            "Watch this short video as inspiration before moving into the next phase.",
+        },
       ],
       videos: [
         {
-          label: "Integration Meditation",
-          url: "https://www.youtube.com/watch?v=GGn1Vhdv0jw"
-        }
-      ]
+          label: "The Power of Ritual",
+          url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc",
+        },
+      ],
     },
 
-    // -------------------------------------------------------
-    // STEP 4 — Choose One Focus for Phase 2
-    // -------------------------------------------------------
-    {
-      id: 4,
-      title: "Choose One Focus for Phase 2",
-      description:
-        "Pick one skill to improve next week for faster progress.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Choose one skill that will be your main focus during Phase 2 (Days 11–20)."
-        },
-        {
-          type: "numbered",
-          title: "Options",
-          items: [
-            "More calm presence",
-            "More confident posture",
-            "More expressive face",
-            "Better grounding before conversations",
-            "More consistent intention-setting"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "You choose: “This week, I focus on grounding before speaking.”"
-        }
-      ]
-    }
+
   ],
 
-  // -------------------------------------------------------
-  // HABIT
-  // -------------------------------------------------------
-  habits: [
+  // --------------------------------------------------
+  // LESSON RESOURCES
+  // --------------------------------------------------
+  videos: [
     {
-      id: "day10_focus_choice",
-      title: "Choose Your Weekly Focus",
-      description: "Pick one presence skill to focus on during the next day or week.",
-      reflectivePrompt: "Did I choose my main focus for Phase 2?",
-      durationDays: 7,
-      day: 10
-    }
+      label: "The Power of Ritual",
+      url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc",
+    },
   ],
 
-  // -------------------------------------------------------
+  // --------------------------------------------------
   // FLASHCARDS
-  // -------------------------------------------------------
+  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
-      question: "What is the goal of the Week 1 assessment?",
-      answer: "To understand your progress and choose one focus for the next week."
+      question: "What is a ritual?",
+      answer:
+        "A repeatable set of actions that prepares your brain for focus.",
     },
     {
       id: 2,
-      question: "How do you rate each skill?",
-      answer: "Choose a number between 1 and 5 for each skill."
+      question: "How long should your ritual take?",
+      answer:
+        "About 15 seconds.",
     },
     {
       id: 3,
-      question: "What is a presence booster?",
-      answer: "Reviewing a moment where you felt present to increase confidence."
+      question: "What are the three parts of the 15-second ritual?",
+      answer:
+        "Breath, release, and mental intention.",
     },
     {
       id: 4,
-      question: "Why choose one focus for Phase 2?",
-      answer: "It helps you improve faster by practicing one skill consistently."
+      question: "What is the purpose of cue-triggered confidence?",
+      answer:
+        "To make the ritual automatic.",
     },
     {
       id: 5,
-      question: "Which skill can you choose as a focus?",
-      answer: "Any core skill such as presence, posture, expression, or grounding."
-    }
+      question: "Why review your first week?",
+      answer:
+        "To choose one focus and avoid overwhelm.",
+    },
   ],
 
-  // -------------------------------------------------------
+  // --------------------------------------------------
   // QUIZ
-  // -------------------------------------------------------
+  // --------------------------------------------------
   quiz: [
     {
       id: 1,
-      question: "What is the purpose of the Week 1 review?",
+      question: "What does a ritual signal to your brain?",
       options: [
-        "To repeat all lessons again",
-        "To understand your progress so far",
-        "To skip to Phase 3",
-        "To test your memory"
+        "It is time to rush",
+        "It is time to be calm and focused",
+        "It is time to speak louder",
+        "It is time to avoid eye contact",
       ],
-      correctAnswer: 1
+      correctAnswer: 1,
     },
     {
       id: 2,
-      question: "How should you rate each skill?",
-      options: ["1–3 only", "Using numbers 1–5", "Using long descriptions", "With a yes/no answer"],
-      correctAnswer: 1
+      question: "How many seconds should your ritual take?",
+      options: ["5", "15", "30", "60"],
+      correctAnswer: 1,
     },
     {
       id: 3,
-      question: "What is a presence booster?",
+      question: "What is the purpose of the 3-Rep Challenge?",
       options: [
-        "A long meditation",
-        "Remembering a moment you did well",
-        "A fast breathing technique",
-        "A warm-up exercise"
+        "To impress others",
+        "To test the ritual in different pressure levels",
+        "To speak faster",
+        "To avoid conversations",
       ],
-      correctAnswer: 1
+      correctAnswer: 1,
     },
     {
       id: 4,
-      question: "Why choose one focus for next week?",
+      question: "When should you start your ritual?",
       options: [
-        "To reduce practice time",
-        "Because focusing on one skill increases progress",
-        "Because other skills are not important",
-        "To avoid reflection"
+        "After speaking",
+        "When the cue happens",
+        "At the end of the day",
+        "Only in meetings",
       ],
-      correctAnswer: 1
+      correctAnswer: 1,
     },
     {
       id: 5,
-      question: "Which of these can be a weekly focus?",
+      question: "Why choose one focus for next week?",
       options: [
-        "Grounding before speaking",
-        "Learning 100 new words",
-        "Writing long notes",
-        "Avoiding eye contact"
+        "To avoid overwhelm",
+        "To increase volume",
+        "To skip practice",
+        "To multitask",
       ],
-      correctAnswer: 0
-    }
-  ]
+      correctAnswer: 0,
+    },
+  ],
+
+  // --------------------------------------------------
+  // HABITS
+  // --------------------------------------------------
+  habits: [
+    {
+      id: "day10_ritual",
+      title: "15-Second Pre-Interaction Ritual",
+      description:
+        "Use your 15-second ritual before every important conversation.",
+      reflectivePrompt:
+        "Did I activate my ritual before speaking today?",
+      durationDays: 5,
+      day: 10,
+    },
+    {
+      id: "day10_ifthen",
+      title: "If-Then Focus Habit",
+      description:
+        "Apply your chosen If-Then plan whenever the cue appears.",
+      reflectivePrompt:
+        "Did I apply my chosen focus skill today?",
+      durationDays: 5,
+      day: 10,
+    },
+  ],
 };

@@ -3,328 +3,360 @@ import { Lesson } from "./types";
 export const day07: Lesson = {
   id: 7,
   day: 7,
-  title: "Grounding Techniques & Emotional Regulation",
+  title: "Grounding & Emotional Stability",
   description:
-    "Learn simple grounding tools to stay calm, centered, and confident in any situation.",
+    "Learn how to remain calm and present under pressure to build trust and authority.",
 
+  estimatedDurationMinutes: 20,
+
+  // --------------------------------------------------
+  // VIDEOS (overview)
+  // --------------------------------------------------
   videos: [
     {
-      label: "5-4-3-2-1 Grounding Technique (3 min)",
-      url: "https://www.youtube.com/watch?v=WQg7seUGDUc",
+      label: "60-Second Anxiety Relief",
+      url: "https://www.youtube.com/shorts/tZVM8lo9FbU",
     },
     {
-      label: "Guided Box Breathing (10 min)",
-      url: "https://www.youtube.com/watch?v=buqs05FDqAA",
+      label: "How to do PMR",
+      url: "https://www.youtube.com/watch?v=1nZEdqcGVzo",
     },
     {
-      label: "TIPP Technique – Fast Emotional Reset (3 min)",
-      url: "https://www.youtube.com/watch?v=8nVady7A3Qo",
+      label: "1-Minute Box Breathing",
+      url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y",
+    },
+    {
+      label: "The STOP Technique",
+      url: "https://www.youtube.com/watch?v=tStXi7f7Vgk",
     },
   ],
 
-  content: `## Daily Focus: Grounding Techniques & Emotional Regulation
-Time Required: 10–15 minutes
 
-Grounding helps you stay calm and focused. It reduces stress and keeps you in control during moments of pressure.
+  // --------------------------------------------------
+  // INTRO CONTENT
+  // --------------------------------------------------
+  content: `## Daily Focus: Calm Under Pressure
+**Time Required:** ~15–20 minutes
 
-Today you will learn three grounding tools:
-- The 5-4-3-2-1 reset
-- Progressive muscle relaxation
-- Box breathing
-`,
+People trust those who stay steady.
 
+When your body is calm, your voice steadies.
+When your voice steadies, others feel safe.
+
+Today is about grounding yourself physically and mentally,
+so that pressure does not control your presence.`,
+
+  // --------------------------------------------------
+  // STEPS
+  // --------------------------------------------------
   steps: [
-    // -----------------------------------------------------
-    // STEP 1 — 5-4-3-2-1 Grounding Reset
-    // -----------------------------------------------------
     {
       id: 1,
-      title: "5-4-3-2-1 Grounding Reset",
-      description: "Use your five senses to calm stress and return to the present moment.",
+      title: "The 5-4-3-2-1 Reset",
+      description:
+        "A sensory technique that brings your attention back to the present moment.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What This Technique Is",
-          text:
-            "The 5-4-3-2-1 method is a simple grounding exercise that uses your five senses to bring your attention back to the present moment. It helps reduce anxiety, slow down racing thoughts, and calm your body quickly."
+          title: "What It Is",
+          text: "A grounding exercise that shifts your focus from racing thoughts to your physical surroundings.",
         },
         {
           type: "paragraph",
           title: "Goal",
-          text:
-            "Help your mind feel calm and steady by focusing on what you can see, touch, hear, smell, and taste.",
+          text: "To interrupt mental spirals and reduce stress quickly.",
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to Do It",
           items: [
-            "Look around and name 5 things you can see.",
-            "Touch nearby objects and name 4 things you can feel.",
-            "Close your eyes and identify 3 things you can hear.",
-            "Notice 2 things you can smell.",
-            "Notice 1 thing you can taste.",
+            "Name 5 things you see.",
+            "Name 4 things you can touch.",
+            "Name 3 things you hear.",
+            "Name 2 things you can smell.",
+            "Name 1 thing you can taste.",
           ],
         },
         {
           type: "paragraph",
-          title: "Example",
-          text:
-            "Before an important call, you start to feel nervous. You take one minute to do the 5-4-3-2-1 reset. Your breathing slows, and your body relaxes.",
+          title: "Why This Works",
+          text: "It shifts your brain from worry mode to observation mode, helping regulate your nervous system.",
         },
       ],
       videos: [
         {
-          label: "5-4-3-2-1 Grounding Technique",
-          url: "https://www.youtube.com/watch?v=WQg7seUGDUc",
+          label: "60-Second Anxiety Relief",
+          url: "https://www.youtube.com/shorts/tZVM8lo9FbU",
         },
       ],
     },
 
-
-    // -----------------------------------------------------
-    // STEP 2 — Progressive Muscle Relaxation
-    // -----------------------------------------------------
     {
       id: 2,
-      title: "Progressive Muscle Relaxation",
-      description: "Release tension from your body to feel calmer and more centered.",
+      title: "The Tension Release",
+      description:
+        "Use progressive muscle relaxation to soften your posture.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What This Technique Is",
-          text:
-            "Progressive muscle relaxation helps reduce stress by tightening and relaxing different muscles in your body. When your body relaxes, your mind becomes calmer too."
+          title: "What It Is",
+          text: "Progressive Muscle Relaxation (PMR) involves tensing and then fully releasing muscle groups.",
         },
         {
           type: "paragraph",
           title: "Goal",
-          text:
-            "Reduce physical tension so you can think and respond with a clear, steady mind.",
+          text: "To remove stiffness so your body appears calm and approachable.",
         },
         {
           type: "numbered",
-          title: "Short Routine (3 minutes)",
+          title: "How to Do It",
           items: [
-            "Lift your shoulders toward your ears, hold for 3 seconds, then release.",
-            "Make a tight fist, hold for 3 seconds, then relax your hand.",
-            "Scrunch your face tightly, hold for 3 seconds, then release fully.",
+            "Shrug your shoulders to your ears, hold for 3 seconds, then drop them.",
+            "Clench your fists for 3 seconds, then open your hands fully.",
+            "Tighten your face briefly, then relax your jaw.",
           ],
         },
         {
           type: "paragraph",
-          title: "Full Routine (8–10 minutes)",
-          text:
-            "Tense each muscle group for a few seconds, then release: feet, legs, core, chest, arms, hands, neck, and face.",
-        },
-        {
-          type: "paragraph",
           title: "Example",
-          text:
-            "Before a social event, you feel tension in your shoulders and face. You do the short routine and feel your body relax immediately.",
+          text: "Before an interview, releasing your shoulders and hands may instantly soften your posture.",
+        },
+      ],
+      videos: [
+        {
+          label: "How to do PMR",
+          url: "https://www.youtube.com/watch?v=1nZEdqcGVzo",
         },
       ],
     },
 
-    // -----------------------------------------------------
-    // STEP 3 — Box Breathing
-    // -----------------------------------------------------
     {
       id: 3,
       title: "Box Breathing",
-      description: "Use slow breathing to steady your body, calm your thoughts, and reduce stress.",
+      description:
+        "A rhythmic breathing pattern used to regulate the nervous system.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What This Technique Is",
-          text:
-            "Box breathing is a simple breathing pattern used by athletes, leaders, and even Navy SEALs. It slows your heart rate, reduces anxiety, and improves focus."
+          title: "What It Is",
+          text: "A four-part breathing cycle that stabilizes your breath and voice.",
         },
         {
           type: "paragraph",
           title: "Goal",
-          text:
-            "Calm your nervous system so you can speak and act with confidence.",
+          text: "To prevent shaky voice or visible nervousness.",
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to Do It",
           items: [
             "Inhale for 4 seconds.",
-            "Hold your breath for 4 seconds.",
+            "Hold for 4 seconds.",
             "Exhale for 4 seconds.",
-            "Hold again for 4 seconds.",
-            "Repeat this cycle 5–10 times.",
+            "Hold for 4 seconds.",
+            "Repeat 4 times.",
           ],
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Before giving your opinion in a meeting, your heart speeds up. You practice box breathing for 30 seconds and feel calmer and more focused.",
         },
       ],
       videos: [
         {
-          label: "Guided Box Breathing",
-          url: "https://www.youtube.com/watch?v=buqs05FDqAA",
+          label: "1-Minute Box Breathing",
+          url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y",
         },
       ],
     },
 
-    // -----------------------------------------------------
-    // STEP 4 — STOP Technique
-    // -----------------------------------------------------
     {
       id: 4,
-      title: "STOP Technique",
-      description: "Pause and reset your emotions before reacting.",
+      title: "The S.T.O.P. Technique",
+      description:
+        "A mental pause to prevent impulsive reactions.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What This Technique Is",
-          text:
-            "The STOP method is a quick emotional reset. It helps you pause, breathe, and choose a calm response instead of reacting automatically."
+          title: "What It Is",
+          text: "A short mental reset used when strong emotions arise.",
         },
         {
           type: "paragraph",
           title: "Goal",
-          text:
-            "Create space between the emotion you feel and the action you choose.",
+          text: "To respond calmly instead of reacting emotionally.",
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to Do It",
           items: [
-            "Stop what you are doing.",
-            "Take a slow, deep breath.",
-            "Observe your thoughts, feelings, and body sensations.",
-            "Proceed with a calm and intentional action.",
+            "Stop immediately.",
+            "Take one slow breath.",
+            "Observe what you feel physically.",
+            "Proceed with a steady tone.",
           ],
         },
         {
           type: "paragraph",
           title: "Example",
-          text:
-            "Someone interrupts you and you feel annoyed. Instead of reacting, you pause, breathe, observe the feeling, and respond with clarity.",
+          text: "If criticized in a meeting, pausing before replying may help you respond clearly instead of defensively.",
+        },
+      ],
+      videos: [
+        {
+          label: "The STOP Technique",
+          url: "https://www.youtube.com/watch?v=tStXi7f7Vgk",
         },
       ],
     },
 
-
-    // -----------------------------------------------------
-    // STEP 5 — Evening Reflection
-    // -----------------------------------------------------
     {
       id: 5,
-      title: "Evening Reflection",
-      description: "Notice when grounding helped you today.",
+      title: "Daily Habits (Task Log)",
+      description:
+        "Practice grounding consistently for the next 5 days.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Reflection Questions",
+          title: "Practice Tasks",
           items: [
-            "When did grounding help me today?",
-            "Which technique felt most effective?",
-            "What emotion appeared most often?",
-            "How can I ground myself earlier tomorrow?",
+            "Perform the 5-4-3-2-1 reset at the start of your day.",
+            "Do 3 cycles of Box Breathing before entering a room or call.",
+            "Each time you check your phone, release your shoulders.",
+          ],
+        },
+      ],
+    },
+
+    {
+      id: 6,
+      title: "Reflection",
+      description:
+        "Notice which grounding tool worked best.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Quick Check-In",
+          items: [
+            "Which grounding tool felt most natural today?",
+            "When did you notice your body relax?",
+            "Where might you need a S.T.O.P. pause tomorrow?",
           ],
         },
       ],
     },
   ],
 
+  // --------------------------------------------------
+  // FLASHCARDS
+  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
-      question: "What is grounding?",
-      answer: "A way to calm your mind and return to the present moment.",
+      question: "What does the 5-4-3-2-1 reset do?",
+      answer:
+        "It brings your focus back to the present moment.",
     },
     {
       id: 2,
-      question: "What does the 5-4-3-2-1 method use?",
-      answer: "Your five senses to reduce stress.",
+      question: "Why use muscle release?",
+      answer:
+        "To remove physical tension and soften posture.",
     },
     {
       id: 3,
-      question: "What is box breathing?",
-      answer: "Inhale 4 seconds, hold 4, exhale 4, hold 4.",
+      question: "How long is each part of box breathing?",
+      answer:
+        "Four seconds each.",
     },
     {
       id: 4,
-      question: "Why use muscle relaxation?",
-      answer: "To release physical tension and reduce emotional stress.",
+      question: "What does STOP help prevent?",
+      answer:
+        "Impulsive emotional reactions.",
     },
     {
       id: 5,
-      question: "What does STOP stand for?",
-      answer: "Stop, Take a breath, Observe, Proceed.",
+      question: "Why is grounding important?",
+      answer:
+        "Calm presence builds trust and authority.",
     },
   ],
 
+  // --------------------------------------------------
+  // QUIZ
+  // --------------------------------------------------
   quiz: [
     {
       id: 1,
-      question: "What is the main purpose of grounding?",
+      question: "What does the 5-4-3-2-1 technique focus on?",
       options: [
-        "To distract yourself",
-        "To calm your body and return to the present",
-        "To avoid emotions",
-        "To think faster",
+        "Memories",
+        "Future planning",
+        "Physical senses",
+        "Problem solving",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 2,
+      question: "What is the purpose of muscle release?",
+      options: [
+        "Increase energy",
+        "Remove stiffness",
+        "Speak louder",
+        "Think faster",
       ],
       correctAnswer: 1,
     },
     {
-      id: 2,
-      question: "What senses does the 5-4-3-2-1 technique use?",
-      options: [
-        "Only vision",
-        "Only sound",
-        "All five senses",
-        "Only touch",
-      ],
-      correctAnswer: 2,
-    },
-    {
       id: 3,
-      question: "What is the box breathing pattern?",
+      question: "Box breathing helps regulate the:",
       options: [
-        "Inhale 2, exhale 2",
-        "Fast breathing",
-        "Inhale 4, hold 4, exhale 4, hold 4",
-        "Random breathing",
+        "Vocabulary",
+        "Nervous system",
+        "Memory",
+        "Posture only",
       ],
-      correctAnswer: 2,
+      correctAnswer: 1,
     },
     {
       id: 4,
-      question: "What is the purpose of muscle relaxation?",
+      question: "What does STOP stand for?",
       options: [
-        "To increase tension",
-        "To release physical tension",
-        "To speed up heart rate",
-        "To distract your mind",
+        "Sit, Think, Observe, Perform",
+        "Stop, Take a breath, Observe, Proceed",
+        "Slow, Talk, Organize, Pause",
+        "Stand, Turn, Open, Present",
       ],
       correctAnswer: 1,
     },
     {
       id: 5,
-      question: "What is the first step in the STOP technique?",
-      options: ["Take a breath", "Observe feelings", "Pause and stop", "Proceed"],
-      correctAnswer: 2,
+      question: "Why does calm presence build trust?",
+      options: [
+        "It shows control and stability",
+        "It increases speed",
+        "It avoids silence",
+        "It impresses others",
+      ],
+      correctAnswer: 0,
     },
   ],
 
+  // --------------------------------------------------
+  // HABITS
+  // --------------------------------------------------
   habits: [
     {
       id: "day7_grounding",
-      title: "Daily Grounding",
-      description: "Use one grounding technique (5-4-3-2-1, box breathing, or muscle relaxation) once today.",
-      reflectivePrompt: "Did I ground myself today?",
+      title: "The 5-Day Grounding Habit",
+      description:
+        "Use grounding techniques daily for 5 days to strengthen emotional stability.",
+      reflectivePrompt:
+        "Did I intentionally reset before a stressful moment today?",
       durationDays: 5,
       day: 7,
     },

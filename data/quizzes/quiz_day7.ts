@@ -1,34 +1,64 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day7: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the main purpose of grounding?",
-    options: ["To distract yourself", "To calm your body and return to the present moment", "To avoid emotions", "To think faster"],
-    correctAnswer: 1,
-  },
-  {
-    id: 2,
-    question: "What senses are used in the 5-4-3-2-1 technique?",
-    options: ["Only touch and sound", "Only vision", "All five senses", "Only hearing and taste"],
+    question: "What does the 5-4-3-2-1 technique focus on?",
+    options: [
+      "Memories",
+      "Future planning",
+      "Physical senses",
+      "Problem solving",
+    ],
     correctAnswer: 2,
   },
   {
+    id: 2,
+    question: "What is the purpose of muscle release?",
+    options: [
+      "Increase energy",
+      "Remove stiffness",
+      "Speak louder",
+      "Think faster",
+    ],
+    correctAnswer: 1,
+  },
+  {
     id: 3,
-    question: "What is the box breathing pattern?",
-    options: ["Inhale 2, hold 2, exhale 2, hold 2", "Inhale 4, hold 4, exhale 4, hold 4", "Inhale 8, exhale 2", "Fast shallow breathing"],
+    question: "Box breathing helps regulate the:",
+    options: [
+      "Vocabulary",
+      "Nervous system",
+      "Memory",
+      "Posture only",
+    ],
     correctAnswer: 1,
   },
   {
     id: 4,
-    question: "What is the purpose of muscle relaxation?",
-    options: ["To increase tension", "To release physical stress", "To speed up heart rate", "To distract your mind"],
+    question: "What does STOP stand for?",
+    options: [
+      "Sit, Think, Observe, Perform",
+      "Stop, Take a breath, Observe, Proceed",
+      "Slow, Talk, Organize, Pause",
+      "Stand, Turn, Open, Present",
+    ],
     correctAnswer: 1,
   },
   {
     id: 5,
-    question: "What is the first step in the STOP technique?",
-    options: ["Take a breath", "Observe", "Pause and stop", "Proceed"],
-    correctAnswer: 2,
+    question: "Why does calm presence build trust?",
+    options: [
+      "It shows control and stability",
+      "It increases speed",
+      "It avoids silence",
+      "It impresses others",
+    ],
+    correctAnswer: 0,
   },
 ];

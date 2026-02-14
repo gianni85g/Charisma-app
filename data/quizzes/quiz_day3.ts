@@ -1,4 +1,9 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day3: QuizQuestion[] = [
   {

@@ -1,54 +1,64 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day8: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of the Morning Presence Reset?",
+    question: "Breath-paced delivery helps you avoid sounding:",
     options: [
-      "To plan your day in detail",
-      "To align your body, breath, and attention",
-      "To increase your physical energy",
-      "To practice speaking skills"
+      "Confident",
+      "Clear",
+      "Rushed",
+      "Calm",
     ],
-    correctAnswer: 1
+    correctAnswer: 2,
   },
   {
     id: 2,
-    question: "Which breathing method is used in the Morning Reset?",
+    question: "The 80% rule improves:",
     options: [
-      "4-7-8 breathing",
-      "Deep sighing",
-      "Box breathing (4-4-4-4)",
-      "Fast breathing cycles"
+      "Volume",
+      "Clarity",
+      "Vocabulary",
+      "Pitch",
     ],
-    correctAnswer: 2
+    correctAnswer: 1,
   },
   {
     id: 3,
-    question: "How many mindful interactions should you practice today?",
-    options: ["1", "2", "3", "5"],
-    correctAnswer: 2
+    question: "Downward inflection makes you sound:",
+    options: [
+      "Unsure",
+      "Questioning",
+      "Certain",
+      "Faster",
+    ],
+    correctAnswer: 2,
   },
   {
     id: 4,
-    question: "Which of these is a presence activity you can choose?",
+    question: "Fillers weaken your message because they:",
     options: [
-      "Watching TV",
-      "Mindful walking",
-      "Checking notifications",
-      "Multitasking"
+      "Add clarity",
+      "Increase energy",
+      "Create vocal clutter",
+      "Raise authority",
     ],
-    correctAnswer: 1
+    correctAnswer: 2,
   },
   {
     id: 5,
-    question: "What is one of the evening reflection questions?",
+    question: "Silence can signal:",
     options: [
-      "What did I eat today?",
-      "How many people did I talk to?",
-      "When did I feel most present today?",
-      "Did I complete all my tasks?"
+      "Confusion",
+      "Confidence",
+      "Nervousness",
+      "Weakness",
     ],
-    correctAnswer: 2
-  }
+    correctAnswer: 1,
+  },
 ];

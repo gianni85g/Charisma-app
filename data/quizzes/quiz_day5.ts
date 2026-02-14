@@ -1,44 +1,65 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day5: QuizQuestion[] = [
   {
     id: 1,
-    question: "Which is a closed posture signal?",
-    options: ["Arms crossed", "Arms relaxed", "Chest open", "Feet uncrossed"],
-    correctAnswer: 0,
+    question: "What comes first in the Reflect and Invite loop?",
+    options: [
+      "Give advice",
+      "Reflect what you heard",
+      "Ask many questions",
+      "Share your story",
+    ],
+    correctAnswer: 1,
   },
   {
     id: 2,
-    question: "Which posture looks open and friendly?",
+    question: "What does the 2-beat pause help you avoid?",
     options: [
-      "Shoulders tight",
-      "Arms crossed",
-      "Chest open and shoulders relaxed",
-      "Looking down",
+      "Silence",
+      "Listening",
+      "Interrupting",
+      "Eye contact",
     ],
     correctAnswer: 2,
   },
   {
     id: 3,
-    question: "How should you sit when listening?",
+    question: "Why should you label emotions?",
     options: [
-      "Legs tightly crossed",
-      "Feet grounded with slight forward lean",
-      "Back curved and shoulders up",
-      "Hands hidden",
+      "To sound smart",
+      "To end the conversation",
+      "To build emotional safety",
+      "To give advice",
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
   },
   {
     id: 4,
-    question: "What is the first step of the closed-to-open reset?",
+    question: "What should you avoid unless asked?",
     options: [
-      "Look at the ground",
-      "Notice if arms are crossed or shoulders tense",
-      "Raise your hands above your head",
-      "Move quickly",
+      "Listening",
+      "Summarizing",
+      "Giving advice",
+      "Asking questions",
     ],
-    correctAnswer: 1,
+    correctAnswer: 2,
+  },
+  {
+    id: 5,
+    question: "Which question supports active listening?",
+    options: [
+      "Why didn’t you fix it?",
+      "Are you sure?",
+      "What feels hardest right now?",
+      "Did you do it wrong?",
+    ],
+    correctAnswer: 2,
   },
   {
     id: 5,

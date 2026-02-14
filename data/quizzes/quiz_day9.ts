@@ -1,49 +1,64 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day9: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the main benefit of a pre-interaction ritual?",
+    question: "What is the purpose of the Morning Alignment?",
     options: [
-      "To memorize scripts",
-      "To reduce stress and feel more ready",
-      "To improve your posture only",
-      "To control the other person"
+      "To increase energy quickly",
+      "To start the day centered and physically open",
+      "To speak more confidently",
+      "To improve eye contact",
     ],
-    correctAnswer: 1
+    correctAnswer: 1,
   },
   {
     id: 2,
-    question: "What is the first step of the 18-second intention ritual?",
-    options: ["Visualize success", "Take one slow breath", "Write a note", "Start talking immediately"],
-    correctAnswer: 1
+    question: "In the \"Triple-Threat\" interaction, when should you take a breath?",
+    options: [
+      "After speaking",
+      "Before speaking",
+      "Only during long conversations",
+      "When you feel nervous",
+    ],
+    correctAnswer: 1,
   },
   {
     id: 3,
-    question: "Which is an example of a good intention?",
+    question: "What is one example of a Mindful Transition?",
     options: [
-      "I hope nothing goes wrong",
-      "I want to talk a lot",
-      "I choose to be calm and present",
-      "I will impress everyone"
+      "Speaking louder",
+      "Planning your reply quickly",
+      "Feeling each step while walking",
+      "Checking your phone faster",
     ],
-    correctAnswer: 2
+    correctAnswer: 2,
   },
   {
     id: 4,
-    question: "What does visualization help you do?",
+    question: "What is a Presence Touchpoint?",
     options: [
-      "Predict the future",
-      "Imagine the interaction going well",
-      "Avoid conversations",
-      "Speak louder"
+      "A long meditation session",
+      "A daily trigger that reminds you to reset",
+      "A public speaking technique",
+      "A way to impress others",
     ],
-    correctAnswer: 1
+    correctAnswer: 1,
   },
   {
     id: 5,
-    question: "How many times should you use your ritual today?",
-    options: ["1", "2", "3", "5"],
-    correctAnswer: 2
-  }
+    question: "What is the daily target for touchpoints?",
+    options: [
+      "2",
+      "4",
+      "6 or more",
+      "10",
+    ],
+    correctAnswer: 2,
+  },
 ];

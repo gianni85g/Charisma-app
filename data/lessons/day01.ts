@@ -4,220 +4,152 @@ export const day01: Lesson = {
   id: 1,
   day: 1,
   title: "Foundations of Presence",
-  description: "Learning what being present actually feels like through simple awareness practices.",
+  description: "Build a calm, magnetic presence that makes others feel seen and heard.",
   estimatedDurationMinutes: 15,
 
   content: `
-## Daily Focus: Presence as Awareness
+## Day 1 — Foundations of Presence
 
-**Time Required:** ~10–15 minutes spread throughout the day
-
-Today is about noticing your internal experience: breath, body, and attention.
-There is nothing to fix or perform.
-
-Presence begins with attention to what is already here.
+**Focus:** Building a calm, magnetic presence that makes others feel seen and heard.
 `,
-
-  exercises: [
-    "Notice your breath and body for a few quiet minutes.",
-    "Pause briefly before one interaction and take a single breath.",
-    "Practice a power pose for two minutes.",
-    "Use everyday moments to gently return attention to the present.",
-    "Notice moments when you felt most here."
-  ],
 
   videos: [
     {
-      label: "Guided meditation for presence",
-      url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc"
+      label: "5 Min Mindful Breathing",
+      url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
     },
     {
-      label: "Posture example",
-      url: "https://www.youtube.com/watch?v=qWuvUifntAc"
-    },
-    {
-      label: "Power pose and body awareness talk",
-      url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
+      url: "https://www.youtube.com/watch?v=vErS61fumLc",
+      label: "Do this to calm down instantly"
     }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Mindfulness Meditation",
-      description: "A short practice to notice breath, body, and attention.",
+      title: "The Morning Grounding",
+      description: "A short breathing practice to create a calm base for the day.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
+          title: "What it is",
+          text: "A 5-minute breathing exercise to lower your stress levels before the day begins."
+        },
+        {
+          type: "paragraph",
           title: "Goal",
-          text: "Begin the day by noticing what is happening in your body and mind. This builds a reference point for presence."
+          text: "To start your day with a calm base so you don’t feel rushed in your first meeting."
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to do it",
           items: [
-            "Sit comfortably in a quiet place.",
-            "Bring attention to your breathing.",
-            "Inhale slowly, then exhale slowly.",
-            "Notice physical sensations and mental activity.",
-            "When attention wanders, gently return to the breath.",
-            "Continue for about five minutes."
+            "Sit in a chair with your feet flat on the floor.",
+            "Inhale for 4 seconds.",
+            "Exhale slowly for 6 seconds.",
+            "If your mind goes to your to-do list, gently return focus to the feeling of your breath."
           ]
         },
         {
           type: "paragraph",
-          title: "Orientation",
-          text: "There is no need to relax or focus perfectly. Simply notice what being here feels like."
+          title: "Example",
+          text: "Instead of checking emails when you wake up, you do this for 5 minutes. You arrive at work feeling less reactive and more settled."
         }
       ],
       videos: [
         {
-          url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc",
-          label: "Guided meditation for presence"
-        }
+          label: "5 Min Mindful Breathing",
+          url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
+        },
       ]
     },
 
     {
       id: 2,
-      title: "Centering Breath",
-      description: "A brief pause to return attention to the present.",
+      title: "The Presence Reset (Pre & In-Conversation)",
+      description: "A quick reset to clear mental noise and fully focus on the person in front of you.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
+          title: "What it is",
+          text: "A quick micro-reset used right before or during an interaction."
+        },
+        {
+          type: "paragraph",
           title: "Goal",
-          text: "Use one breath to reconnect with the present moment before an interaction."
+          text: "To clear mental noise and focus entirely on the person in front of you."
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "How to do it",
           items: [
-            "Pause briefly before a conversation or task.",
-            "Take one slow breath.",
-            "Notice your body and surroundings."
+            "Before a conversation: pause at the door, take 3 deep breaths, and say to yourself: “I am here for this person.”",
+            "During a conversation: if you feel nervous or rushed, take one long, silent exhale (4–6 seconds) before your next sentence."
           ]
         },
         {
           type: "paragraph",
-          title: "Orientation",
-          text: "This is not about calming yourself. It is about noticing where your attention is."
+          title: "Example",
+          text: "A colleague asks a tough question. Instead of speaking instantly, you take one silent exhale. You then answer with a steady, confident voice."
+        }
+      ],
+      
+      videos: [
+        {
+          url: "https://www.youtube.com/watch?v=vErS61fumLc",
+          label: "Do this to calm down instantly"
         }
       ]
     },
 
     {
       id: 3,
-      title: "Power Pose",
-      description: "Use an open, expansive posture to notice shifts in confidence and internal state.",
+      title: "Physical Anchors",
+      description: "Use everyday objects as reminders to return to presence.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Explore how posture can influence how confident and steady you feel inside."
-        },
-        {
-          type: "numbered",
-          title: "How to Practice",
-          items: [
-            "Stand tall with your feet shoulder-width apart.",
-            "Choose one posture: hands on hips with chest open (Superhero pose), or arms raised in a V shape (Victory pose).",
-            "Hold the posture for 2 minutes while breathing slowly and deeply.",
-            "You may practice in front of a mirror to help maintain an open posture."
-          ]
+          title: "What it is",
+          text: "Linking presence to objects you touch every day."
         },
         {
           type: "paragraph",
-          title: "Orientation",
-          text: "This exercise is often called a power pose. Here, it is not about performing confidence for others, but about noticing how your body feels when it is open and upright."
+          title: "Goal",
+          text: "To remind yourself to be present without needing to remember to be charismatic."
+        },
+        {
+          type: "numbered",
+          title: "How to do it",
+          items: [
+            "Choose two triggers: door handles and phone screens.",
+            "Each time you touch one, drop your shoulders and relax your jaw.",
+            "Take one conscious breath before moving on."
+          ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Before a social event, you try a power pose in private. As you stand openly, you notice feeling more grounded and ready as you enter the room."
-        },
-        {
-          type: "paragraph",
-          title: "Why This Helps",
-          text: "Holding an open posture can shift how your body feels from closed or guarded to more open and steady. This awareness can support confidence, but the goal is simply to notice the effect."
-        },
-        {
-          type: "bullets",
-          title: "Best Times to Practice",
-          items: [
-            "Before presentations or interviews",
-            "In private before entering a social situation",
-            "When you want to feel more grounded",
-            "As part of a morning routine"
-          ]
-        }
-      ],
-      videos: [
-        {
-          url: "https://www.youtube.com/watch?v=qWuvUifntAc",
-          label: "Posture example"
-        },
-        {
-          url: "https://www.youtube.com/watch?v=C4ACeoqEjeA",
-          label: "Power pose and body awareness talk"
+          text: "When your phone rings, you pause, breathe, and relax your face before answering."
         }
       ]
     },
 
     {
       id: 4,
-      title: "Presence Triggers",
-      description: "Use everyday moments as reminders to return attention to now.",
+      title: "Reflection",
+      description: "Review moments of presence during the day.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Link presence to normal daily activities."
-        },
-        {
           type: "numbered",
-          title: "How to Practice",
+          title: "Daily Review",
           items: [
-            "Choose two or three ordinary moments.",
-            "When the moment happens, take one breath.",
-            "Notice your body and surroundings."
+            "At what moment today did I feel most locked in and focused on someone else?",
+            "What physical sensation told me I was losing my presence?"
           ]
-        },
-        {
-          type: "paragraph",
-          title: "Orientation",
-          text: "These moments are reminders, not tasks. Nothing needs to change."
-        }
-      ]
-    },
-
-    {
-      id: 5,
-      title: "Evening Reflection",
-      description: "Notice when presence appeared during the day.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Recognize what presence felt like today."
-        },
-        {
-          type: "numbered",
-          title: "Reflection",
-          items: [
-            "Recall one or two moments when you felt most present.",
-            "Notice what you were aware of in those moments.",
-            "Observe without judging."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Orientation",
-          text: "Reflection builds familiarity with presence, not evaluation."
         }
       ]
     }
@@ -226,112 +158,112 @@ Presence begins with attention to what is already here.
   flashcards: [
     {
       id: 1,
-      question: "What does 'presence' mean in this lesson?",
-      answer: "Presence means paying attention to what is happening right now in your body, breath, and mind."
+      question: "What does presence mean in this lesson?",
+      answer: "Presence means being fully attentive to the person in front of you, without rushing or distraction."
     },
     {
       id: 2,
-      question: "How is presence different from performance?",
-      answer: "Presence is about noticing your experience, not trying to appear confident or say the right thing."
+      question: "What is a calm base?",
+      answer: "A calm base is a steady internal state that helps you stay grounded instead of reactive."
     },
     {
       id: 3,
-      question: "What is internal awareness?",
-      answer: "Internal awareness is noticing sensations, breathing, and mental activity as they happen."
+      question: "What is task mode versus people mode?",
+      answer: "Task mode focuses on goals and outcomes, while people mode focuses on the person you are with."
     },
     {
       id: 4,
-      question: "What is a power pose in this lesson?",
-      answer: "A power pose is an open, expansive posture used to notice how posture affects your internal state."
+      question: "What is the Beat Pause?",
+      answer: "The Beat Pause is a short breath pause that helps you respond calmly instead of rushing."
     },
     {
       id: 5,
-      question: "Why does reflection support presence?",
-      answer: "Reflection helps you recognize what presence feels like so it becomes easier to notice again."
+      question: "What is a physical anchor?",
+      answer: "A physical anchor is an everyday object that reminds you to return to presence."
     }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "Which description best matches being present?",
+      question: "Which behavior best shows presence?",
       options: [
-        "Trying to make a good impression",
-        "Paying attention to what you feel and notice right now",
-        "Thinking ahead about what to say",
-        "Avoiding distractions completely"
-      ],
-      correctAnswer: 1
-    },
-    {
-      id: 2,
-      question: "In this lesson, confidence is best understood as:",
-      options: [
-        "A personality trait",
-        "Something you perform with body language",
-        "A possible result of feeling grounded and aware",
-        "The main goal of presence practice"
+        "Planning your reply while someone speaks",
+        "Trying to appear confident",
+        "Giving full attention to the person speaking",
+        "Avoiding eye contact"
       ],
       correctAnswer: 2
     },
     {
-      id: 3,
-      question: "Why focus on the breath?",
+      id: 2,
+      question: "The main purpose of the Morning Grounding is to:",
       options: [
-        "To control emotions",
-        "To relax deeply",
-        "To anchor attention in something immediate",
-        "To improve breathing technique"
+        "Increase productivity",
+        "Create a calm base for the day",
+        "Improve breathing technique",
+        "Wake up faster"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 3,
+      question: "The Doorway Reset helps you shift from:",
+      options: [
+        "Stress to relaxation",
+        "Confidence to calmness",
+        "Task mode to people mode",
+        "Silence to speaking"
       ],
       correctAnswer: 2
     },
     {
       id: 4,
-      question: "Which attitude best supports learning presence?",
+      question: "The Beat Pause is most useful when you:",
       options: [
-        "Judging yourself when distracted",
-        "Trying to stay focused all the time",
-        "Calm curiosity about what you notice",
-        "Forcing the mind to be quiet"
+        "Feel the urge to interrupt or rush",
+        "Are already calm",
+        "Want to speak faster",
+        "Feel disengaged"
       ],
-      correctAnswer: 2
+      correctAnswer: 0
     },
     {
       id: 5,
-      question: "Why does this lesson emphasize internal awareness first?",
+      question: "Why are physical anchors effective?",
       options: [
-        "Because social skills are unimportant",
-        "Because presence creates a personal reference point",
-        "Because posture does not matter",
-        "Because habits should be avoided"
+        "They improve memory",
+        "They remove the need for awareness",
+        "They connect presence to daily actions",
+        "They make you look confident"
       ],
-      correctAnswer: 1
+      correctAnswer: 2
     }
   ],
 
   habits: [
     {
-      id: "day1_presence_check",
-      title: "Daily presence check",
-      description: "Once a day, pause to notice your breath, body, and attention.",
-      reflectivePrompt: "What did being present feel like in my body today?",
+      id: "day1_morning_grounding",
+      title: "Morning grounding",
+      description: "Practice the 5-minute breathing exercise each morning.",
+      reflectivePrompt: "How did my body and mind feel after grounding today?",
       durationDays: 5,
       day: 1
     },
     {
-      id: "day1_centering_breath",
-      title: "One centering breath",
-      description: "Take one slow breath before an interaction or task.",
-      reflectivePrompt: "What did I notice after taking one conscious breath?",
-      durationDays: 3,
+      id: "day1_doorway_reset",
+      title: "Doorway reset",
+      description: "Pause and reset before at least one interaction each day.",
+      reflectivePrompt: "What changed when I entered an interaction more present?",
+      durationDays: 5,
       day: 1
     },
     {
-      id: "day1_power_pose",
-      title: "Power pose practice",
-      description: "Hold an open, expansive posture for two minutes and notice how your body feels.",
-      reflectivePrompt: "What changed in my body or attention during the power pose?",
-      durationDays: 3,
+      id: "day1_physical_anchors",
+      title: "Physical anchors",
+      description: "Use door handles or phone screens as reminders to return to presence.",
+      reflectivePrompt: "What physical cue helped me notice my presence today?",
+      durationDays: 5,
       day: 1
     }
   ]

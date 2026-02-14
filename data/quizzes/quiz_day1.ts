@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day1: QuizQuestion[] = [
   {
     id: 1,
-    question: "Which description best matches being present?",
+    question: "Which option best describes presence in this lesson?",
     options: [
-      "Trying to make a good impression",
-      "Paying attention to what you feel and notice right now",
       "Thinking ahead about what to say",
-      "Avoiding distractions completely"
-    ],
-    correctAnswer: 1
-  },
-  {
-    id: 2,
-    question: "In this lesson, confidence is best understood as:",
-    options: [
-      "A personality trait",
-      "Something you perform with body language",
-      "A possible result of feeling grounded and aware",
-      "The main goal of presence practice"
+      "Appearing confident to others",
+      "Focusing fully on the person in front of you",
+      "Avoiding silence"
     ],
     correctAnswer: 2
   },
   {
-    id: 3,
-    question: "Why focus on the breath?",
+    id: 2,
+    question: "Why is the Morning Grounding done at the start of the day?",
     options: [
-      "To control emotions",
-      "To relax deeply",
-      "To anchor attention in something immediate",
-      "To improve breathing technique"
+      "To increase productivity",
+      "To create a calm base before interactions",
+      "To improve posture",
+      "To plan the day"
+    ],
+    correctAnswer: 1
+  },
+  {
+    id: 3,
+    question: "When can the Presence Reset be used?",
+    options: [
+      "Only before conversations",
+      "Only during conversations",
+      "Before or during an interaction",
+      "Only when stressed"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "Which attitude best supports learning presence?",
+    question: "What is the purpose of taking a long, silent exhale during a conversation?",
     options: [
-      "Judging yourself when distracted",
-      "Trying to stay focused all the time",
-      "Calm curiosity about what you notice",
-      "Forcing the mind to be quiet"
+      "To speak more quietly",
+      "To avoid answering",
+      "To slow down and respond calmly",
+      "To control the other person"
     ],
     correctAnswer: 2
   },
   {
     id: 5,
-    question: "Why does this lesson emphasize internal awareness first?",
+    question: "Why do physical anchors work as reminders of presence?",
     options: [
-      "Because social skills are unimportant",
-      "Because presence creates a personal reference point",
-      "Because posture does not matter",
-      "Because habits should be avoided"
+      "They reduce distractions",
+      "They remove the need to think",
+      "They connect presence to daily actions",
+      "They increase confidence directly"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   }
 ];

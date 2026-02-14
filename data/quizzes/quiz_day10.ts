@@ -1,54 +1,59 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day10: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of the Week 1 review?",
+    question: "What does a ritual signal to your brain?",
     options: [
-      "To repeat all lessons again",
-      "To understand your progress so far",
-      "To skip to Phase 3",
-      "To test your memory"
+      "It is time to rush",
+      "It is time to be calm and focused",
+      "It is time to speak louder",
+      "It is time to avoid eye contact",
     ],
-    correctAnswer: 1
+    correctAnswer: 1,
   },
   {
     id: 2,
-    question: "How should you rate each skill?",
-    options: ["1–3 only", "Using numbers 1–5", "Using long descriptions", "With a yes/no answer"],
-    correctAnswer: 1
+    question: "How many seconds should your ritual take?",
+    options: ["5", "15", "30", "60"],
+    correctAnswer: 1,
   },
   {
     id: 3,
-    question: "What is a presence booster?",
+    question: "What is the purpose of the 3-Rep Challenge?",
     options: [
-      "A long meditation",
-      "Remembering a moment you did well",
-      "A fast breathing technique",
-      "A warm-up exercise"
+      "To impress others",
+      "To test the ritual in different pressure levels",
+      "To speak faster",
+      "To avoid conversations",
     ],
-    correctAnswer: 1
+    correctAnswer: 1,
   },
   {
     id: 4,
-    question: "Why choose one focus for next week?",
+    question: "When should you start your ritual?",
     options: [
-      "To reduce practice time",
-      "Because focusing on one skill increases progress",
-      "Because other skills are not important",
-      "To avoid reflection"
+      "After speaking",
+      "When the cue happens",
+      "At the end of the day",
+      "Only in meetings",
     ],
-    correctAnswer: 1
+    correctAnswer: 1,
   },
   {
     id: 5,
-    question: "Which of these can be a weekly focus?",
+    question: "Why choose one focus for next week?",
     options: [
-      "Grounding before speaking",
-      "Learning 100 new words",
-      "Writing long notes",
-      "Avoiding eye contact"
+      "To avoid overwhelm",
+      "To increase volume",
+      "To skip practice",
+      "To multitask",
     ],
-    correctAnswer: 0
-  }
+    correctAnswer: 0,
+  },
 ];

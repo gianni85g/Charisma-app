@@ -3,233 +3,275 @@ import { Lesson } from "./types";
 export const day02: Lesson = {
   id: 2,
   day: 2,
-  title: "Listening Presence & Eye Contact",
+  title: "Eye Contact & Facial Warmth",
   description:
-    "Notice how attention feels when it stays with another person, and how eye contact reflects that attention.",
-
+    "Use your eyes and facial expression to signal trust and make others feel safe and seen.",
   estimatedDurationMinutes: 15,
+
+  content: `
+## Day 2 — Eye Contact & Facial Warmth
+
+**Goal:** Use your eyes and expression to signal trust.  
+Charisma is not only about what you say, but about how safe and seen you make others feel.
+`,
 
   videos: [
     {
-      label: "Eye Contact Practice – Difficulty Levels",
-      url: "https://www.youtube.com/watch?v=aZmlS7n7Re4",
-    },
+      label: "Facial warmth and eye expression",
+      url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
+    }
   ],
-
-  content: `## Daily Focus: Where Is My Attention When Someone Speaks?
-**Time Required:** ~10–15 minutes
-
-Today is mainly about listening.
-
-When attention stays with another person, presence is felt.
-Eye contact is explored as one way that attention becomes visible.
-
-There is nothing to perform.
-Just notice what changes when attention rests with someone else.`,
 
   steps: [
     {
       id: 1,
-      title: "Eye Contact as a Reflection of Attention",
-      description:
-        "Notice how eye contact changes when attention is relaxed and available.",
+      title: "The Warm Face (Mirror Drill)",
+      description: "Train your facial muscles to look approachable and relaxed.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
+          title: "What it is",
+          text:
+            "A short mirror practice to soften your face and make it naturally welcoming."
+        },
+        {
+          type: "paragraph",
           title: "Goal",
-          text: "Eye contact often shows where attention already is. This step helps you feel the difference between sharing attention and trying to look present.",
+          text:
+            "To move from a blank or tense face to a warm, inviting one."
         },
         {
           type: "numbered",
-          title: "Mirror Practice (3–4 minutes)",
+          title: "How to do it (3 minutes)",
           items: [
-            "Stand in front of a mirror and let your shoulders relax.",
-            "Bring attention to the feeling of meeting someone you trust.",
-            "Look into your eyes for a few seconds.",
-            "Allow a natural glance away, then return calmly.",
-          ],
+            "Smile with just your mouth and notice how it feels forced.",
+            "Think of a funny or warm memory and let your eyes gently crinkle.",
+            "Relax your jaw and let your lips be light. This is your soft neutral face.",
+            "Practice a tiny, 1-second eyebrow lift as if greeting a friend."
+          ]
         },
         {
           type: "paragraph",
-          title: "Key Idea",
-          text: "You are not holding a gaze. When attention is calm, eye contact moves easily.",
-        },
-        {
-          type: "paragraph",
-          title: "Optional Video",
-          text: "You can use the video to notice how eye contact feels when attention stays relaxed.",
-        },
+          title: "Example",
+          text:
+            "Doing this briefly in the morning primes your face so you don’t look grumpy or bored in your first meeting."
+        }
       ],
       videos: [
         {
-          label: "Eye Contact Practice – Difficulty Levels",
           url: "https://www.youtube.com/watch?v=aZmlS7n7Re4",
-        },
-      ],
+          label: "Facial warmth and eye expression"
+        }
+      ]
     },
 
     {
       id: 2,
-      title: "Listening Without Moving Ahead",
+      title: "The 3-to-1 Eye Contact Rule",
       description:
-        "Notice what happens when attention stays with the speaker.",
+        "Use a natural rhythm of eye contact that feels confident and comfortable.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Listening presence grows when attention stays with the other person instead of planning what to say next.",
-        },
-        {
-          type: "numbered",
-          title: "How to Notice",
-          items: [
-            "Be in one conversation today.",
-            "As the person speaks, notice if your mind starts preparing a reply.",
-            "When you notice this, gently return attention to their words and tone.",
-            "Let the person finish before responding.",
-          ],
+          title: "What it is",
+          text:
+            "A simple rhythm for maintaining eye contact without staring or avoiding gaze."
         },
         {
           type: "paragraph",
-          title: "What You Might Notice",
-          text: "You may feel slower or quieter. This often means attention is truly listening.",
+          title: "Goal",
+          text:
+            "To appear attentive and confident without making others uncomfortable."
         },
-      ],
+        {
+          type: "numbered",
+          title: "How to do it",
+          items: [
+            "Look: maintain eye contact for about 3 seconds or until you finish a thought.",
+            "Break: briefly glance to the side for about 1 second, as if thinking.",
+            "Return: bring your gaze back to the other person’s eyes.",
+            "While listening, look more (about 70%). While speaking, look a bit less (about 50%)."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text:
+            "During a coffee chat, you use the 3-to-1 rule. Your friend feels heard without feeling stared at."
+        }
+      ]
     },
 
     {
       id: 3,
-      title: "Simple Reflection",
+      title: "The Real-Life Warmth Challenge",
       description:
-        "Let the other person feel that attention was received.",
+        "Practice facial warmth and eye contact in low-stakes situations.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Reflection shows that listening happened. It does not need to be clever or detailed.",
-        },
-        {
-          type: "numbered",
-          title: "How to Respond",
-          items: [
-            "After the person finishes, reflect their message in one simple sentence.",
-            "Use easy words, such as “It sounds like…”.",
-            "If it feels natural, ask one open question.",
-          ],
+          title: "What it is",
+          text:
+            "Applying facial warmth and eye contact in everyday interactions."
         },
         {
           type: "paragraph",
-          title: "Reminder",
-          text: "Simple responses often feel the most present.",
+          title: "Goal",
+          text:
+            "To make warmth automatic so it feels natural when it matters."
         },
-      ],
+        {
+          type: "numbered",
+          title: "How to do it",
+          items: [
+            "Pick three people: a cashier, delivery person, or colleague.",
+            "Use a soft neutral face.",
+            "Apply the 3-to-1 eye contact rule.",
+            "Offer a genuine smile when you say “Hello” or “Thank you.”"
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text:
+            "You use the 3-to-1 rule with a barista. They respond warmly and the interaction feels more human."
+        }
+      ]
     },
+
+    {
+      id: 4,
+      title: "Reflection",
+      description:
+        "Notice how eye contact and facial warmth affected your interactions today.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Daily Review",
+          items: [
+            "When did someone mirror my warmth today (for example, smiling back)?",
+            "Did eye contact ever feel heavy or intense? If yes, did breaking gaze help?"
+          ]
+        }
+      ]
+    }
   ],
 
   flashcards: [
     {
       id: 1,
-      question: "What is the main focus of this lesson?",
+      question: "What does facial warmth mean in this lesson?",
       answer:
-        "Keeping attention with the speaker.",
+        "Facial warmth means having a relaxed, open expression that makes others feel safe and welcomed."
     },
     {
       id: 2,
-      question: "What does eye contact reflect?",
+      question: "What is a soft neutral face?",
       answer:
-        "Where attention is directed.",
+        "A soft neutral face is a relaxed jaw and light lips, without tension or forced expression."
     },
     {
       id: 3,
-      question: "What often pulls attention away while listening?",
+      question: "What is the 3-to-1 eye contact rule?",
       answer:
-        "Planning what to say next.",
+        "It is a rhythm of looking for about 3 seconds, briefly breaking eye contact, then returning your gaze."
     },
     {
       id: 4,
-      question: "What does simple reflection show?",
+      question: "Why is eye contact important for warmth?",
       answer:
-        "That the speaker was heard.",
+        "Eye contact signals attention and interest, helping others feel seen and heard."
     },
     {
       id: 5,
-      question: "What feeling can appear during real listening?",
+      question: "What does genuine warmth communicate?",
       answer:
-        "Slowness or quietness.",
-    },
+        "Genuine warmth communicates safety, friendliness, and openness."
+    }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "What is the core practice of this lesson?",
+      question: "Which facial expression best signals warmth?",
       options: [
-        "Strong eye contact",
-        "Looking confident",
-        "Keeping attention with the speaker",
-        "Talking more",
+        "A tight smile with clenched jaw",
+        "A blank, emotionless face",
+        "A relaxed face with soft eyes",
+        "Avoiding facial expression"
       ],
-      correctAnswer: 2,
+      correctAnswer: 2
     },
     {
       id: 2,
-      question: "What should happen when you notice planning a reply?",
+      question: "The main purpose of the Warm Face drill is to:",
       options: [
-        "Speak quickly",
-        "Force focus",
-        "Return attention to the speaker",
-        "End the conversation",
+        "Look attractive",
+        "Practice acting confident",
+        "Reduce facial tension and appear approachable",
+        "Control emotions"
       ],
-      correctAnswer: 2,
+      correctAnswer: 2
     },
     {
       id: 3,
-      question: "Why is eye contact included in this lesson?",
+      question: "When using the 3-to-1 rule, you should:",
       options: [
-        "To show dominance",
-        "To appear confident",
-        "To reflect attention",
-        "To control interaction",
+        "Maintain constant eye contact",
+        "Avoid eye contact while speaking",
+        "Alternate between looking and briefly breaking gaze",
+        "Only look when listening"
       ],
-      correctAnswer: 2,
+      correctAnswer: 2
     },
     {
       id: 4,
-      question: "Which response feels most present?",
+      question: "If eye contact feels intense, what should you adjust?",
       options: [
-        "“That reminds me of my story…”",
-        "“It sounds like that was difficult.”",
-        "“You should fix it this way.”",
-        "“Anyway, my opinion is…”",
+        "Smile more",
+        "Speak faster",
+        "Break the gaze more often",
+        "Avoid eye contact completely"
       ],
-      correctAnswer: 1,
+      correctAnswer: 2
     },
     {
       id: 5,
-      question: "What often shows that listening is real?",
+      question: "Why practice warmth in low-stakes interactions?",
       options: [
-        "Feeling impressive",
-        "Speaking more",
-        "Feeling slower and calmer",
-        "Leading the conversation",
+        "To impress strangers",
+        "To make warmth feel automatic",
+        "To control conversations",
+        "To test people’s reactions"
       ],
-      correctAnswer: 2,
-    },
+      correctAnswer: 1
+    }
   ],
 
   habits: [
     {
-      id: "day2_listening",
-      title: "One attentive conversation",
+      id: "day2_warm_face",
+      title: "Practice the Warm Face",
       description:
-        "Let one person speak while attention stays with them, without preparing a reply.",
+        "Spend 3 minutes in front of a mirror practicing soft neutral, eye crinkle, and a gentle eyebrow lift.",
       reflectivePrompt:
-        "Did my attention stay with the speaker, and did eye contact follow naturally?",
-      durationDays: 3,
-      day: 2,
+        "How did my face feel after practicing warmth?",
+      durationDays: 5,
+      day: 2
     },
-  ],
+    {
+      id: "day2_warm_interaction",
+      title: "Create one warm interaction",
+      description:
+        "In one interaction today, use a soft neutral face, the 3-to-1 eye contact rule, and a genuine smile.",
+      reflectivePrompt:
+        "Did the other person respond differently when I showed warmth?",
+      durationDays: 5,
+      day: 2
+    }
+  ]
 };

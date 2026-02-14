@@ -1,29 +1,38 @@
-import { Flashcard } from "./types";
+export interface Flashcard {
+  id: number;
+  question: string;
+  answer: string;
+}
 
 export const flashcards_day5: Flashcard[] = [
   {
     id: 1,
-    question: "What is one sign of closed posture?",
-    answer: "Crossed arms.",
+    question: "What is the Reflect and Invite loop?",
+    answer:
+      "Reflect what you heard, then ask one open question.",
   },
   {
     id: 2,
-    question: "What is one sign of open posture?",
-    answer: "Relaxed, uncrossed arms with an open chest.",
+    question: "Why is the 2-beat pause useful?",
+    answer:
+      "It shows you are thinking and not interrupting.",
   },
   {
     id: 3,
-    question: "How should you sit when listening?",
-    answer: "Feet grounded, knees uncrossed, leaning slightly forward.",
+    question: "What does labeling a feeling do?",
+    answer:
+      "It helps the other person feel understood.",
   },
   {
     id: 4,
-    question: "What is the closed-to-open reset?",
-    answer: "Uncross arms, relax shoulders, open chest, and breathe.",
+    question: "What is the Anti-Fix rule?",
+    answer:
+      "Do not give advice unless the person asks.",
   },
   {
     id: 5,
-    question: "Why does open posture matter?",
-    answer: "It makes you look confident, warm, and easy to talk to.",
+    question: "Why are “What” and “How” questions important?",
+    answer:
+      "They keep the conversation focused on the other person.",
   },
 ];

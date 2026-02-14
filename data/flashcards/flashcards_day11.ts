@@ -1,3 +1,9 @@
+export interface Flashcard {
+  id: number;
+  question: string;
+  answer: string;
+}
+
 export const flashcards_day11: Flashcard[] = [
   {
     id: 1,

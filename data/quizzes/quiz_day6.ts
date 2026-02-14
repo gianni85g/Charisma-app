@@ -1,53 +1,63 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day6: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of natural mirroring?",
+    question: "Why should you wait before mirroring?",
     options: [
-      "To copy someone exactly",
-      "To build connection and make the other person feel understood",
-      "To impress others",
-      "To control the conversation",
+      "To confuse the person",
+      "To avoid obvious copying",
+      "To speak faster",
+      "To interrupt",
     ],
     correctAnswer: 1,
   },
   {
     id: 2,
-    question: "How long should you wait before mirroring?",
-    options: ["Immediately", "1 second", "2–3 seconds", "10 seconds"],
+    question: "What can vocal mirroring reduce?",
+    options: [
+      "Silence",
+      "Confidence",
+      "Vocal friction",
+      "Posture",
+    ],
     correctAnswer: 2,
   },
   {
     id: 3,
-    question: "Which of these can you mirror?",
+    question: "How many cues should you match at first?",
     options: [
-      "Posture, gestures, voice, or energy",
-      "Only posture",
-      "Only gestures",
-      "Only tone",
-    ],
-    correctAnswer: 0,
-  },
-  {
-    id: 4,
-    question: "What should you avoid when mirroring?",
-    options: [
-      "Small adjustments",
-      "Matching tone softly",
-      "Copying everything exactly",
-      "Matching energy",
+      "All of them",
+      "Two or three",
+      "One small cue",
+      "None",
     ],
     correctAnswer: 2,
   },
   {
-    id: 5,
-    question: "What makes mirroring feel natural?",
+    id: 4,
+    question: "What should guide mirroring?",
     options: [
-      "Doing it instantly",
-      "Using big movements",
-      "Keeping it subtle and delayed",
-      "Copying every gesture",
+      "Perfection",
+      "Authenticity",
+      "Speed",
+      "Imitation",
+    ],
+    correctAnswer: 1,
+  },
+  {
+    id: 5,
+    question: "What is the 3-day habit about?",
+    options: [
+      "Matching posture",
+      "Matching facial expression",
+      "Matching vocal speed for 60 seconds",
+      "Avoiding conversation",
     ],
     correctAnswer: 2,
   },

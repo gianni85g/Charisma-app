@@ -1,3 +1,9 @@
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 export const quiz_day20: QuizQuestion[] = [
   {
     id: 1,

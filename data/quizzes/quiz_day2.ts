@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day2: QuizQuestion[] = [
   {
     id: 1,
-    question: "Which behavior best shows listening presence?",
+    question: "Which facial expression best signals warmth?",
     options: [
-      "Maintaining unbroken eye contact",
-      "Planning a clever response",
-      "Letting the speaker finish and staying attentive",
-      "Asking many questions quickly",
+      "A tight smile with clenched jaw",
+      "A blank, emotionless face",
+      "A relaxed face with soft eyes",
+      "Avoiding facial expression"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 2,
-    question: "What should you do when you notice yourself preparing a reply?",
+    question: "The main purpose of the Warm Face drill is to:",
     options: [
-      "Interrupt to clarify",
-      "Force yourself to stay focused",
-      "Gently return attention to the speaker",
-      "Stop the conversation",
+      "Look attractive",
+      "Practice acting confident",
+      "Reduce facial tension and appear approachable",
+      "Control emotions"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "Why is reflection useful?",
+    question: "When using the 3-to-1 rule, you should:",
     options: [
-      "It shows intelligence",
-      "It fills silence",
-      "It signals understanding",
-      "It controls the conversation",
+      "Maintain constant eye contact",
+      "Avoid eye contact while speaking",
+      "Alternate between looking and briefly breaking gaze",
+      "Only look when listening"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "Which response reflects presence?",
+    question: "If eye contact feels intense, what should you adjust?",
     options: [
-      "“That reminds me of something similar…”",
-      "“Sounds like that was stressful for you.”",
-      "“You should try to fix it this way.”",
-      "“Anyway, what I think is…”",
+      "Smile more",
+      "Speak faster",
+      "Break the gaze more often",
+      "Avoid eye contact completely"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "What is a sign you are truly listening?",
+    question: "Why practice warmth in low-stakes interactions?",
     options: [
-      "You feel confident",
-      "You speak more",
-      "You feel slightly slower and quieter",
-      "You control the conversation",
+      "To impress strangers",
+      "To make warmth feel automatic",
+      "To control conversations",
+      "To test people’s reactions"
     ],
-    correctAnswer: 2,
-  },
+    correctAnswer: 1
+  }
 ];

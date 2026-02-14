@@ -1,29 +1,38 @@
-import { Flashcard } from "./types";
+export interface Flashcard {
+  id: number;
+  question: string;
+  answer: string;
+}
 
 export const flashcards_day10: Flashcard[] = [
   {
     id: 1,
-    question: "What is the goal of the Week 1 assessment?",
-    answer: "To understand your progress and choose one focus for the next week."
+    question: "What is a ritual?",
+    answer:
+      "A repeatable set of actions that prepares your brain for focus.",
   },
   {
     id: 2,
-    question: "How do you rate each skill?",
-    answer: "Assign a number from 1 to 5."
+    question: "How long should your ritual take?",
+    answer:
+      "About 15 seconds.",
   },
   {
     id: 3,
-    question: "What is a presence booster?",
-    answer: "Reviewing a positive interaction to increase confidence."
+    question: "What are the three parts of the 15-second ritual?",
+    answer:
+      "Breath, release, and mental intention.",
   },
   {
     id: 4,
-    question: "Why choose one focus for Phase 2?",
-    answer: "It helps you improve faster by practicing one skill consistently."
+    question: "What is the purpose of cue-triggered confidence?",
+    answer:
+      "To make the ritual automatic.",
   },
   {
     id: 5,
-    question: "Give an example of a weekly focus.",
-    answer: "Calm presence, posture, expression, grounding, or intention-setting."
-  }
+    question: "Why review your first week?",
+    answer:
+      "To choose one focus and avoid overwhelm.",
+  },
 ];

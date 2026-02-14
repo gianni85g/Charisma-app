@@ -1,59 +1,64 @@
-import { QuizQuestion } from "./types";
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
 
 export const quiz_day4: QuizQuestion[] = [
   {
     id: 1,
-    question: "What makes a smile a real (Duchenne) smile?",
+    question: "Which behavior best shows stillness?",
     options: [
-      "Only the mouth moves",
-      "Only the eyes move",
-      "Both the mouth and eyes smile together",
-      "The smile lasts a long time",
+      "Playing with a pen",
+      "Keeping hands relaxed in a Parking Position",
+      "Crossing and uncrossing arms",
+      "Shifting in your seat"
     ],
-    correctAnswer: 2,
+    correctAnswer: 1
   },
   {
     id: 2,
-    question: "Why should your neutral face be relaxed?",
+    question: "Where should most gestures happen?",
     options: [
-      "To hide emotions",
-      "To look serious",
-      "To appear calm, open, and friendly",
-      "To avoid eye contact",
+      "Above your head",
+      "Far to the sides",
+      "Inside the chest-to-waist box",
+      "Below the table"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "What does it mean to match your expression to your message?",
+    question: "Why use one gesture per idea?",
     options: [
-      "Smiling no matter what you say",
-      "Using any expression you want",
-      "Letting your face show the same emotion as your words",
-      "Keeping a blank face while speaking",
+      "To look expressive",
+      "To save energy",
+      "To make the message clearer",
+      "To hide nervousness"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "Which is an example of a small facial cue?",
+    question: "What comes right before speaking in Move → Pause → Speak?",
     options: [
-      "Looking away quickly",
-      "Keeping your face stiff",
-      "A slight smile or eyebrow lift",
-      "Speaking louder",
+      "Moving faster",
+      "Pausing while still",
+      "Gesturing",
+      "Raising your voice"
     ],
-    correctAnswer: 2,
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "What is one task in the Real-Life Facial Warmth Challenge?",
+    question: "Why does stillness increase authority?",
     options: [
-      "Avoid smiling all day",
-      "Use a real smile in 3 conversations",
-      "Look serious to appear professional",
-      "Practice speaking without expression",
+      "It shows boredom",
+      "It removes distractions",
+      "It limits expression",
+      "It slows conversations"
     ],
-    correctAnswer: 1,
-  },
+    correctAnswer: 1
+  }
 ];
