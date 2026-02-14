@@ -10,6 +10,7 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 
@@ -36,6 +37,7 @@ export default function HomeScreen() {
   const { userProgress, lessons, habitsToday, habitsLoaded, reloadHabits, checkAndAwardDailyBonus } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
+  const tabBarHeight = useBottomTabBarHeight();
 
   const [charismaPoints, setCharismaPoints] = useState(0);
   const [charismaLevel, setCharismaLevel] = useState(1);
@@ -211,7 +213,7 @@ export default function HomeScreen() {
       </Modal>
 
       {/* MAIN SCROLL */}
-      <ScreenScrollView noTopPadding>
+      <ScreenScrollView noTopPadding contentContainerStyle={{ paddingBottom: tabBarHeight + Spacing.xl }}>
         <View style={[styles.container, { paddingTop: headerHeight + 8 }]}>
           {/* AUTHOR MODE BANNER */}
           {AUTHOR_MODE && (
