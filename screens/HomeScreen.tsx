@@ -333,7 +333,7 @@ export default function HomeScreen() {
 
                       <View style={[styles.completedMessage, { backgroundColor: theme.backgroundSecondary }]}>
                         <ThemedText style={[styles.completedMessageText, { color: theme.textSecondary }]}>
-                          Great work! You've completed today's lesson. Practice the techniques throughout your day. A new lesson unlocks tomorrow.
+                          Well done! You’ve completed today’s lesson. Practice the techniques throughout your day. A new lesson unlocks tomorrow.
                         </ThemedText>
                       </View>
 
@@ -613,11 +613,14 @@ const styles = StyleSheet.create({
   completedMessage: {
     marginTop: 12,
     padding: 12,
+    paddingLeft: 14,
     borderRadius: BorderRadius.medium,
+    borderLeftWidth: 3,
+    borderLeftColor: "#4F46E5",
   },
   completedMessageText: {
     fontSize: 13,
-    lineHeight: 19,
+    lineHeight: 20,
   },
   reviewButton: {
     marginTop: 12,
