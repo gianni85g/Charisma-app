@@ -1,37 +1,53 @@
 import React, { ReactNode } from "react";
-import { ScrollView, StyleSheet, StyleProp, ViewStyle } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  View,
+  ScrollView,
+  ScrollViewProps,
+  StyleSheet,
+  StyleProp,
+  ViewStyle,
+} from "react-native";
+import { useHeaderHeight } from "@react-navigation/elements";
 
-interface ScreenScrollViewProps {
+interface ScreenScrollViewProps extends ScrollViewProps {
   children: ReactNode;
   contentContainerStyle?: StyleProp<ViewStyle>;
   noTopPadding?: boolean;
 }
 
-export function ScreenScrollView({ children, contentContainerStyle, noTopPadding }: ScreenScrollViewProps) {
+export function ScreenScrollView({
+  children,
+  contentContainerStyle,
+  noTopPadding,
+  style,
+  ...rest
+}: ScreenScrollViewProps) {
+  const headerHeight = useHeaderHeight();
+
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top"]}>
+    <View style={styles.root}>
       <ScrollView
         contentInsetAdjustmentBehavior="never"
         showsVerticalScrollIndicator={false}
+        style={style}
         contentContainerStyle={[
+          { paddingTop: noTopPadding ? 0 : headerHeight },
           styles.content,
-          noTopPadding && { paddingTop: 0 },
           contentContainerStyle,
         ]}
+        {...rest}
       >
         {children}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  root: {
     flex: 1,
   },
   content: {
-    paddingTop: 16,
     paddingBottom: 32,
   },
 });
