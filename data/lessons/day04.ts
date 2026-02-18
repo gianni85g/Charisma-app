@@ -3,53 +3,69 @@ import { Lesson } from "./types";
 export const day04: Lesson = {
   id: 4,
   day: 4,
-  title: "Stillness & Gesture Power",
-  description:
-    "Reduce fidgeting and use stillness and gestures to project calm control and authority.",
+  title: "Stillness Over Fidgeting",
+  description: "Control nervous movement and project calm authority.",
   estimatedDurationMinutes: 15,
 
-  content: `
-## Day 4 — Stillness & Gesture Power
+  skillName: "Calm Stillness",
+  identityFrame: "A person who moves with purpose and holds space with quiet control.",
 
-**Goal:** Eliminate visual noise so people focus on your message, not your movements.  
-Stillness signals that you are calm and in control.
-`,
+  content: "",
+
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "On Day 3 you trained steady, grounded posture.\n\nToday you go deeper.\n\nMost people think energy makes them look confident.\nIt often does the opposite.\n\nSmall, nervous movements steal attention.\nThey make people work harder to focus on you.\n\nStillness does the opposite.\nIt lowers effort.\nIt increases authority.\nIt makes your words land clearly."
+    },
+    {
+      type: "paragraph",
+      title: "1. Why This Matters",
+      text: "Fidgeting leaks nervous energy.\n\nPen clicking. Leg bouncing. Face touching.\nThese habits signal internal noise.\n\nStillness signals the opposite:\nCalm. Control. Presence.\n\nToday, you train calm physical control.\nYou are becoming someone who does not leak nervous energy."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Charismatic communicators move with purpose.\n\nThey do not fidget.\nThey do not shift.\nThey hold still — and when they move, it means something.\n\nToday, you practice purpose."
+    }
+  ],
 
   steps: [
     {
       id: 1,
-      title: "The Parking Position",
-      description: "Create a neutral home base for your hands.",
+      title: "Stop the Main Fidget",
+      description: "Identify your #1 fidget and replace it with a parking position.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "A neutral hand position where your hands stay still when you are not gesturing."
+          title: "Awareness",
+          text: "Think about your last conversation.\n\nDid you click a pen?\nBounce your leg?\nTouch your face?\nShift in your chair?\n\nThat is your #1 fidget."
         },
         {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "To stop nervous habits like clicking pens, touching your face, or tapping the table."
+          type: "callout",
+          calloutType: "insight",
+          text: "Replace your fidget with one neutral parking position."
         },
         {
           type: "numbered",
-          title: "How to do it (3 minutes)",
+          title: "Practice (3 minutes)",
           items: [
-            "Find your Park. Seated: hands flat on the desk or resting on your thighs.",
-            "Standing: hands relaxed at your sides or lightly clasped at your waist.",
-            "Hold this position for 60 seconds.",
-            "If you feel the urge to move, take a slow exhale and relax your shoulders.",
-            "Clear your desk of pens, phones, or small objects."
+            "Choose your parking position: feet flat, shoulders relaxed, hands resting lightly on the desk or together near your navel.",
+            "Hold this position for 60 seconds while listening.",
+            "When you feel the urge to move: exhale slowly, relax your jaw, stay still.",
+            "Repeat the hold for another 60 seconds."
           ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "During a Zoom call, you keep your hands visible and still on the desk. You appear more professional and settled."
+          type: "callout",
+          calloutType: "check",
+          text: "In two conversations today: gesture once if needed, then return to your parking position."
+        },
+        {
+          type: "callout",
+          calloutType: "win",
+          text: "You are training visible calm."
         }
       ],
       videos: [
@@ -62,37 +78,43 @@ Stillness signals that you are calm and in control.
 
     {
       id: 2,
-      title: "Gesture Economy (The Box)",
-      description: "Use gestures only when they add meaning.",
+      title: "Use Anchors",
+      description: "Create physical friction against nervous movement.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "Using your hands only when a gesture supports what you are saying."
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "To make gestures look intentional and powerful instead of random."
+          title: "Insight",
+          text: "Your body moves automatically when it feels unstable.\n\nAnchors create stability before the fidget starts."
         },
         {
           type: "numbered",
-          title: "How to do it (3 minutes)",
+          title: "Choose One Anchor",
           items: [
-            "Keep your gestures inside the box between your chest and waist.",
-            "Avoid gesturing above your face or far to the sides.",
-            "Use one clear gesture for one idea.",
-            "After the gesture, return your hands to the Parking Position."
+            "Rest forearms lightly on the table.",
+            "Keep fingertips resting on your thighs.",
+            "Keep one hand anchored while the other gestures."
           ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "You say, “We have two options,” show two fingers clearly, then return your hands to the desk."
+          type: "numbered",
+          title: "Remove Triggers",
+          items: [
+            "Move your phone away from your hands.",
+            "Put the pen out of reach.",
+            "Quick tension scan: check jaw, shoulders, ankles.",
+            "Slow exhale. Let them drop."
+          ]
+        },
+        {
+          type: "callout",
+          calloutType: "insight",
+          text: "Imagine you are in a meeting. Your phone is not in your hand. Your forearms rest on the desk. Notice how much calmer you look."
+        },
+        {
+          type: "callout",
+          calloutType: "win",
+          text: "This is executive presence."
         }
       ],
       videos: [
@@ -105,41 +127,44 @@ Stillness signals that you are calm and in control.
 
     {
       id: 3,
-      title: "Move → Pause → Speak",
-      description: "Separate movement from speech to command attention.",
+      title: "Gesture with Purpose",
+      description: "Use fewer gestures. Make each one count.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "A technique that separates physical movement from talking."
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "To make sure people are looking at you and listening at the right moment."
+          title: "Insight",
+          text: "Gestures help when they are clear.\nThey distract when they repeat without meaning."
         },
         {
           type: "numbered",
-          title: "How to do it (3 minutes)",
+          title: "Practice (3 minutes)",
           items: [
-            "Move first if you need to stand, turn, or reach for something.",
-            "Pause for one second once your body is still.",
-            "Speak only after the pause, while staying still."
+            "Before you speak, decide: what is the key point?",
+            "Choose one gesture: open palm for welcome, finger count for a list, framing hands for big ideas.",
+            "Deliver slowly. Hold briefly. Stop.",
+            "Re-anchor your hands to your parking position."
           ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Instead of talking while walking to a whiteboard, you walk there, pause, then begin speaking."
+          type: "callout",
+          calloutType: "check",
+          text: "If you notice random movement: pause your hands, one breath, continue."
+        },
+        {
+          type: "callout",
+          calloutType: "insight",
+          text: "You list three priorities. You count calmly on your fingers. Then your hands rest. The message feels stronger."
+        },
+        {
+          type: "callout",
+          calloutType: "win",
+          text: "Charismatic speakers move with intention."
         }
       ],
       videos: [
         {
-          label: "Body language trick ",
+          label: "Body language trick",
           url: "https://www.youtube.com/watch?v=BW1o4Es6Wmc"
         }
       ]
@@ -147,21 +172,51 @@ Stillness signals that you are calm and in control.
 
     {
       id: 4,
-      title: "Reflection",
-      description:
-        "Notice how stillness and gestures affected your presence today.",
+      title: "Move, Pause, Speak",
+      description: "Separate movement from words to command attention.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Insight",
+          text: "If you move and speak at the same time, attention splits.\n\nStillness before speech increases impact."
+        },
+        {
           type: "numbered",
-          title: "Daily Review",
+          title: "The Sequence",
           items: [
-            "What was my main fidget today (for example, leg bouncing or face touching)?",
-            "When I used Move → Pause → Speak, did I feel more in control of the conversation?"
+            "Move first: step, turn, or adjust.",
+            "Pause for one breath.",
+            "Speak only after the pause, while staying still.",
+            "Between phrases, return to stillness."
           ]
+        },
+        {
+          type: "callout",
+          calloutType: "check",
+          text: "Use this sequence twice today: once standing and once seated."
+        },
+        {
+          type: "callout",
+          calloutType: "insight",
+          text: "You step to the whiteboard. Pause. Then explain. People watch you. They do not watch your movement."
+        },
+        {
+          type: "callout",
+          calloutType: "win",
+          text: "You are learning controlled authority."
         }
       ]
     }
+  ],
+
+  identityShift: "Today is not about standing still.\n\nIt is about becoming someone who controls their physical presence.\n\nStillness signals confidence.\nConfidence signals leadership.\n\nYou are building calm conversational dominance.",
+
+  reflectionPrompts: [
+    "Which fidget appeared most today?",
+    "Which anchor stopped it best?",
+    "When I paused before speaking, did attention change?",
+    "In my next conversation, where will I use move, pause, speak?"
   ],
 
   videos: [
@@ -184,7 +239,7 @@ Stillness signals that you are calm and in control.
       id: 1,
       question: "What is the Parking Position?",
       answer:
-        "The Parking Position is a neutral place for your hands when you are not gesturing."
+        "A neutral place for your hands when you are not gesturing — feet flat, hands resting on the desk or near your navel."
     },
     {
       id: 2,
@@ -194,9 +249,9 @@ Stillness signals that you are calm and in control.
     },
     {
       id: 3,
-      question: "What is the Gesture Box?",
+      question: "What are anchors?",
       answer:
-        "The Gesture Box is the space between your chest and waist where gestures look controlled and clear."
+        "Physical positions that create stability and prevent fidgeting before it starts."
     },
     {
       id: 4,
@@ -206,7 +261,7 @@ Stillness signals that you are calm and in control.
     },
     {
       id: 5,
-      question: "What is the purpose of Move → Pause → Speak?",
+      question: "What is the purpose of Move, Pause, Speak?",
       answer:
         "It ensures people focus on your words instead of being distracted by movement."
     }
@@ -248,7 +303,7 @@ Stillness signals that you are calm and in control.
     },
     {
       id: 4,
-      question: "What comes right before speaking in Move → Pause → Speak?",
+      question: "What comes right before speaking in Move, Pause, Speak?",
       options: [
         "Moving faster",
         "Pausing while still",
