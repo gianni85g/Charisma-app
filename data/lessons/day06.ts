@@ -3,20 +3,47 @@ import { Lesson } from "./types";
 export const day06: Lesson = {
   id: 6,
   day: 6,
-  title: "Subtle Mirroring & Rapport",
-  description:
-    "Learn how to build natural rapport by gently matching body language and vocal energy.",
+  title: "Natural Mirroring & Sync",
+  description: "Mirror subtly. Build comfort without words.",
+  estimatedDurationMinutes: 15,
 
-  estimatedDurationMinutes: 20,
+  skillName: "Natural Mirroring",
+  identityFrame: "A person who makes others feel comfortable through subtle alignment.",
 
-  // --------------------------------------------------
-  // VIDEOS (overview)
-  // --------------------------------------------------
+  content: "",
+
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "On Day 5 you learned to listen deeply.\n\nToday you learn to make people feel instantly comfortable.\n\nYou will not copy others.\nYou will softly match their rhythm."
+    },
+    {
+      type: "paragraph",
+      title: "1. Why This Matters",
+      text: "People trust those who feel similar to them.\n\nSmall, natural mirroring creates that feeling without words.\n\nYou will mirror lightly and naturally."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Charismatic communicators align subtly.\n\nThey do not imitate.\nThey match rhythm, energy, and posture in small ways.\n\nToday, you practice alignment."
+    }
+  ],
+
+  identityShift: "Listening built trust.\n\nMirroring builds comfort.\n\nYou are becoming someone people feel good around.",
+
+  reflectionPrompts: [
+    "When did mirroring feel natural?",
+    "Which cue was easiest to match?",
+    "When did it feel forced?",
+    "Tomorrow, which element will I mirror first?"
+  ],
+
   videos: [
     {
       label: "How to Build Rapport | Tony Robbins",
-      url:"https://www.youtube.com/watch?v=-9uHBEGpJm4",
-      },
+      url: "https://www.youtube.com/watch?v=-9uHBEGpJm4",
+    },
     {
       label: "Mirroring / Chris Voss",
       url: "https://www.youtube.com/shorts/U8ZmB4pWlAs",
@@ -27,221 +54,165 @@ export const day06: Lesson = {
     },
   ],
 
-  // --------------------------------------------------
-  // INTRO CONTENT
-  // --------------------------------------------------
-  content: `## Daily Focus: Building an Unspoken Bond
-**Time Required:** ~15–20 minutes
-
-Rapport often happens without words.
-
-When people feel that you move and speak in a similar way,
-they feel familiar and safe.
-
-Today is about gentle mirroring.
-Not copying. Not acting.
-Just noticing and adjusting in a natural way.`,
-
-  // --------------------------------------------------
-  // STEPS
-  // --------------------------------------------------
   steps: [
     {
       id: 1,
-      title: "Body Language Mirroring",
-      description:
-        "Gently match posture and movement with a short delay.",
+      title: "Mirror Body Language Softly",
+      description: "Mirror one element, slowly and naturally.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Adjusting your posture to be similar to the other person, with a small delay.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To signal comfort and similarity without obvious copying.",
+          title: "Awareness",
+          text: "Notice posture, head angle, or leaning."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice",
           items: [
-            "Wait about 3 seconds before adjusting your posture.",
-            "If they lean in, you may lean in slightly.",
-            "If their hands rest on the table, you may bring yours near the table too.",
-          ],
+            "Notice one cue: posture, lean, or head tilt.",
+            "Wait 2-3 seconds.",
+            "Match it slightly, not exactly.",
+            "Hold briefly, then return to neutral."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "If someone leans back, you wait a few seconds and then lean back slightly. The interaction may feel more in sync.",
+          type: "callout",
+          title: "Insight",
+          text: "They lean forward while speaking. You lean forward a little after a few seconds.",
+          variant: "insight"
         },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "The talk feels smoother and more relaxed.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "How to Build Rapport | Tony Robbins",
-          url:"https://www.youtube.com/watch?v=-9uHBEGpJm4",
-          },
-      ],
+          url: "https://www.youtube.com/watch?v=-9uHBEGpJm4",
+        }
+      ]
     },
-
     {
       id: 2,
-      title: "Vocal Mirroring (Pace & Energy)",
-      description:
-        "Match speaking speed and energy to reduce friction.",
+      title: "Mirror Voice Style",
+      description: "Match one vocal element: pace, tone, or energy.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Adjusting your speaking speed and volume to be similar to the other person.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To make the conversation feel smoother and more natural.",
+          title: "Insight",
+          text: "Voice rhythm creates emotional comfort."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice",
           items: [
-            "Notice if they speak fast or slow.",
-            "Adjust your speed to be close to theirs.",
-            "Match their general energy level.",
-          ],
+            "If they speak slowly, slow slightly.",
+            "If they speak softly, soften your tone.",
+            "If they speak energetically, raise energy slightly.",
+            "Do not exaggerate. Stay natural."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "If someone speaks slowly and softly, lowering your pace and volume may help them feel understood.",
+          type: "callout",
+          title: "Insight",
+          text: "They speak calmly and slowly. You slow your pace. The flow becomes easy.",
+          variant: "insight"
         },
         {
-          type: "paragraph",
-          title: "Optional Video",
-          text: "This short video shows how pacing and tone can change connection.",
-        },
+          type: "callout",
+          title: "Small Win",
+          text: "Your voice feels familiar and safe.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "Mirroring / Chris Voss",
           url: "https://www.youtube.com/shorts/U8ZmB4pWlAs",
-        },
-      ],
+        }
+      ]
     },
-
     {
       id: 3,
-      title: "The Attunement Drill",
-      description:
-        "Practice mirroring in small, low-pressure moments.",
+      title: "Real-Life Mirroring Drill",
+      description: "Mirror one element at a time in real conversations.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Trying one small mirroring cue in everyday conversations.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To make mirroring feel natural, not forced.",
+          title: "Insight",
+          text: "Delayed, small matching feels natural. Instant copying feels fake."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice",
           items: [
-            "In three conversations today, match only one cue.",
-            "After you feel connection, return to your natural posture.",
-          ],
+            "Mirror posture OR voice OR energy.",
+            "Wait 2-3 seconds before matching.",
+            "Keep movements small."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "Matching a cashier’s relaxed energy for a short time may make the interaction smoother.",
+          type: "callout",
+          title: "Insight",
+          text: "In a hallway chat, you match their relaxed stance and slower pace.",
+          variant: "insight"
         },
-      ],
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Rapport rises without effort.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 4,
-      title: "Integration: Body and Voice Together",
-      description:
-        "Combine posture and vocal pace for full synchronization.",
+      title: "Blend Body and Voice",
+      description: "Combine one body cue and one vocal cue.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Using one body cue and one vocal cue together.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To create a smooth and balanced connection.",
+          title: "Insight",
+          text: "Real connection happens when body and voice align."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice",
           items: [
-            "Let the other person move or speak first.",
-            "Choose one posture cue and one vocal cue to match.",
-            "If it feels fake, stop and return to your natural style.",
-          ],
+            "Mirror one body signal after 2-3 seconds.",
+            "Match one vocal element naturally.",
+            "Return to your normal style after rapport feels set."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "In an interview, matching calm posture and steady speech may help you appear aligned and confident.",
+          type: "callout",
+          title: "Insight",
+          text: "You match the barista's friendly tone and slight lean. The interaction feels warm and easy.",
+          variant: "insight"
         },
         {
-          type: "paragraph",
-          title: "Optional Video",
-          text: "This video explains how synchronization builds rapport naturally.",
-        },
+          type: "callout",
+          title: "Small Win",
+          text: "You create natural synchronization.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "Trick to Make Anyone Agree With You",
           url: "https://www.youtube.com/watch?v=EV_ewfdViKM",
-        },
-      ],
-    },
-
-    {
-      id: 5,
-      title: "Evening Reflection",
-      description:
-        "Check whether you were connecting or copying.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To keep mirroring natural and authentic.",
-        },
-        {
-          type: "numbered",
-          title: "Reflection Questions (5 minutes)",
-          items: [
-            "When did mirroring make the conversation feel easier?",
-            "What felt more natural to match: posture or vocal speed?",
-            "Did it ever feel like copying? If yes, increase your delay tomorrow.",
-          ],
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "You may notice that matching someone’s pace helped them relax.",
-        },
-      ],
-    },
+        }
+      ]
+    }
   ],
 
-  // --------------------------------------------------
-  // FLASHCARDS
-  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
@@ -275,9 +246,6 @@ Just noticing and adjusting in a natural way.`,
     },
   ],
 
-  // --------------------------------------------------
-  // QUIZ
-  // --------------------------------------------------
   quiz: [
     {
       id: 1,
@@ -336,15 +304,12 @@ Just noticing and adjusting in a natural way.`,
     },
   ],
 
-  // --------------------------------------------------
-  // HABITS
-  // --------------------------------------------------
   habits: [
     {
       id: "day6_pacematch",
       title: "The Pace Match Habit",
       description:
-        "In every conversation, match the other person’s speaking speed for the first 60 seconds.",
+        "In every conversation, match the other person's speaking speed for the first 60 seconds.",
       reflectivePrompt:
         "Did I match their pace naturally today?",
       durationDays: 3,

@@ -3,339 +3,268 @@ import { Lesson } from "./types";
 export const day04: Lesson = {
   id: 4,
   day: 4,
-  title: "Stillness Over Fidgeting",
-  description: "Less movement. More power.",
+  title: "Stillness & Gesture Power",
+  description:
+    "Reduce fidgeting and use stillness and gestures to project calm control and authority.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Calm, Controlled Stillness",
-  identityFrame:
-    "A person who controls physical movement and does not leak nervous energy.",
+  content: `
+## Day 4 — Stillness & Gesture Power
 
-  content: "",
-
-  introBlocks: [
-    {
-      type: "paragraph",
-      title: "Curiosity Hook",
-      text:
-        "On Day 3 you trained posture and grounded movement.\n\nMost people think energy makes them look confident.\nIt often does the opposite.\n\nToday you will learn how less movement makes you look more powerful."
-    },
-    {
-      type: "paragraph",
-      title: "Why This Matters",
-      text:
-        "Small, nervous movements steal attention.\n\nThey make people work harder to focus on you.\n\nStillness does the opposite.\n\nIt lowers effort.\nIt increases authority.\nIt makes your words land clearly.\n\nToday, you train calm physical control.\n\nYou are becoming someone who does not leak nervous energy."
-    }
-  ],
-
-  identityShift:
-    "Stillness signals confidence.\nConfidence signals leadership.\n\nYou are building calm conversational dominance.",
-
-  reflectionPrompts: [
-    "Which fidget appeared most?",
-    "Which anchor stopped it best?",
-    "When you paused before speaking, did attention change?",
-    "Within 24 hours, where will you use move → pause → speak?"
-  ],
+**Goal:** Eliminate visual noise so people focus on your message, not your movements.  
+Stillness signals that you are calm and in control.
+`,
 
   steps: [
     {
       id: 1,
-      title: "Stop the Main Fidget",
-      description: "Replace it with one neutral parking position.",
+      title: "The Parking Position",
+      description: "Create a neutral home base for your hands.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Awareness",
+          title: "What it is",
           text:
-            "Think about your last conversation.\n\nDid you:\nClick a pen?\nBounce your leg?\nTouch your face?\nMove in your chair?\n\nThat is your #1 fidget."
+            "A neutral hand position where your hands stay still when you are not gesturing."
         },
         {
           type: "paragraph",
-          title: "Mission",
-          text: "Replace it with one neutral “parking position.”"
-        },
-        {
-          type: "bullets",
-          title: "Practice",
-          items: [
-            "Feet flat on the floor",
-            "Shoulders relaxed",
-            "Hands resting lightly on desk or together near your navel"
-          ]
-        },
-        {
-          type: "paragraph",
+          title: "Goal",
           text:
-            "Now hold this position for 60 seconds while listening.\n\nWhen you feel the urge to move:\nExhale slowly.\nRelax your jaw.\nStay still."
-        },
-        {
-          type: "paragraph",
-          title: "Real-World Test (2 times today)",
-          text:
-            "In two conversations:\nGesture once if needed.\nThen return to your parking position."
-        },
-        {
-          type: "callout",
-          title: "Micro-Win",
-          text: "You are training visible calm.",
-          variant: "win"
-        }
-      ]
-    },
-    {
-      id: 2,
-      title: "Use Anchors",
-      description: "Create stability before the fidget starts.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Insight",
-          text:
-            "Your body moves automatically when it feels unstable.\n\nAnchors create stability before the fidget starts."
-        },
-        {
-          type: "paragraph",
-          title: "Mission",
-          text: "Create physical friction against nervous movement."
-        },
-        {
-          type: "bullets",
-          title: "Practice",
-          items: [
-            "Rest forearms lightly on the table",
-            "Keep fingertips resting on your thighs",
-            "Keep one hand anchored while the other gestures"
-          ]
-        },
-        {
-          type: "bullets",
-          title: "Remove Triggers",
-          items: [
-            "Move your phone away",
-            "Put the pen out of reach"
-          ]
-        },
-        {
-          type: "paragraph",
-          text:
-            "Quick tension scan:\nCheck jaw, shoulders, ankles.\nSlow exhale.\nLet them drop."
-        },
-        {
-          type: "paragraph",
-          title: "Scenario",
-          text:
-            "Imagine you are in a meeting.\n\nYour phone is not in your hand.\nYour forearms rest on the desk.\n\nNotice how much calmer you look."
-        },
-        {
-          type: "callout",
-          title: "Micro-Win",
-          text: "This is executive presence.",
-          variant: "win"
-        }
-      ]
-    },
-    {
-      id: 3,
-      title: "Gesture with Purpose",
-      description: "Use fewer gestures. Make them count.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Insight",
-          text:
-            "Gestures help when they are clear.\n\nThey distract when they repeat without meaning."
-        },
-        {
-          type: "paragraph",
-          title: "Mission",
-          text: "Use fewer gestures. Make them count."
-        },
-        {
-          type: "paragraph",
-          title: "Practice",
-          text:
-            "Before you speak, decide:\nWhat is the key point?"
-        },
-        {
-          type: "bullets",
-          items: [
-            "Open palm for welcome",
-            "Finger count for a list",
-            "Framing hands for big ideas"
-          ]
-        },
-        {
-          type: "paragraph",
-          text:
-            "Deliver slowly.\nHold briefly.\nStop.\nRe-anchor your hands.\n\nIf you notice random movement:\nPause your hands.\nOne breath.\nContinue."
-        },
-        {
-          type: "paragraph",
-          title: "Scenario",
-          text:
-            "You list three priorities.\n\nYou count calmly on your fingers.\nThen your hands rest.\n\nThe message feels stronger."
-        },
-        {
-          type: "callout",
-          title: "Micro-Win",
-          text: "Charismatic speakers move with intention.",
-          variant: "win"
-        }
-      ]
-    },
-    {
-      id: 4,
-      title: "Move → Pause → Speak",
-      description: "Separate movement from words.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Insight",
-          text:
-            "If you move and speak at the same time, attention splits.\n\nStillness before speech increases impact."
-        },
-        {
-          type: "paragraph",
-          title: "Mission",
-          text: "Separate movement from words."
+            "To stop nervous habits like clicking pens, touching your face, or tapping the table."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "How to do it (3 minutes)",
           items: [
-            "Move first (step, turn, adjust)",
-            "Pause for one breath",
-            "Speak"
+            "Find your Park. Seated: hands flat on the desk or resting on your thighs.",
+            "Standing: hands relaxed at your sides or lightly clasped at your waist.",
+            "Hold this position for 60 seconds.",
+            "If you feel the urge to move, take a slow exhale and relax your shoulders.",
+            "Clear your desk of pens, phones, or small objects."
           ]
         },
         {
           type: "paragraph",
-          title: "Apply Today",
+          title: "Example",
           text:
-            "Use this sequence twice:\n\nOnce standing\nOnce seated"
-        },
+            "During a Zoom call, you keep your hands visible and still on the desk. You appear more professional and settled."
+        }
+      ],
+      videos: [
         {
-          type: "paragraph",
-          title: "Scenario",
-          text:
-            "You step to the whiteboard.\nPause.\nThen explain.\n\nPeople watch you.\nThey do not watch your movement."
-        },
-        {
-          type: "callout",
-          title: "Micro-Win",
-          text: "You are learning controlled authority.",
-          variant: "win"
+          label: "How to Show Confidence",
+          url: "https://www.youtube.com/watch?v=VRJzvJ5XPQI"
         }
       ]
     },
+
     {
-      id: 5,
-      title: "Identity Upgrade",
-      description: "Reinforce the shift.",
+      id: 2,
+      title: "Gesture Economy (The Box)",
+      description: "Use gestures only when they add meaning.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
+          title: "What it is",
           text:
-            "Today is not about “standing still.”\n\nIt is about becoming someone who controls their physical presence.\n\nStillness signals confidence.\nConfidence signals leadership.\n\nDay 4 complete.\nYou are building calm conversational dominance."
+            "Using your hands only when a gesture supports what you are saying."
         },
         {
-          type: "callout",
-          title: "Core Shift",
+          type: "paragraph",
+          title: "Goal",
           text:
-            "Average communicators move without noticing.\nCharismatic communicators move with purpose.\n\nToday, you practiced purpose.",
-          variant: "win"
+            "To make gestures look intentional and powerful instead of random."
+        },
+        {
+          type: "numbered",
+          title: "How to do it (3 minutes)",
+          items: [
+            "Keep your gestures inside the box between your chest and waist.",
+            "Avoid gesturing above your face or far to the sides.",
+            "Use one clear gesture for one idea.",
+            "After the gesture, return your hands to the Parking Position."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text:
+            "You say, “We have two options,” show two fingers clearly, then return your hands to the desk."
+        }
+      ],
+      videos: [
+        {
+          label: "The Secret to Using Hand Gestures",
+          url: "https://www.youtube.com/watch?v=TTCxDsByxZk"
         }
       ]
+    },
+
+    {
+      id: 3,
+      title: "Move → Pause → Speak",
+      description: "Separate movement from speech to command attention.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "What it is",
+          text:
+            "A technique that separates physical movement from talking."
+        },
+        {
+          type: "paragraph",
+          title: "Goal",
+          text:
+            "To make sure people are looking at you and listening at the right moment."
+        },
+        {
+          type: "numbered",
+          title: "How to do it (3 minutes)",
+          items: [
+            "Move first if you need to stand, turn, or reach for something.",
+            "Pause for one second once your body is still.",
+            "Speak only after the pause, while staying still."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text:
+            "Instead of talking while walking to a whiteboard, you walk there, pause, then begin speaking."
+        }
+      ],
+      videos: [
+        {
+          label: "Body language trick ",
+          url: "https://www.youtube.com/watch?v=BW1o4Es6Wmc"
+        }
+      ]
+    },
+
+    {
+      id: 4,
+      title: "Reflection",
+      description:
+        "Notice how stillness and gestures affected your presence today.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Daily Review",
+          items: [
+            "What was my main fidget today (for example, leg bouncing or face touching)?",
+            "When I used Move → Pause → Speak, did I feel more in control of the conversation?"
+          ]
+        }
+      ]
+    }
+  ],
+
+  videos: [
+    {
+      label: "How to Show Confidence",
+      url: "https://www.youtube.com/watch?v=VRJzvJ5XPQI"
+    },
+    {
+      label: "The Secret to Using Hand Gestures",
+      url: "https://www.youtube.com/watch?v=TTCxDsByxZk"
+    },
+    {
+      label: "Body language trick",
+      url: "https://www.youtube.com/watch?v=BW1o4Es6Wmc"
     }
   ],
 
   flashcards: [
     {
       id: 1,
-      question: "What do nervous movements do?",
-      answer: "They steal attention and reduce authority."
+      question: "What is the Parking Position?",
+      answer:
+        "The Parking Position is a neutral place for your hands when you are not gesturing."
     },
     {
       id: 2,
-      question: "What is a parking position?",
-      answer: "A neutral body position that replaces your main fidget."
+      question: "What does stillness communicate?",
+      answer:
+        "Stillness communicates calm, control, and confidence."
     },
     {
       id: 3,
-      question: "Why use anchors?",
-      answer: "They create stability before unconscious movement begins."
+      question: "What is the Gesture Box?",
+      answer:
+        "The Gesture Box is the space between your chest and waist where gestures look controlled and clear."
     },
     {
       id: 4,
-      question: "What is gesture with purpose?",
-      answer: "Using one meaningful gesture per key point, then returning to stillness."
+      question: "Why return to the Parking Position after a gesture?",
+      answer:
+        "It prevents nervous movement and keeps gestures intentional."
     },
     {
       id: 5,
-      question: "Why use move → pause → speak?",
-      answer: "It increases clarity and prevents attention splitting."
+      question: "What is the purpose of Move → Pause → Speak?",
+      answer:
+        "It ensures people focus on your words instead of being distracted by movement."
     }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "Stillness increases authority because it:",
+      question: "Which behavior best shows stillness?",
       options: [
-        "Makes you louder",
-        "Reduces distraction",
-        "Shows dominance",
-        "Speeds up speech"
+        "Playing with a pen",
+        "Keeping hands relaxed in a Parking Position",
+        "Crossing and uncrossing arms",
+        "Shifting in your seat"
       ],
       correctAnswer: 1
     },
     {
       id: 2,
-      question: "A parking position helps you:",
+      question: "Where should most gestures happen?",
       options: [
-        "Gesture more",
-        "Replace your main fidget",
-        "Move faster",
-        "Hide your hands"
+        "Above your head",
+        "Far to the sides",
+        "Inside the chest-to-waist box",
+        "Below the table"
       ],
-      correctAnswer: 1
+      correctAnswer: 2
     },
     {
       id: 3,
-      question: "Anchors create:",
+      question: "Why use one gesture per idea?",
       options: [
-        "Instability",
-        "More movement",
-        "Stability before fidgeting",
-        "Higher energy"
+        "To look expressive",
+        "To save energy",
+        "To make the message clearer",
+        "To hide nervousness"
       ],
       correctAnswer: 2
     },
     {
       id: 4,
-      question: "Gesture with purpose means:",
+      question: "What comes right before speaking in Move → Pause → Speak?",
       options: [
-        "One clear gesture per point",
-        "Many gestures",
-        "No gestures",
-        "Gestures above shoulders"
+        "Moving faster",
+        "Pausing while still",
+        "Gesturing",
+        "Raising your voice"
       ],
-      correctAnswer: 0
+      correctAnswer: 1
     },
     {
       id: 5,
-      question: "Correct sequence:",
+      question: "Why does stillness increase authority?",
       options: [
-        "Speak → Move → Pause",
-        "Move → Pause → Speak",
-        "Pause → Speak → Move",
-        "Move and speak together"
+        "It shows boredom",
+        "It removes distractions",
+        "It limits expression",
+        "It slows conversations"
       ],
       correctAnswer: 1
     }
@@ -343,23 +272,13 @@ export const day04: Lesson = {
 
   habits: [
     {
-      id: "day4_parking_position",
-      title: "Return to Neutral",
+      id: "day4_hands_free_listening",
+      title: "Hands-free listening",
       description:
-        "In 2 conversations, gesture once, then return to your parking position.",
+        "When someone else is speaking, keep your hands in a Parking Position and avoid touching objects.",
       reflectivePrompt:
-        "When did returning to neutral reduce my nervous movement?",
-      durationDays: 5,
-      day: 4
-    },
-    {
-      id: "day4_move_pause_speak",
-      title: "Pause Before Speaking",
-      description:
-        "Use move → pause → speak twice today.",
-      reflectivePrompt:
-        "Did pausing before speaking increase attention?",
-      durationDays: 5,
+        "Did keeping my hands still change how focused I felt?",
+      durationDays: 3,
       day: 4
     }
   ]

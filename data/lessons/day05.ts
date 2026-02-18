@@ -3,15 +3,42 @@ import { Lesson } from "./types";
 export const day05: Lesson = {
   id: 5,
   day: 5,
-  title: "The Art of Active Listening",
-  description:
-    "Learn how listening can help other people feel seen, heard, and safe to speak.",
+  title: "Basic Active Listening",
+  description: "Listen deeply. Reflect clearly. Ask with purpose.",
+  estimatedDurationMinutes: 15,
 
-  estimatedDurationMinutes: 20,
+  skillName: "Active Listening",
+  identityFrame: "A person who listens so well that others feel truly understood.",
 
-  // --------------------------------------------------
-  // VIDEOS (overview)
-  // --------------------------------------------------
+  content: "",
+
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "On Day 4 you trained calm stillness.\n\nToday you use that calm to truly listen.\n\nMost people think charisma comes from speaking well.\nIt actually starts with listening well."
+    },
+    {
+      type: "paragraph",
+      title: "1. Why This Matters",
+      text: "When people feel heard, they relax.\n\nWhen they relax, they trust you more.\n\nTrust makes your presence stronger and more charismatic.\n\nToday you learn a simple loop:\nReflect, then ask one open question."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Charismatic communicators do not rush to reply.\nThey pause. They reflect. They ask.\n\nToday, you practice powerful listening."
+    }
+  ],
+
+  identityShift: "Stillness made your presence calm.\n\nActive listening makes your presence warm.\n\nCalm + Warm = Charismatic Connection.",
+
+  reflectionPrompts: [
+    "Which reflection worked best today?",
+    "When did I want to interrupt?",
+    "Which open question created deeper talk?",
+    "Tomorrow, where will I use Reflect then Open?"
+  ],
+
   videos: [
     {
       label: "Active Listening Skills",
@@ -27,58 +54,43 @@ export const day05: Lesson = {
     },
   ],
 
-  // --------------------------------------------------
-  // INTRO CONTENT
-  // --------------------------------------------------
-  content: `## Daily Focus: Helping Others Feel Seen and Heard
-**Time Required:** ~15–20 minutes
-
-Charismatic people are not only good speakers.
-They listen in a way that makes other people feel important.
-
-Today is about noticing how attention, silence, and simple words
-can change how safe and open a conversation feels.`,
-
-  // --------------------------------------------------
-  // STEPS
-  // --------------------------------------------------
   steps: [
     {
       id: 1,
-      title: "The Core Loop: Reflect and Invite",
-      description:
-        "Use simple reflection and one open question to keep attention on the other person.",
+      title: "Reflect, Then Open",
+      description: "Let them finish. Reflect once. Ask one open question.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "A simple two-part loop: say what you heard in your own words, then invite the person to continue with a question that starts with “What” or “How.”",
+          title: "Awareness",
+          text: "Think of your last talk.\n\nDid you reply before fully understanding?\n\nThat breaks connection."
         },
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "To show that you are listening and to help the other person share more.",
+          type: "callout",
+          variant: "insight",
+          text: "Let them finish. Reflect once. Ask one open question."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice (5-10 minutes)",
           items: [
-            "When the person finishes speaking, wait and silently count to two.",
-            "Reflect what you heard using your own words.",
-            "Ask one open question that starts with “What” or “How.”",
-          ],
+            "Let them finish speaking.",
+            "Wait calmly: count 1-2 in your head.",
+            "Reflect in one sentence: Sounds like... or So you are saying...",
+            "Ask one open question: What was hardest? or How do you feel about it?"
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "If someone says, “I’m worried about the presentation,” you might say: “It sounds like the pressure feels high. What part are you most concerned about?”",
+          type: "callout",
+          variant: "insight",
+          text: "Friend says: Work has been stressful. You say: Sounds like the pace increased a lot. Then: What part feels most difficult?"
         },
         {
-          type: "paragraph",
-          title: "Optional Video",
-          text: "This video shows clear and simple phrases you can reuse, such as “So what I’m hearing is…”. The speaker talks slowly and clearly, which can be helpful for non-native English speakers.",
-        },
+          type: "callout",
+          variant: "win",
+          text: "You show calm attention. People feel understood."
+        }
       ],
       videos: [
         {
@@ -90,74 +102,69 @@ can change how safe and open a conversation feels.`,
 
     {
       id: 2,
-      title: "Charismatic Silence: The 2-Beat Pause",
-      description:
-        "Use stillness and silence to show that you are processing their words.",
+      title: "Show Listening with Your Body",
+      description: "Use posture, eye contact, and small signals.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "A short pause after the other person stops speaking. This pause shows care and attention.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To avoid interrupting and to give your response more weight.",
+          title: "Insight",
+          text: "Your body can say I am listening before your words do."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice",
           items: [
-            "Keep your body still, with hands in a relaxed resting position.",
-            "When they stop talking, take one slow breath before speaking.",
-            "Give one small, slow nod to show you are following.",
-          ],
+            "Face the person, shoulders relaxed.",
+            "Hold eye contact 3-4 seconds, then look away briefly.",
+            "Nod once or say I see or mm-hmm.",
+            "Pause one breath before replying."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "By waiting two seconds before replying, you may appear calmer and more thoughtful. People often feel more understood.",
+          type: "callout",
+          variant: "insight",
+          text: "You stay still, nod once, then reflect calmly. Your words feel more sincere."
         },
+        {
+          type: "callout",
+          variant: "win",
+          text: "Your calm body increases trust."
+        }
       ],
     },
 
     {
       id: 3,
-      title: "Label the Feeling",
-      description:
-        "Notice and name the emotion behind the words.",
+      title: "Capture Facts and Feelings",
+      description: "Paraphrase facts. Name the feeling.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Listening not only for facts, but also for how the person feels.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To build emotional safety and show empathy.",
+          title: "Insight",
+          text: "People want to feel understood and emotionally seen."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice",
           items: [
-            "Listen for the general feeling, such as stress, excitement, or tiredness.",
-            "Add one emotion word to your reflection.",
-            "Check by asking, “Did I get that right?”",
-          ],
+            "Restate the situation: So the deadline moved earlier.",
+            "Name the emotion: That sounds frustrating.",
+            "Check accuracy: Did I get that right?",
+            "Ask one open question."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "Saying “It sounds like you’re feeling overwhelmed” often feels more supportive than only talking about the problem.",
+          type: "callout",
+          variant: "insight",
+          text: "Teammate says: The client added new tasks. You say: So scope increased last minute. That sounds stressful. Did I get that right? How will you approach it?"
         },
         {
-          type: "paragraph",
-          title: "Optional Video",
-          text: "This video explains why naming emotions can lower tension and help people feel safer during conversations.",
-        },
+          type: "callout",
+          variant: "win",
+          text: "You feel present and emotionally intelligent."
+        }
       ],
       videos: [
         {
@@ -169,40 +176,41 @@ can change how safe and open a conversation feels.`,
 
     {
       id: 4,
-      title: "The Anti-Fix Rule",
-      description:
-        "Resist the urge to give advice or tell your own story.",
+      title: "Listen Without Fixing",
+      description: "Stay with their story, not yours.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Keeping the focus on the other person instead of fixing, advising, or comparing.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To help the other person feel supported rather than corrected.",
+          title: "Insight",
+          text: "Interrupting, advising, or telling your own story breaks connection."
         },
         {
           type: "numbered",
-          title: "How to Notice It",
+          title: "Practice",
           items: [
-            "Avoid saying “You should…” unless they ask for advice.",
-            "Avoid jumping in with your own story.",
-            "Before the conversation ends, summarize their main point in one sentence.",
-          ],
+            "Reflect once.",
+            "Ask one open question.",
+            "Do NOT give advice unless asked.",
+            "Do NOT interrupt.",
+            "Do NOT shift to your own story."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of sharing your own solution, you might say: “That sounds like a big challenge. How can I support you?”",
+          type: "callout",
+          variant: "check",
+          text: "Close by summarizing in one line."
         },
         {
-          type: "paragraph",
-          title: "Optional Video",
-          text: "This video talks about listening, restraint, and avoiding common conversation traps.",
+          type: "callout",
+          variant: "insight",
+          text: "Colleague vents. You reflect, ask, then summarize their next step. They feel supported, not corrected."
         },
+        {
+          type: "callout",
+          variant: "win",
+          text: "You are becoming someone people trust."
+        }
       ],
       videos: [
         {
@@ -211,40 +219,8 @@ can change how safe and open a conversation feels.`,
         },
       ],
     },
-
-    {
-      id: 5,
-      title: "Evening Reflection",
-      description:
-        "Notice patterns in how you listened today.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To become aware of habits that help or block good listening.",
-        },
-        {
-          type: "numbered",
-          title: "Reflection Questions (5 minutes)",
-          items: [
-            "Which Reflect and Invite moment led to the best conversation today?",
-            "When did I feel the urge to interrupt or give advice?",
-            "What one cue will I pay attention to tomorrow?",
-          ],
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "You may notice that naming someone’s stress helped them relax and speak more clearly.",
-        },
-      ],
-    },
   ],
 
-  // --------------------------------------------------
-  // FLASHCARDS
-  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
@@ -272,15 +248,12 @@ can change how safe and open a conversation feels.`,
     },
     {
       id: 5,
-      question: "Why are “What” and “How” questions important?",
+      question: "Why are \"What\" and \"How\" questions important?",
       answer:
         "They keep the conversation focused on the other person.",
     },
   ],
 
-  // --------------------------------------------------
-  // QUIZ
-  // --------------------------------------------------
   quiz: [
     {
       id: 1,
@@ -330,7 +303,7 @@ can change how safe and open a conversation feels.`,
       id: 5,
       question: "Which question supports active listening?",
       options: [
-        "Why didn’t you fix it?",
+        "Why didn't you fix it?",
         "Are you sure?",
         "What feels hardest right now?",
         "Did you do it wrong?",
@@ -339,15 +312,12 @@ can change how safe and open a conversation feels.`,
     },
   ],
 
-  // --------------------------------------------------
-  // HABITS
-  // --------------------------------------------------
   habits: [
     {
       id: "day5_whathow",
       title: "The What / How habit",
       description:
-        "In each conversation, ask at least one question that starts with “What” or “How” before sharing your opinion.",
+        "In each conversation, ask at least one question that starts with \"What\" or \"How\" before sharing your opinion.",
       reflectivePrompt:
         "Did I stay curious before giving my own view?",
       durationDays: 7,

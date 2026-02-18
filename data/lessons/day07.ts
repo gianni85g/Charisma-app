@@ -3,291 +3,253 @@ import { Lesson } from "./types";
 export const day07: Lesson = {
   id: 7,
   day: 7,
-  title: "Grounding & Emotional Stability",
-  description:
-    "Learn how to remain calm and present under pressure to build trust and authority.",
+  title: "Grounding & Emotional Regulation",
+  description: "Stay calm when emotions rise. Respond by choice.",
+  estimatedDurationMinutes: 15,
 
-  estimatedDurationMinutes: 20,
+  skillName: "Emotional Grounding",
+  identityFrame: "A person who stays calm and chooses their response, even under pressure.",
 
-  // --------------------------------------------------
-  // VIDEOS (overview)
-  // --------------------------------------------------
+  content: "",
+
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "You can listen. You can mirror.\n\nBut under stress, these skills collapse.\n\nToday you train calm control when emotions rise."
+    },
+    {
+      type: "paragraph",
+      title: "1. Why This Matters",
+      text: "Charisma is not loud confidence.\n\nIt is calm control under pressure.\n\nGrounding keeps your voice steady and your mind clear."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Charismatic communicators choose their response.\n\nThey do not react emotionally.\nThey pause, breathe, and proceed with intention.\n\nToday, you practice chosen response."
+    }
+  ],
+
+  identityShift: "Grounding makes your calm reliable.\n\nReliable calm creates strong presence.\n\nYou are becoming emotionally steady.",
+
+  reflectionPrompts: [
+    "When did grounding help most?",
+    "Which method worked best?",
+    "Where will I ground earlier tomorrow?"
+  ],
+
   videos: [
     {
       label: "60-Second Anxiety Relief",
-      url: "https://www.youtube.com/shorts/tZVM8lo9FbU",
+      url: "https://www.youtube.com/shorts/tZVM8lo9FbU"
     },
     {
       label: "How to do PMR",
-      url: "https://www.youtube.com/watch?v=1nZEdqcGVzo",
+      url: "https://www.youtube.com/watch?v=1nZEdqcGVzo"
     },
     {
       label: "1-Minute Box Breathing",
-      url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y",
+      url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y"
     },
     {
       label: "The STOP Technique",
-      url: "https://www.youtube.com/watch?v=tStXi7f7Vgk",
-    },
+      url: "https://www.youtube.com/watch?v=tStXi7f7Vgk"
+    }
   ],
 
-
-  // --------------------------------------------------
-  // INTRO CONTENT
-  // --------------------------------------------------
-  content: `## Daily Focus: Calm Under Pressure
-**Time Required:** ~15–20 minutes
-
-People trust those who stay steady.
-
-When your body is calm, your voice steadies.
-When your voice steadies, others feel safe.
-
-Today is about grounding yourself physically and mentally,
-so that pressure does not control your presence.`,
-
-  // --------------------------------------------------
-  // STEPS
-  // --------------------------------------------------
   steps: [
     {
       id: 1,
-      title: "The 5-4-3-2-1 Reset",
-      description:
-        "A sensory technique that brings your attention back to the present moment.",
+      title: "5-4-3-2-1 Grounding Reset",
+      description: "Calm your mind fast before important moments.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "A grounding exercise that shifts your focus from racing thoughts to your physical surroundings.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To interrupt mental spirals and reduce stress quickly.",
+          title: "Insight",
+          text: "Focusing on senses brings you back to the present."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "Practice",
           items: [
             "Name 5 things you see.",
-            "Name 4 things you can touch.",
+            "Name 4 things you feel.",
             "Name 3 things you hear.",
-            "Name 2 things you can smell.",
-            "Name 1 thing you can taste.",
-          ],
+            "Name 2 smells.",
+            "Name 1 taste."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Why This Works",
-          text: "It shifts your brain from worry mode to observation mode, helping regulate your nervous system.",
+          type: "callout",
+          text: "Before a call, nerves rise. You do the reset. Your breath slows.",
+          variant: "insight"
         },
+        {
+          type: "callout",
+          text: "You regain mental control quickly.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "60-Second Anxiety Relief",
-          url: "https://www.youtube.com/shorts/tZVM8lo9FbU",
-        },
-      ],
+          url: "https://www.youtube.com/shorts/tZVM8lo9FbU"
+        }
+      ]
     },
-
     {
       id: 2,
-      title: "The Tension Release",
-      description:
-        "Use progressive muscle relaxation to soften your posture.",
+      title: "Release Body Tension",
+      description: "Release tension in seconds.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Progressive Muscle Relaxation (PMR) involves tensing and then fully releasing muscle groups.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To remove stiffness so your body appears calm and approachable.",
+          title: "Insight",
+          text: "When the body relaxes, the mind follows."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "Practice",
           items: [
-            "Shrug your shoulders to your ears, hold for 3 seconds, then drop them.",
-            "Clench your fists for 3 seconds, then open your hands fully.",
-            "Tighten your face briefly, then relax your jaw.",
-          ],
+            "Lift shoulders, hold 3 seconds, release.",
+            "Make a fist, hold 3 seconds, relax.",
+            "Scrunch face, hold 3 seconds, release."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "Before an interview, releasing your shoulders and hands may instantly soften your posture.",
+          type: "callout",
+          text: "Before a social event, you do the quick routine. Your body feels lighter immediately.",
+          variant: "insight"
         },
+        {
+          type: "callout",
+          text: "You remove physical stress signals.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "How to do PMR",
-          url: "https://www.youtube.com/watch?v=1nZEdqcGVzo",
-        },
-      ],
+          url: "https://www.youtube.com/watch?v=1nZEdqcGVzo"
+        }
+      ]
     },
-
     {
       id: 3,
-      title: "Box Breathing",
-      description:
-        "A rhythmic breathing pattern used to regulate the nervous system.",
+      title: "Box Breathing for Control",
+      description: "Use a 4-4-4-4 breathing cycle.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "A four-part breathing cycle that stabilizes your breath and voice.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To prevent shaky voice or visible nervousness.",
+          title: "Insight",
+          text: "Breath rhythm controls heart rate and calmness."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "Practice",
           items: [
-            "Inhale for 4 seconds.",
-            "Hold for 4 seconds.",
-            "Exhale for 4 seconds.",
-            "Hold for 4 seconds.",
-            "Repeat 4 times.",
-          ],
+            "Inhale 4 seconds.",
+            "Hold 4 seconds.",
+            "Exhale 4 seconds.",
+            "Hold 4 seconds.",
+            "Repeat 5 cycles."
+          ]
         },
+        {
+          type: "callout",
+          text: "Before sharing your opinion in a meeting, you breathe calmly. Your voice becomes steady.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          text: "You create confident vocal control.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "1-Minute Box Breathing",
-          url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y",
-        },
-      ],
+          url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y"
+        }
+      ]
     },
-
     {
       id: 4,
-      title: "The S.T.O.P. Technique",
-      description:
-        "A mental pause to prevent impulsive reactions.",
+      title: "STOP Technique",
+      description: "Create space before responding.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "A short mental reset used when strong emotions arise.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To respond calmly instead of reacting emotionally.",
+          title: "Insight",
+          text: "Pause breaks emotional reactions."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "The STOP Method",
           items: [
-            "Stop immediately.",
-            "Take one slow breath.",
-            "Observe what you feel physically.",
-            "Proceed with a steady tone.",
-          ],
+            "S - Stop.",
+            "T - Take a slow breath.",
+            "O - Observe thoughts and feelings.",
+            "P - Proceed calmly."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "If criticized in a meeting, pausing before replying may help you respond clearly instead of defensively.",
+          type: "callout",
+          text: "Someone interrupts you. You pause, breathe, then reply clearly.",
+          variant: "insight"
         },
+        {
+          type: "callout",
+          text: "You respond with intention, not impulse.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "The STOP Technique",
-          url: "https://www.youtube.com/watch?v=tStXi7f7Vgk",
-        },
-      ],
-    },
-
-    {
-      id: 5,
-      title: "Daily Habits (Task Log)",
-      description:
-        "Practice grounding consistently for the next 5 days.",
-      content: "",
-      structuredContent: [
-        {
-          type: "numbered",
-          title: "Practice Tasks",
-          items: [
-            "Perform the 5-4-3-2-1 reset at the start of your day.",
-            "Do 3 cycles of Box Breathing before entering a room or call.",
-            "Each time you check your phone, release your shoulders.",
-          ],
-        },
-      ],
-    },
-
-    {
-      id: 6,
-      title: "Reflection",
-      description:
-        "Notice which grounding tool worked best.",
-      content: "",
-      structuredContent: [
-        {
-          type: "numbered",
-          title: "Quick Check-In",
-          items: [
-            "Which grounding tool felt most natural today?",
-            "When did you notice your body relax?",
-            "Where might you need a S.T.O.P. pause tomorrow?",
-          ],
-        },
-      ],
-    },
+          url: "https://www.youtube.com/watch?v=tStXi7f7Vgk"
+        }
+      ]
+    }
   ],
 
-  // --------------------------------------------------
-  // FLASHCARDS
-  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
       question: "What does the 5-4-3-2-1 reset do?",
       answer:
-        "It brings your focus back to the present moment.",
+        "It brings your focus back to the present moment."
     },
     {
       id: 2,
       question: "Why use muscle release?",
       answer:
-        "To remove physical tension and soften posture.",
+        "To remove physical tension and soften posture."
     },
     {
       id: 3,
       question: "How long is each part of box breathing?",
       answer:
-        "Four seconds each.",
+        "Four seconds each."
     },
     {
       id: 4,
       question: "What does STOP help prevent?",
       answer:
-        "Impulsive emotional reactions.",
+        "Impulsive emotional reactions."
     },
     {
       id: 5,
       question: "Why is grounding important?",
       answer:
-        "Calm presence builds trust and authority.",
-    },
+        "Calm presence builds trust and authority."
+    }
   ],
 
-  // --------------------------------------------------
-  // QUIZ
-  // --------------------------------------------------
   quiz: [
     {
       id: 1,
@@ -296,9 +258,9 @@ so that pressure does not control your presence.`,
         "Memories",
         "Future planning",
         "Physical senses",
-        "Problem solving",
+        "Problem solving"
       ],
-      correctAnswer: 2,
+      correctAnswer: 2
     },
     {
       id: 2,
@@ -307,9 +269,9 @@ so that pressure does not control your presence.`,
         "Increase energy",
         "Remove stiffness",
         "Speak louder",
-        "Think faster",
+        "Think faster"
       ],
-      correctAnswer: 1,
+      correctAnswer: 1
     },
     {
       id: 3,
@@ -318,9 +280,9 @@ so that pressure does not control your presence.`,
         "Vocabulary",
         "Nervous system",
         "Memory",
-        "Posture only",
+        "Posture only"
       ],
-      correctAnswer: 1,
+      correctAnswer: 1
     },
     {
       id: 4,
@@ -329,9 +291,9 @@ so that pressure does not control your presence.`,
         "Sit, Think, Observe, Perform",
         "Stop, Take a breath, Observe, Proceed",
         "Slow, Talk, Organize, Pause",
-        "Stand, Turn, Open, Present",
+        "Stand, Turn, Open, Present"
       ],
-      correctAnswer: 1,
+      correctAnswer: 1
     },
     {
       id: 5,
@@ -340,15 +302,12 @@ so that pressure does not control your presence.`,
         "It shows control and stability",
         "It increases speed",
         "It avoids silence",
-        "It impresses others",
+        "It impresses others"
       ],
-      correctAnswer: 0,
-    },
+      correctAnswer: 0
+    }
   ],
 
-  // --------------------------------------------------
-  // HABITS
-  // --------------------------------------------------
   habits: [
     {
       id: "day7_grounding",
@@ -358,7 +317,7 @@ so that pressure does not control your presence.`,
       reflectivePrompt:
         "Did I intentionally reset before a stressful moment today?",
       durationDays: 5,
-      day: 7,
-    },
-  ],
+      day: 7
+    }
+  ]
 };
