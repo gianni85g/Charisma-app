@@ -19,11 +19,19 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getColorWithAlpha } from "@/utils/color";
-import { Step } from "@/data/lessons/types";
+import { Step, ContentBlock } from "@/data/lessons/types";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { AUTHOR_MODE } from "@/constants/devConfig";
+import {
+  ContentSection,
+  Paragraph,
+  BulletList,
+  NumberedList,
+  Illustration,
+  Callout,
+} from "@/components/ContentSection";
 
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 
@@ -175,6 +183,47 @@ export default function LessonScreen() {
   const hasFlashcards = (lesson.flashcards?.length ?? 0) > 0;
   const hasQuiz = (lesson.quiz?.length ?? 0) > 0;
 
+  const renderContentBlock = (block: ContentBlock, i: number) => {
+    switch (block.type) {
+      case "paragraph":
+        return (
+          <ContentSection key={i} title={block.title}>
+            <Paragraph>{block.text || ""}</Paragraph>
+          </ContentSection>
+        );
+      case "bullets":
+        return (
+          <ContentSection key={i} title={block.title}>
+            <BulletList items={block.items || []} />
+          </ContentSection>
+        );
+      case "numbered":
+        return (
+          <ContentSection key={i} title={block.title}>
+            <NumberedList items={block.items || []} />
+          </ContentSection>
+        );
+      case "illustration":
+        return (
+          <ContentSection key={i} title={block.title}>
+            {block.image ? <Illustration source={block.image} caption={block.caption} /> : null}
+            {block.text ? <Paragraph>{block.text}</Paragraph> : null}
+          </ContentSection>
+        );
+      case "callout":
+        return (
+          <Callout
+            key={i}
+            title={block.title}
+            text={block.text || ""}
+            variant={block.variant}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
     <>
       <ScreenScrollView>
@@ -197,7 +246,28 @@ export default function LessonScreen() {
             >
               {lesson.description}
             </ThemedText>
+            {lesson.skillName ? (
+              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha(theme.primary, 0.08) }]}>
+                <Feather name="target" size={16} color={theme.primary} />
+                <ThemedText style={[styles.metaLabel, { color: theme.textSecondary }]}>Skill Today</ThemedText>
+                <ThemedText style={[styles.metaValue, { color: theme.primary }]}>{lesson.skillName}</ThemedText>
+              </View>
+            ) : null}
+            {lesson.identityFrame ? (
+              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha("#10B981", 0.08) }]}>
+                <Feather name="user" size={16} color="#10B981" />
+                <ThemedText style={[styles.metaLabel, { color: theme.textSecondary }]}>Who You Are Becoming</ThemedText>
+                <ThemedText style={[styles.metaValueWrap, { color: theme.text }]}>{lesson.identityFrame}</ThemedText>
+              </View>
+            ) : null}
           </View>
+
+          {/* INTRO BLOCKS */}
+          {lesson.introBlocks && lesson.introBlocks.length > 0 ? (
+            <View style={styles.introSection}>
+              {lesson.introBlocks.map(renderContentBlock)}
+            </View>
+          ) : null}
 
           {/* STEPS */}
           {totalSteps > 0 && (
@@ -354,6 +424,35 @@ export default function LessonScreen() {
             </View>
           ) : null}
 
+          {/* IDENTITY SHIFT */}
+          {lesson.identityShift ? (
+            <View style={[styles.identityShiftCard, { backgroundColor: getColorWithAlpha(theme.primary, 0.06), borderColor: getColorWithAlpha(theme.primary, 0.15) }]}>
+              <View style={styles.identityShiftHeader}>
+                <Feather name="refresh-cw" size={18} color={theme.primary} />
+                <ThemedText style={[styles.sectionTitle, { color: theme.primary }]}>Identity Shift</ThemedText>
+              </View>
+              <ThemedText style={[styles.identityShiftText, { color: theme.text }]}>
+                {lesson.identityShift}
+              </ThemedText>
+            </View>
+          ) : null}
+
+          {/* REFLECTION */}
+          {lesson.reflectionPrompts && lesson.reflectionPrompts.length > 0 ? (
+            <View style={styles.reflectionSection}>
+              <View style={styles.reflectionHeader}>
+                <Feather name="edit-3" size={18} color={theme.primary} />
+                <ThemedText style={styles.sectionTitle}>Reflection</ThemedText>
+              </View>
+              {lesson.reflectionPrompts.map((prompt, index) => (
+                <View key={index} style={[styles.reflectionItem, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
+                  <ThemedText style={[styles.reflectionNumber, { color: theme.primary }]}>{index + 1}</ThemedText>
+                  <ThemedText style={[styles.reflectionText, { color: theme.text }]}>{prompt}</ThemedText>
+                </View>
+              ))}
+            </View>
+          ) : null}
+
           {/* COMPLETE */}
           {isLessonCompleted ? (
             <View
@@ -457,6 +556,76 @@ const styles = StyleSheet.create({
   practiceTextContent: { flex: 1 },
   practiceTitle: { fontSize: 16, fontWeight: "600" },
   practiceSubtitle: { fontSize: 13 },
+
+  metaRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    flexWrap: "wrap",
+  },
+  metaLabel: {
+    fontSize: 13,
+    fontWeight: "600",
+  },
+  metaValue: {
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  metaValueWrap: {
+    fontSize: 14,
+    fontWeight: "500",
+    lineHeight: 22,
+    flexShrink: 1,
+  },
+
+  introSection: {
+    gap: Spacing.lg,
+  },
+
+  identityShiftCard: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.large,
+    borderWidth: 1,
+    gap: Spacing.md,
+  },
+  identityShiftHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+  },
+  identityShiftText: {
+    fontSize: 16,
+    lineHeight: 26,
+  },
+
+  reflectionSection: {
+    gap: Spacing.md,
+  },
+  reflectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+  },
+  reflectionItem: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: Spacing.md,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+  },
+  reflectionNumber: {
+    fontSize: 16,
+    fontWeight: "700",
+    marginTop: 2,
+  },
+  reflectionText: {
+    fontSize: 15,
+    lineHeight: 24,
+    flex: 1,
+  },
 
   completedBanner: {
     flexDirection: "row",
