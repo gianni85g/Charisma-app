@@ -502,6 +502,7 @@ export default function LessonScreen() {
         visible={showCompletionModal}
         day={lesson.day}
         streak={userProgress.streakCount}
+        skillName={lesson.skillName}
         onContinue={handleContinue}
         onViewPractices={handleViewPractices}
       />

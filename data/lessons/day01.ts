@@ -3,98 +3,78 @@ import { Lesson } from "./types";
 export const day01: Lesson = {
   id: 1,
   day: 1,
-  title: "Build the Calm That Makes People Lean In",
+  title: "Build Calm Presence",
   description: "Train calm control and foundational presence that makes others feel seen and steady around you.",
   estimatedDurationMinutes: 15,
 
-  content: `
-## DAY 1 — Build the Calm That Makes People Lean In
+  skillName: "Mindful Presence",
+  identityFrame: "A person who enters every conversation calm and fully there.",
 
-### Skill You’re Training Today
-Foundational Presence
+  content: "",
 
-### Identity Frame
-Today, you begin becoming someone who enters a room calm, grounded, and fully there.
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "Most people think charisma means talking well.\n\nThat is wrong.\n\nCharisma starts with being calm and present.\n\nIf your mind is distracted, people feel it.\nIf your body is tense, people see it.\n\nToday you train control over your state."
+    },
+    {
+      type: "paragraph",
+      title: "1. The Problem",
+      text: "Think about your last conversation.\n\nWere you fully listening?\nOr thinking about what to say next?\n\nWhen your attention is divided, connection becomes weak.\n\nPresence is rare.\nThat is why it is powerful."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Presence is not a personality trait.\n\nIt is breathing + attention.\n\nWhen you breathe slowly:\nYour body relaxes.\nYour voice slows down.\nYour mind becomes clearer.\n\nCalm breath = calm presence."
+    }
+  ],
 
-🔥 Curiosity Hook
+  identityShift: "You are not \"trying to be charismatic.\"\n\nYou are becoming someone who:\n\nControls their breath.\nStays calm.\nListens fully.\n\nThat is real presence.",
 
-Most people think charisma starts with talking.
-
-It doesn’t.
-
-It starts with nervous system control.
-
-If you cannot regulate your state, you cannot control your presence.
-Today you train the invisible skill that makes everything else work.
-
----
-
-## The Narrative Arc
-
-### 1️⃣ Problem Awareness — The Hidden Presence Killer
-
-Have you ever been in a conversation while thinking about something else?
-
-That micro-distraction is felt immediately.
-
-People don’t consciously analyze it — they sense it.
-
-Charisma dies in divided attention.
-
-Quick self-check:
-In your last conversation, were you fully there — or partially rehearsing what to say next?
-
----
-
-### 2️⃣ Insight Shift — Presence Is Physiological
-
-Presence is not personality.
-It’s physiology.
-
-When your breath is rushed → your speech rushes.
-When your nervous system is tense → your body leaks tension.
-
-Calm breathing creates calm authority.
-
-Today you train this deliberately.
-`,
+  reflectionPrompts: [
+    "When will you use one reset breath tomorrow?",
+    "What physical sign will remind you?",
+    "From 1 to 5, how present did you feel today?"
+  ],
 
   videos: [],
 
   steps: [
     {
       id: 1,
-      title: "Step 1 — Build the Base State (Morning Grounding)",
-      description: "Train calm authority before your day begins.",
+      title: "Morning Calm (5 minutes)",
+      description: "Train calm focus before your day begins.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Emotional Frame",
-          text: "Train Calm Authority"
+          title: "Train Calm Focus",
+          text: "Start your day with intentional calm. This short exercise builds the foundation for everything else."
         },
         {
           type: "numbered",
-          title: "Micro-Experiment (5 Minutes)",
+          title: "Your Practice",
           items: [
             "Sit upright.",
             "Set a 5-minute timer.",
             "Inhale 4 seconds.",
             "Exhale 6 seconds.",
-            "Let your shoulders soften.",
-            "Let your jaw unclench.",
-            "When your mind drifts, return to the breath."
+            "Relax your shoulders.",
+            "If your mind wanders, gently return to the breath."
           ]
         },
         {
-          type: "paragraph",
-          title: "Mental Check",
-          text: "Did your body soften by the third breath?"
+          type: "callout",
+          title: "Check",
+          text: "After a few breaths, does your body feel softer?",
+          variant: "check"
         },
         {
-          type: "paragraph",
-          title: "Micro-Win Reinforcement",
-          text: "You are building emotional regulation — the foundation of executive presence."
+          type: "callout",
+          title: "Small Win",
+          text: "You are training emotional control.\nThis is the base of confidence.",
+          variant: "win"
         }
       ],
       videos: [
@@ -104,75 +84,80 @@ Today you train this deliberately.
         }
       ]
     },
-
     {
       id: 2,
-      title: "Step 2 — Pre-Conversation Reset",
-      description: "Enter conversations intentionally.",
+      title: "Before a Conversation (1 minute)",
+      description: "Enter with intention.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Emotional Frame",
-          text: "Enter Conversations Intentionally"
+          title: "Enter With Intention",
+          text: "Before your next conversation:"
         },
         {
           type: "numbered",
-          title: "Before Your Next Interaction",
+          title: "Quick Reset",
           items: [
             "Take 3 slow breaths.",
-            "Silently say: “I am fully present with this person.”",
-            "Then enter the conversation."
+            "Say silently: \"I am fully present.\"",
+            "Then begin speaking."
           ]
         },
         {
-          type: "paragraph",
-          title: "Social Simulation",
-          text: "Imagine you are about to meet a new colleague. How would your first sentence change if you were fully grounded?"
+          type: "callout",
+          title: "Imagine",
+          text: "You meet someone new.\nHow would you speak if you were fully calm?",
+          variant: "insight"
         },
         {
-          type: "paragraph",
-          title: "Micro-Win",
-          text: "You just practiced deliberate entry — most people never do this."
+          type: "callout",
+          title: "Small Win",
+          text: "You are choosing your state on purpose.\nMost people do not.",
+          variant: "win"
         }
       ]
     },
-
     {
       id: 3,
-      title: "Step 3 — In-Conversation Power Move",
-      description: "Use silence as stability under pressure.",
+      title: "During a Conversation",
+      description: "Use the Power Pause when tension rises.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Friction Moment",
-          text: "Most people rush when challenged. Charismatic people pause."
+          title: "Use the Power Pause",
+          text: "When you feel tension:"
         },
         {
-          type: "paragraph",
-          title: "Emotional Frame",
-          text: "Use Silence as Stability"
+          type: "bullets",
+          items: [
+            "Tight chest",
+            "Fast thinking",
+            "Urge to interrupt"
+          ]
         },
         {
           type: "numbered",
-          title: "When Tension Rises",
+          title: "Do This",
           items: [
-            "Notice the trigger (tight chest, urge to interrupt).",
-            "Take one quiet 4–6 breath.",
+            "Inhale 4 seconds.",
+            "Exhale 6 seconds.",
             "Finish the exhale.",
             "Then speak."
           ]
         },
         {
-          type: "paragraph",
-          title: "Mental Check",
-          text: "Did your voice feel slower and steadier after the breath?"
+          type: "callout",
+          title: "Check",
+          text: "Did your voice feel more stable?",
+          variant: "check"
         },
         {
-          type: "paragraph",
-          title: "Micro-Win",
-          text: "This is how leaders answer difficult questions."
+          type: "callout",
+          title: "Small Win",
+          text: "Calm under pressure builds respect.",
+          variant: "win"
         }
       ],
       videos: [
@@ -182,69 +167,41 @@ Today you train this deliberately.
         }
       ]
     },
-
     {
       id: 4,
-      title: "Step 4 — Automate Presence (Habit Linking)",
-      description: "Install presence into your environment.",
+      title: "Build the Habit",
+      description: "Make presence automatic throughout your day.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Why This Works",
-          text: "Presence should not require motivation. It should be triggered."
+          text: "Choose 3 daily actions:"
+        },
+        {
+          type: "bullets",
+          items: [
+            "Opening a door",
+            "Sitting down",
+            "Picking up your phone"
+          ]
         },
         {
           type: "numbered",
-          title: "Choose 3 Daily Cues",
+          title: "Each Time",
           items: [
-            "Opening a door.",
-            "Sitting at your desk.",
-            "Picking up your phone."
+            "Take one slow breath.",
+            "Relax your shoulders."
           ]
         },
         {
           type: "paragraph",
-          title: "Action",
-          text: "Every trigger → one slow breath and shoulder reset."
+          text: "This makes presence automatic."
         },
         {
-          type: "paragraph",
-          title: "Mental Check",
-          text: "Which trigger will happen most often today?"
-        },
-        {
-          type: "paragraph",
-          title: "Micro-Win",
-          text: "You are installing presence into your environment."
-        }
-      ]
-    },
-
-    {
-      id: 5,
-      title: "Step 5 — Identity Upgrade & Reflection",
-      description: "Turn practice into identity.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Identity Shift",
-          text: "You are no longer trying to be charismatic. You are becoming someone who controls their state, enters conversations grounded, and uses breath to stabilize tension."
-        },
-        {
-          type: "numbered",
-          title: "High-Engagement Reflection",
-          items: [
-            "In your next conversation within 24 hours, when will you intentionally use a reset breath?",
-            "What physical signal will remind you to pause?",
-            "On a scale 1–5, how grounded did you feel today compared to normal?"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Commitment",
-          text: "Commit to one specific moment tomorrow."
+          type: "callout",
+          title: "Small Win",
+          text: "You are training awareness all day.",
+          variant: "win"
         }
       ]
     }
@@ -263,18 +220,18 @@ Today you train this deliberately.
     },
     {
       id: 3,
-      question: "What is task mode versus people mode?",
-      answer: "Task mode focuses on goals and outcomes, while people mode focuses on the person you are with."
+      question: "How does breathing affect presence?",
+      answer: "Slow breathing relaxes your body, slows your voice, and clears your mind, creating calm presence."
     },
     {
       id: 4,
-      question: "What is the Beat Pause?",
-      answer: "The Beat Pause is a short breath pause that helps you respond calmly instead of rushing."
+      question: "What is the Power Pause?",
+      answer: "The Power Pause is a short breath pause (inhale 4s, exhale 6s) that helps you respond calmly under pressure."
     },
     {
       id: 5,
       question: "What is a physical anchor?",
-      answer: "A physical anchor is an everyday object that reminds you to return to presence."
+      answer: "A physical anchor is an everyday action (like opening a door) that reminds you to return to presence."
     }
   ],
 
@@ -292,7 +249,7 @@ Today you train this deliberately.
     },
     {
       id: 2,
-      question: "The main purpose of the Morning Grounding is to:",
+      question: "The main purpose of Morning Calm is to:",
       options: [
         "Increase productivity",
         "Create a calm base for the day",
@@ -303,18 +260,18 @@ Today you train this deliberately.
     },
     {
       id: 3,
-      question: "The Doorway Reset helps you shift from:",
+      question: "What does the Power Pause help you shift from?",
       options: [
         "Stress to relaxation",
         "Confidence to calmness",
-        "Task mode to people mode",
+        "Reactive to intentional",
         "Silence to speaking"
       ],
       correctAnswer: 2
     },
     {
       id: 4,
-      question: "The Beat Pause is most useful when you:",
+      question: "The Power Pause is most useful when you:",
       options: [
         "Feel the urge to interrupt or rush",
         "Are already calm",
@@ -325,7 +282,7 @@ Today you train this deliberately.
     },
     {
       id: 5,
-      question: "Why are physical anchors effective?",
+      question: "Why are daily habit anchors effective?",
       options: [
         "They improve memory",
         "They remove the need for awareness",

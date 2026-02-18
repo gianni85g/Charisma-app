@@ -10,6 +10,7 @@ interface CompletionModalProps {
   visible: boolean;
   day: number;
   streak: number;
+  skillName?: string;
   onContinue: () => void;
   onViewPractices?: () => void;
 }
@@ -27,6 +28,7 @@ export function CompletionModal({
   visible,
   day,
   streak,
+  skillName,
   onContinue,
   onViewPractices,
 }: CompletionModalProps) {
@@ -65,6 +67,12 @@ export function CompletionModal({
           <ThemedText style={[styles.streak, { color: theme.textSecondary }]}>
             {streak > 1 ? `${streak}-day streak!` : "Keep going!"}
           </ThemedText>
+
+          {skillName ? (
+            <ThemedText style={[styles.skillMessage, { color: theme.primary }]}>
+              You trained: {skillName}
+            </ThemedText>
+          ) : null}
 
           <ThemedText style={[styles.quote, { color: theme.textSecondary }]}>
             "{quote}"
@@ -130,6 +138,11 @@ const styles = StyleSheet.create({
   streak: {
     fontSize: 18,
     fontWeight: "600",
+    textAlign: "center",
+  },
+  skillMessage: {
+    fontSize: 17,
+    fontWeight: "700",
     textAlign: "center",
   },
   quote: {
