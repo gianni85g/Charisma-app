@@ -3,17 +3,40 @@ import { Lesson } from "./types";
 export const day02: Lesson = {
   id: 2,
   day: 2,
-  title: "Eye Contact & Facial Warmth",
-  description:
-    "Use your eyes and facial expression to signal trust and make others feel safe and seen.",
+  title: "Eye Contact & Warm Expression",
+  description: "Use your eyes and facial expression to signal trust and make others feel safe and seen.",
   estimatedDurationMinutes: 15,
 
-  content: `
-## Day 2 — Eye Contact & Facial Warmth
+  skillName: "Warm Eye Contact",
+  identityFrame: "A person whose face makes others feel safe, seen, and welcome.",
 
-**Goal:** Use your eyes and expression to signal trust.  
-Charisma is not only about what you say, but about how safe and seen you make others feel.
-`,
+  content: "",
+
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "Yesterday you trained internal calm.\nYou learned to control your breath, steady your body, and stay present.\n\nToday you take the next step.\n\nCalm is invisible until people can see it.\nYour face is the first thing others read.\n\nIf your face is tense, people pull away.\nIf your eyes are warm, people lean in.\n\nToday you train the visible side of presence."
+    },
+    {
+      type: "paragraph",
+      title: "1. The Problem",
+      text: "Most people do not know what their face looks like during a conversation.\n\nThey may feel friendly inside, but their face shows tension, distraction, or nothing at all.\n\nPeople trust what they see, not what you feel.\n\nIf your expression does not match your intention, connection breaks."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Warmth is not a personality trait.\nIt is a set of small, trainable signals.\n\nSoft eyes. Relaxed jaw. A real smile.\n\nWhen your face is calm and open, people feel safe.\nWhen they feel safe, they trust you.\n\nCalm presence + visible warmth = natural charisma."
+    }
+  ],
+
+  identityShift: "You are not \"trying to look friendly.\"\n\nYou are becoming someone who:\n\nUses calm eye contact.\nSmiles with sincerity.\nMakes others feel welcome without saying a word.\n\nThat is how trust begins.",
+
+  reflectionPrompts: [
+    "When did your warm eye contact change someone's reaction today?",
+    "When did eye contact feel uncomfortable? What helped?",
+    "Tomorrow, which one thing will you focus on: 2-5 second eye contact, soft neutral face, or smile on key words?"
+  ],
 
   videos: [
     {
@@ -25,137 +48,223 @@ Charisma is not only about what you say, but about how safe and seen you make ot
   steps: [
     {
       id: 1,
-      title: "The Warm Face (Mirror Drill)",
-      description: "Train your facial muscles to look approachable and relaxed.",
+      title: "Calm Eye Contact (3 minutes)",
+      description: "Train comfortable, natural eye contact.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "A short mirror practice to soften your face and make it naturally welcoming."
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "To move from a blank or tense face to a warm, inviting one."
+          title: "Why This Matters",
+          text: "Eye contact is the strongest trust signal you have.\n\nToo little eye contact feels evasive.\nToo much feels intense.\n\nThe key is a natural rhythm."
         },
         {
           type: "numbered",
-          title: "How to do it (3 minutes)",
+          title: "Your Practice",
           items: [
-            "Smile with just your mouth and notice how it feels forced.",
-            "Think of a funny or warm memory and let your eyes gently crinkle.",
-            "Relax your jaw and let your lips be light. This is your soft neutral face.",
-            "Practice a tiny, 1-second eyebrow lift as if greeting a friend."
+            "Look at someone's eyes for 2 to 5 seconds.",
+            "Glance away briefly (to the side, not down).",
+            "Return to their eyes.",
+            "While listening: about 70% eye contact.",
+            "While speaking: about 50% eye contact."
           ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Doing this briefly in the morning primes your face so you don’t look grumpy or bored in your first meeting."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Does holding eye contact for 3 seconds feel comfortable or tense?",
+          variant: "check"
+        },
         {
-          url: "https://www.youtube.com/watch?v=aZmlS7n7Re4",
-          label: "Facial warmth and eye expression"
+          type: "callout",
+          title: "Small Win",
+          text: "You are building the foundation of visible trust.\nMost people avoid this practice entirely.",
+          variant: "win"
         }
       ]
     },
-
     {
       id: 2,
-      title: "The 3-to-1 Eye Contact Rule",
-      description:
-        "Use a natural rhythm of eye contact that feels confident and comfortable.",
+      title: "Real Smile & Soft Neutral Face",
+      description: "Train your face to show natural warmth.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "A simple rhythm for maintaining eye contact without staring or avoiding gaze."
+          title: "The Problem",
+          text: "A fake smile uses only the mouth.\nPeople feel it is not real."
         },
         {
           type: "paragraph",
-          title: "Goal",
-          text:
-            "To appear attentive and confident without making others uncomfortable."
+          title: "The Key Idea",
+          text: "A real smile uses your eyes, cheeks, and relaxed face.\nThis makes you look warm and sincere."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Practice (3 minutes)",
           items: [
-            "Look: maintain eye contact for about 3 seconds or until you finish a thought.",
-            "Break: briefly glance to the side for about 1 second, as if thinking.",
-            "Return: bring your gaze back to the other person’s eyes.",
-            "While listening, look more (about 70%). While speaking, look a bit less (about 50%)."
+            "Make a fake smile (mouth only).",
+            "Now think of a happy memory.",
+            "Let your eyes smile too.",
+            "Feel the difference.",
+            "Hold the real smile for 5 to 10 seconds.",
+            "Return to a soft neutral face.",
+            "Repeat 2 to 3 times."
           ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "During a coffee chat, you use the 3-to-1 rule. Your friend feels heard without feeling stared at."
+          type: "bullets",
+          title: "Soft Neutral Face",
+          items: [
+            "Jaw relaxed",
+            "Lips slightly up",
+            "Eyes soft",
+            "Not serious. Not smiling. Just calm and open."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Reset if Tense",
+          text: "Look away. Slow breath. Relax eyes. Return to soft neutral.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Does your normal face look tense?\nOr does it look friendly?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You unlocked natural warmth.",
+          variant: "win"
         }
       ]
     },
-
     {
       id: 3,
-      title: "The Real-Life Warmth Challenge",
-      description:
-        "Practice facial warmth and eye contact in low-stakes situations.",
+      title: "Match Your Face and Your Words",
+      description: "Train alignment between expression and message.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "Applying facial warmth and eye contact in everyday interactions."
+          title: "The Problem",
+          text: "If your face and voice do not match your words, people feel confused.\n\nExample: \"I'm excited\" (but no smile).\nThis feels strange."
         },
         {
           type: "paragraph",
-          title: "Goal",
-          text:
-            "To make warmth automatic so it feels natural when it matters."
+          title: "The Key Idea",
+          text: "When face, voice, and words match, people trust you more."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Practice (3 minutes)",
           items: [
-            "Pick three people: a cashier, delivery person, or colleague.",
-            "Use a soft neutral face.",
-            "Apply the 3-to-1 eye contact rule.",
-            "Offer a genuine smile when you say “Hello” or “Thank you.”"
+            "Say: \"I'm excited about this.\"",
+            "First time: no expression.",
+            "Second time: with a natural smile.",
+            "Notice the difference.",
+            "Now practice 2 real sentences you will say today.",
+            "Smile on the important words.",
+            "Then return to soft neutral."
           ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "You use the 3-to-1 rule with a barista. They respond warmly and the interaction feels more human."
+          type: "callout",
+          title: "Check",
+          text: "Does your face support your message?\nOr does it make it weaker?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You trained clear and honest communication.",
+          variant: "win"
         }
       ]
     },
-
     {
       id: 4,
-      title: "Reflection",
-      description:
-        "Notice how eye contact and facial warmth affected your interactions today.",
+      title: "Real-Life Warmth Challenge",
+      description: "Use warm eye contact and real expressions in 3 conversations.",
       content: "",
       structuredContent: [
         {
-          type: "numbered",
-          title: "Daily Review",
+          type: "paragraph",
+          title: "Today's Mission",
+          text: "Use warm eye contact and real expressions in 3 conversations:"
+        },
+        {
+          type: "bullets",
           items: [
-            "When did someone mirror my warmth today (for example, smiling back)?",
-            "Did eye contact ever feel heavy or intense? If yes, did breaking gaze help?"
+            "A shop worker",
+            "A colleague",
+            "A friend"
           ]
+        },
+        {
+          type: "bullets",
+          title: "While Listening",
+          items: [
+            "About 70% eye contact",
+            "2 to 5 second eye contact",
+            "Soft neutral face"
+          ]
+        },
+        {
+          type: "bullets",
+          title: "While Speaking",
+          items: [
+            "About 50% eye contact",
+            "Smile on important words",
+            "Return to soft neutral"
+          ]
+        },
+        {
+          type: "callout",
+          title: "If It Feels Uncomfortable",
+          text: "Look away. Slow breath. Relax eyes. Continue.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "What felt easier today:\nListening warmly? Or speaking warmly?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are becoming more approachable and confident.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 5,
+      title: "Evening Reflection",
+      description: "Notice how warmth affected your interactions today.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          text: "Take 5 minutes to reflect on your day."
+        },
+        {
+          type: "numbered",
+          title: "Answer These",
+          items: [
+            "When did my warm eye contact change someone's reaction?",
+            "When did eye contact feel uncomfortable? What helped?",
+            "Tomorrow, I will focus on ONE thing: 2-5 second eye contact, soft neutral face, or smile on key words."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Progress",
+          text: "Day 2 Complete.\n\nYou are building:\nCalm eye contact.\nReal warmth.\nNatural presence.\n\nThis is how trust begins.",
+          variant: "win"
         }
       ]
     }
@@ -165,32 +274,27 @@ Charisma is not only about what you say, but about how safe and seen you make ot
     {
       id: 1,
       question: "What does facial warmth mean in this lesson?",
-      answer:
-        "Facial warmth means having a relaxed, open expression that makes others feel safe and welcomed."
+      answer: "Facial warmth means having a relaxed, open expression that makes others feel safe and welcomed."
     },
     {
       id: 2,
       question: "What is a soft neutral face?",
-      answer:
-        "A soft neutral face is a relaxed jaw and light lips, without tension or forced expression."
+      answer: "A soft neutral face is a relaxed jaw, lips slightly up, and soft eyes. Not serious, not smiling, just calm and open."
     },
     {
       id: 3,
-      question: "What is the 3-to-1 eye contact rule?",
-      answer:
-        "It is a rhythm of looking for about 3 seconds, briefly breaking eye contact, then returning your gaze."
+      question: "What is the natural eye contact rhythm?",
+      answer: "Look for 2 to 5 seconds, briefly glance away to the side, then return. About 70% while listening, 50% while speaking."
     },
     {
       id: 4,
-      question: "Why is eye contact important for warmth?",
-      answer:
-        "Eye contact signals attention and interest, helping others feel seen and heard."
+      question: "Why is matching face and words important?",
+      answer: "When your face, voice, and words align, people trust you more. Mismatched signals create confusion."
     },
     {
       id: 5,
-      question: "What does genuine warmth communicate?",
-      answer:
-        "Genuine warmth communicates safety, friendliness, and openness."
+      question: "What makes a smile look real?",
+      answer: "A real smile involves the eyes and cheeks, not just the mouth. It comes from thinking of something genuinely warm."
     }
   ],
 
@@ -208,33 +312,33 @@ Charisma is not only about what you say, but about how safe and seen you make ot
     },
     {
       id: 2,
-      question: "The main purpose of the Warm Face drill is to:",
+      question: "The main purpose of the soft neutral face is to:",
       options: [
         "Look attractive",
         "Practice acting confident",
-        "Reduce facial tension and appear approachable",
+        "Appear calm and approachable between expressions",
         "Control emotions"
       ],
       correctAnswer: 2
     },
     {
       id: 3,
-      question: "When using the 3-to-1 rule, you should:",
+      question: "A natural eye contact rhythm means you should:",
       options: [
         "Maintain constant eye contact",
         "Avoid eye contact while speaking",
-        "Alternate between looking and briefly breaking gaze",
+        "Look for 2-5 seconds, briefly break, then return",
         "Only look when listening"
       ],
       correctAnswer: 2
     },
     {
       id: 4,
-      question: "If eye contact feels intense, what should you adjust?",
+      question: "If eye contact feels intense, what should you do?",
       options: [
         "Smile more",
         "Speak faster",
-        "Break the gaze more often",
+        "Look away briefly, breathe, relax eyes, then return",
         "Avoid eye contact completely"
       ],
       correctAnswer: 2
@@ -244,9 +348,9 @@ Charisma is not only about what you say, but about how safe and seen you make ot
       question: "Why practice warmth in low-stakes interactions?",
       options: [
         "To impress strangers",
-        "To make warmth feel automatic",
+        "To make warmth feel automatic and natural",
         "To control conversations",
-        "To test people’s reactions"
+        "To test people's reactions"
       ],
       correctAnswer: 1
     }
@@ -256,20 +360,16 @@ Charisma is not only about what you say, but about how safe and seen you make ot
     {
       id: "day2_warm_face",
       title: "Practice the Warm Face",
-      description:
-        "Spend 3 minutes in front of a mirror practicing soft neutral, eye crinkle, and a gentle eyebrow lift.",
-      reflectivePrompt:
-        "How did my face feel after practicing warmth?",
+      description: "Spend 3 minutes practicing soft neutral face, real smile, and relaxed eyes.",
+      reflectivePrompt: "How did my face feel after practicing warmth?",
       durationDays: 5,
       day: 2
     },
     {
       id: "day2_warm_interaction",
       title: "Create one warm interaction",
-      description:
-        "In one interaction today, use a soft neutral face, the 3-to-1 eye contact rule, and a genuine smile.",
-      reflectivePrompt:
-        "Did the other person respond differently when I showed warmth?",
+      description: "In one interaction today, use a soft neutral face, natural eye contact, and a genuine smile.",
+      reflectivePrompt: "Did the other person respond differently when I showed warmth?",
       durationDays: 5,
       day: 2
     }

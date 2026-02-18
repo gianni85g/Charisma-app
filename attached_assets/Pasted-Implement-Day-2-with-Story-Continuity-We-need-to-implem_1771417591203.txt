@@ -1,0 +1,117 @@
+Implement Day 2 with Story Continuity
+
+We need to implement Day 2 — Eye Contact & Warm Expression in the app.
+
+Follow exactly the same structure, components, spacing, typography, and rendering logic used in Day 1. Do not introduce new UI systems. Reuse the same lesson architecture and types.
+
+1. Narrative Continuity Requirement (Important)
+
+Before implementing Day 2:
+
+Review the intro and closing of Day 1.
+
+Ensure the Day 2 introduction logically continues the transformation arc started in Day 1.
+
+If necessary, adjust the intro paragraph of Day 2 only to create narrative continuity (for example: Day 1 focused on internal grounding → Day 2 builds visible warmth).
+
+Do NOT change the core training content of Day 2.
+
+Do NOT modify Day 1 content.
+
+The story should feel progressive:
+
+Day 1 = internal presence
+
+Day 2 = visible trust signals
+
+The user should feel forward movement, not a disconnected topic.
+
+2. Structural Requirements (Match Day 1 System)
+
+Use the same:
+
+Lesson object structure
+
+Step rendering logic
+
+Section component patterns
+
+Reflection formatting
+
+Completion logic
+
+Progressive reveal behavior (if Day 1 already supports it)
+
+If Day 1 uses progressive disclosure (unlock next step after completion), keep that logic identical.
+
+Do not create new component types unless absolutely necessary.
+
+3. Experience Upgrade Requirements
+
+Day 2 must follow this structure:
+
+Hook (short curiosity-based opening)
+
+Step 1 — Awareness + micro-practice
+
+Step 2 — Skill refinement
+
+Step 3 — Alignment training
+
+Step 4 — Real-life challenge
+
+Step 5 — Reflection + behavioral commitment
+
+Each step must contain:
+
+1 core idea (short paragraph)
+
+1 concrete example
+
+1 short practice or micro-experiment
+
+1 self-check question
+
+1 short “micro-win” reinforcement line
+
+Keep writing density low:
+
+Short sentences
+
+Clean spacing
+
+No long text blocks
+
+4. Reflection Requirements
+
+Step 5 must:
+
+Focus on behavior (what will you do tomorrow?)
+
+Include a clear commitment prompt
+
+End with a short progress marker line (like Day 1)
+
+5. Technical Requirements
+
+Add Day 2 using the same file pattern as Day 1 (day02 similar to day01)
+
+Ensure no TypeScript errors
+
+No new dependencies
+
+No breaking changes to lesson navigation
+
+Keep compatibility with habit system if linked
+
+6. Output
+
+Return:
+
+The updated Day 2 lesson object
+
+Any minor intro adjustment made for continuity
+
+Confirmation that it matches Day 1 styling and logic
+
+I will attach the existing Day 2 lesson file. Modify only what is necessary and preserve structural consistency with Day 1.

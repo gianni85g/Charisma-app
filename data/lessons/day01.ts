@@ -4,7 +4,7 @@ export const day01: Lesson = {
   id: 1,
   day: 1,
   title: "Build Calm Presence",
-  description: "Train calm control and foundational presence that makes others feel seen and steady around you.",
+  description: "Calm is the foundation of charisma.",
   estimatedDurationMinutes: 15,
 
   skillName: "Mindful Presence",
@@ -15,20 +15,22 @@ export const day01: Lesson = {
   introBlocks: [
     {
       type: "paragraph",
-      title: "Start Here",
-      text: "Most people think charisma means talking well.\n\nThat is wrong.\n\nCharisma starts with being calm and present.\n\nIf your mind is distracted, people feel it.\nIf your body is tense, people see it.\n\nToday you train control over your state."
+      title: "Start",
+      text: "Most people think charisma is about talking well.\nIt isn’t.\nCharisma starts with calm.\n\nIf your mind is distracted, people feel it. If your body is tense, people see it.\n\nToday you train control over your state."
     },
     {
       type: "paragraph",
-      title: "1. The Problem",
-      text: "Think about your last conversation.\n\nWere you fully listening?\nOr thinking about what to say next?\n\nWhen your attention is divided, connection becomes weak.\n\nPresence is rare.\nThat is why it is powerful."
+      title: "The Problem",
+      text: "Pause for a moment.\nThink about your last conversation.\n\nWere you fully listening or preparing your reply?\n\nWhen attention splits, connection weakens.\nPresence is rare. That is why it is powerful."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
-      text: "Presence is not a personality trait.\n\nIt is breathing + attention.\n\nWhen you breathe slowly:\nYour body relaxes.\nYour voice slows down.\nYour mind becomes clearer.\n\nCalm breath = calm presence."
+      title: "The Shift",
+      text: "Presence is not personality. It is breathing + attention.\n\nSlow breath → relaxed body. Relaxed body → steady voice. Steady voice → clear mind.\n\nCalm breath creates calm presence."
     }
   ],
+
+
 
   identityShift: "You are not \"trying to be charismatic.\"\n\nYou are becoming someone who:\n\nControls their breath.\nStays calm.\nListens fully.\n\nThat is real presence.",
 
@@ -38,7 +40,16 @@ export const day01: Lesson = {
     "From 1 to 5, how present did you feel today?"
   ],
 
-  videos: [],
+  videos: [
+    {
+      label: "5 Min Mindful Breathing",
+      url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
+    },
+    {
+      url: "https://www.youtube.com/watch?v=vErS61fumLc",
+      label: "Do this to calm down instantly"
+    }
+  ],
 
   steps: [
     {

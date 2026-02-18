@@ -8,56 +8,56 @@ export interface QuizQuestion {
 export const quiz_day1: QuizQuestion[] = [
   {
     id: 1,
-    question: "Which option best describes presence in this lesson?",
+    question: "Which behavior best shows presence?",
     options: [
-      "Thinking ahead about what to say",
-      "Appearing confident to others",
-      "Focusing fully on the person in front of you",
-      "Avoiding silence"
+      "Planning your reply while someone speaks",
+      "Trying to appear confident",
+      "Giving full attention to the person speaking",
+      "Avoiding eye contact"
     ],
     correctAnswer: 2
   },
   {
     id: 2,
-    question: "Why is the Morning Grounding done at the start of the day?",
+    question: "The main purpose of Morning Calm is to:",
     options: [
-      "To increase productivity",
-      "To create a calm base before interactions",
-      "To improve posture",
-      "To plan the day"
+      "Increase productivity",
+      "Create a calm base for the day",
+      "Improve breathing technique",
+      "Wake up faster"
     ],
     correctAnswer: 1
   },
   {
     id: 3,
-    question: "When can the Presence Reset be used?",
+    question: "What does the Power Pause help you shift from?",
     options: [
-      "Only before conversations",
-      "Only during conversations",
-      "Before or during an interaction",
-      "Only when stressed"
+      "Stress to relaxation",
+      "Confidence to calmness",
+      "Reactive to intentional",
+      "Silence to speaking"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "What is the purpose of taking a long, silent exhale during a conversation?",
+    question: "The Power Pause is most useful when you:",
     options: [
-      "To speak more quietly",
-      "To avoid answering",
-      "To slow down and respond calmly",
-      "To control the other person"
+      "Feel the urge to interrupt or rush",
+      "Are already calm",
+      "Want to speak faster",
+      "Feel disengaged"
     ],
-    correctAnswer: 2
+    correctAnswer: 0
   },
   {
     id: 5,
-    question: "Why do physical anchors work as reminders of presence?",
+    question: "Why are daily habit anchors effective?",
     options: [
-      "They reduce distractions",
-      "They remove the need to think",
+      "They improve memory",
+      "They remove the need for awareness",
       "They connect presence to daily actions",
-      "They increase confidence directly"
+      "They make you look confident"
     ],
     correctAnswer: 2
   }
