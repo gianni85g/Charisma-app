@@ -1,0 +1,195 @@
+I want to upgrade the lesson experience in my app.
+
+The current lessons render correctly and I do not want to break what is working.
+This is an enhancement, not a rebuild.
+
+Only Day 1 content will change.
+All other lessons should keep their content but adapt smoothly to any structural improvements.
+
+Before implementing anything, I need you to analyze the current lesson model and rendering system and propose the best way to support a richer lesson structure like the one below.
+
+Do NOT write code yet.
+First provide a technical proposal.
+
+Example: Target Structure for Day 1
+
+DAY 1 — Build Calm Presence
+
+Skill Today
+Mindful Presence
+
+Who You Are Becoming
+A person who enters every conversation calm and fully there.
+
+🔥 Start Here
+
+Most people think charisma means talking well.
+
+That is wrong.
+
+Charisma starts with being calm and present.
+
+If your mind is distracted, people feel it.
+If your body is tense, people see it.
+
+Today you train control over your state.
+
+1️⃣ The Problem
+
+Think about your last conversation.
+
+Were you:
+
+Fully listening?
+or
+Thinking about what to say next?
+
+When your attention is divided, connection becomes weak.
+
+Presence is rare.
+That is why it is powerful.
+
+2️⃣ The Insight
+
+Presence is not a personality trait.
+
+It is breathing + attention.
+
+When you breathe slowly:
+
+Your body relaxes.
+Your voice slows down.
+Your mind becomes clearer.
+
+Calm breath = calm presence.
+
+🔓 Step 1 — Morning Calm (5 minutes)
+Train Calm Focus
+
+Sit upright.
+Set a 5-minute timer.
+Inhale 4 seconds.
+Exhale 6 seconds.
+Relax your shoulders.
+If your mind wanders, gently return to the breath.
+
+Check:
+After a few breaths, does your body feel softer?
+
+Small Win
+
+You are training emotional control.
+This is the base of confidence.
+
+🔓 Step 2 — Before a Conversation (1 minute)
+Enter With Intention
+
+Before your next conversation:
+
+Take 3 slow breaths.
+Say silently: “I am fully present.”
+Then begin speaking.
+
+Imagine:
+You meet someone new.
+How would you speak if you were fully calm?
+
+Small Win
+
+You are choosing your state on purpose.
+Most people do not.
+
+🔓 Step 3 — During a Conversation
+Use the Power Pause
+
+When you feel tension:
+
+Tight chest
+Fast thinking
+Urge to interrupt
+
+Do this:
+
+Inhale 4 seconds.
+Exhale 6 seconds.
+Finish the exhale.
+Then speak.
+
+Check:
+Did your voice feel more stable?
+
+Small Win
+
+Calm under pressure builds respect.
+
+🔓 Step 4 — Build the Habit
+
+Choose 3 daily actions:
+
+Opening a door
+Sitting down
+Picking up your phone
+
+Each time:
+
+Take one slow breath.
+Relax your shoulders.
+
+This makes presence automatic.
+
+Small Win
+
+You are training awareness all day.
+
+🧠 Identity Shift
+
+You are not “trying to be charismatic.”
+
+You are becoming someone who:
+
+Controls their breath
+Stays calm
+Listens fully
+
+That is real presence.
+
+🎯 Reflection
+
+When will you use one reset breath tomorrow?
+What physical sign will remind you?
+From 1–5, how present did you feel today?
+
+📈 Your Progress
+
+Day 1 Complete.
+You trained: Calm Presence.
+
+Without calm, nothing works.
+With calm, everything improves.
+
+What I Need From You
+
+Please analyze:
+
+What parts of this structure are not currently supported or visible in the app?
+
+Can the current Lesson model handle this format with minor extensions?
+
+Would we need new content block types?
+
+Are UI adjustments required in the lesson screen?
+
+Should the Home screen completion state display a more meaningful progress message (e.g., “You trained Calm Presence”)?
+
+Provide:
+
+A short architectural assessment
+
+What needs to change (if anything)
+
+How to extend the system safely
+
+A simple implementation roadmap
+
+Do not implement yet.
+First deliver the proposal.

@@ -3,99 +3,178 @@ import { Lesson } from "./types";
 export const day01: Lesson = {
   id: 1,
   day: 1,
-  title: "Foundations of Presence",
-  description: "Build a calm, magnetic presence that makes others feel seen and heard.",
+  title: "Build the Calm That Makes People Lean In",
+  description: "Train calm control and foundational presence that makes others feel seen and steady around you.",
   estimatedDurationMinutes: 15,
 
   content: `
-## Day 1 — Foundations of Presence
+## DAY 1 — Build the Calm That Makes People Lean In
 
-**Focus:** Building a calm, magnetic presence that makes others feel seen and heard.
+### Skill You’re Training Today
+Foundational Presence
+
+### Identity Frame
+Today, you begin becoming someone who enters a room calm, grounded, and fully there.
+
+🔥 Curiosity Hook
+
+Most people think charisma starts with talking.
+
+It doesn’t.
+
+It starts with nervous system control.
+
+If you cannot regulate your state, you cannot control your presence.
+Today you train the invisible skill that makes everything else work.
+
+---
+
+## The Narrative Arc
+
+### 1️⃣ Problem Awareness — The Hidden Presence Killer
+
+Have you ever been in a conversation while thinking about something else?
+
+That micro-distraction is felt immediately.
+
+People don’t consciously analyze it — they sense it.
+
+Charisma dies in divided attention.
+
+Quick self-check:
+In your last conversation, were you fully there — or partially rehearsing what to say next?
+
+---
+
+### 2️⃣ Insight Shift — Presence Is Physiological
+
+Presence is not personality.
+It’s physiology.
+
+When your breath is rushed → your speech rushes.
+When your nervous system is tense → your body leaks tension.
+
+Calm breathing creates calm authority.
+
+Today you train this deliberately.
 `,
 
-  videos: [
-    {
-      label: "5 Min Mindful Breathing",
-      url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
-    },
-    {
-      url: "https://www.youtube.com/watch?v=vErS61fumLc",
-      label: "Do this to calm down instantly"
-    }
-  ],
+  videos: [],
 
   steps: [
     {
       id: 1,
-      title: "The Morning Grounding",
-      description: "A short breathing practice to create a calm base for the day.",
+      title: "Step 1 — Build the Base State (Morning Grounding)",
+      description: "Train calm authority before your day begins.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text: "A 5-minute breathing exercise to lower your stress levels before the day begins."
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To start your day with a calm base so you don’t feel rushed in your first meeting."
+          title: "Emotional Frame",
+          text: "Train Calm Authority"
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Micro-Experiment (5 Minutes)",
           items: [
-            "Sit in a chair with your feet flat on the floor.",
-            "Inhale for 4 seconds.",
-            "Exhale slowly for 6 seconds.",
-            "If your mind goes to your to-do list, gently return focus to the feeling of your breath."
+            "Sit upright.",
+            "Set a 5-minute timer.",
+            "Inhale 4 seconds.",
+            "Exhale 6 seconds.",
+            "Let your shoulders soften.",
+            "Let your jaw unclench.",
+            "When your mind drifts, return to the breath."
           ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "Instead of checking emails when you wake up, you do this for 5 minutes. You arrive at work feeling less reactive and more settled."
+          title: "Mental Check",
+          text: "Did your body soften by the third breath?"
+        },
+        {
+          type: "paragraph",
+          title: "Micro-Win Reinforcement",
+          text: "You are building emotional regulation — the foundation of executive presence."
         }
       ],
       videos: [
         {
           label: "5 Min Mindful Breathing",
           url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
-        },
+        }
       ]
     },
 
     {
       id: 2,
-      title: "The Presence Reset (Pre & In-Conversation)",
-      description: "A quick reset to clear mental noise and fully focus on the person in front of you.",
+      title: "Step 2 — Pre-Conversation Reset",
+      description: "Enter conversations intentionally.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text: "A quick micro-reset used right before or during an interaction."
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To clear mental noise and focus entirely on the person in front of you."
+          title: "Emotional Frame",
+          text: "Enter Conversations Intentionally"
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Before Your Next Interaction",
           items: [
-            "Before a conversation: pause at the door, take 3 deep breaths, and say to yourself: “I am here for this person.”",
-            "During a conversation: if you feel nervous or rushed, take one long, silent exhale (4–6 seconds) before your next sentence."
+            "Take 3 slow breaths.",
+            "Silently say: “I am fully present with this person.”",
+            "Then enter the conversation."
           ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "A colleague asks a tough question. Instead of speaking instantly, you take one silent exhale. You then answer with a steady, confident voice."
+          title: "Social Simulation",
+          text: "Imagine you are about to meet a new colleague. How would your first sentence change if you were fully grounded?"
+        },
+        {
+          type: "paragraph",
+          title: "Micro-Win",
+          text: "You just practiced deliberate entry — most people never do this."
+        }
+      ]
+    },
+
+    {
+      id: 3,
+      title: "Step 3 — In-Conversation Power Move",
+      description: "Use silence as stability under pressure.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Friction Moment",
+          text: "Most people rush when challenged. Charismatic people pause."
+        },
+        {
+          type: "paragraph",
+          title: "Emotional Frame",
+          text: "Use Silence as Stability"
+        },
+        {
+          type: "numbered",
+          title: "When Tension Rises",
+          items: [
+            "Notice the trigger (tight chest, urge to interrupt).",
+            "Take one quiet 4–6 breath.",
+            "Finish the exhale.",
+            "Then speak."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Mental Check",
+          text: "Did your voice feel slower and steadier after the breath?"
+        },
+        {
+          type: "paragraph",
+          title: "Micro-Win",
+          text: "This is how leaders answer difficult questions."
         }
       ],
-      
       videos: [
         {
           url: "https://www.youtube.com/watch?v=vErS61fumLc",
@@ -105,51 +184,67 @@ export const day01: Lesson = {
     },
 
     {
-      id: 3,
-      title: "Physical Anchors",
-      description: "Use everyday objects as reminders to return to presence.",
+      id: 4,
+      title: "Step 4 — Automate Presence (Habit Linking)",
+      description: "Install presence into your environment.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text: "Linking presence to objects you touch every day."
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To remind yourself to be present without needing to remember to be charismatic."
+          title: "Why This Works",
+          text: "Presence should not require motivation. It should be triggered."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Choose 3 Daily Cues",
           items: [
-            "Choose two triggers: door handles and phone screens.",
-            "Each time you touch one, drop your shoulders and relax your jaw.",
-            "Take one conscious breath before moving on."
+            "Opening a door.",
+            "Sitting at your desk.",
+            "Picking up your phone."
           ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "When your phone rings, you pause, breathe, and relax your face before answering."
+          title: "Action",
+          text: "Every trigger → one slow breath and shoulder reset."
+        },
+        {
+          type: "paragraph",
+          title: "Mental Check",
+          text: "Which trigger will happen most often today?"
+        },
+        {
+          type: "paragraph",
+          title: "Micro-Win",
+          text: "You are installing presence into your environment."
         }
       ]
     },
 
     {
-      id: 4,
-      title: "Reflection",
-      description: "Review moments of presence during the day.",
+      id: 5,
+      title: "Step 5 — Identity Upgrade & Reflection",
+      description: "Turn practice into identity.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Identity Shift",
+          text: "You are no longer trying to be charismatic. You are becoming someone who controls their state, enters conversations grounded, and uses breath to stabilize tension."
+        },
+        {
           type: "numbered",
-          title: "Daily Review",
+          title: "High-Engagement Reflection",
           items: [
-            "At what moment today did I feel most locked in and focused on someone else?",
-            "What physical sensation told me I was losing my presence?"
+            "In your next conversation within 24 hours, when will you intentionally use a reset breath?",
+            "What physical signal will remind you to pause?",
+            "On a scale 1–5, how grounded did you feel today compared to normal?"
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Commitment",
+          text: "Commit to one specific moment tomorrow."
         }
       ]
     }
