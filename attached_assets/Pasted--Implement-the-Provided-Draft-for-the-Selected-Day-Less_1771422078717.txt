@@ -1,0 +1,65 @@
+### Implement the Provided Draft for the Selected Day Lesson
+
+Implement the draft I provide for the selected **Day lesson** (e.g., Day 2, Day 3, etc.).
+
+Follow **exactly the same structure, components, spacing, typography, and rendering logic used in the previous Day lesson**.
+
+Do **not** introduce new UI systems.
+
+Reuse the same lesson architecture, types, and component patterns.
+
+---
+
+## 1. Narrative Continuity (Mandatory)
+
+Before implementing the new Day:
+
+- Review the **intro and closing of the previous Day lesson** (e.g., if implementing Day 2, review Day 1).
+- Ensure the new Day introduction logically continues the transformation arc.
+- If needed, adjust **only the intro paragraph** to improve continuity.
+- Do **not** modify:
+    - The core training content of the new Day
+    - The content of the previous Day lesson
+
+The transition must feel progressive.
+
+The user should feel forward movement, not a topic shift.
+
+---
+
+## 2. Experience Standard (Match Previous Day)
+
+The Day must follow the same interactive format used previously:
+
+- Curiosity Hook at the top
+- Structured Steps including:
+    - 1 core idea
+    - 1 concrete example
+    - 1 self-check question
+    - 1 short Micro-Win reinforcement line
+- Evening Reflection focused on behavioral commitment
+    - Checkbox-style or concise bullet prompts (match existing system)
+
+Do not change the structural model unless the previous Day already uses a different one.
+
+---
+
+## 3. Implementation Requirements
+
+1. Add the new Day lesson to the lesson data file following the same pattern as `day01`.
+2. Update related flashcards and quizzes (files identifiable by the Day number).
+3. Maintain low writing density:
+    - Short titles
+    - Short paragraphs
+    - Bullet formatting where appropriate
+    - No long text blocks
+4. Ensure no TypeScript errors.
+5. Do not introduce new dependencies.
+
+---
+
+## Expected Output
+
+- Updated Day lesson object
+- Updated flashcards and quizzes
+- Confirmation that structure and rendering match the previous Day

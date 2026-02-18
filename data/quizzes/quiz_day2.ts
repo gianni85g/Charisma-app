@@ -19,33 +19,33 @@ export const quiz_day2: QuizQuestion[] = [
   },
   {
     id: 2,
-    question: "The main purpose of the Warm Face drill is to:",
+    question: "The main purpose of the soft neutral face is to:",
     options: [
       "Look attractive",
       "Practice acting confident",
-      "Reduce facial tension and appear approachable",
+      "Appear calm and approachable between expressions",
       "Control emotions"
     ],
     correctAnswer: 2
   },
   {
     id: 3,
-    question: "When using the 3-to-1 rule, you should:",
+    question: "A natural eye contact rhythm means you should:",
     options: [
       "Maintain constant eye contact",
       "Avoid eye contact while speaking",
-      "Alternate between looking and briefly breaking gaze",
+      "Look for 2-5 seconds, briefly break, then return",
       "Only look when listening"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "If eye contact feels intense, what should you adjust?",
+    question: "If eye contact feels intense, what should you do?",
     options: [
       "Smile more",
       "Speak faster",
-      "Break the gaze more often",
+      "Look away briefly, breathe, relax eyes, then return",
       "Avoid eye contact completely"
     ],
     correctAnswer: 2
@@ -55,9 +55,9 @@ export const quiz_day2: QuizQuestion[] = [
     question: "Why practice warmth in low-stakes interactions?",
     options: [
       "To impress strangers",
-      "To make warmth feel automatic",
+      "To make warmth feel automatic and natural",
       "To control conversations",
-      "To test people’s reactions"
+      "To test people's reactions"
     ],
     correctAnswer: 1
   }

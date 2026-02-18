@@ -4,7 +4,7 @@ export const day02: Lesson = {
   id: 2,
   day: 2,
   title: "Eye Contact & Warm Expression",
-  description: "Use your eyes and facial expression to signal trust and make others feel safe and seen.",
+  description: "Use your eyes and face to show trust and make people feel safe.",
   estimatedDurationMinutes: 15,
 
   skillName: "Warm Eye Contact",
@@ -16,27 +16,28 @@ export const day02: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Yesterday you trained internal calm.\nYou learned to control your breath, steady your body, and stay present.\n\nToday you take the next step.\n\nCalm is invisible until people can see it.\nYour face is the first thing others read.\n\nIf your face is tense, people pull away.\nIf your eyes are warm, people lean in.\n\nToday you train the visible side of presence."
+      text: "Yesterday you trained internal calm.\n\nToday you make it visible.\n\nPeople read your face before they hear your words.\n\nTense face → distance.\nWarm eyes → connection.\n\nToday you train visible presence."
     },
     {
       type: "paragraph",
-      title: "1. The Problem",
-      text: "Most people do not know what their face looks like during a conversation.\n\nThey may feel friendly inside, but their face shows tension, distraction, or nothing at all.\n\nPeople trust what they see, not what you feel.\n\nIf your expression does not match your intention, connection breaks."
+      title: "The Problem",
+      text: "Most people don’t know what their face shows.\n\nThey feel friendly.\nBut their expression looks tense or blank.\n\nPeople trust what they see.\nIf face and intention don’t match, connection weakens."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
-      text: "Warmth is not a personality trait.\nIt is a set of small, trainable signals.\n\nSoft eyes. Relaxed jaw. A real smile.\n\nWhen your face is calm and open, people feel safe.\nWhen they feel safe, they trust you.\n\nCalm presence + visible warmth = natural charisma."
+      title: "The Insight",
+      text: "Warmth is not personality.\nIt is trainable signals.\n\nSoft eyes.\nRelaxed jaw.\nReal smile.\n\nCalm presence + visible warmth = trust."
     }
   ],
 
-  identityShift: "You are not \"trying to look friendly.\"\n\nYou are becoming someone who:\n\nUses calm eye contact.\nSmiles with sincerity.\nMakes others feel welcome without saying a word.\n\nThat is how trust begins.",
+  identityShift: "You are not trying to \"look friendly.\"\n\nYou are becoming someone who:\n\n• Holds calm eye contact\n• Smiles with sincerity\n• Makes others feel safe\n\nTrust starts here.",
 
   reflectionPrompts: [
-    "When did your warm eye contact change someone's reaction today?",
-    "When did eye contact feel uncomfortable? What helped?",
-    "Tomorrow, which one thing will you focus on: 2-5 second eye contact, soft neutral face, or smile on key words?"
+    "When did your eye contact change someone’s reaction?",
+    "Where did it feel uncomfortable? What helped?",
+    "Tomorrow I will focus on: 2–5 second eye contact, soft neutral face, or smile on key words."
   ],
+
 
   videos: [
     {
@@ -241,33 +242,7 @@ export const day02: Lesson = {
         }
       ]
     },
-    {
-      id: 5,
-      title: "Evening Reflection",
-      description: "Notice how warmth affected your interactions today.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          text: "Take 5 minutes to reflect on your day."
-        },
-        {
-          type: "numbered",
-          title: "Answer These",
-          items: [
-            "When did my warm eye contact change someone's reaction?",
-            "When did eye contact feel uncomfortable? What helped?",
-            "Tomorrow, I will focus on ONE thing: 2-5 second eye contact, soft neutral face, or smile on key words."
-          ]
-        },
-        {
-          type: "callout",
-          title: "Progress",
-          text: "Day 2 Complete.\n\nYou are building:\nCalm eye contact.\nReal warmth.\nNatural presence.\n\nThis is how trust begins.",
-          variant: "win"
-        }
-      ]
-    }
+    
   ],
 
   flashcards: [
