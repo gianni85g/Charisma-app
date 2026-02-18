@@ -6,12 +6,13 @@ export interface VideoInfo {
 }
 
 export interface ContentBlock {
-  type: "paragraph" | "bullets" | "numbered" | "illustration";
+  type: "paragraph" | "bullets" | "numbered" | "illustration" | "callout";
   title?: string;
   text?: string;
   items?: string[];
   image?: ImageSourcePropType;
   caption?: string;
+  variant?: "check" | "win" | "insight";
 }
 
 export interface Step {
@@ -50,7 +51,7 @@ export interface Lesson {
   day: number;
   title: string;
   description: string;
-  estimatedDurationMinutes: number; // 👈 AGGIUNTA
+  estimatedDurationMinutes: number;
   content: string;
   exercise?: string;
   exercises?: string[];
@@ -59,4 +60,9 @@ export interface Lesson {
   flashcards?: Flashcard[];
   quiz?: QuizQuestion[];
   habits?: Habit[];
+  skillName?: string;
+  identityFrame?: string;
+  introBlocks?: ContentBlock[];
+  identityShift?: string;
+  reflectionPrompts?: string[];
 }

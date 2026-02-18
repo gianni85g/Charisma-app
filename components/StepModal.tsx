@@ -19,6 +19,7 @@ import {
   BulletList,
   NumberedList,
   Illustration,
+  Callout,
 } from "@/components/ContentSection";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
@@ -138,6 +139,15 @@ export function StepModal({
             {block.image && <Illustration source={block.image} caption={block.caption} />}
             {block.text && <Paragraph>{block.text}</Paragraph>}
           </ContentSection>
+        );
+      case "callout":
+        return (
+          <Callout
+            key={i}
+            title={block.title}
+            text={block.text || ""}
+            variant={block.variant}
+          />
         );
       default:
         return null;

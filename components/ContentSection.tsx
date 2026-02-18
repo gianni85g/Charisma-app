@@ -1,5 +1,6 @@
 import { View, StyleSheet, Image, ImageSourcePropType } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
+import { Feather } from "@expo/vector-icons";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { getColorWithAlpha } from "@/utils/color";
@@ -79,6 +80,42 @@ export function NumberedList({ items }: NumberedListProps) {
           </ThemedText>
         </View>
       ))}
+    </View>
+  );
+}
+
+interface CalloutProps {
+  title?: string;
+  text: string;
+  variant?: "check" | "win" | "insight";
+}
+
+export function Callout({ title, text, variant = "insight" }: CalloutProps) {
+  const { theme } = useTheme();
+
+  const variantConfig = {
+    check: { icon: "help-circle" as const, color: theme.primary },
+    win: { icon: "award" as const, color: "#10B981" },
+    insight: { icon: "zap" as const, color: "#F59E0B" },
+  };
+
+  const config = variantConfig[variant];
+  const bgColor = getColorWithAlpha(config.color, 0.08);
+  const borderColor = getColorWithAlpha(config.color, 0.2);
+
+  return (
+    <View style={[styles.calloutContainer, { backgroundColor: bgColor, borderColor }]}>
+      <View style={styles.calloutHeader}>
+        <Feather name={config.icon} size={18} color={config.color} />
+        {title ? (
+          <ThemedText style={[styles.calloutTitle, { color: config.color }]}>
+            {title}
+          </ThemedText>
+        ) : null}
+      </View>
+      <ThemedText style={[styles.calloutText, { color: theme.text }]}>
+        {text}
+      </ThemedText>
     </View>
   );
 }
@@ -179,5 +216,24 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontStyle: "italic",
     textAlign: "center",
+  },
+  calloutContainer: {
+    padding: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    gap: Spacing.sm,
+  },
+  calloutHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+  },
+  calloutTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  calloutText: {
+    fontSize: 16,
+    lineHeight: 26,
   },
 });
