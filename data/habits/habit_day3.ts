@@ -1,24 +1,21 @@
 import { HabitDefinition } from "./types";
 
 export const habit_day3: HabitDefinition[] = [
-  {
-    id: "day3_aligned_posture",
-    title: "Hold an aligned posture",
-    description:
-      "Throughout the day, reset to a tall, open stance.",
-    reflectivePrompt:
-      "When did I notice myself slouching?",
-    durationDays: 5,
-    day: 3
-  },
-  {
-    id: "day3_power_primer",
-    title: "Use the Power Pose",
-    description:
-      "Before a challenge, hold a power pose for 2 minutes.",
-    reflectivePrompt:
-      "How did my body feel after the power pose?",
-    durationDays: 5,
-    day: 3
-  }
+    {
+      id: "day3_posture_reset_entry",
+      title: "Reset Posture Before Entering Any Interaction",
+      description: "Plant feet, grow tall, open chest, relax shoulders, chin level, one slow breath.",
+      reflectivePrompt: "Did I reset my posture before key interactions today?",
+      durationDays: 5,
+      day: 3
+    },
+    {
+      id: "day3_executive_seat_apply",
+      title: "Hold the Executive Seat in One Conversation",
+      description: "Feet flat, spine tall, chest open, hands visible.",
+      reflectivePrompt: "Did I maintain tall, open posture while seated?",
+      durationDays: 5,
+      day: 3
+    }
+
 ];

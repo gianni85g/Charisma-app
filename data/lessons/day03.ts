@@ -4,7 +4,7 @@ export const day03: Lesson = {
   id: 3,
   day: 3,
   title: "Posture Mastery",
-  description: "Use posture and movement to signal calm authority and steadiness.",
+  description: "Use posture and movement to signal calm, grounded authority.",
   estimatedDurationMinutes: 15,
 
   skillName: "Confident Posture",
@@ -16,19 +16,20 @@ export const day03: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Day 1 you trained internal calm.\nDay 2 you made it visible through your face and eyes.\n\nToday you extend it to your entire body.\n\nMost people try to look confident by forcing it.\nReal confidence starts with how you stand and sit.\n\nSmall posture shifts change how you feel and how others see you."
+      text: "On Day 2 you made calm visible through your face and eyes.\n\nToday you extend it to your whole body.\n\nMost people try to look confident by forcing it.\nReal confidence starts with how you stand and sit.\n\nSmall posture shifts change how you feel — and how others respond."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "Posture changes two things:\n\nHow others read you.\nHow your body feels.\n\nWhen you stand tall and open:\nYour breath becomes deeper.\nYour voice becomes steadier.\nYou look calm and in control."
+      text: "Posture shapes two things instantly:\n\nHow others read you.\nHow your nervous system settles.\n\nStand tall and open:\nYour breath deepens.\nYour voice steadies.\nYou appear calm and in control."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Charismatic people do not look tense.\nThey look relaxed and grounded.\n\nPosture is not about looking bigger.\nIt is about looking steady.\n\nToday you train that."
+      text: "Charismatic people do not look tense.\nThey look relaxed and grounded.\n\nPosture is not about looking bigger.\nIt is about looking steady.\n\nToday, you train steadiness."
     }
   ],
+
 
   identityShift: "You are becoming someone who carries calm confidence everywhere.\n\nYou no longer collapse under pressure.\nYou hold space calmly.\n\nAnd people feel it.",
 
@@ -42,6 +43,10 @@ export const day03: Lesson = {
     {
       label: "Daily Posture Routine",
       url: "https://www.youtube.com/watch?v=RqcOCBb4arc"
+    },
+    {
+      label: "Power Pose and body awareness",
+      url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
     },
     {
       label: "Power Pose and body awareness",
