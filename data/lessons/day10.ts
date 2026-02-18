@@ -3,225 +3,208 @@ import { Lesson } from "./types";
 export const day10: Lesson = {
   id: 10,
   day: 10,
-  title: "Presence Mastery & The Confidence Switch",
-  description:
-    "Create a confidence switch using short rituals and review your first week of growth.",
+  title: "Pre-Interaction Ritual + Week 1 Review",
+  description: "Create your confidence switch. Review your growth.",
+  estimatedDurationMinutes: 15,
 
-  estimatedDurationMinutes: 20,
+  skillName: "Confidence Ritual",
+  identityFrame: "A person who activates confidence on demand through a personal ritual.",
 
-  content: `## Core Focus
-Creating a "switch" for confidence using short rituals and auditing your first week of growth.`,
+  content: "",
 
-  // --------------------------------------------------
-  // STEPS
-  // --------------------------------------------------
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "Yesterday, you blended all skills together.\n\nToday, you create a fast confidence switch.\n\nA short ritual that activates your best self before any interaction."
+    },
+    {
+      type: "paragraph",
+      title: "1. Why This Matters",
+      text: "Athletes have pre-game rituals.\nSpeakers have warm-up routines.\n\nYour ritual is a 15-second reset that shifts you from autopilot to full presence."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Confidence is not a feeling you wait for.\n\nIt is a state you activate.\n\nToday, you build your activation switch."
+    }
+  ],
+
+  identityShift: "You are no longer learning presence.\n\nYou are someone who activates presence on demand.\n\nPhase 1 complete. Phase 2 begins tomorrow.",
+
+  reflectionPrompts: [
+    "Did my ritual work at all three pressure levels?",
+    "Which cue triggered the best reset?",
+    "What was my biggest win this week?",
+    "Which skill needs the most focus next week?"
+  ],
+
+  videos: [
+    {
+      label: "The Power of Ritual",
+      url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
+    }
+  ],
+
   steps: [
     {
       id: 1,
-      title: "The Power of the Ritual",
-      description:
-        "A ritual is a repeatable set of physical actions that tells your brain: \"It is time to be calm and focused.\"",
+      title: "Build Your 15-Second Ritual",
+      description: "Create a personal confidence activation sequence.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "A ritual is a repeatable set of physical actions that tells your brain: \"It is time to be calm and focused.\"",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Shift from \"autopilot\" to a state of high presence in under 20 seconds.",
+          title: "Insight",
+          text: "A ritual is breath + release + intention. It takes 15 seconds."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Your Ritual",
           items: [
-            "Check your current state: Are your shoulders up? Is your breath shallow?",
-            "Commit to the \"Switch\": Realize that 15 seconds of preparation changes the next 15 minutes of interaction.",
-            "Keep it invisible: Choose movements that are subtle so you can do them anywhere.",
-          ],
+            "Breath: One slow inhale and exhale.",
+            "Release: Drop shoulders. Unclench jaw.",
+            "Intention: Say one word to yourself: Steady, Warm, or Clear.",
+            "Vocal Map: Visualize landing the last word of your first sentence."
+          ]
         },
-      ],
-      
+        {
+          type: "callout",
+          title: "Insight",
+          text: "Before a meeting, you take a breath, drop your shoulders, say Clear, and visualize landing your opening line.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You shift from autopilot to fully present in 15 seconds.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 2,
-      title: "Build Your 15-Second Ritual",
-      description:
-        "A personal \"cheat code\" consisting of a breath, a release, and a mental intention.",
+      title: "The 3-Rep Challenge",
+      description: "Test your ritual at three pressure levels today.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "A personal \"cheat code\" consisting of a breath, a release, and a mental intention.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Create a fast, reliable routine to use before any conversation.",
+          title: "Insight",
+          text: "Practice at different levels proves the ritual works anywhere."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Your Challenge",
           items: [
-            "Physical Release: Take one slow breath. As you exhale, drop your shoulders and un-clench your jaw.",
-            "Mental Intent: Say one word to yourself (e.g., \"Steady,\" \"Warm,\" or \"Clear\").",
-            "Vocal Map: Visualize yourself \"landing\" the last word of your very first sentence.",
-          ],
+            "Low stakes: Use the ritual before a casual interaction (cashier, barista).",
+            "Medium stakes: Use it before a call or chat with a colleague.",
+            "High stakes: Use it before a meeting or conversation that usually makes you nervous."
+          ]
         },
-      ],
+        {
+          type: "callout",
+          title: "Insight",
+          text: "Low: ritual before ordering coffee. Medium: ritual before a team call. High: ritual before a 1-on-1 with your manager.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Your ritual works at every pressure level.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 3,
-      title: "The \"3-Rep\" Challenge",
-      description:
-        "Applying your new ritual in three different \"pressure\" levels today.",
+      title: "Cue-Based Ritual",
+      description: "Link your ritual to everyday triggers.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "Applying your new ritual in three different \"pressure\" levels today.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Prove to yourself that the ritual works in both easy and difficult moments.",
+          title: "Insight",
+          text: "When the ritual is triggered by cues, it becomes automatic."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Practice",
           items: [
-            "Low Stakes: Use the ritual before a casual interaction (e.g., a grocery cashier).",
-            "Medium Stakes: Use it before a call with a friend or colleague.",
-            "High Stakes: Use it before a meeting or a conversation where you usually feel nervous.",
-          ],
+            "Pick 3 cues: doorknob, calendar alert, phone ringing.",
+            "When the cue happens: run a micro-version of your ritual.",
+            "Breathe, drop shoulders, think of your first line.",
+            "Count to one before speaking."
+          ]
         },
-      ],
+        {
+          type: "callout",
+          title: "Insight",
+          text: "Your phone rings. You breathe, drop shoulders, and say Clear before answering. You sound composed from the first word.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Confidence becomes a reflex.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 4,
-      title: "Cue-Based Ritual",
-      description:
-        "Linking your ritual to everyday physical triggers so it fires automatically.",
+      title: "Week 1 Review",
+      description: "Audit your growth across all skills.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "Linking your ritual to everyday physical triggers so it fires automatically.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Use environmental cues to trigger your \"Pre-Game\" state change.",
-        },
-        {
-          type: "numbered",
-          title: "How to do it",
-          items: [
-            "Pick 3 Cues: Touching a doorknob, a calendar alert, or the phone ringing.",
-            "The Trigger: The moment you hit the cue, run a \"micro-version\" of your ritual (breathe, drop shoulders, think of your first line).",
-            "The Pause: Count to one before you start speaking.",
-          ],
-        },
-      ],
-    },
-
-    {
-      id: 5,
-      title: "Presence Mastery: Part 1 Review",
-      description:
-        "A simple behavioral audit to guide your progress for the next phase.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "What it is",
-          text:
-            "A simple behavioral audit to guide your progress for the next phase.",
-        },
-        {
-          type: "paragraph",
-          title: "Rate Yourself (1–5)",
-          text:
-            "Give each skill a score from 1 (Needs Work) to 5 (Strong and Natural).",
+          title: "Rate Yourself (1-5)",
+          text: "Score each skill from 1 (Needs Work) to 5 (Strong and Natural)."
         },
         {
           type: "numbered",
           title: "Your Presence Skills",
           items: [
-            "Presence",
-            "Eye Contact",
-            "Posture",
-            "Facial Warmth",
-            "Active Listening",
-            "Grounding",
-            "Voice Pace & Endings",
-          ],
+            "Calm Presence (Day 1)",
+            "Eye Contact & Warmth (Day 2)",
+            "Posture (Day 3)",
+            "Stillness (Day 4)",
+            "Active Listening (Day 5)",
+            "Mirroring (Day 6)",
+            "Grounding (Day 7)",
+            "Voice & Pace (Day 8)",
+            "Integrated Presence (Day 9)"
+          ]
         },
         {
-          type: "paragraph",
-          title: "Evidence",
-          text:
-            "Note one \"Win\" from this week (e.g., \"I landed the last word in my big meeting\").",
+          type: "callout",
+          title: "Check",
+          text: "Note one Win from this week. Choose the skill with the lowest score as your focus for next week.",
+          variant: "check"
         },
         {
-          type: "paragraph",
-          title: "Select Focus",
-          text:
-            "Choose the skill with the lowest score as your primary focus for next week.",
+          type: "callout",
+          title: "Insight",
+          text: "Win: I landed the last word in my big meeting. Focus: Active listening still needs work.",
+          variant: "insight"
         },
         {
-          type: "paragraph",
-          title: "If-Then Plan",
-          text:
-            "\"If the phone rings, then I will breathe and relax my jaw.\"",
-        },
-        {
-          type: "paragraph",
-          title: "Inspiration",
-          text:
-            "Watch this short video as inspiration before moving into the next phase.",
-        },
+          type: "callout",
+          title: "Small Win",
+          text: "You have completed Phase 1: Presence Mastery.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "The Power of Ritual",
-          url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc",
-        },
-      ],
-    },
-
-
+          url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
+        }
+      ]
+    }
   ],
 
-  // --------------------------------------------------
-  // LESSON RESOURCES
-  // --------------------------------------------------
-  videos: [
-    {
-      label: "The Power of Ritual",
-      url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc",
-    },
-  ],
-
-  // --------------------------------------------------
-  // FLASHCARDS
-  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
@@ -255,9 +238,6 @@ Creating a "switch" for confidence using short rituals and auditing your first w
     },
   ],
 
-  // --------------------------------------------------
-  // QUIZ
-  // --------------------------------------------------
   quiz: [
     {
       id: 1,
@@ -311,9 +291,6 @@ Creating a "switch" for confidence using short rituals and auditing your first w
     },
   ],
 
-  // --------------------------------------------------
-  // HABITS
-  // --------------------------------------------------
   habits: [
     {
       id: "day10_ritual",

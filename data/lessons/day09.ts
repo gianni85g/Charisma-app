@@ -4,14 +4,41 @@ export const day09: Lesson = {
   id: 9,
   day: 9,
   title: "Presence Integration",
-  description:
-    "Combine posture, breath, and voice into a single, natural habit for daily life.",
+  description: "Combine all skills into one natural flow.",
+  estimatedDurationMinutes: 15,
 
-  estimatedDurationMinutes: 20,
+  skillName: "Integrated Presence",
+  identityFrame: "A person whose calm, warm presence flows naturally in every interaction.",
 
-  // --------------------------------------------------
-  // LESSON RESOURCES
-  // --------------------------------------------------
+  content: "",
+
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "You have trained breath, posture, eye contact, listening, mirroring, grounding, and voice.\n\nToday, you blend them all.\n\nThe goal is not perfection.\nThe goal is natural, integrated presence."
+    },
+    {
+      type: "paragraph",
+      title: "1. Why This Matters",
+      text: "Individual skills mean nothing if they feel separate.\n\nToday you practice using multiple skills together, naturally.\n\nPresence is the result."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Charismatic people do not think about each skill.\n\nThey flow.\n\nToday, you practice that flow."
+    }
+  ],
+
+  identityShift: "You are no longer practicing separate skills.\n\nYou are becoming someone whose presence is natural.\n\nCalm. Warm. Clear. Connected.",
+
+  reflectionPrompts: [
+    "Which touchpoint cue worked best today?",
+    "Did I land the last word in my most important conversation?",
+    "How many total touchpoints did I hit? (Target: 6+)",
+    "Tomorrow, what will I integrate more naturally?"
+  ],
+
   videos: [
     {
       label: "How to Make Anyone Feel Comfortable Around You",
@@ -23,204 +50,159 @@ export const day09: Lesson = {
     },
   ],
 
-  // --------------------------------------------------
-  // INTRO CONTENT
-  // --------------------------------------------------
-  content: `## Daily Focus: Being Fully Present
-**Time Required:** ~15–20 minutes
-
-Today you will practice combining posture, breath, and voice so that presence becomes natural.
-The goal is to stay grounded and calm, even in small daily interactions.`,
-
-  // --------------------------------------------------
-  // STEPS
-  // --------------------------------------------------
   steps: [
     {
       id: 1,
-      title: "The Morning Alignment",
-      description:
-        "A 60-second routine to synchronize your body and mind before the day gets busy.",
+      title: "Morning Alignment (60 Seconds)",
+      description: "Activate posture, breath, and intention before your day begins.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "A 60-second routine to synchronize your body and mind before the day gets busy.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Start your day feeling centered and physically open rather than rushed.",
+          title: "Insight",
+          text: "Starting aligned sets the foundation for your day."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Practice",
           items: [
-            "Posture: Stand tall, roll your shoulders back once, and let them drop.",
-            "Breath: Perform 3 cycles of Box Breathing (4s in, 4s hold, 4s out, 4s hold).",
-            "Sense: Name one physical sensation (e.g., \"my feet feel heavy on the floor\").",
-            "Intention: Say internally: \"I am present, warm, and clear.\"",
-          ],
+            "Stand tall. Roll shoulders back once, then drop.",
+            "3 cycles of box breathing (4 in, 4 hold, 4 out, 4 hold).",
+            "Name one sensation: My feet feel heavy on the floor.",
+            "Say internally: I am present, warm, and clear."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "You wake up feeling anxious about a deadline. You run this reset for one minute. The physical tightness in your chest softens before you check your first email.",
+          type: "callout",
+          title: "Insight",
+          text: "You wake up anxious about a deadline. You do the 60-second reset. The tightness in your chest softens before you check email.",
+          variant: "insight"
         },
-      ],
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You start the day grounded and open.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 2,
-      title: "The \"Triple-Threat\" Interaction",
-      description:
-        "Combining an open posture, a calm breath, and focused listening during a conversation.",
+      title: "Triple-Threat Interaction",
+      description: "Combine posture, breath, and voice in one conversation.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "Combining an open posture, a calm breath, and focused listening during a conversation.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Project high charisma by being fully \"in the room\" with the other person.",
+          title: "Insight",
+          text: "Entry, presence, and delivery make every interaction intentional."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Practice",
           items: [
-            "The Entry: Before speaking, take one slow breath and relax your jaw.",
-            "The Presence: Maintain warm eye contact (2–5 second windows) and a slight, natural smile.",
-            "The Delivery: Speak your first sentence on an exhale and land the last word clearly.",
-          ],
+            "Entry: Before speaking, take one slow breath. Relax your jaw.",
+            "Presence: Hold warm eye contact (2-5 seconds). Slight natural smile.",
+            "Delivery: Speak your first sentence on an exhale. Land the last word clearly."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Ordering coffee or greeting a colleague. By breathing first and landing your words, the interaction feels intentional rather than robotic.",
+          type: "callout",
+          title: "Insight",
+          text: "Ordering coffee: you breathe first, make warm eye contact, and land your words. The barista smiles and responds warmly.",
+          variant: "insight"
         },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Small interactions feel intentional and connected.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "How to Make Anyone Feel Comfortable Around You",
-          url: "https://www.youtube.com/shorts/wHCUZudKw9s?app=desktop",
-        },
-      ],
+          url: "https://www.youtube.com/shorts/wHCUZudKw9s?app=desktop"
+        }
+      ]
     },
-
     {
       id: 3,
       title: "Mindful Transitions",
-      description:
-        "Using routine physical movements to practice \"active\" presence.",
+      description: "Use routine moments to practice active presence.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "Using routine physical movements to practice \"active\" presence.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Train your brain to stay focused even during \"boring\" moments.",
+          title: "Insight",
+          text: "Presence is not just for conversations. Train it during daily actions."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Practice",
           items: [
-            "While Walking: Feel the weight of each step and keep your chest open.",
-            "While Listening: Observe the speaker's tone and pace without planning your answer.",
-            "While Eating: Focus entirely on the texture and flavor for the first three bites.",
-          ],
+            "Walking: Feel each step. Keep chest open.",
+            "Listening: Observe tone and pace without planning your reply.",
+            "Eating: Focus on texture and flavor for the first three bites."
+          ]
         },
-      ],
+        {
+          type: "callout",
+          title: "Insight",
+          text: "Walking to a meeting, you notice each step and keep your chest open. You arrive calm instead of rushed.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You train presence in every moment.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 4,
-      title: "Presence Touchpoints (Cues)",
-      description:
-        "Linking a \"Micro-Reset\" to an everyday trigger to turn charisma into a reflex.",
+      title: "Presence Touchpoints",
+      description: "Link micro-resets to everyday triggers.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What it is",
-          text:
-            "Linking a \"Micro-Reset\" to an everyday trigger to turn charisma into a reflex.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Perform at least 6 mini-resets throughout the day using environmental cues.",
+          title: "Insight",
+          text: "Environmental cues turn charisma into a reflex."
         },
         {
           type: "numbered",
-          title: "How to do it",
+          title: "Practice",
           items: [
-            "Pick 3 Cues: (e.g., Touching a doorknob, sitting in a chair, or a phone notification).",
-            "The Micro-Reset: When the cue happens:",
-            "Take one deep breath.",
-            "Drop your shoulders.",
-            "Find your \"ground\" (feel your feet).",
-            "The Beat: Pause for one second before taking your next action.",
-          ],
+            "Pick 3 cues: doorknob, phone notification, sitting down.",
+            "When the cue happens: breathe, drop shoulders, feel your feet.",
+            "Pause one second before your next action.",
+            "Target: 6+ touchpoints today."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Every time your phone pings, you breathe and relax your shoulders before looking at the screen. You remain the boss of your attention.",
+          type: "callout",
+          title: "Insight",
+          text: "Every time your phone pings, you breathe and relax shoulders before looking. You stay in control of your attention.",
+          variant: "insight"
         },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Presence becomes automatic.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "The Habit Loop: Cue, Routine, and Reward",
-          url: "https://www.youtube.com/shorts/oi4K6B1jK40",
-        },
-      ],
-    },
-
-    {
-      id: 5,
-      title: "Evening Reflection",
-      description: "Reflective Questions",
-      content: "",
-      structuredContent: [
-        {
-          type: "numbered",
-          title: "Reflective Questions",
-          items: [
-            "Which \"Touchpoint\" cue was the most effective today?",
-            "Did I remember to \"land the last word\" during my most important conversation?",
-            "How many total touchpoints did I hit? (Target: 6+)",
-          ],
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Touching the door handle to the office helped you walk in with a smile and open posture. Tomorrow’s goal: 8 touchpoints.",
-        },
-      ],
-    },
+          url: "https://www.youtube.com/shorts/oi4K6B1jK40"
+        }
+      ]
+    }
   ],
-  // --------------------------------------------------
-  // FLASHCARDS
-  // --------------------------------------------------
+
   flashcards: [
     {
       id: 1,
@@ -249,9 +231,6 @@ The goal is to stay grounded and calm, even in small daily interactions.`,
     }
   ],
 
-  // --------------------------------------------------
-  // QUIZ
-  // --------------------------------------------------
   quiz: [
     {
       id: 1,
@@ -310,9 +289,6 @@ The goal is to stay grounded and calm, even in small daily interactions.`,
     },
   ],
 
-  // --------------------------------------------------
-  // HABITS
-  // --------------------------------------------------
   habits: [
     {
       id: "day9_morning_alignment",
@@ -326,5 +302,4 @@ The goal is to stay grounded and calm, even in small daily interactions.`,
     },
     
   ],
-
 };

@@ -3,208 +3,207 @@ import { Lesson } from "./types";
 export const day08: Lesson = {
   id: 8,
   day: 8,
-  title: "Voice, Pace & Endings",
-  description:
-    "Use breath, pacing, and silence to command attention without raising your volume.",
+  title: "Voice, Pace & Clear Endings",
+  description: "Speak with calm authority. Land every sentence.",
+  estimatedDurationMinutes: 15,
 
-  estimatedDurationMinutes: 20,
+  skillName: "Vocal Authority",
+  identityFrame: "A person whose voice commands attention through calm clarity.",
 
-  // --------------------------------------------------
-  // INTRO CONTENT
-  // --------------------------------------------------
-  content: `## Daily Focus: Calm Vocal Authority
-**Time Required:** ~15–20 minutes
+  content: "",
 
-You do not need to speak louder to sound confident.
+  introBlocks: [
+    {
+      type: "paragraph",
+      title: "Start Here",
+      text: "You can stay grounded under pressure.\n\nNow, how do you sound?\n\nToday, you train vocal delivery.\n\nYour voice becomes calm, clear, and confident."
+    },
+    {
+      type: "paragraph",
+      title: "1. Why This Matters",
+      text: "People judge confidence by voice more than words.\n\nRushed speech, rising pitch, and filler words weaken your message.\n\nControlled pacing and clear endings build authority."
+    },
+    {
+      type: "paragraph",
+      title: "2. The Insight",
+      text: "Confident speakers do not talk louder.\n\nThey slow down.\nThey pause.\nThey land the last word.\n\nToday, you practice vocal control."
+    }
+  ],
 
-You need control of breath.
-You need control of pace.
-You need control of silence.
+  identityShift: "Your voice now has structure.\n\nBreath-paced delivery.\nSteady speed.\nClean endings.\nNo fillers.\n\nYou are becoming someone who speaks with calm authority.",
 
-Today is about using breath and pauses to create authority naturally.`,
+  reflectionPrompts: [
+    "Where did breath-paced delivery change the flow?",
+    "Did I land the last word clearly?",
+    "When did I catch myself using fillers?",
+    "What vocal habit will I focus on tomorrow?"
+  ],
 
-  // --------------------------------------------------
-  // STEPS
-  // --------------------------------------------------
+  videos: [
+    {
+      label: "What is Uptalk",
+      url: "https://www.youtube.com/watch?v=HEfMwri22SM"
+    },
+    {
+      label: "Stop Filler Words: Speak Clearly",
+      url: "https://www.youtube.com/shorts/a1kiIw4zJUk"
+    }
+  ],
+
   steps: [
     {
       id: 1,
       title: "Breath-Paced Delivery",
-      description:
-        "Speak one phrase per exhale to avoid sounding rushed.",
+      description: "Speak one phrase per exhale.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Matching your speech to your natural breathing rhythm. One short phrase per exhale.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To sound grounded and composed instead of rushed.",
+          title: "Insight",
+          text: "When speech is tied to breath, it sounds grounded."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "Practice",
           items: [
-            "Relax your jaw slightly.",
+            "Relax your jaw.",
             "Take a quiet inhale.",
             "Speak one short sentence on the exhale.",
-            "Pause and wait for the next natural inhale.",
-          ],
+            "Pause and wait for the next inhale."
+          ]
         },
-      ],
+        {
+          type: "callout",
+          title: "Insight",
+          text: "You say: My name is... on the exhale. Pause. I work in... on the next exhale. The pace feels steady.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You sound grounded and composed.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 2,
       title: "The 80% Speed Rule",
-      description:
-        "Slow your speaking speed to improve clarity.",
+      description: "Slow your speech to increase clarity.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Speaking at about 80% of your nervous speed.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To make your message easier to follow.",
+          title: "Insight",
+          text: "When you slow down, people stop interrupting and listen more carefully."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "Practice",
           items: [
             "Record yourself saying a short introduction.",
-            "Repeat it and add a small pause after commas.",
-            "Focus on finishing words clearly.",
-          ],
+            "Play it back.",
+            "Repeat at 80% speed.",
+            "Add a small pause after commas."
+          ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text: "When you slow down slightly, people interrupt less and listen more carefully.",
+          type: "callout",
+          title: "Insight",
+          text: "Normal speed: Hi-I'm-Alex-and-I-work-in-marketing. 80% speed: Hi. I am Alex. I work in marketing. Much clearer.",
+          variant: "insight"
         },
-      ],
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Clarity signals confidence.",
+          variant: "win"
+        }
+      ]
     },
-
     {
       id: 3,
       title: "Land the Last Word",
-      description:
-        "Use downward inflection to sound certain.",
+      description: "Use downward inflection to sound certain.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Lowering your pitch slightly at the end of a sentence.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To sound confident instead of unsure.",
+          title: "Insight",
+          text: "Raising pitch at the end sounds like a question. Lowering it sounds certain."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "Practice",
           items: [
-            "Say the word 'Finish.'",
-            "Lower the pitch slightly at the end.",
-            "Complete the final syllable before breathing again.",
-          ],
+            "Say: This is my plan. Lower pitch on plan.",
+            "Say: I will handle it. Lower pitch on it.",
+            "Complete the final syllable fully before breathing."
+          ]
         },
+        {
+          type: "callout",
+          title: "Insight",
+          text: "Compare: I think this could work? vs I think this could work. The second sounds certain.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You sound decisive.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "What is Uptalk",
-          url: "https://www.youtube.com/watch?v=HEfMwri22SM",
-        },
-      ],
+          url: "https://www.youtube.com/watch?v=HEfMwri22SM"
+        }
+      ]
     },
-
     {
       id: 4,
-      title: "Kill the Fillers (The Power Gap)",
-      description:
-        "Replace filler words with silence.",
+      title: "Replace Fillers with Silence",
+      description: "Remove um, ah, like. Use silence instead.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What It Is",
-          text: "Removing words like 'um,' 'ah,' or 'like' and using silence instead.",
-        },
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "To remove vocal clutter and strengthen your message.",
+          title: "Insight",
+          text: "Filler words reduce authority. Silence increases it."
         },
         {
           type: "numbered",
-          title: "How to Do It",
+          title: "Practice",
           items: [
-            "Identify your most common filler word.",
+            "Notice your most common filler.",
             "When you feel it coming, close your lips.",
-            "Pause one second before continuing.",
-            "If needed, say 'One moment' instead of a filler.",
-          ],
+            "Pause one second.",
+            "Continue with a clear sentence."
+          ]
         },
+        {
+          type: "callout",
+          title: "Insight",
+          text: "Instead of: So um I think... you say: [pause] I think... The pause adds weight.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Silence becomes your secret authority tool.",
+          variant: "win"
+        }
       ],
       videos: [
         {
           label: "Stop Filler Words: Speak Clearly",
-          url: "https://www.youtube.com/shorts/a1kiIw4zJUk",
-        },
-      ],
-    },
-
-    {
-      id: 5,
-      title: "Evening Reflection",
-      description:
-        "Notice how breath and silence changed your presence.",
-      content: "",
-      structuredContent: [
-        {
-          type: "numbered",
-          title: "Reflective Questions",
-          items: [
-            "Where did breath-paced delivery change the interaction?",
-            "Did I land the last word clearly?",
-            "Did I replace fillers with silence?",
-            "What one vocal cue will I emphasize tomorrow?",
-          ],
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "When you paused instead of using fillers, interruptions decreased.",
-        },
-      ],
-    },
+          url: "https://www.youtube.com/shorts/a1kiIw4zJUk"
+        }
+      ]
+    }
   ],
 
-  // --------------------------------------------------
-  // LESSON RESOURCES (repeated)
-  // --------------------------------------------------
-  videos: [
-    {
-      label: "What is Uptalk",
-      url: "https://www.youtube.com/watch?v=HEfMwri22SM",
-    },
-    {
-      label: "Stop Filler Words: Speak Clearly",
-      url: "https://www.youtube.com/shorts/a1kiIw4zJUk",
-    },
-  ],
-
-  // --------------------------------------------------
-  // FLASHCARDS
-  // --------------------------------------------------
   flashcards: [
     {
       id: 1,
@@ -238,9 +237,6 @@ Today is about using breath and pauses to create authority naturally.`,
     },
   ],
 
-  // --------------------------------------------------
-  // QUIZ
-  // --------------------------------------------------
   quiz: [
     {
       id: 1,
@@ -299,9 +295,6 @@ Today is about using breath and pauses to create authority naturally.`,
     },
   ],
 
-  // --------------------------------------------------
-  // HABITS
-  // --------------------------------------------------
   habits: [
     {
       id: "day8_vocal_control",
