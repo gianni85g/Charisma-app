@@ -32,6 +32,7 @@ import {
   Illustration,
   Callout,
 } from "@/components/ContentSection";
+import { WhyThisWorks } from "@/components/WhyThisWorks";
 
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 
@@ -262,11 +263,9 @@ export default function LessonScreen() {
             ) : null}
           </View>
 
-          {/* INTRO BLOCKS */}
+          {/* WHY THIS WORKS ACCORDION */}
           {lesson.introBlocks && lesson.introBlocks.length > 0 ? (
-            <View style={styles.introSection}>
-              {lesson.introBlocks.map(renderContentBlock)}
-            </View>
+            <WhyThisWorks blocks={lesson.introBlocks} />
           ) : null}
 
           {/* STEPS */}
