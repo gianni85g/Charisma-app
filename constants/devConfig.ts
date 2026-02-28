@@ -1,5 +1,6 @@
-declare const __DEV__: boolean;
+/* eslint-disable no-var */
+declare var __DEV__: boolean;
 
-const AUTHOR_MODE = __DEV__ && true;
+const AUTHOR_MODE = typeof __DEV__ !== "undefined" && __DEV__ && true;
 
 export { AUTHOR_MODE };

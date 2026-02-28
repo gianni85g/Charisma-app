@@ -19,6 +19,8 @@ export type ErrorFallbackProps = {
   resetError: () => void;
 };
 
+const IS_DEV = typeof __DEV__ !== "undefined" && __DEV__;
+
 export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
   const { theme } = useTheme();
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -42,7 +44,7 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
 
   return (
     <ThemedView style={styles.container}>
-      {__DEV__ ? (
+      {IS_DEV ? (
         <Pressable
           onPress={() => setIsModalVisible(true)}
           style={({ pressed }) => [
@@ -86,7 +88,7 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
         </Pressable>
       </View>
 
-      {__DEV__ ? (
+      {IS_DEV ? (
         <Modal
           visible={isModalVisible}
           animationType="slide"
