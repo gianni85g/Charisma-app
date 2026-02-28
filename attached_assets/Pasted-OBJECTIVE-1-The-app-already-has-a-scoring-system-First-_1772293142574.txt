@@ -1,0 +1,145 @@
+OBJECTIVE
+
+1) The app already has a scoring system.
+   First, analyze how the current scoring works.
+   Then propose how to make scoring more visually clear and motivating in the UI (without changing the scoring logic unless necessary).
+
+2) Review the Home screen lesson block.
+   Improve how the lesson is shown when:
+   - The lesson has NOT started
+   - The lesson is IN PROGRESS
+   - The lesson is COMPLETED
+
+3) Propose a redesign that reduces visual noise and improves clarity.
+   Focus on minimizing visual impact:
+   - Remove or simplify distracting bars
+   - Adjust typography scale
+   - Refine spacing
+   - Improve color usage
+   - Reduce clutter
+   - Improve hierarchy
+
+Do NOT start coding immediately.
+First analyze and propose a structured plan.
+
+---
+
+STEP 1 — ANALYZE EXISTING SCORING SYSTEM
+
+Review:
+- AppContext / useApp
+- userProgress structure
+- completeDay()
+- Step completion logic
+- Habit completion logic
+- Streak logic (current + best)
+- Any score-related fields in storage
+
+Explain clearly:
+- How score is calculated
+- When it increases
+- What events trigger score changes
+- Where score is stored
+- How it is displayed currently
+- Whether there is animation or feedback
+
+Identify weaknesses:
+- Is score visible enough?
+- Is feedback too subtle?
+- Is it overwhelming?
+- Is it unclear how score increases?
+
+---
+
+STEP 2 — PROPOSE VISUAL IMPROVEMENTS FOR SCORING
+
+Without changing the scoring logic unless necessary, propose:
+
+A) Home screen improvements:
+- Where should total score be shown?
+- How should current streak and best streak be displayed?
+- Should they be grouped?
+- Should typography be stronger or lighter?
+- Should score be a primary or secondary metric?
+
+B) Visual feedback when score increases:
+- Micro animation (e.g., small +10 fade-up)
+- Progress ring?
+- Subtle pulse?
+Keep it minimal and premium (not gamified).
+
+C) Progress bar logic:
+- Should it reflect lesson completion?
+- Or score accumulation?
+- Or both?
+Propose a clean solution.
+
+---
+
+STEP 3 — REVIEW HOME LESSON BLOCK
+
+Analyze current implementation of the lesson card on Home.
+
+Explain:
+- How it currently handles:
+  - Not started
+  - In progress
+  - Completed
+- What visual elements feel heavy or distracting:
+  - Multiple progress bars?
+  - Too many badges?
+  - Color overload?
+  - Text density?
+  - Card size?
+
+---
+
+STEP 4 — PROPOSE REDESIGN OF LESSON BLOCK
+
+Design a cleaner structure for:
+
+STATE A — Not Started
+- Show day number
+- Show lesson title
+- Show skill name
+- Show 1 short preview sentence
+- CTA: Begin Day X
+
+STATE B — In Progress
+- Show progress (e.g., 2 of 4 steps)
+- Use minimal progress indicator (thin bar or subtle text)
+- CTA: Continue Day X
+
+STATE C — Completed
+- Show “Completed” badge (subtle)
+- Show reinforcing sentence OR preview of next lesson
+- CTA: Review or Start Next
+
+Focus on:
+- Reducing visual noise
+- Removing unnecessary bars
+- Better spacing and rhythm
+- Clear typography hierarchy
+- Controlled use of primary color
+
+Avoid gamification.
+Keep it premium and structured.
+
+---
+
+STEP 5 — PROPOSE IMPLEMENTATION PLAN
+
+Provide:
+- What components to extract or refactor
+- What styles to remove or simplify
+- What logic adjustments are required
+- What remains unchanged
+
+Return:
+1) Analysis of current scoring
+2) Visual improvement proposal for scoring
+3) Redesign proposal for lesson block
+4) Minimal implementation plan
+
+Do NOT implement yet.
+Focus on architecture and UX clarity.
