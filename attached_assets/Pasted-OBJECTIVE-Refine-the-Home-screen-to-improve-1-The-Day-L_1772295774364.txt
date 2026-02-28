@@ -1,0 +1,191 @@
+OBJECTIVE
+
+Refine the Home screen to improve:
+
+1) The “Day Lesson” block (CurrentLessonCard)
+2) The Level visibility inside the Stats Row
+
+IMPORTANT:
+Do NOT modify:
+- Lesson screen
+- Scoring logic
+- Daily practice section
+- Navigation logic
+- Modals (LevelUp, Celebration, LockedLessonModal)
+
+Only adjust:
+- CurrentLessonCard.tsx
+- Stats Row layout + styles inside HomeScreen.tsx
+- Small helper utilities if needed for preview extraction
+
+Keep solution scalable for future modules (not hardcoded to Presence).
+
+---------------------------------------------------------
+PART 1 — ANALYZE CURRENT HOME STRUCTURE
+---------------------------------------------------------
+
+Step 1 — Analysis
+
+Review HomeScreen.tsx and CurrentLessonCard.tsx and explain:
+
+- How the lesson block is currently rendered
+- How state is determined (not started / in progress / completed)
+- Where hierarchy is unclear
+- Where visual weight is excessive
+- Why forward momentum is weak in completed state
+- Why Level visibility in stats row is too weak
+
+Identify UX weaknesses in:
+- Card dominance
+- CTA clarity
+- State communication
+- Level visibility
+
+---------------------------------------------------------
+PART 2 — SIMPLIFY STATE MODEL (REMOVE STATE B)
+---------------------------------------------------------
+
+Remove the distinction between:
+- “Not Started”
+- “In Progress”
+
+We now use only TWO visible states:
+
+STATE A — ACTIVE (not completed)
+STATE B — COMPLETED
+
+Progress bar inside lesson card should be removed.
+Instead show simple step text only.
+
+State logic:
+
+if (!isUnlocked) → locked
+else if (isCompleted) → completed
+else → active
+
+---------------------------------------------------------
+PART 3 — IMPROVED UX STRUCTURE
+---------------------------------------------------------
+
+STATE A — ACTIVE (lesson not completed)
+
+Show:
+- DAY {lesson.day}
+- lesson.title
+- lesson.skillName (inline text, not pill badge)
+- 1 short preview sentence (max 120 chars)
+
+Preview extraction:
+- First paragraph of introBlocks[0].text
+- Fallback to lesson.description
+- Trim to 120 characters
+- Append "..." if trimmed
+- Must handle undefined safely
+
+If lesson has started:
+- Show: "{completed} of {total} steps completed"
+- Do NOT show horizontal progress bar
+
+CTA:
+- "Begin Day X" (if 0 steps)
+- "Continue Day X" (if some steps)
+
+Visual adjustments:
+- Soften gradient (reduce saturation ~15%)
+- Reduce vertical padding slightly
+- Remove heavy shadows
+- Reduce button height slightly
+- No nested blocks
+
+---------------------------------------------------------
+STATE B — COMPLETED
+---------------------------------------------------------
+
+Current issue:
+Completed state reinforces past but does not push forward.
+
+New required behavior:
+
+If nextLesson exists AND isNextUnlocked === true:
+
+Show:
+
+✓ Day X Complete
+Short reinforcing sentence (from identityShift, first paragraph only)
+
+Divider (subtle spacing)
+
+UP NEXT
+Day {nextLesson.day}
+nextLesson.title
+nextLesson.skillName
+
+Primary CTA:
+"Start Day {nextLesson.day}"
+
+Remove:
+- "Review Day X" as primary action
+- Duplicate skill badges
+- Nested content blocks
+
+If next lesson is locked:
+
+Show:
+✓ Day X Complete
+Reinforcing sentence
+
+CTA:
+"Review Day X"
+
+Design constraints:
+- No gradient
+- Subtle tinted background (primary at ~6% opacity)
+- Only ONE button
+- Completed card must be shorter than active card
+
+---------------------------------------------------------
+PART 4 — IMPROVE LEVEL VISIBILITY (STATS ROW)
+---------------------------------------------------------
+
+Problem:
+Level badge and title are visually weak and easy to ignore.
+
+Required improvements:
+
+1) Increase level badge size slightly (24px → 28–30px)
+2) Increase level badge font weight
+3) Slightly increase charismaTitle font size
+4) Give level badge subtle background tint (primary 8–10% opacity)
+5) Increase spacing between badge and title
+6) Allocate more width to level section (avoid truncation)
+7) Keep points and streak visually secondary
+
+Hierarchy order:
+LEVEL (primary)
+Points (secondary)
+Streak (secondary)
+
+Do NOT modify:
+- Score logic
+- Delta animation logic
+- Level thresholds
+
+---------------------------------------------------------
+PART 5 — CODE-LEVEL OUTPUT
+---------------------------------------------------------
+
+Provide:
+
+1) Updated CurrentLessonCard JSX
+2) Updated conditional rendering logic
+3) Helper function for preview extraction
+4) Updated Stats Row JSX + styles
+5) Clear explanation of changes
+
+Do NOT rewrite the whole Home screen.
+Do NOT change unrelated sections.
+
+Focus on clarity, hierarchy, forward momentum, and visual discipline.
+No gamification.
+No decorative complexity.
+Keep premium minimal tone.

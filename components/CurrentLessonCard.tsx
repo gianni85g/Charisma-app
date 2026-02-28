@@ -57,12 +57,6 @@ export function CurrentLessonCard({
     setStepProgress(progress);
   };
 
-  const isInProgress =
-    !isCompleted &&
-    isUnlocked &&
-    stepProgress.total > 0 &&
-    stepProgress.completed > 0;
-
   if (!isUnlocked) {
     return (
       <Pressable
@@ -98,7 +92,6 @@ export function CurrentLessonCard({
   return (
     <ActiveCard
       lesson={lesson}
-      isInProgress={isInProgress}
       stepProgress={stepProgress}
       onStartLesson={onStartLesson}
       theme={theme}
@@ -108,20 +101,17 @@ export function CurrentLessonCard({
 
 function ActiveCard({
   lesson,
-  isInProgress,
   stepProgress,
   onStartLesson,
   theme,
 }: {
   lesson: Lesson;
-  isInProgress: boolean;
   stepProgress: { completed: number; total: number };
   onStartLesson: (day: number) => void;
   theme: any;
 }) {
   const preview = getPreviewSentence(lesson);
-  const progressFraction =
-    stepProgress.total > 0 ? stepProgress.completed / stepProgress.total : 0;
+  const hasStarted = stepProgress.completed > 0;
 
   return (
     <Pressable
@@ -145,28 +135,18 @@ function ActiveCard({
           </View>
         ) : null}
 
-        {isInProgress ? (
-          <View style={styles.progressSection}>
-            <View style={styles.progressBarTrack}>
-              <View
-                style={[
-                  styles.progressBarFill,
-                  { width: `${progressFraction * 100}%` },
-                ]}
-              />
-            </View>
-            <ThemedText style={styles.progressText}>
-              {stepProgress.completed} of {stepProgress.total} steps completed
-            </ThemedText>
-          </View>
-        ) : (
-          <ThemedText style={styles.previewText}>{preview}</ThemedText>
-        )}
+        <ThemedText style={styles.previewText}>{preview}</ThemedText>
+
+        {hasStarted && stepProgress.total > 0 ? (
+          <ThemedText style={styles.stepStatusText}>
+            {stepProgress.completed} of {stepProgress.total} steps completed
+          </ThemedText>
+        ) : null}
 
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
             <ThemedText style={styles.buttonText}>
-              {isInProgress ? `Continue Day ${lesson.day}` : `Begin Day ${lesson.day}`}
+              {hasStarted ? `Continue Day ${lesson.day}` : `Begin Day ${lesson.day}`}
             </ThemedText>
           </View>
         </View>
@@ -191,7 +171,7 @@ function CompletedCard({
   theme: any;
 }) {
   const reinforcing = getReinforcingSentence(lesson);
-  const showStartNext = !!nextLesson && isNextUnlocked;
+  const showNextPreview = !!nextLesson && isNextUnlocked;
 
   return (
     <View
@@ -213,17 +193,39 @@ function CompletedCard({
         {reinforcing}
       </ThemedText>
 
+      {showNextPreview ? (
+        <>
+          <View style={[styles.completedDivider, { backgroundColor: theme.border }]} />
+          <View style={styles.upNextSection}>
+            <ThemedText style={[styles.upNextLabel, { color: theme.textSecondary }]}>
+              UP NEXT
+            </ThemedText>
+            <ThemedText style={[styles.upNextDay, { color: theme.text }]}>
+              Day {nextLesson.day}
+            </ThemedText>
+            <ThemedText style={[styles.upNextTitle, { color: theme.text }]}>
+              {nextLesson.title}
+            </ThemedText>
+            {nextLesson.skillName ? (
+              <ThemedText style={[styles.upNextSkill, { color: theme.primary }]}>
+                {nextLesson.skillName}
+              </ThemedText>
+            ) : null}
+          </View>
+        </>
+      ) : null}
+
       <Pressable
         onPress={() =>
-          showStartNext
-            ? onStartNextLesson(nextLesson.day)
+          showNextPreview
+            ? onStartNextLesson(nextLesson!.day)
             : onReviewLesson(lesson.day)
         }
         style={[styles.completedButton, { backgroundColor: theme.primary }]}
       >
         <ThemedText style={styles.completedButtonText}>
-          {showStartNext
-            ? `Start Day ${nextLesson.day}`
+          {showNextPreview
+            ? `Start Day ${nextLesson!.day}`
             : `Review Day ${lesson.day}`}
         </ThemedText>
       </Pressable>
@@ -252,7 +254,7 @@ const styles = StyleSheet.create({
   },
   activeCard: {
     padding: Spacing.sm + 4,
-    paddingBottom: Spacing.md,
+    paddingBottom: Spacing.sm + 4,
     borderRadius: BorderRadius.large,
   },
   cardLabel: {
@@ -260,7 +262,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     letterSpacing: 1,
     color: "rgba(255,255,255,0.7)",
-    marginBottom: 6,
+    marginBottom: 4,
   },
   activeTitle: {
     fontSize: 20,
@@ -284,33 +286,18 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     marginTop: Spacing.sm,
   },
-
-  progressSection: {
-    marginTop: Spacing.sm,
-    gap: 6,
-  },
-  progressBarTrack: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: "rgba(255,255,255,0.2)",
-    overflow: "hidden",
-  },
-  progressBarFill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: "#fff",
-  },
-  progressText: {
+  stepStatusText: {
     fontSize: 13,
-    color: "rgba(255,255,255,0.8)",
+    color: "rgba(255,255,255,0.7)",
+    marginTop: 4,
   },
 
   buttonContainer: {
-    marginTop: Spacing.sm + 4,
+    marginTop: Spacing.sm,
   },
   button: {
     backgroundColor: "#fff",
-    paddingVertical: 12,
+    paddingVertical: 11,
     borderRadius: BorderRadius.medium,
     alignItems: "center",
   },
@@ -330,7 +317,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   completedHeaderText: {
     fontSize: 16,
@@ -339,9 +326,36 @@ const styles = StyleSheet.create({
   reinforcingText: {
     fontSize: 13,
     lineHeight: 19,
+  },
+  completedDivider: {
+    height: 1,
+    marginVertical: 10,
+  },
+  upNextSection: {
     marginBottom: 10,
   },
+  upNextLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1,
+    marginBottom: 4,
+  },
+  upNextDay: {
+    fontSize: 11,
+    fontWeight: "500",
+    marginBottom: 1,
+  },
+  upNextTitle: {
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  upNextSkill: {
+    fontSize: 13,
+    fontWeight: "500",
+    marginTop: 2,
+  },
   completedButton: {
+    marginTop: 10,
     paddingVertical: 11,
     borderRadius: BorderRadius.medium,
     alignItems: "center",

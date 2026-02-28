@@ -29,6 +29,7 @@ import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
+import { getColorWithAlpha } from "@/utils/color";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -281,15 +282,15 @@ export default function HomeScreen() {
 
           {/* STATS ROW */}
           <View style={[styles.statsRow, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-            <View style={styles.statItem}>
-              <View style={[styles.levelBadge, { borderColor: theme.primary }]}>
+            <View style={styles.levelItem}>
+              <View style={[styles.levelBadge, { borderColor: theme.primary, backgroundColor: getColorWithAlpha(theme.primary, 0.08) }]}>
                 <ThemedText style={[styles.levelBadgeText, { color: theme.primary }]}>{charismaLevel}</ThemedText>
               </View>
-              <ThemedText style={styles.statValue} numberOfLines={1}>{charismaTitle}</ThemedText>
+              <ThemedText style={styles.levelTitle} numberOfLines={1}>{charismaTitle}</ThemedText>
             </View>
             <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
             <View style={styles.statItem}>
-              <Feather name="award" size={16} color={theme.primary} />
+              <Feather name="award" size={14} color={theme.primary} />
               <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
               <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>pts</ThemedText>
               {scoreDelta !== null ? (
@@ -306,7 +307,7 @@ export default function HomeScreen() {
             </View>
             <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
             <View style={styles.statItem}>
-              <Feather name="zap" size={16} color={theme.warning} />
+              <Feather name="zap" size={14} color={theme.warning} />
               <ThemedText style={styles.statValue}>{userProgress.streakCount}</ThemedText>
               <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>streak</ThemedText>
             </View>
@@ -478,32 +479,43 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
+  levelItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    flex: 1.4,
+    justifyContent: "center",
+  },
   statItem: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
+    gap: 4,
     flex: 1,
     justifyContent: "center",
   },
   levelBadge: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1.5,
-    backgroundColor: "transparent",
   },
   levelBadgeText: {
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  levelTitle: {
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "600",
+    flexShrink: 1,
   },
   statValue: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "600",
   },
   statLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "400",
   },
   statDivider: {
