@@ -135,13 +135,13 @@ function ActiveCard({
           </View>
         ) : null}
 
-        <ThemedText style={styles.previewText}>{preview}</ThemedText>
-
         {hasStarted && stepProgress.total > 0 ? (
           <ThemedText style={styles.stepStatusText}>
             {stepProgress.completed} of {stepProgress.total} steps completed
           </ThemedText>
-        ) : null}
+        ) : (
+          <ThemedText style={styles.previewText}>{preview}</ThemedText>
+        )}
 
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
@@ -200,17 +200,9 @@ function CompletedCard({
             <ThemedText style={[styles.upNextLabel, { color: theme.textSecondary }]}>
               UP NEXT
             </ThemedText>
-            <ThemedText style={[styles.upNextDay, { color: theme.text }]}>
-              Day {nextLesson.day}
-            </ThemedText>
             <ThemedText style={[styles.upNextTitle, { color: theme.text }]}>
               {nextLesson.title}
             </ThemedText>
-            {nextLesson.skillName ? (
-              <ThemedText style={[styles.upNextSkill, { color: theme.primary }]}>
-                {nextLesson.skillName}
-              </ThemedText>
-            ) : null}
           </View>
         </>
       ) : null}
@@ -340,19 +332,9 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     marginBottom: 4,
   },
-  upNextDay: {
-    fontSize: 11,
-    fontWeight: "500",
-    marginBottom: 1,
-  },
   upNextTitle: {
     fontSize: 15,
     fontWeight: "600",
-  },
-  upNextSkill: {
-    fontSize: 13,
-    fontWeight: "500",
-    marginTop: 2,
   },
   completedButton: {
     marginTop: 10,
