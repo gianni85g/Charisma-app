@@ -156,7 +156,7 @@ function ActiveCard({
               />
             </View>
             <ThemedText style={styles.progressText}>
-              {stepProgress.completed} of {stepProgress.total} steps
+              {stepProgress.completed} of {stepProgress.total} steps completed
             </ThemedText>
           </View>
         ) : (

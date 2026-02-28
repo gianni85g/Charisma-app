@@ -1,0 +1,154 @@
+OBJECTIVE
+
+Refine ONLY the CurrentLessonCard as it is rendered inside HomeScreen.tsx.
+
+Do NOT modify:
+- LessonScreen
+- Lesson content structure
+- Scoring logic
+- Modals (LevelUp, Daily Celebration, LockedLessonModal)
+- Daily Practice section
+- Stats row
+- Progress bar
+
+We are ONLY improving how the Day Lesson block behaves and appears on the Home screen.
+
+The block is rendered via:
+
+<CurrentLessonCard
+  lesson={displayLesson}
+  isCompleted={isCompletedToday}
+  isUnlocked={!!isUnlocked}
+  nextLesson={nextLessonObj ?? null}
+  isNextUnlocked={isNextUnlocked}
+  onStartLesson={(day) => navigation.navigate("Lesson", { day })}
+  onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
+  onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
+  onLockedPress={() => setLockedVisible(true)}
+/>
+
+Only improve CurrentLessonCard.tsx and any small helper utilities needed.
+
+---
+
+GOAL
+
+Improve clarity and hierarchy of the Home lesson block in three states:
+
+1) Not started
+2) In progress
+3) Completed
+
+The block must clearly communicate:
+- What day the user is on
+- What skill they are training
+- Whether the lesson is complete
+- What action to take next
+
+Reduce visual noise and simplify layout.
+
+---
+
+STEP 1 — Analyze Current CurrentLessonCard
+
+Explain:
+- How state is currently derived
+- What visual duplication exists
+- Why not-started and in-progress look too similar
+- Why completed still feels too heavy
+
+---
+
+STEP 2 — Implement Clean State Model
+
+Use this state order:
+
+if (!isUnlocked) → locked
+else if (isCompleted) → completed
+else if (progress.completed > 0) → in-progress
+else → not-started
+
+---
+
+STEP 3 — Redesign Per State
+
+STATE A — NOT STARTED
+
+- Soft gradient (reduce saturation ~15%)
+- Show:
+    DAY {lesson.day}
+    lesson.title
+    Skill inline (no pill badge)
+    1 short preview sentence (max 120 chars)
+- CTA: "Begin Day X"
+- No progress bar
+- No duplicate labels like “TODAY’S LESSON”
+
+STATE B — IN PROGRESS
+
+- Same softened gradient
+- Replace preview sentence with:
+    "{completed} of {total} steps completed"
+    Thin progress bar (3–4px height)
+- CTA: "Continue Day X"
+
+STATE C — COMPLETED
+
+- Remove gradient
+- Very subtle tinted background (primary color at ~6% opacity)
+- Reduce vertical padding so card is visually shorter
+- Show:
+    ✓ Day X Complete
+    1 reinforcing sentence (from identityShift)
+- Show ONLY ONE button:
+    If next lesson unlocked → "Start Day X+1"
+    Else → "Review Day X"
+
+- Remove duplicate skill badge
+- Remove nested internal blocks
+- No double buttons
+
+---
+
+STEP 4 — Preview Text Extraction
+
+Create or refine helper:
+
+utils/lessonPreview.ts
+
+Rules:
+- Extract first paragraph from introBlocks[0].text
+- Fallback to lesson.description
+- For completed state: extract from identityShift
+- Split on "\n\n"
+- Max 120 characters
+- Append "..." if trimmed
+- Must handle undefined safely
+
+---
+
+STEP 5 — Visual Constraints
+
+Typography:
+- DAY label: 11px uppercase
+- Title: 20px semibold
+- Skill: 13–14px
+- Preview body: 14px
+- CTA: 15px semibold
+
+Design constraints:
+- No heavy shadows
+- No extra nested bordered sections
+- No multiple CTAs in completed state
+- Completed card must be visually shorter than active card
+
+---
+
+RETURN
+
+1) Updated CurrentLessonCard.tsx
+2) Helper utility code
+3) Explanation of visual and structural changes
+4) Confirmation that HomeScreen.tsx logic remains untouched
+
+Do not modify any other files unless strictly necessary for preview extraction.
