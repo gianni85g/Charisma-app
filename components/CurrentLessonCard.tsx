@@ -119,7 +119,7 @@ function ActiveCard({
       style={styles.activeCardContainer}
     >
       <LinearGradient
-        colors={["rgba(124, 58, 237, 0.78)", "rgba(79, 70, 229, 0.78)"]}
+        colors={["rgba(124, 58, 237, 0.68)", "rgba(79, 70, 229, 0.68)"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.activeCard}
@@ -136,9 +136,16 @@ function ActiveCard({
         ) : null}
 
         {hasStarted && stepProgress.total > 0 ? (
-          <ThemedText style={styles.stepStatusText}>
-            {stepProgress.completed} of {stepProgress.total} steps completed
-          </ThemedText>
+          <View style={styles.progressSection}>
+            <ThemedText style={styles.stepStatusText}>
+              {stepProgress.completed} of {stepProgress.total} steps completed
+            </ThemedText>
+            {lesson.skillName ? (
+              <ThemedText style={styles.skillReminder}>
+                Skill: {lesson.skillName}
+              </ThemedText>
+            ) : null}
+          </View>
         ) : (
           <ThemedText style={styles.previewText}>{preview}</ThemedText>
         )}
@@ -278,10 +285,18 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     marginTop: Spacing.sm,
   },
+  progressSection: {
+    marginTop: Spacing.sm,
+    gap: 3,
+  },
   stepStatusText: {
-    fontSize: 13,
-    color: "rgba(255,255,255,0.7)",
-    marginTop: 4,
+    fontSize: 14,
+    fontWeight: "500",
+    color: "rgba(255,255,255,0.9)",
+  },
+  skillReminder: {
+    fontSize: 12,
+    color: "rgba(255,255,255,0.6)",
   },
 
   buttonContainer: {
