@@ -61,15 +61,4 @@ export const quiz_day5: QuizQuestion[] = [
     ],
     correctAnswer: 2,
   },
-  {
-    id: 5,
-    question: "What does open posture communicate?",
-    options: [
-      "Stress",
-      "Distance",
-      "Warmth and confidence",
-      "Disinterest",
-    ],
-    correctAnswer: 2,
-  },
 ];

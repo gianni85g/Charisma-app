@@ -8,56 +8,56 @@ export interface QuizQuestion {
 export const quiz_day4: QuizQuestion[] = [
   {
     id: 1,
-    question: "Which behavior best shows stillness?",
+    question: "Stillness increases authority because it:",
     options: [
-      "Playing with a pen",
-      "Keeping hands relaxed in a Parking Position",
-      "Crossing and uncrossing arms",
-      "Shifting in your seat"
+      "Makes you louder",
+      "Reduces distraction",
+      "Shows dominance",
+      "Speeds up speech"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "Where should most gestures happen?",
+    question: "A parking position helps you:",
     options: [
-      "Above your head",
-      "Far to the sides",
-      "Inside the chest-to-waist box",
-      "Below the table"
+      "Gesture more",
+      "Replace your main fidget",
+      "Move faster",
+      "Hide your hands"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "Why use one gesture per idea?",
+    question: "Anchors create:",
     options: [
-      "To look expressive",
-      "To save energy",
-      "To make the message clearer",
-      "To hide nervousness"
+      "Instability",
+      "More movement",
+      "Stability before fidgeting",
+      "Higher energy"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "What comes right before speaking in Move → Pause → Speak?",
+    question: "Gesture with purpose means:",
     options: [
-      "Moving faster",
-      "Pausing while still",
-      "Gesturing",
-      "Raising your voice"
+      "One clear gesture per point",
+      "Many gestures",
+      "No gestures",
+      "Gestures above shoulders"
     ],
-    correctAnswer: 1
+    correctAnswer: 0
   },
   {
     id: 5,
-    question: "Why does stillness increase authority?",
+    question: "Correct sequence:",
     options: [
-      "It shows boredom",
-      "It removes distractions",
-      "It limits expression",
-      "It slows conversations"
+      "Speak → Move → Pause",
+      "Move → Pause → Speak",
+      "Pause → Speak → Move",
+      "Move and speak together"
     ],
     correctAnswer: 1
   }

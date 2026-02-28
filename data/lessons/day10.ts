@@ -3,7 +3,7 @@ import { Lesson } from "./types";
 export const day10: Lesson = {
   id: 10,
   day: 10,
-  title: "Pre-Interaction Ritual + Week 1 Review",
+  title: "Presence Mastery Complete",
   description: "Create your confidence switch. Review your growth.",
   estimatedDurationMinutes: 15,
 
@@ -16,32 +16,48 @@ export const day10: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Yesterday, you blended all skills together.\n\nToday, you create a fast confidence switch.\n\nA short ritual that activates your best self before any interaction."
+      text:
+        "You can activate presence on demand.\n\n" +
+        "You trained calm, stillness, grounding, and full attention.\n\n" +
+        "Today, you combine everything into one simple ritual.\n\n" +
+        "This completes Phase 1: Presence."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "Athletes have pre-game rituals.\nSpeakers have warm-up routines.\n\nYour ritual is a 15-second reset that shifts you from autopilot to full presence."
+      text:
+        "Ritual creates reliable confidence.\n\n" +
+        "Athletes use pre-game routines.\n" +
+        "Speakers use warm-ups.\n\n" +
+        "Your ritual is a 15-second reset that moves you from autopilot to full presence."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Confidence is not a feeling you wait for.\n\nIt is a state you activate.\n\nToday, you build your activation switch."
+      text:
+        "Confidence is a state you activate.\n\n" +
+        "You do not wait to feel confident.\n\n" +
+        "You choose it.\n\n" +
+        "Today, you build your activation switch."
     }
   ],
 
-  identityShift: "You are no longer learning presence.\n\nYou are someone who activates presence on demand.\n\nPhase 1 complete. Phase 2 begins tomorrow.",
+  identityShift: "You are no longer learning presence.\n\n" +
+      "You can activate it on demand.\n\n" +
+      "Presence Mastery is complete.\n\n" +
+      "Phase 2 begins tomorrow.",
 
   reflectionPrompts: [
     "Did my ritual work at all three pressure levels?",
-    "Which cue triggered the best reset?",
+    "Which cue triggered the strongest reset?",
     "What was my biggest win this week?",
-    "Which skill needs the most focus next week?"
+    "Which skill will I focus on next week?"
   ],
+  
 
   videos: [
     {
-      label: "The Power of Ritual",
+      label: "Your Body Language May Shape Who You Are | Amy Cuddy | TED",
       url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
     }
   ],
@@ -151,54 +167,71 @@ export const day10: Lesson = {
         }
       ]
     },
-    {
-      id: 4,
-      title: "Week 1 Review",
-      description: "Audit your growth across all skills.",
-      content: "",
-      structuredContent: [
         {
-          type: "paragraph",
-          title: "Rate Yourself (1-5)",
-          text: "Score each skill from 1 (Needs Work) to 5 (Strong and Natural)."
-        },
-        {
-          type: "numbered",
-          title: "Your Presence Skills",
-          items: [
-            "Calm Presence (Day 1)",
-            "Eye Contact & Warmth (Day 2)",
-            "Posture (Day 3)",
-            "Stillness (Day 4)",
-            "Active Listening (Day 5)",
-            "Mirroring (Day 6)",
-            "Grounding (Day 7)",
-            "Voice & Pace (Day 8)",
-            "Integrated Presence (Day 9)"
-          ]
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Note one Win from this week. Choose the skill with the lowest score as your focus for next week.",
-          variant: "check"
-        },
-        {
-          type: "callout",
-          title: "Insight",
-          text: "Win: I landed the last word in my big meeting. Focus: Active listening still needs work.",
-          variant: "insight"
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You have completed Phase 1: Presence Mastery.",
-          variant: "win"
-        }
+          id: 4,
+          title: "Presence Review",
+          description: "Confirm your Presence Mastery progress.",
+          content: "",
+          structuredContent: [
+            {
+              type: "paragraph",
+              title: "Rate Yourself (1-5)",
+              text:
+                "Score each skill from 1 (Needs Work) to 5 (Strong and Natural)."
+            },
+            {
+              type: "numbered",
+              title: "Your Presence Skills",
+              items: [
+                "Calm Presence (Day 1)",
+                "Eye Contact & Warmth (Day 2)",
+                "Posture (Day 3)",
+                "Stillness (Day 4)",
+                "Active Listening (Day 5)",
+                "Mirroring (Day 6)",
+                "Grounding (Day 7)",
+                "Voice & Pace (Day 8)",
+                "Integrated Presence (Day 9)"
+              ]
+            },
+            {
+              type: "callout",
+              title: "Choose Your Focus",
+              text:
+                "Select the skill with the lowest score.\n\n" +
+                "Focus on improving this skill next week.\n\n" +
+                "Do not try to improve everything at once.",
+              variant: "check"
+            },
+            {
+              type: "callout",
+              title: "Add Habits to Daily Practice",
+              text:
+                "Go to Home → Daily Practice.\n\n" +
+                "Add 1–2 unlocked habits that strengthen your focus skill.\n\n" +
+                "Practice them daily for the next 5 days.",
+              variant: "check"
+            },
+            {
+              type: "callout",
+              title: "Example",
+              text:
+                "Lowest score: Active Listening.\n\n" +
+                "I add 2 listening habits to Daily Practice and repeat them for 5 days.",
+              variant: "insight"
+            },
+            {
+              type: "callout",
+              title: "Module Complete",
+              text:
+                "Presence Mastery complete.\n\n" +
+                "You can now activate calm presence before any interaction.",
+              variant: "win"
+            }
       ],
       videos: [
         {
-          label: "The Power of Ritual",
+          label: "Your Body Language May Shape Who You Are | Amy Cuddy | TED",
           url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
         }
       ]

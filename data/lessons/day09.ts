@@ -16,27 +16,27 @@ export const day09: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "You have trained breath, posture, eye contact, listening, mirroring, grounding, and voice.\n\nToday, you blend them all.\n\nThe goal is not perfection.\nThe goal is natural, integrated presence."
+      text: "Now you blend all skills together.\n\nYou have trained breath, posture, eye contact, listening, mirroring, grounding, and voice.\n\nToday, you blend them all.\n\nThe goal is not perfection.\nThe goal is natural, integrated presence."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "Individual skills mean nothing if they feel separate.\n\nToday you practice using multiple skills together, naturally.\n\nPresence is the result."
+      text: "Presence comes from integration.\n\nIndividual skills mean nothing if they feel separate.\n\nToday you practice using multiple skills together, naturally.\n\nPresence is the result."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Charismatic people do not think about each skill.\n\nThey flow.\n\nToday, you practice that flow."
+      text: "Flow replaces effort.\n\nCharismatic people do not think about each skill.\n\nThey flow.\n\nToday, you practice that flow."
     }
   ],
 
-  identityShift: "You are no longer practicing separate skills.\n\nYou are becoming someone whose presence is natural.\n\nCalm. Warm. Clear. Connected.",
+  identityShift: "You are becoming someone with natural presence.\n\nYou are no longer practicing separate skills.\n\nCalm.\nWarm.\nClear.\nConnected.",
 
   reflectionPrompts: [
-    "Which touchpoint cue worked best today?",
-    "Did I land the last word in my most important conversation?",
-    "How many total touchpoints did I hit? (Target: 6+)",
-    "Tomorrow, what will I integrate more naturally?"
+    "Which skill felt most natural today?",
+    "Where did I overthink?",
+    "How many touchpoints did I use? (Target: 6+)",
+    "Tomorrow, what will I blend more smoothly?"
   ],
 
   videos: [
@@ -231,6 +231,7 @@ export const day09: Lesson = {
     }
   ],
 
+  
   quiz: [
     {
       id: 1,
@@ -294,12 +295,11 @@ export const day09: Lesson = {
       id: "day9_morning_alignment",
       title: "60-Second Morning Alignment",
       description:
-        "Perform the full Morning Alignment reset before checking your phone or email.",
+        "Stand tall. Take 3 box breaths. Notice how you feel. Set one clear intention.",
       reflectivePrompt:
         "Did I begin my day grounded and physically open?",
       durationDays: 5,
       day: 9,
-    },
-    
+    }
   ],
 };

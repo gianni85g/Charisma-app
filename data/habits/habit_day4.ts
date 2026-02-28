@@ -2,13 +2,13 @@ import { HabitDefinition } from "./types";
 
 export const habit_day4: HabitDefinition[] = [
   {
-    id: "day4_hands_free_listening",
-    title: "Hands-free listening",
+    id: "day4_pause_before_speaking",
+    title: "Pause Before Speaking",
     description:
-      "When someone speaks, keep your hands still and off objects.",
+      "Twice today, keep your hands still and pause for 1 second before you speak.",
     reflectivePrompt:
-      "Did keeping my hands still change how focused I felt?",
-    durationDays: 3,
+      "Did pausing before speaking make me feel more calm and in control?",
+    durationDays: 5,
     day: 4
   }
   

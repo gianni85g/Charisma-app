@@ -16,28 +16,28 @@ export const day01: Lesson = {
     {
       type: "paragraph",
       title: "Start",
-      text: "Most people think charisma is about talking well.\nIt isn’t.\nCharisma starts with calm.\n\nIf your mind is distracted, people feel it. If your body is tense, people see it.\n\nToday you train control over your state."
+      text: "Charisma begins with calm.\n\nMost people think charisma is about talking well.\nIt isn’t.\n\nBefore people hear your words, they feel your state.\nIf your mind is distracted, they feel it.\nIf your body is tense, they see it.\n\nToday you train calm control."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Pause for a moment.\nThink about your last conversation.\n\nWere you fully listening or preparing your reply?\n\nWhen attention splits, connection weakens.\nPresence is rare. That is why it is powerful."
+      text: "When your attention splits, connection becomes weak.\n\nPause for a moment.\nThink about your last conversation.\n\nWere you fully listening?\nOr preparing your reply?\n\nWhen attention splits, connection weakens.\nPresence becomes rare.\n\nThat is why it feels powerful."
     },
     {
       type: "paragraph",
       title: "The Shift",
-      text: "Presence is not personality. It is breathing + attention.\n\nSlow breath → relaxed body. Relaxed body → steady voice. Steady voice → clear mind.\n\nCalm breath creates calm presence."
+      text: "Calm breath creates strong presence.\n\nPresence is not personality.\nIt is breathing + attention.\n\nSlow breath → relaxed body.\nRelaxed body → steady voice.\nSteady voice → clear mind.\n\nCalm breath creates calm presence."
     }
   ],
 
 
 
-  identityShift: "You are not \"trying to be charismatic.\"\n\nYou are becoming someone who:\n\nControls their breath.\nStays calm.\nListens fully.\n\nThat is real presence.",
+  identityShift: "You are becoming someone who stays calm.\n\nYou are not trying to be charismatic.\n\nYou are becoming someone who:\n\nControls their breath.\nStays steady.\nListens fully.\n\nThat is real presence.",
 
   reflectionPrompts: [
-    "When will you use one reset breath tomorrow?",
-    "What physical sign will remind you?",
-    "From 1 to 5, how present did you feel today?"
+    "When will you use one slow breath tomorrow?",
+    "What will remind you to pause?",
+    "From 1 to 5, how calm did you feel today?"
   ],
 
   videos: [
@@ -54,7 +54,7 @@ export const day01: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Morning Calm (5 minutes)",
+      title: "Morning Calm",
       description: "Train calm focus before your day begins.",
       content: "",
       structuredContent: [
@@ -97,7 +97,7 @@ export const day01: Lesson = {
     },
     {
       id: 2,
-      title: "Before a Conversation (1 minute)",
+      title: "Before a Conversation",
       description: "Enter with intention.",
       content: "",
       structuredContent: [

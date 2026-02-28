@@ -16,26 +16,26 @@ export const day07: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "You can listen. You can mirror.\n\nBut under stress, these skills collapse.\n\nToday you train calm control when emotions rise."
+      text: "Calm control must work under stress.\n\nYou can listen. You can mirror.\n\nBut under stress, these skills collapse.\n\nToday you train calm control when emotions rise."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "Charisma is not loud confidence.\n\nIt is calm control under pressure.\n\nGrounding keeps your voice steady and your mind clear."
+      text: "Calm under pressure builds real charisma.\n\nCharisma is not loud confidence.\n\nIt is calm control under pressure.\n\nGrounding keeps your voice steady and your mind clear."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Charismatic communicators choose their response.\n\nThey do not react emotionally.\nThey pause, breathe, and proceed with intention.\n\nToday, you practice chosen response."
+      text: "Pause before you respond.\n\nCharismatic communicators choose their response.\n\nThey do not react emotionally.\nThey pause, breathe, and proceed with intention.\n\nToday, you practice chosen response."
     }
   ],
 
-  identityShift: "Grounding makes your calm reliable.\n\nReliable calm creates strong presence.\n\nYou are becoming emotionally steady.",
+  identityShift: "You are becoming someone who stays calm under pressure.\n\nGrounding makes your calm reliable.\n\nReliable calm creates strong presence.",
 
   reflectionPrompts: [
-    "When did grounding help most?",
-    "Which method worked best?",
-    "Where will I ground earlier tomorrow?"
+    "When did grounding help most today?",
+    "Which method worked best for me?",
+    "Where will I pause earlier tomorrow?"
   ],
 
   videos: [
@@ -250,6 +250,7 @@ export const day07: Lesson = {
     }
   ],
 
+  
   quiz: [
     {
       id: 1,
@@ -311,9 +312,9 @@ export const day07: Lesson = {
   habits: [
     {
       id: "day7_grounding",
-      title: "The 5-Day Grounding Habit",
+      title: "Grounding Reset",
       description:
-        "Use grounding techniques daily for 5 days to strengthen emotional stability.",
+        "Before stress, pause and use one grounding method (5-4-3-2-1, tension release, box breathing, or STOP).",
       reflectivePrompt:
         "Did I intentionally reset before a stressful moment today?",
       durationDays: 5,

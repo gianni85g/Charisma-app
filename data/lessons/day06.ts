@@ -16,24 +16,24 @@ export const day06: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "On Day 5 you learned to listen deeply.\n\nToday you learn to make people feel instantly comfortable.\n\nYou will not copy others.\nYou will softly match their rhythm."
+      text: "Soft alignment creates comfort.\n\nOn Day 5 you learned to listen deeply.\n\nToday you learn to make people feel instantly comfortable.\n\nYou will not copy others.\nYou will softly match their rhythm."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "People trust those who feel similar to them.\n\nSmall, natural mirroring creates that feeling without words.\n\nYou will mirror lightly and naturally."
+      text: "Similarity builds trust.\n\nPeople trust those who feel similar to them.\n\nSmall, natural mirroring creates that feeling without words.\n\nYou will mirror lightly and naturally."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Charismatic communicators align subtly.\n\nThey do not imitate.\nThey match rhythm, energy, and posture in small ways.\n\nToday, you practice alignment."
+      text: "Match rhythm, not behavior.\n\nCharismatic communicators align subtly.\n\nThey do not imitate.\nThey match rhythm, energy, and posture in small ways.\n\nToday, you practice alignment."
     }
   ],
 
-  identityShift: "Listening built trust.\n\nMirroring builds comfort.\n\nYou are becoming someone people feel good around.",
+  identityShift: "You are becoming someone who creates comfort.\n\nListening built trust.\n\nMirroring builds comfort.\n\nPeople feel good around you.",
 
   reflectionPrompts: [
-    "When did mirroring feel natural?",
+    "When did mirroring feel natural today?",
     "Which cue was easiest to match?",
     "When did it feel forced?",
     "Tomorrow, which element will I mirror first?"
@@ -244,6 +244,7 @@ export const day06: Lesson = {
       answer:
         "Matching vocal pace at the start of a conversation.",
     },
+    
   ],
 
   quiz: [

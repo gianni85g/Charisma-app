@@ -16,32 +16,31 @@ export const day02: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Yesterday you trained internal calm.\n\nToday you make it visible.\n\nPeople read your face before they hear your words.\n\nTense face → distance.\nWarm eyes → connection.\n\nToday you train visible presence."
+      text: "Visible warmth creates connection.\n\nYesterday you trained internal calm.\n\nToday you make it visible.\n\nPeople read your face before they hear your words.\n\nTense face → distance.\nWarm eyes → connection.\n\nToday you train visible presence."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Most people don’t know what their face shows.\n\nThey feel friendly.\nBut their expression looks tense or blank.\n\nPeople trust what they see.\nIf face and intention don’t match, connection weakens."
-    },
+      text: "Your face may not show what you feel.\n\nMost people don’t know what their face shows.\n\nThey feel friendly.\nBut their expression looks tense or blank.\n\nPeople trust what they see.\nIf face and intention don’t match, connection weakens."
+      },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Warmth is not personality.\nIt is trainable signals.\n\nSoft eyes.\nRelaxed jaw.\nReal smile.\n\nCalm presence + visible warmth = trust."
+      text: "Warmth is a skill you can train.\n\nWarmth is not personality.\nIt is trainable signals.\n\nSoft eyes.\nRelaxed jaw.\nReal smile.\n\nCalm presence + visible warmth = trust."
     }
   ],
 
-  identityShift: "You are not trying to \"look friendly.\"\n\nYou are becoming someone who:\n\n• Holds calm eye contact\n• Smiles with sincerity\n• Makes others feel safe\n\nTrust starts here.",
+  identityShift: "You are becoming someone who shows calm and warmth.\n\nYou are not trying to \"look friendly.\"\n\nYou are becoming someone who:\n\n• Holds calm eye contact\n• Smiles with sincerity\n• Makes others feel safe\n\nTrust starts here.",
 
   reflectionPrompts: [
-    "When did your eye contact change someone’s reaction?",
-    "Where did it feel uncomfortable? What helped?",
-    "Tomorrow I will focus on: 2–5 second eye contact, soft neutral face, or smile on key words."
+    "In which conversation tomorrow will you focus on your eyes?",
+    "When did your face feel tense today?",
+    "Tomorrow I will focus on: eye contact, soft face, or real smile."
   ],
-
 
   videos: [
     {
-      label: "Facial warmth and eye expression",
+      label: "Practicing Eye Contact",
       url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
     }
   ],
@@ -49,7 +48,7 @@ export const day02: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Calm Eye Contact (3 minutes)",
+      title: "Calm Eye Contact",
       description: "Train comfortable, natural eye contact.",
       content: "",
       structuredContent: [
@@ -81,7 +80,13 @@ export const day02: Lesson = {
           text: "You are building the foundation of visible trust.\nMost people avoid this practice entirely.",
           variant: "win"
         }
-      ]
+      ],
+      videos: [
+        {
+          label: "Practicing Eye Contact",
+          url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
+        }
+      ],
     },
     {
       id: 2,

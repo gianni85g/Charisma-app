@@ -18,31 +18,30 @@ export const day04: Lesson = {
       type: "paragraph",
       title: "Start Here",
       text:
-        "On Day 3 you trained posture and grounded movement.\n\nToday you remove what weakens it.\n\nMost people think confidence comes from high energy.\nIt often comes from control."
-    },
-    {
-      type: "paragraph",
-      title: "1. Why This Matters",
-      text:
-        "Small nervous movements steal attention.\n\nThey make people focus on your motion instead of your message.\n\nStillness does the opposite.\n\nIt lowers effort.\nIt increases authority.\nIt makes your words land clearly.\n\nToday you train calm physical control."
-    },
-    {
-      type: "paragraph",
-      title: "2. The Insight",
-      text:
-        "Charismatic communicators do not move to release tension.\nThey move with intention.\n\nThey pause before they speak.\nThey stop when meaning is delivered.\n\nToday, you practice controlled stillness."
-    }
-  ],
-
+        "Control creates real confidence.\n\nOn Day 3 you trained posture and grounded movement.\n\nToday you remove what weakens it.\n\nMost people think confidence comes from high energy.\nIt often comes from control."
+      },
+      {
+        type: "paragraph",
+        title: "1. Why This Matters",
+        text:
+          "Nervous movements weaken your message.\n\nSmall nervous movements steal attention.\n\nThey make people focus on your motion instead of your message.\n\nStillness does the opposite.\n\nIt lowers effort.\nIt increases authority.\nIt makes your words land clearly.\n\nToday you train calm physical control."
+      },
+      {
+        type: "paragraph",
+        title: "2. The Insight",
+        text:
+          "Stillness shows calm authority.\n\nCharismatic communicators do not move to release tension.\nThey move with intention.\n\nThey pause before they speak.\nThey stop when meaning is delivered.\n\nToday, you practice controlled stillness."
+      }
+    ],
 
   identityShift:
-    "Stillness is controlled power.\n\nYou do not move from tension.\nYou move with intention.\n\nCalm control becomes your default presence.",
+    "You are becoming someone who moves with intention.\n\nStillness is controlled power.\n\nYou do not move from tension.\nYou move with intention.\n\nCalm control becomes your default presence.",
 
   reflectionPrompts: [
-    "Which fidget appeared first today?",
-    "Which anchor stopped it fastest?",
+    "Which small movement did I notice first today?",
+    "What helped me stop it?",
     "When did stillness make my message stronger?",
-    "In my next conversation, exactly when will I use move → pause → speak?"
+    "In my next conversation, when will I pause before speaking?"
   ],
 
 
@@ -346,22 +345,12 @@ export const day04: Lesson = {
 
   habits: [
     {
-      id: "day4_parking_position",
-      title: "Return to Neutral",
-      description:
-        "In 2 conversations, gesture once, then return to your parking position.",
-      reflectivePrompt:
-        "When did returning to neutral reduce my nervous movement?",
-      durationDays: 5,
-      day: 4
-    },
-    {
-      id: "day4_move_pause_speak",
+      id: "day4_pause_before_speaking",
       title: "Pause Before Speaking",
       description:
-        "Use move → pause → speak twice today.",
+        "Twice today, keep your hands still and pause for 1 second before you speak.",
       reflectivePrompt:
-        "Did pausing before speaking increase attention?",
+        "Did pausing before speaking make me feel more calm and in control?",
       durationDays: 5,
       day: 4
     }

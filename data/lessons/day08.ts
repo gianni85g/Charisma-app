@@ -16,29 +16,29 @@ export const day08: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "You can stay grounded under pressure.\n\nNow, how do you sound?\n\nToday, you train vocal delivery.\n\nYour voice becomes calm, clear, and confident."
+      text: "Your voice must show your calm.\n\nYou can stay grounded under pressure.\n\nNow, how do you sound?\n\nToday, you train vocal delivery.\n\nYour voice becomes calm, clear, and confident."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "People judge confidence by voice more than words.\n\nRushed speech, rising pitch, and filler words weaken your message.\n\nControlled pacing and clear endings build authority."
+      text: "Your voice signals confidence.\n\nPeople judge confidence by voice more than words.\n\nRushed speech, rising pitch, and filler words weaken your message.\n\nControlled pacing and clear endings build authority."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Confident speakers do not talk louder.\n\nThey slow down.\nThey pause.\nThey land the last word.\n\nToday, you practice vocal control."
+      text: "Slow down and land your words.\n\nConfident speakers do not talk louder.\n\nThey slow down.\nThey pause.\nThey land the last word.\n\nToday, you practice vocal control."
     }
   ],
 
-  identityShift: "Your voice now has structure.\n\nBreath-paced delivery.\nSteady speed.\nClean endings.\nNo fillers.\n\nYou are becoming someone who speaks with calm authority.",
+  identityShift: "You are becoming someone who speaks with calm authority.\n\nYour voice now has structure.\n\nBreath-paced delivery.\nSteady speed.\nClean endings.\nNo fillers.",
 
   reflectionPrompts: [
-    "Where did breath-paced delivery change the flow?",
+    "When did slower speech improve my message?",
     "Did I land the last word clearly?",
-    "When did I catch myself using fillers?",
-    "What vocal habit will I focus on tomorrow?"
+    "When did I notice filler words?",
+    "Which vocal habit will I train tomorrow?"
   ],
-
+  
   videos: [
     {
       label: "What is Uptalk",
@@ -298,9 +298,9 @@ export const day08: Lesson = {
   habits: [
     {
       id: "day8_vocal_control",
-      title: "The One-Phrase Habit",
+      title: "One Phrase per Breath",
       description:
-        "Speak one phrase per exhale in conversations today.",
+        "Say one phrase, then exhale.",
       reflectivePrompt:
         "Did I control my breath and avoid rushing?",
       durationDays: 5,

@@ -7,32 +7,27 @@ export interface Flashcard {
 export const flashcards_day4: Flashcard[] = [
   {
     id: 1,
-    question: "What is the Parking Position?",
-    answer:
-      "The Parking Position is a neutral place for your hands when you are not gesturing."
+    question: "What do nervous movements do?",
+    answer: "They steal attention and reduce authority."
   },
   {
     id: 2,
-    question: "What does stillness communicate?",
-    answer:
-      "Stillness communicates calm, control, and confidence."
+    question: "What is a parking position?",
+    answer: "A neutral body position that replaces your main fidget."
   },
   {
     id: 3,
-    question: "What is the Gesture Box?",
-    answer:
-      "The Gesture Box is the space between your chest and waist where gestures look controlled and clear."
+    question: "Why use anchors?",
+    answer: "They create stability before unconscious movement begins."
   },
   {
     id: 4,
-    question: "Why return to the Parking Position after a gesture?",
-    answer:
-      "It prevents nervous movement and keeps gestures intentional."
+    question: "What is gesture with purpose?",
+    answer: "Using one meaningful gesture per key point, then returning to stillness."
   },
   {
     id: 5,
-    question: "What is the purpose of Move → Pause → Speak?",
-    answer:
-      "It ensures people focus on your words instead of being distracted by movement."
-  },
+    question: "Why use move → pause → speak?",
+    answer: "It increases clarity and prevents attention splitting."
+  }
 ];

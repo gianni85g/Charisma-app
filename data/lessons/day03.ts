@@ -16,26 +16,25 @@ export const day03: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "On Day 2 you made calm visible through your face and eyes.\n\nToday you extend it to your whole body.\n\nMost people try to look confident by forcing it.\nReal confidence starts with how you stand and sit.\n\nSmall posture shifts change how you feel — and how others respond."
-    },
+      text: "Posture shows your confidence.\n\nOn Day 2 you made calm visible through your face and eyes.\n\nToday you extend it to your whole body.\n\nMost people try to look confident by forcing it.\nReal confidence starts with how you stand and sit.\n\nSmall posture shifts change how you feel — and how others respond."
+      },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "Posture shapes two things instantly:\n\nHow others read you.\nHow your nervous system settles.\n\nStand tall and open:\nYour breath deepens.\nYour voice steadies.\nYou appear calm and in control."
-    },
+      text: "Your posture affects how you feel and how others see you.\n\nPosture shapes two things instantly:\n\nHow others read you.\nHow your nervous system settles.\n\nStand tall and open:\nYour breath deepens.\nYour voice steadies.\nYou appear calm and in control."
+      },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Charismatic people do not look tense.\nThey look relaxed and grounded.\n\nPosture is not about looking bigger.\nIt is about looking steady.\n\nToday, you train steadiness."
+      text: "Steady posture creates calm presence.\n\nCharismatic people do not look tense.\nThey look relaxed and grounded.\n\nPosture is not about looking bigger.\nIt is about looking steady.\n\nToday, you train steadiness."
     }
   ],
 
-
-  identityShift: "You are becoming someone who carries calm confidence everywhere.\n\nYou no longer collapse under pressure.\nYou hold space calmly.\n\nAnd people feel it.",
+  identityShift: "You are becoming someone who carries calm confidence.\n\nYou no longer collapse under pressure.\nYou hold space calmly.\n\nPeople can feel it.",
 
   reflectionPrompts: [
     "When did open posture change how I felt today?",
-    "When did I catch myself closed? How fast did I reset?",
+    "When did I notice myself closed? How fast did I reset?",
     "Tomorrow I will focus on one cue: chin level, hands visible, or slow first step."
   ],
 
@@ -45,11 +44,7 @@ export const day03: Lesson = {
       url: "https://www.youtube.com/watch?v=RqcOCBb4arc"
     },
     {
-      label: "Power Pose and body awareness",
-      url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
-    },
-    {
-      label: "Power Pose and body awareness",
+      label: "30 Seconds on Power Poses/Amy Cuddy",
       url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
     }
   ],
@@ -57,7 +52,7 @@ export const day03: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Stand Open & Tall (3 minutes)",
+      title: "Stand Open & Tall",
       description: "Train calm authority without effort.",
       content: "",
       structuredContent: [
@@ -106,11 +101,17 @@ export const day03: Lesson = {
           text: "You are training physical presence.\nThis is how leaders stand.",
           variant: "win"
         }
-      ]
+      ],
+      videos: [
+        {
+          label: "Daily Posture Routine",
+          url: "https://www.youtube.com/watch?v=RqcOCBb4arc"
+        }
+      ],
     },
     {
       id: 2,
-      title: "Sit Like an Executive (3 minutes)",
+      title: "Sit Like an Executive",
       description: "Train focused, confident presence while seated.",
       content: "",
       structuredContent: [
@@ -161,16 +162,11 @@ export const day03: Lesson = {
           variant: "win"
         }
       ],
-      videos: [
-        {
-          label: "Daily Posture Routine",
-          url: "https://www.youtube.com/watch?v=RqcOCBb4arc"
-        }
-      ]
+      
     },
     {
       id: 3,
-      title: "Walk & Enter With Control (3 minutes)",
+      title: "Walk & Enter With Control",
       description: "Train composed, grounded movement.",
       content: "",
       structuredContent: [
@@ -216,14 +212,14 @@ export const day03: Lesson = {
       ],
       videos: [
         {
-          label: "Power Pose and body awareness",
+          label: "30 Seconds on Power Poses/Amy Cuddy",
           url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
         }
       ]
     },
     {
       id: 4,
-      title: "Daily Posture Checkpoints (3 minutes)",
+      title: "Daily Posture Checkpoints",
       description: "Build automatic confidence signals.",
       content: "",
       structuredContent: [
@@ -254,33 +250,7 @@ export const day03: Lesson = {
         }
       ]
     },
-    {
-      id: 5,
-      title: "Evening Reflection (5 minutes)",
-      description: "Wire the habit through reflection.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          text: "Do not skip this. Reflection wires the habit."
-        },
-        {
-          type: "numbered",
-          title: "Answer Clearly",
-          items: [
-            "When did open posture change how I felt?",
-            "When did I catch myself closed? How fast did I reset?",
-            "What one cue will I focus on tomorrow: chin level, hands visible, or slow first step?"
-          ]
-        },
-        {
-          type: "callout",
-          title: "Progress",
-          text: "Day 3 Complete.\n\nYou are building:\nCalm posture.\nGrounded movement.\nSteady presence.\n\nPosture is not about looking bigger.\nIt is about looking steady.",
-          variant: "win"
-        }
-      ]
-    }
+  
   ],
 
   flashcards: [

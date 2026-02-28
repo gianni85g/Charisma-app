@@ -16,24 +16,24 @@ export const day05: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "On Day 4 you trained calm stillness.\n\nToday you use that calm to truly listen.\n\nMost people think charisma comes from speaking well.\nIt actually starts with listening well."
+      text: "Listening is the start of charisma.\n\nOn Day 4 you trained calm stillness.\n\nToday you use that calm to truly listen.\n\nMost people think charisma comes from speaking well.\nIt actually starts with listening well."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "When people feel heard, they relax.\n\nWhen they relax, they trust you more.\n\nTrust makes your presence stronger and more charismatic.\n\nToday you learn a simple loop:\nReflect, then ask one open question."
+      text: "Feeling heard builds trust.\n\nWhen people feel heard, they relax.\n\nWhen they relax, they trust you more.\n\nTrust makes your presence stronger and more charismatic.\n\nToday you learn a simple loop:\nReflect, then ask one open question."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Charismatic communicators do not rush to reply.\nThey pause. They reflect. They ask.\n\nToday, you practice powerful listening."
+      text: "Pause, reflect, then ask.\n\nCharismatic communicators do not rush to reply.\nThey pause. They reflect. They ask.\n\nToday, you practice powerful listening."
     }
   ],
 
-  identityShift: "Stillness made your presence calm.\n\nActive listening makes your presence warm.\n\nCalm + Warm = Charismatic Connection.",
+  identityShift: "You are becoming someone who makes others feel heard.\n\nStillness made your presence calm.\n\nActive listening makes your presence warm.\n\nCalm + Warm = Charismatic Connection.",
 
   reflectionPrompts: [
-    "Which reflection worked best today?",
+    "When did someone relax because I listened fully?",
     "When did I want to interrupt?",
     "Which open question created deeper talk?",
     "Tomorrow, where will I use Reflect then Open?"

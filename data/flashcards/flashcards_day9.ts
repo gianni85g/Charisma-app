@@ -29,5 +29,5 @@ export const flashcards_day9: Flashcard[] = [
     id: 5,
     question: "What should you do before speaking in a conversation?",
     answer: "Take one slow breath and relax your jaw."
-  }
+  },
 ];
