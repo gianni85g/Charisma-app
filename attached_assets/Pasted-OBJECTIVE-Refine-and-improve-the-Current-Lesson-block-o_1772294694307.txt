@@ -1,0 +1,158 @@
+OBJECTIVE
+
+Refine and improve the “Current Lesson” block on the Home screen.
+
+This is NOT a redesign from scratch.
+We are combining structural state logic improvements with visual hierarchy refinements.
+
+The goal is to:
+
+1) Clearly communicate:
+   - What day the user is on
+   - What skill they are training
+   - Whether the lesson is not started / in progress / completed
+   - What action they should take next
+
+2) Reduce visual noise
+3) Improve typography hierarchy
+4) Soften visual dominance (especially gradients)
+5) Keep design minimal, structured, and premium (no gamification)
+
+Do NOT modify the scoring logic.
+Focus only on the Day Lesson block and its visual behavior.
+
+---
+
+STEP 1 — ANALYZE CURRENT IMPLEMENTATION
+
+Review:
+
+- CurrentLessonCard component
+- How lesson state is determined
+- How progress is calculated
+- How preview text is extracted (if applicable)
+- Styling differences between active and completed states
+
+Explain:
+- How states are currently rendered
+- Where visual duplication exists
+- Where hierarchy can be simplified
+- Where text extraction may overflow or break layout
+
+---
+
+STEP 2 — DEFINE CLEAN STATE MODEL
+
+Determine state using this order:
+
+if (!isUnlocked) → locked  
+else if (isCompleted) → completed  
+else if (progress.completed > 0) → in-progress  
+else → not-started  
+
+Implement three main visible states:
+
+STATE A — NOT STARTED
+- Soft gradient (reduce saturation ~15%)
+- Show:
+  DAY X
+  Lesson title
+  Skill inline (icon + text, no pill badge)
+  1 short preview sentence (max 120 chars)
+- CTA: "Begin Day X"
+- No progress bar
+
+STATE B — IN PROGRESS
+- Same softened gradient
+- Replace preview sentence with:
+  “X of Y steps completed”
+  Thin progress bar (3–4px height)
+- CTA: "Continue Day X"
+
+STATE C — COMPLETED
+- No gradient
+- Very subtle tinted background (primary color at 6% opacity)
+- Reduced vertical padding
+- Show:
+  ✓ Day X Complete
+  1 reinforcing sentence (from identityShift)
+- CTA:
+  If next lesson unlocked → "Start Day X+1"
+  Else → "Review Day X"
+- Only ONE button
+- No duplicate skill badge
+- No extra internal blocks
+
+---
+
+STEP 3 — PREVIEW TEXT EXTRACTION
+
+Create helper functions:
+
+utils/lessonPreview.ts
+
+Rules:
+- Extract first paragraph from introBlocks[0].text
+- Fallback to lesson.description
+- For completed state: extract from identityShift
+- Split on "\n\n"
+- Trim to 120 characters max
+- Append "..." if trimmed
+- Handle missing/empty safely
+
+---
+
+STEP 4 — VISUAL REFINEMENTS
+
+Implement these visual improvements:
+
+1) Reduce gradient saturation ~15–20%
+2) Remove heavy drop shadows
+3) Remove pill-style skill badges
+4) Use consistent typography:
+   - DAY label: 11px uppercase
+   - Title: 20px semibold
+   - Skill: 13–14px
+   - Body preview: 14px
+   - CTA: 15px semibold
+5) Reduce vertical padding slightly for tighter rhythm
+6) Thin progress bar (3–4px, rounded, solid primary color)
+
+Ensure:
+- Completed card is visually shorter than active card
+- Active card has stronger energy than completed
+- No redundant labels like “TODAY’S LESSON” if already showing DAY X above
+
+---
+
+STEP 5 — COMPONENT STRUCTURE
+
+Use:
+
+<CurrentLessonCard
+  lesson={currentLesson}
+  nextLesson={nextLesson}
+  isCompleted={boolean}
+  isUnlocked={boolean}
+  onStart={function}
+  onReview={function}
+/>
+
+Keep it scalable:
+- No hardcoding for specific modules
+- No hardcoding for “Presence”
+
+---
+
+RETURN:
+
+1) Updated component structure
+2) Updated state logic
+3) Updated styling definitions
+4) Helper utility functions
+5) Explanation of visual adjustments
+
+Keep design disciplined, minimal, and momentum-focused.
+Avoid gamified visuals.
+Avoid excessive color blocks.
+Avoid nested card layers.

@@ -1,10 +1,26 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Lesson } from "@/data/lessons/types";
 
-function firstSentence(text: string): string {
-  const cleaned = text.replace(/\n+/g, " ").trim();
+const MAX_PREVIEW_LENGTH = 120;
+
+function firstSentence(text: string, maxLength: number = MAX_PREVIEW_LENGTH): string {
+  const paragraph = text.split(/\n\n/)[0] || text;
+  const cleaned = paragraph.replace(/\n+/g, " ").trim();
   const match = cleaned.match(/^[^.!?]+[.!?]/);
-  return match ? match[0].trim() : cleaned.split("\n")[0].trim();
+  const result = match ? match[0].trim() : cleaned;
+  if (result.length > maxLength) {
+    return result.slice(0, maxLength).trimEnd() + "...";
+  }
+  return result;
+}
+
+function truncate(text: string, maxLength: number = MAX_PREVIEW_LENGTH): string {
+  const cleaned = text.replace(/\n+/g, " ").trim();
+  if (!cleaned) return "";
+  if (cleaned.length > maxLength) {
+    return cleaned.slice(0, maxLength).trimEnd() + "...";
+  }
+  return cleaned;
 }
 
 export function getPreviewSentence(lesson: Lesson): string {
@@ -16,7 +32,7 @@ export function getPreviewSentence(lesson: Lesson): string {
     const sentence = firstSentence(lesson.introBlocks[0].text);
     if (sentence) return sentence;
   }
-  return lesson.description;
+  return truncate(lesson.description || "");
 }
 
 export function getReinforcingSentence(lesson: Lesson): string {
@@ -24,7 +40,7 @@ export function getReinforcingSentence(lesson: Lesson): string {
     const sentence = firstSentence(lesson.identityShift);
     if (sentence) return sentence;
   }
-  return lesson.description;
+  return truncate(lesson.description || "");
 }
 
 export async function getStepProgress(

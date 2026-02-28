@@ -1,5 +1,5 @@
 import { View, StyleSheet, Pressable } from "react-native";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
@@ -13,6 +13,7 @@ import {
 } from "@/utils/lessonPreview";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback } from "react";
+import { getColorWithAlpha } from "@/utils/color";
 
 interface CurrentLessonCardProps {
   lesson: Lesson;
@@ -128,7 +129,7 @@ function ActiveCard({
       style={styles.activeCardContainer}
     >
       <LinearGradient
-        colors={["rgba(124, 58, 237, 0.85)", "rgba(79, 70, 229, 0.85)"]}
+        colors={["rgba(124, 58, 237, 0.78)", "rgba(79, 70, 229, 0.78)"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.activeCard}
@@ -196,11 +197,11 @@ function CompletedCard({
     <View
       style={[
         styles.completedCard,
-        { backgroundColor: theme.backgroundSecondary },
+        { backgroundColor: getColorWithAlpha(theme.primary, 0.06) },
       ]}
     >
       <View style={styles.completedHeader}>
-        <Feather name="check-circle" size={20} color={theme.success} />
+        <Feather name="check-circle" size={18} color={theme.success} />
         <ThemedText style={[styles.completedHeaderText, { color: theme.text }]}>
           Day {lesson.day} Complete
         </ThemedText>
@@ -262,8 +263,8 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   activeTitle: {
-    fontSize: 22,
-    fontWeight: "700",
+    fontSize: 20,
+    fontWeight: "600",
     color: "#fff",
   },
   skillInline: {
@@ -273,7 +274,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   skillInlineText: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: "500",
     color: "rgba(255,255,255,0.75)",
   },
