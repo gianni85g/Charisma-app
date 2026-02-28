@@ -174,6 +174,13 @@ Lesson {
 - App icons for iOS/Android with adaptive icon support
 - Splash screen with light/dark variants
 
+### Home Screen Components
+- **CurrentLessonCard** (`components/CurrentLessonCard.tsx`): Self-contained lesson card for the Home screen with three states:
+  - **Not Started**: Purple gradient card with lesson title, skill name badge, preview sentence from introBlocks, "Begin Lesson" CTA
+  - **In Progress**: Purple gradient card with progress bar (steps completed / total), "Continue Lesson" CTA
+  - **Completed**: Bordered card with "Completed" badge, skill name, reinforcing sentence from identityShift, next lesson preview, "Review Lesson" and "Start Next Lesson" CTAs
+  - Uses `utils/lessonPreview.ts` for extracting preview/reinforcing text from lesson data
+
 ### Lesson Content Components
 - **StepCard** (`components/StepCard.tsx`): Interactive cards for lesson steps with animated entry (fade-in/slide-up)
 - **StepModal** (`components/StepModal.tsx`): Modal overlay for detailed step content with structured sections
@@ -183,6 +190,8 @@ Lesson {
   - BulletList (bulleted items)
   - Illustration (images with optional captions)
 - **VideoButton** (`components/VideoButton.tsx`): Button linking to external video resources
+- **AccordionItem** (`components/AccordionItem.tsx`): Reusable collapsible accordion with numbered badge, chevron rotation, LayoutAnimation
+- **WhyThisWorks** (`components/WhyThisWorks.tsx`): Renders introBlocks as a 3-card accordion (replaces flat introBlocks rendering on LessonScreen)
 
 ### Flashcards & Quiz Feature
 - **FlashcardViewer** (`components/FlashcardViewer.tsx`): Interactive flashcard component with 3D flip animation
@@ -206,6 +215,10 @@ Lesson {
 
 ### Utility Functions
 - **getColorWithAlpha** (`utils/color.ts`): Safely converts any color format (hex, rgb, rgba) to rgba with specified alpha. Handles short hex (#RGB), long hex (#RRGGBB), hex with alpha (#RRGGBBAA), rgb(), and rgba() formats with graceful fallbacks.
+- **lessonPreview** (`utils/lessonPreview.ts`): Extracts contextual text from lesson data:
+  - `getPreviewSentence(lesson)`: First sentence from introBlocks[0].text, fallback to description
+  - `getReinforcingSentence(lesson)`: First sentence from identityShift, fallback to description
+  - `getStepProgress(day, totalSteps)`: Reads step completion from AsyncStorage
 
 ### Developer Tools
 

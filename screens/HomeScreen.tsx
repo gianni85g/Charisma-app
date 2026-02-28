@@ -12,7 +12,6 @@ import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
-import { LinearGradient } from "expo-linear-gradient";
 
 import {
   getTotalCharismaScore,
@@ -24,6 +23,7 @@ import {
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
+import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
@@ -53,6 +53,14 @@ export default function HomeScreen() {
 
   const currentLesson = lessons?.find((l) => l.day === nextDay);
   const isCompletedToday = completedDays.includes(nextDay);
+
+  const displayLesson = isCompletedToday && completedDays.length > 0
+    ? lessons?.find((l) => l.day === Math.max(...completedDays)) ?? currentLesson
+    : currentLesson;
+
+  const displayDay = displayLesson?.day ?? nextDay;
+  const nextLessonObj = displayDay < 30 ? lessons?.find((l) => l.day === displayDay + 1) ?? null : null;
+  const [isNextUnlocked, setIsNextUnlocked] = useState(false);
 
   const tasksCompletedToday = habitsToday.filter((h) => h.completedToday).length;
   const totalTasksToday = habitsToday.length;
@@ -107,6 +115,10 @@ export default function HomeScreen() {
   const checkLockState = async () => {
     const locked = await isLessonLocked(nextDay, userProgress.currentDay);
     setIsUnlocked(!locked);
+    if (nextDay < 30) {
+      const nextLocked = await isLessonLocked(nextDay + 1, userProgress.currentDay);
+      setIsNextUnlocked(!nextLocked);
+    }
   };
 
   const handleToggleHabit = async (habit: any) => {
@@ -268,101 +280,18 @@ export default function HomeScreen() {
           </View>
 
           {/* TODAY'S LESSON CARD */}
-          {currentLesson && isUnlocked !== null ? (
-            <>
-              {isUnlocked && !isCompletedToday ? (
-                <Pressable
-                  onPress={() =>
-                    navigation.navigate("Lesson", { day: currentLesson.day })
-                  }
-                  style={styles.lessonCardContainer}
-                >
-                  <LinearGradient
-                    colors={["#7C3AED", "#4F46E5"]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={styles.lessonCard}
-                  >
-                    <ThemedText style={styles.lessonCardLabel}>TODAY'S LESSON</ThemedText>
-                    <ThemedText style={styles.lessonCardTitle}>
-                      {currentLesson.title}
-                    </ThemedText>
-                    <ThemedText style={styles.lessonCardDuration}>8 min</ThemedText>
-                    <ThemedText style={styles.lessonCardDescription}>
-                      {currentLesson.description}
-                    </ThemedText>
-                    <View style={styles.lessonButtonContainer}>
-                      <View style={styles.lessonButton}>
-                        <ThemedText style={styles.lessonButtonText}>
-                          Begin Lesson
-                        </ThemedText>
-                      </View>
-                    </View>
-                  </LinearGradient>
-                </Pressable>
-              ) : completedDays.length > 0 ? (
-                (() => {
-                  const lastDay = Math.max(...completedDays);
-                  const lastLesson = lessons?.find((l) => l.day === lastDay);
-                  return lastLesson ? (
-                    <View
-                      style={[
-                        styles.completedCard,
-                        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                      ]}
-                    >
-                      <View style={styles.completedCardHeader}>
-                        <ThemedText style={[styles.lessonCardLabelDark, { color: theme.primary }]}>
-                          TODAY'S LESSON
-                        </ThemedText>
-                        <View style={styles.completedBadge}>
-                          <Feather name="check-circle" size={14} color={theme.success} />
-                          <ThemedText style={[styles.completedBadgeText, { color: theme.success }]}>
-                            Completed
-                          </ThemedText>
-                        </View>
-                      </View>
-
-                      <ThemedText style={styles.completedCardTitle}>
-                        {lastLesson.title}
-                      </ThemedText>
-                      <ThemedText style={[styles.completedCardDuration, { color: theme.textSecondary }]}>
-                        8 min
-                      </ThemedText>
-                      <ThemedText style={[styles.completedCardDesc, { color: theme.textSecondary }]}>
-                        {lastLesson.description}
-                      </ThemedText>
-
-                      <View style={[styles.completedMessage, { backgroundColor: theme.backgroundSecondary }]}> <ThemedText style={[styles.completedMessageText, { color: theme.textSecondary }]}>Well done!  
-                        Practice the techniques throughout your day. A new lesson unlocks tomorrow. </ThemedText> </View>
-
-
-                      <Pressable
-                        onPress={() => navigation.navigate("Lesson", { day: lastLesson.day })}
-                        style={[styles.reviewButton, { borderColor: theme.border }]}
-                      >
-                        <ThemedText style={styles.reviewButtonText}>
-                          Review Lesson
-                        </ThemedText>
-                      </Pressable>
-                    </View>
-                  ) : null;
-                })()
-              ) : (
-                <Pressable
-                  onPress={() => setLockedVisible(true)}
-                  style={[
-                    styles.lockedCard,
-                    { backgroundColor: theme.backgroundSecondary },
-                  ]}
-                >
-                  <Feather name="lock" size={26} color={theme.textSecondary} />
-                  <ThemedText style={[styles.lockedText, { color: theme.textSecondary }]}>
-                    Day {nextDay} unlocks tomorrow.
-                  </ThemedText>
-                </Pressable>
-              )}
-            </>
+          {displayLesson && isUnlocked !== null ? (
+            <CurrentLessonCard
+              lesson={displayLesson}
+              isCompleted={isCompletedToday}
+              isUnlocked={!!isUnlocked}
+              nextLesson={nextLessonObj ?? null}
+              isNextUnlocked={isNextUnlocked}
+              onStartLesson={(day) => navigation.navigate("Lesson", { day })}
+              onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
+              onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
+              onLockedPress={() => setLockedVisible(true)}
+            />
           ) : null}
 
           {/* DAILY PRACTICE SECTION */}
@@ -523,128 +452,6 @@ const styles = StyleSheet.create({
   levelStatText: {
     fontSize: 11,
     fontWeight: "500",
-  },
-  lessonCardContainer: {
-    marginTop: Spacing.md,
-    borderRadius: BorderRadius.large,
-    overflow: "hidden",
-  },
-  lessonCard: {
-    padding: Spacing.md,
-    paddingBottom: Spacing.lg,
-    borderRadius: BorderRadius.large,
-  },
-  lessonCardLabel: {
-    fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 1,
-    color: "rgba(255,255,255,0.7)",
-    marginBottom: 6,
-  },
-  lessonCardTitle: {
-    fontSize: 22,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  lessonCardDuration: {
-    fontSize: 13,
-    color: "rgba(255,255,255,0.8)",
-    marginTop: 3,
-  },
-  lessonCardDescription: {
-    fontSize: 14,
-    color: "rgba(255,255,255,0.9)",
-    lineHeight: 20,
-    marginTop: Spacing.sm,
-  },
-  lessonButtonContainer: {
-    marginTop: Spacing.md,
-  },
-  lessonButton: {
-    backgroundColor: "#fff",
-    paddingVertical: 12,
-    borderRadius: BorderRadius.medium,
-    alignItems: "center",
-  },
-  lessonButtonText: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#1F2937",
-  },
-  completedCard: {
-    marginTop: Spacing.md,
-    padding: Spacing.md,
-    borderRadius: BorderRadius.large,
-    borderWidth: 1,
-  },
-  completedCardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 8,
-  },
-  lessonCardLabelDark: {
-    fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 1,
-  },
-  completedBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  completedBadgeText: {
-    fontSize: 13,
-    fontWeight: "500",
-  },
-  completedCardTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-  },
-  completedCardDuration: {
-    fontSize: 13,
-    marginTop: 2,
-  },
-  completedCardDesc: {
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 8,
-  },
-  completedMessage: {
-    marginTop: 12,
-    padding: 12,
-    paddingLeft: 14,
-    borderRadius: BorderRadius.medium,
-    borderLeftWidth: 3,
-    borderLeftColor: "#4F46E5",
-  },
-  completedMessageText: {
-    fontSize: 13,
-    lineHeight: 20,
-  },
-  reviewButton: {
-    marginTop: 12,
-    paddingVertical: 11,
-    borderRadius: BorderRadius.medium,
-    alignItems: "center",
-    borderWidth: 1,
-  },
-  reviewButtonText: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#1F2937",
-  },
-  lockedCard: {
-    marginTop: Spacing.md,
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.large,
-    alignItems: "center",
-    gap: Spacing.xs,
-  },
-  lockedText: {
-    fontSize: 14,
-    fontWeight: "500",
-    textAlign: "center",
   },
   practiceSection: {
     marginTop: Spacing.lg,
