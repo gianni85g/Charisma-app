@@ -128,19 +128,19 @@ function ActiveCard({
       style={styles.activeCardContainer}
     >
       <LinearGradient
-        colors={["#7C3AED", "#4F46E5"]}
+        colors={["rgba(124, 58, 237, 0.85)", "rgba(79, 70, 229, 0.85)"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.activeCard}
       >
-        <ThemedText style={styles.cardLabel}>TODAY'S LESSON</ThemedText>
+        <ThemedText style={styles.cardLabel}>DAY {lesson.day}</ThemedText>
 
         <ThemedText style={styles.activeTitle}>{lesson.title}</ThemedText>
 
         {lesson.skillName ? (
-          <View style={styles.skillBadge}>
-            <Feather name="target" size={12} color="rgba(255,255,255,0.85)" />
-            <ThemedText style={styles.skillText}>{lesson.skillName}</ThemedText>
+          <View style={styles.skillInline}>
+            <Feather name="target" size={12} color="rgba(255,255,255,0.75)" />
+            <ThemedText style={styles.skillInlineText}>{lesson.skillName}</ThemedText>
           </View>
         ) : null}
 
@@ -165,7 +165,7 @@ function ActiveCard({
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
             <ThemedText style={styles.buttonText}>
-              {isInProgress ? "Continue Lesson" : "Begin Lesson"}
+              {isInProgress ? `Continue Day ${lesson.day}` : `Begin Day ${lesson.day}`}
             </ThemedText>
           </View>
         </View>
@@ -190,98 +190,42 @@ function CompletedCard({
   theme: any;
 }) {
   const reinforcing = getReinforcingSentence(lesson);
+  const showStartNext = !!nextLesson && isNextUnlocked;
 
   return (
     <View
       style={[
         styles.completedCard,
-        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+        { backgroundColor: theme.backgroundSecondary },
       ]}
     >
       <View style={styles.completedHeader}>
-        <ThemedText
-          style={[styles.completedLabel, { color: theme.primary }]}
-        >
-          TODAY'S LESSON
+        <Feather name="check-circle" size={20} color={theme.success} />
+        <ThemedText style={[styles.completedHeaderText, { color: theme.text }]}>
+          Day {lesson.day} Complete
         </ThemedText>
-        <View style={styles.completedBadge}>
-          <Feather name="check-circle" size={14} color={theme.success} />
-          <ThemedText
-            style={[styles.completedBadgeText, { color: theme.success }]}
-          >
-            Completed
-          </ThemedText>
-        </View>
       </View>
 
-      <ThemedText style={styles.completedTitle}>{lesson.title}</ThemedText>
-
-      {lesson.skillName ? (
-        <View style={[styles.skillBadgeCompleted, { borderColor: theme.border }]}>
-          <Feather name="target" size={12} color={theme.primary} />
-          <ThemedText style={[styles.skillTextCompleted, { color: theme.primary }]}>
-            {lesson.skillName}
-          </ThemedText>
-        </View>
-      ) : null}
-
-      <View
-        style={[
-          styles.reinforcingBlock,
-          { backgroundColor: theme.backgroundSecondary },
-        ]}
+      <ThemedText
+        style={[styles.reinforcingText, { color: theme.textSecondary }]}
       >
-        <ThemedText
-          style={[styles.reinforcingText, { color: theme.textSecondary }]}
-        >
-          {reinforcing}
-        </ThemedText>
-      </View>
-
-      {nextLesson ? (
-        <View
-          style={[
-            styles.nextLessonPreview,
-            { backgroundColor: theme.backgroundSecondary },
-          ]}
-        >
-          <ThemedText
-            style={[styles.nextLessonLabel, { color: theme.textSecondary }]}
-          >
-            UP NEXT — DAY {nextLesson.day}
-          </ThemedText>
-          <ThemedText style={styles.nextLessonTitle}>
-            {nextLesson.title}
-          </ThemedText>
-          {nextLesson.skillName ? (
-            <ThemedText
-              style={[styles.nextLessonSkill, { color: theme.primary }]}
-            >
-              {nextLesson.skillName}
-            </ThemedText>
-          ) : null}
-        </View>
-      ) : null}
+        {reinforcing}
+      </ThemedText>
 
       <Pressable
-        onPress={() => onReviewLesson(lesson.day)}
-        style={[styles.reviewButton, { borderColor: theme.border }]}
+        onPress={() =>
+          showStartNext
+            ? onStartNextLesson(nextLesson.day)
+            : onReviewLesson(lesson.day)
+        }
+        style={[styles.completedButton, { backgroundColor: theme.primary }]}
       >
-        <ThemedText style={[styles.reviewButtonText, { color: theme.text }]}>
-          Review Lesson
+        <ThemedText style={styles.completedButtonText}>
+          {showStartNext
+            ? `Start Day ${nextLesson.day}`
+            : `Review Day ${lesson.day}`}
         </ThemedText>
       </Pressable>
-
-      {nextLesson && isNextUnlocked ? (
-        <Pressable
-          onPress={() => onStartNextLesson(nextLesson.day)}
-          style={[styles.nextButton, { backgroundColor: theme.primary }]}
-        >
-          <ThemedText style={styles.nextButtonText}>
-            Start Next Lesson
-          </ThemedText>
-        </Pressable>
-      ) : null}
     </View>
   );
 }
@@ -306,8 +250,8 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   activeCard: {
-    padding: Spacing.md,
-    paddingBottom: Spacing.lg,
+    padding: Spacing.sm + 4,
+    paddingBottom: Spacing.md,
     borderRadius: BorderRadius.large,
   },
   cardLabel: {
@@ -322,21 +266,16 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#fff",
   },
-  skillBadge: {
+  skillInline: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    marginTop: 6,
-    alignSelf: "flex-start",
-    backgroundColor: "rgba(255,255,255,0.15)",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 20,
+    marginTop: 4,
   },
-  skillText: {
+  skillInlineText: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "rgba(255,255,255,0.9)",
+    fontWeight: "500",
+    color: "rgba(255,255,255,0.75)",
   },
   previewText: {
     fontSize: 14,
@@ -350,14 +289,14 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   progressBarTrack: {
-    height: 6,
-    borderRadius: 3,
+    height: 4,
+    borderRadius: 2,
     backgroundColor: "rgba(255,255,255,0.2)",
     overflow: "hidden",
   },
   progressBarFill: {
-    height: 6,
-    borderRadius: 3,
+    height: 4,
+    borderRadius: 2,
     backgroundColor: "#fff",
   },
   progressText: {
@@ -366,7 +305,7 @@ const styles = StyleSheet.create({
   },
 
   buttonContainer: {
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm + 4,
   },
   button: {
     backgroundColor: "#fff",
@@ -384,100 +323,28 @@ const styles = StyleSheet.create({
     marginTop: Spacing.md,
     padding: Spacing.md,
     borderRadius: BorderRadius.large,
-    borderWidth: 1,
   },
   completedHeader: {
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
+    gap: 8,
     marginBottom: 8,
   },
-  completedLabel: {
-    fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 1,
-  },
-  completedBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  completedBadgeText: {
-    fontSize: 13,
-    fontWeight: "500",
-  },
-  completedTitle: {
-    fontSize: 20,
+  completedHeaderText: {
+    fontSize: 18,
     fontWeight: "700",
-  },
-  skillBadgeCompleted: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-    marginTop: 6,
-    alignSelf: "flex-start",
-    borderWidth: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 20,
-  },
-  skillTextCompleted: {
-    fontSize: 12,
-    fontWeight: "600",
-  },
-
-  reinforcingBlock: {
-    marginTop: 12,
-    padding: 12,
-    paddingLeft: 14,
-    borderRadius: BorderRadius.medium,
-    borderLeftWidth: 3,
-    borderLeftColor: "#4F46E5",
   },
   reinforcingText: {
     fontSize: 13,
     lineHeight: 20,
+    marginBottom: 14,
   },
-
-  nextLessonPreview: {
-    marginTop: 12,
-    padding: 12,
-    borderRadius: BorderRadius.medium,
-    gap: 2,
-  },
-  nextLessonLabel: {
-    fontSize: 10,
-    fontWeight: "600",
-    letterSpacing: 1,
-    marginBottom: 2,
-  },
-  nextLessonTitle: {
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  nextLessonSkill: {
-    fontSize: 12,
-    fontWeight: "500",
-  },
-
-  reviewButton: {
-    marginTop: 12,
-    paddingVertical: 11,
-    borderRadius: BorderRadius.medium,
-    alignItems: "center",
-    borderWidth: 1,
-  },
-  reviewButtonText: {
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  nextButton: {
-    marginTop: 8,
-    paddingVertical: 11,
+  completedButton: {
+    paddingVertical: 12,
     borderRadius: BorderRadius.medium,
     alignItems: "center",
   },
-  nextButtonText: {
+  completedButtonText: {
     fontSize: 15,
     fontWeight: "600",
     color: "#fff",

@@ -1,5 +1,5 @@
 import { View, StyleSheet, Pressable, Modal } from "react-native";
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -11,13 +11,15 @@ import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
+import Animated, { FadeIn, FadeOut, SlideInUp, ZoomIn } from "react-native-reanimated";
 
 import {
   getTotalCharismaScore,
   calculateCharismaLevel,
   getCharismaTitle,
   getPointsForNextLevel,
+  getCurrentLevelThreshold,
+  getNextLevelThreshold,
 } from "@/logic/charismaPoints";
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
@@ -43,6 +45,9 @@ export default function HomeScreen() {
   const [charismaLevel, setCharismaLevel] = useState(1);
   const [pointsToNext, setPointsToNext] = useState(0);
   const [showLevelUp, setShowLevelUp] = useState(false);
+  const [scoreDelta, setScoreDelta] = useState<number | null>(null);
+  const prevPointsRef = useRef<number | null>(null);
+  const deltaTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [lockedVisible, setLockedVisible] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null);
@@ -76,6 +81,17 @@ export default function HomeScreen() {
     const level = calculateCharismaLevel(totalScore);
     const nextPoints = getPointsForNextLevel(totalScore);
 
+    if (prevPointsRef.current !== null && totalScore !== prevPointsRef.current) {
+      const delta = totalScore - prevPointsRef.current;
+      setScoreDelta(delta);
+      if (deltaTimerRef.current) clearTimeout(deltaTimerRef.current);
+      deltaTimerRef.current = setTimeout(() => {
+        setScoreDelta(null);
+        deltaTimerRef.current = null;
+      }, 2000);
+    }
+    prevPointsRef.current = totalScore;
+
     setCharismaPoints(totalScore);
     setCharismaLevel(level);
     setPointsToNext(nextPoints);
@@ -106,6 +122,12 @@ export default function HomeScreen() {
     if (hour < 18) return "Good afternoon";
     return "Good evening";
   };
+
+  useEffect(() => {
+    return () => {
+      if (deltaTimerRef.current) clearTimeout(deltaTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setIsUnlocked(null);
@@ -257,27 +279,63 @@ export default function HomeScreen() {
             "{quote}"
           </ThemedText>
 
-          {/* CHARISMA LEVEL SECTION */}
-          <View style={styles.levelSection}>
-            <View style={styles.levelRow}>
-              <ThemedText style={[styles.levelNumber, { color: theme.primary }]}>
-                {charismaLevel}
-              </ThemedText>
-              <ThemedText style={[styles.levelLabel, { color: theme.textSecondary }]}>
-                LEVEL
-              </ThemedText>
+          {/* STATS ROW */}
+          <View style={[styles.statsRow, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>  
+            <View style={styles.statItem}>
+              <View style={[styles.levelBadge, { backgroundColor: theme.primary }]}>
+                <ThemedText style={styles.levelBadgeText}>{charismaLevel}</ThemedText>
+              </View>
+              <ThemedText style={styles.statValue} numberOfLines={1}>{charismaTitle}</ThemedText>
             </View>
-            <View style={[styles.levelDivider, { backgroundColor: theme.border }]} />
-            <ThemedText style={styles.levelTitle}>{charismaTitle}</ThemedText>
-            <View style={styles.levelStats}>
-              <ThemedText style={[styles.levelStatText, { color: theme.primary }]}>
-                {charismaPoints} points
-              </ThemedText>
-              <ThemedText style={[styles.levelStatText, { color: theme.textSecondary }]}>
-                {pointsToNext} to level {charismaLevel + 1}
-              </ThemedText>
+            <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
+            <View style={styles.statItem}>
+              <Feather name="award" size={16} color={theme.primary} />
+              <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
+              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>pts</ThemedText>
+              {scoreDelta !== null ? (
+                <Animated.View
+                  entering={SlideInUp.duration(300).springify()}
+                  exiting={FadeOut.duration(400)}
+                  style={styles.deltaContainer}
+                >
+                  <ThemedText
+                    style={[
+                      styles.deltaText,
+                      { color: scoreDelta > 0 ? theme.success : theme.error },
+                    ]}
+                  >
+                    {scoreDelta > 0 ? `+${scoreDelta}` : `${scoreDelta}`}
+                  </ThemedText>
+                </Animated.View>
+              ) : null}
+            </View>
+            <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
+            <View style={styles.statItem}>
+              <Feather name="zap" size={16} color={theme.warning} />
+              <ThemedText style={styles.statValue}>{userProgress.streakCount}</ThemedText>
+              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>streak</ThemedText>
             </View>
           </View>
+
+          {/* LEVEL PROGRESS BAR */}
+          {charismaLevel < 5 ? (
+            <View style={styles.progressBarContainer}>
+              <View style={[styles.progressBarTrack, { backgroundColor: theme.border }]}>
+                <View
+                  style={[
+                    styles.progressBarFill,
+                    {
+                      backgroundColor: theme.primary,
+                      width: `${Math.min(((charismaPoints - getCurrentLevelThreshold(charismaPoints)) / (getNextLevelThreshold(charismaPoints) - getCurrentLevelThreshold(charismaPoints))) * 100, 100)}%`,
+                    },
+                  ]}
+                />
+              </View>
+              <ThemedText style={[styles.progressBarLabel, { color: theme.textSecondary }]}>
+                {pointsToNext} pts to Level {charismaLevel + 1}
+              </ThemedText>
+            </View>
+          ) : null}
 
           {/* TODAY'S LESSON CARD */}
           {displayLesson && isUnlocked !== null ? (
@@ -415,43 +473,75 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: 6,
   },
-  levelSection: {
-    alignItems: "center",
-    marginTop: Spacing.md,
-    marginBottom: 4,
-  },
-  levelRow: {
+  statsRow: {
     flexDirection: "row",
-    alignItems: "baseline",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: Spacing.md,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: BorderRadius.large,
+    borderWidth: 1,
+  },
+  statItem: {
+    flexDirection: "row",
+    alignItems: "center",
     gap: 5,
+    flex: 1,
+    justifyContent: "center",
   },
-  levelNumber: {
-    fontSize: 36,
-    fontWeight: "300",
+  levelBadge: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  levelLabel: {
-    fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 1,
+  levelBadgeText: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#fff",
   },
-  levelDivider: {
-    width: 90,
-    height: 1,
-    marginVertical: 5,
-  },
-  levelTitle: {
+  statValue: {
     fontSize: 15,
     fontWeight: "600",
   },
-  levelStats: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: "100%",
-    marginTop: 6,
+  statLabel: {
+    fontSize: 12,
+    fontWeight: "400",
   },
-  levelStatText: {
+  statDivider: {
+    width: 1,
+    height: 24,
+    marginHorizontal: 4,
+  },
+  deltaContainer: {
+    position: "absolute",
+    top: -18,
+    alignSelf: "center",
+  },
+  deltaText: {
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  progressBarContainer: {
+    marginTop: 6,
+    marginBottom: 2,
+  },
+  progressBarTrack: {
+    height: 4,
+    borderRadius: 2,
+    overflow: "hidden" as const,
+  },
+  progressBarFill: {
+    height: 4,
+    borderRadius: 2,
+  },
+  progressBarLabel: {
     fontSize: 11,
     fontWeight: "500",
+    marginTop: 4,
+    textAlign: "right" as const,
   },
   practiceSection: {
     marginTop: Spacing.lg,

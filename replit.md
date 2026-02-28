@@ -175,10 +175,11 @@ Lesson {
 - Splash screen with light/dark variants
 
 ### Home Screen Components
+- **Stats Row**: Compact horizontal bar showing Level badge (number + title), total Charisma points with animated score delta (+/-N fade-up on change), and streak count — with a thin level-progress bar below
 - **CurrentLessonCard** (`components/CurrentLessonCard.tsx`): Self-contained lesson card for the Home screen with three states:
-  - **Not Started**: Purple gradient card with lesson title, skill name badge, preview sentence from introBlocks, "Begin Lesson" CTA
-  - **In Progress**: Purple gradient card with progress bar (steps completed / total), "Continue Lesson" CTA
-  - **Completed**: Bordered card with "Completed" badge, skill name, reinforcing sentence from identityShift, next lesson preview, "Review Lesson" and "Start Next Lesson" CTAs
+  - **Not Started**: Softened purple gradient card with "DAY X" label, lesson title, inline skill name, preview sentence, "Begin Day X" CTA
+  - **In Progress**: Same gradient with thin 4px progress bar (steps completed / total), "Continue Day X" CTA
+  - **Completed**: Clean flat card (no border) with checkmark + "Day X Complete" header, reinforcing sentence, single CTA ("Start Day X+1" if next unlocked, else "Review Day X")
   - Uses `utils/lessonPreview.ts` for extracting preview/reinforcing text from lesson data
 
 ### Lesson Content Components
