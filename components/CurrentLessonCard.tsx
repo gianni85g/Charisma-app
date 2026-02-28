@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
   },
 
   activeCardContainer: {
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm,
     borderRadius: BorderRadius.large,
     overflow: "hidden",
   },
@@ -320,27 +320,28 @@ const styles = StyleSheet.create({
   },
 
   completedCard: {
-    marginTop: Spacing.md,
-    padding: Spacing.md,
+    marginTop: Spacing.sm,
+    paddingVertical: Spacing.sm + 4,
+    paddingHorizontal: Spacing.md,
     borderRadius: BorderRadius.large,
   },
   completedHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    marginBottom: 8,
+    gap: 6,
+    marginBottom: 6,
   },
   completedHeaderText: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "700",
   },
   reinforcingText: {
     fontSize: 13,
-    lineHeight: 20,
-    marginBottom: 14,
+    lineHeight: 19,
+    marginBottom: 10,
   },
   completedButton: {
-    paddingVertical: 12,
+    paddingVertical: 11,
     borderRadius: BorderRadius.medium,
     alignItems: "center",
   },

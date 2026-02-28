@@ -81,14 +81,14 @@ export default function HomeScreen() {
     const level = calculateCharismaLevel(totalScore);
     const nextPoints = getPointsForNextLevel(totalScore);
 
-    if (prevPointsRef.current !== null && totalScore !== prevPointsRef.current) {
+    if (prevPointsRef.current !== null && totalScore > prevPointsRef.current) {
       const delta = totalScore - prevPointsRef.current;
       setScoreDelta(delta);
       if (deltaTimerRef.current) clearTimeout(deltaTimerRef.current);
       deltaTimerRef.current = setTimeout(() => {
         setScoreDelta(null);
         deltaTimerRef.current = null;
-      }, 2000);
+      }, 1800);
     }
     prevPointsRef.current = totalScore;
 
@@ -280,10 +280,10 @@ export default function HomeScreen() {
           </ThemedText>
 
           {/* STATS ROW */}
-          <View style={[styles.statsRow, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>  
+          <View style={[styles.statsRow, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
             <View style={styles.statItem}>
-              <View style={[styles.levelBadge, { backgroundColor: theme.primary }]}>
-                <ThemedText style={styles.levelBadgeText}>{charismaLevel}</ThemedText>
+              <View style={[styles.levelBadge, { borderColor: theme.primary }]}>
+                <ThemedText style={[styles.levelBadgeText, { color: theme.primary }]}>{charismaLevel}</ThemedText>
               </View>
               <ThemedText style={styles.statValue} numberOfLines={1}>{charismaTitle}</ThemedText>
             </View>
@@ -298,13 +298,8 @@ export default function HomeScreen() {
                   exiting={FadeOut.duration(400)}
                   style={styles.deltaContainer}
                 >
-                  <ThemedText
-                    style={[
-                      styles.deltaText,
-                      { color: scoreDelta > 0 ? theme.success : theme.error },
-                    ]}
-                  >
-                    {scoreDelta > 0 ? `+${scoreDelta}` : `${scoreDelta}`}
+                  <ThemedText style={[styles.deltaText, { color: theme.success }]}>
+                    +{scoreDelta}
                   </ThemedText>
                 </Animated.View>
               ) : null}
@@ -317,9 +312,12 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          {/* LEVEL PROGRESS BAR */}
+          {/* LEVEL PROGRESS */}
           {charismaLevel < 5 ? (
             <View style={styles.progressBarContainer}>
+              <ThemedText style={[styles.progressBarLabel, { color: theme.textSecondary }]}>
+                Level {charismaLevel} {" · "} {charismaPoints} / {getNextLevelThreshold(charismaPoints)} pts
+              </ThemedText>
               <View style={[styles.progressBarTrack, { backgroundColor: theme.border }]}>
                 <View
                   style={[
@@ -331,9 +329,6 @@ export default function HomeScreen() {
                   ]}
                 />
               </View>
-              <ThemedText style={[styles.progressBarLabel, { color: theme.textSecondary }]}>
-                {pointsToNext} pts to Level {charismaLevel + 1}
-              </ThemedText>
             </View>
           ) : null}
 
@@ -464,14 +459,14 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   greeting: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: "700",
   },
   quoteText: {
     fontSize: 13,
     fontStyle: "italic",
     lineHeight: 18,
-    marginTop: 6,
+    marginTop: 4,
   },
   statsRow: {
     flexDirection: "row",
@@ -496,11 +491,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1.5,
+    backgroundColor: "transparent",
   },
   levelBadgeText: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#fff",
   },
   statValue: {
     fontSize: 15,
@@ -526,7 +522,7 @@ const styles = StyleSheet.create({
   },
   progressBarContainer: {
     marginTop: 6,
-    marginBottom: 2,
+    gap: 4,
   },
   progressBarTrack: {
     height: 4,
@@ -540,11 +536,9 @@ const styles = StyleSheet.create({
   progressBarLabel: {
     fontSize: 11,
     fontWeight: "500",
-    marginTop: 4,
-    textAlign: "right" as const,
   },
   practiceSection: {
-    marginTop: Spacing.lg,
+    marginTop: Spacing.md,
   },
   practiceHeader: {
     flexDirection: "row",

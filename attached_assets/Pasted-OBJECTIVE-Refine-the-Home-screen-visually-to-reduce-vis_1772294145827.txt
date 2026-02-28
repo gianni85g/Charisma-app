@@ -1,0 +1,99 @@
+OBJECTIVE
+
+Refine the Home screen visually to reduce visual noise, improve hierarchy, and strengthen clarity of score and lesson progression.
+
+The current redesign is partially implemented. Now we need polish and structural refinement.
+
+DO NOT redesign from scratch.
+Refine the existing structure.
+
+---
+
+PART 1 — Improve Level & Score Section
+
+1. Replace filled purple level badge with an outlined badge:
+   - White background
+   - Purple border
+   - Purple level number
+   - Reduce visual dominance
+
+2. Replace “70 pts to Level 2” text with clearer structure:
+   Show:
+   Level X • CURRENT / NEXT_THRESHOLD pts
+
+   Example:
+   Level 1 • 10 / 80 pts
+
+3. Keep thin progress bar below this text.
+   It must represent progress within current level.
+
+4. Ensure points font size is 15–16px semibold.
+   Labels remain 11px.
+   Avoid tiny unreadable text.
+
+---
+
+PART 2 — Add Subtle Score Delta Feedback
+
+When score increases:
+- Show small "+10" near points display.
+- Use fade + slight upward motion.
+- Only animate positive changes.
+- Auto-dismiss after ~1.5–2 seconds.
+- Do not animate negative daily drops.
+
+Keep it minimal and premium.
+
+---
+
+PART 3 — Refine Lesson Card
+
+ACTIVE / IN-PROGRESS STATE:
+
+- Slightly soften gradient (reduce saturation or opacity by ~15%).
+- Remove heavy pill badge styling.
+- Keep skill inline (icon + text).
+- Maintain thin progress bar for in-progress.
+- Use single clear CTA: "Begin Day X" or "Continue Day X".
+
+COMPLETED STATE:
+
+- Reduce card height.
+- Remove extra internal blocks.
+- Show:
+   ✓ Day X Complete
+   Reinforcing sentence (1 short line)
+
+- Single CTA only:
+   "Start Day X+1" if unlocked
+   otherwise "Review Day X"
+
+- No gradient.
+- Very subtle background tint only.
+- Less vertical padding than active card.
+
+---
+
+PART 4 — Improve Hierarchy
+
+1. Slightly reduce greeting font size (around 20px).
+2. Ensure vertical rhythm is tighter between:
+   Greeting → Stats → Lesson card → Daily practice
+3. Avoid oversized empty spaces.
+4. Maintain consistent typography scale:
+   - Label: 11px
+   - Body: 13–14px
+   - Points: 15–16px semibold
+   - Titles: 20–22px
+
+---
+
+RETURN:
+
+1. Proposed refined layout explanation.
+2. List of exact style adjustments.
+3. Required code modifications.
+4. Any potential UI edge cases.
+
+Focus on clarity, momentum, and reduced visual noise.
+Keep tone premium and disciplined — not gamified.
