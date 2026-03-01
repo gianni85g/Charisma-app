@@ -225,7 +225,7 @@ export default function ProgressScreen() {
                   <View
                     style={[
                       styles.phaseDot,
-                      { backgroundColor: s.id === currentStage.id ? s.color : "#CBD5E1" },
+                      { backgroundColor: s.id === currentStage.id ? s.color : theme.border },
                     ]}
                   />
                   <ThemedText
