@@ -285,7 +285,6 @@ export default function HomeScreen() {
             <View style={styles.statItem}>
               <Feather name="shield" size={14} color={theme.primary} />
               <ThemedText style={[styles.statValue, { color: theme.primary }]}>Lv.{charismaLevel}</ThemedText>
-              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]} numberOfLines={1}>{charismaTitle}</ThemedText>
             </View>
             <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
             <View style={styles.statItem}>
