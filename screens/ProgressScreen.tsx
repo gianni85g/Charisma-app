@@ -11,7 +11,6 @@ import { LockedLessonModal } from "@/components/LockedLessonModal";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
-import { trainingStages } from "@/data/trainingStages";
 
 import {
   getTotalCharismaScore,
@@ -73,20 +72,32 @@ export default function ProgressScreen() {
     setLockStates(states);
   };
 
-  const stageDescriptions: Record<number, string> = {
-    1: "Awareness, attention, grounding, calm confidence",
-    2: "Voice, clarity, emotional expression, assertiveness",
-    3: "Empathy, listening, social flow, relational confidence",
-  };
-
-  const stages = trainingStages.map((s) => ({
-    id: s.id,
-    name: s.name,
-    color: s.color,
-    start: s.startDay,
-    end: s.endDay,
-    description: stageDescriptions[s.id] || "",
-  }));
+  const stages = [
+    {
+      id: 1,
+      name: "Presence",
+      color: "#10B981",
+      start: 1,
+      end: 10,
+      description: "Awareness, attention, grounding, calm confidence",
+    },
+    {
+      id: 2,
+      name: "Expression",
+      color: "#6366F1",
+      start: 11,
+      end: 20,
+      description: "Voice, clarity, emotional expression, assertiveness",
+    },
+    {
+      id: 3,
+      name: "Connection",
+      color: "#CBD5E1",
+      start: 21,
+      end: 30,
+      description: "Empathy, listening, social flow, relational confidence",
+    },
+  ];
 
   const currentStage =
     stages.find((s) => currentDay >= s.start && currentDay <= s.end) ??
@@ -168,19 +179,42 @@ export default function ProgressScreen() {
 
             {/* PROGRESS BAR - Three fixed-width phase segments */}
             <View style={styles.progressTrack}>
-              {stages.map((s) => (
-                <View key={s.id} style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
-                  <View 
-                    style={[
-                      styles.progressFill, 
-                      { 
-                        backgroundColor: s.color, 
-                        width: `${Math.max(0, Math.min(currentDay - (s.start - 1), s.end - s.start + 1)) / (s.end - s.start + 1) * 100}%` 
-                      }
-                    ]} 
-                  />
-                </View>
-              ))}
+              {/* Presence phase (days 1-10) */}
+              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+                <View 
+                  style={[
+                    styles.progressFill, 
+                    { 
+                      backgroundColor: "#10B981", 
+                      width: `${Math.min(currentDay, 10) * 10}%` 
+                    }
+                  ]} 
+                />
+              </View>
+              {/* Expression phase (days 11-20) */}
+              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+                <View 
+                  style={[
+                    styles.progressFill, 
+                    { 
+                      backgroundColor: "#6366F1", 
+                      width: `${Math.max(0, Math.min(currentDay - 10, 10)) * 10}%` 
+                    }
+                  ]} 
+                />
+              </View>
+              {/* Connection phase (days 21-30) */}
+              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+                <View 
+                  style={[
+                    styles.progressFill, 
+                    { 
+                      backgroundColor: "#94A3B8", 
+                      width: `${Math.max(0, Math.min(currentDay - 20, 10)) * 10}%` 
+                    }
+                  ]} 
+                />
+              </View>
             </View>
 
             {/* PHASE DOTS */}
