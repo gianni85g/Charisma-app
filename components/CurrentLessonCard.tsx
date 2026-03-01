@@ -7,7 +7,7 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import { Lesson } from "@/data/lessons/types";
 import {
-  getPreviewSentence,
+  getMotivationalPreview,
   getReinforcingSentence,
   getStepProgress,
 } from "@/utils/lessonPreview";
@@ -110,7 +110,7 @@ function ActiveCard({
   onStartLesson: (day: number) => void;
   theme: any;
 }) {
-  const preview = getPreviewSentence(lesson);
+  const preview = getMotivationalPreview(lesson);
   const hasStarted = stepProgress.completed > 0;
 
   return (
@@ -128,23 +128,26 @@ function ActiveCard({
 
         <ThemedText style={styles.activeTitle}>{lesson.title}</ThemedText>
 
-        {lesson.skillName ? (
-          <View style={styles.skillInline}>
-            <Feather name="target" size={12} color="rgba(255,255,255,0.75)" />
-            <ThemedText style={styles.skillInlineText}>{lesson.skillName}</ThemedText>
-          </View>
-        ) : null}
+        <View style={styles.metaRow}>
+          {lesson.skillName ? (
+            <View style={styles.skillInline}>
+              <Feather name="target" size={12} color="rgba(255,255,255,0.75)" />
+              <ThemedText style={styles.skillInlineText}>{lesson.skillName}</ThemedText>
+            </View>
+          ) : null}
+          {lesson.estimatedDurationMinutes ? (
+            <View style={styles.skillInline}>
+              <Feather name="clock" size={12} color="rgba(255,255,255,0.75)" />
+              <ThemedText style={styles.skillInlineText}>{lesson.estimatedDurationMinutes} min</ThemedText>
+            </View>
+          ) : null}
+        </View>
 
         {hasStarted && stepProgress.total > 0 ? (
           <View style={styles.progressSection}>
             <ThemedText style={styles.stepStatusText}>
               {stepProgress.completed} of {stepProgress.total} steps completed
             </ThemedText>
-            {lesson.skillName ? (
-              <ThemedText style={styles.skillReminder}>
-                Skill: {lesson.skillName}
-              </ThemedText>
-            ) : null}
           </View>
         ) : (
           <ThemedText style={styles.previewText}>{preview}</ThemedText>
@@ -179,6 +182,7 @@ function CompletedCard({
 }) {
   const reinforcing = getReinforcingSentence(lesson);
   const showNextPreview = !!nextLesson && isNextUnlocked;
+  const showLockedTeaser = !!nextLesson && !isNextUnlocked;
 
   return (
     <View
@@ -210,6 +214,33 @@ function CompletedCard({
             <ThemedText style={[styles.upNextTitle, { color: theme.text }]}>
               {nextLesson.title}
             </ThemedText>
+            {nextLesson.skillName ? (
+              <View style={styles.upNextSkill}>
+                <Feather name="target" size={12} color={theme.textSecondary} />
+                <ThemedText style={[styles.upNextSkillText, { color: theme.textSecondary }]}>
+                  {nextLesson.skillName}
+                </ThemedText>
+              </View>
+            ) : null}
+          </View>
+        </>
+      ) : null}
+
+      {showLockedTeaser ? (
+        <>
+          <View style={[styles.completedDivider, { backgroundColor: theme.border }]} />
+          <View style={styles.lockedTeaserSection}>
+            <View style={styles.lockedTeaserHeader}>
+              <Feather name="lock" size={13} color={getColorWithAlpha(theme.textSecondary, 0.6)} />
+              <ThemedText style={[styles.lockedTeaserLabel, { color: getColorWithAlpha(theme.textSecondary, 0.6) }]}>
+                TOMORROW — DAY {nextLesson.day}
+              </ThemedText>
+            </View>
+            {nextLesson.skillName ? (
+              <ThemedText style={[styles.lockedTeaserSkill, { color: theme.textSecondary }]}>
+                {nextLesson.skillName}
+              </ThemedText>
+            ) : null}
           </View>
         </>
       ) : null}
@@ -268,11 +299,16 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#fff",
   },
+  metaRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.md,
+    marginTop: 4,
+  },
   skillInline: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    marginTop: 4,
   },
   skillInlineText: {
     fontSize: 13,
@@ -293,10 +329,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "500",
     color: "rgba(255,255,255,0.9)",
-  },
-  skillReminder: {
-    fontSize: 12,
-    color: "rgba(255,255,255,0.6)",
   },
 
   buttonContainer: {
@@ -350,6 +382,35 @@ const styles = StyleSheet.create({
   upNextTitle: {
     fontSize: 15,
     fontWeight: "600",
+  },
+  upNextSkill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    marginTop: 4,
+  },
+  upNextSkillText: {
+    fontSize: 13,
+    fontWeight: "500",
+  },
+  lockedTeaserSection: {
+    marginBottom: 10,
+  },
+  lockedTeaserHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+  lockedTeaserLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1,
+  },
+  lockedTeaserSkill: {
+    fontSize: 14,
+    fontWeight: "500",
+    marginTop: 4,
+    marginLeft: 19,
   },
   completedButton: {
     marginTop: 10,

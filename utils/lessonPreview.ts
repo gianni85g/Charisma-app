@@ -35,6 +35,13 @@ export function getPreviewSentence(lesson: Lesson): string {
   return truncate(lesson.description || "");
 }
 
+export function getMotivationalPreview(lesson: Lesson): string {
+  if (lesson.identityFrame) {
+    return truncate(lesson.identityFrame, 150);
+  }
+  return getPreviewSentence(lesson);
+}
+
 export function getReinforcingSentence(lesson: Lesson): string {
   if (lesson.identityShift) {
     const sentence = firstSentence(lesson.identityShift);
