@@ -50,11 +50,11 @@ const LEVEL_THRESHOLDS = [
 ====================== */
 
 export const CHARISMA_LEVEL_TITLES: Record<number, string> = {
-  1: "The First Step",
-  2: "The Emerging Presence",
-  3: "The Conversationalist",
-  4: "The Confident Connector",
-  5: "The Magnetic Leader",
+  1: "Grounded",
+  2: "Aware",
+  3: "Expressive",
+  4: "Magnetic",
+  5: "Charismatic",
 };
 
 export function getCharismaTitle(level: number): string {

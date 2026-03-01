@@ -181,9 +181,8 @@ export default function HomeScreen() {
 
             <ThemedText style={styles.modalTitle}>Level Up!</ThemedText>
             <ThemedText style={styles.modalLevel}>
-              You reached Level {charismaLevel}
+              You are now {charismaTitle}
             </ThemedText>
-            <ThemedText style={styles.modalSubtitle}>"{charismaTitle}"</ThemedText>
 
             <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
               Keep showing up — your presence is evolving.
@@ -278,7 +277,7 @@ export default function HomeScreen() {
           <View style={[styles.statsRow, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
             <View style={styles.statItem}>
               <Feather name="shield" size={14} color={theme.primary} />
-              <ThemedText style={[styles.statValue, { color: theme.primary }]}>Lv.{charismaLevel}</ThemedText>
+              <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaTitle}</ThemedText>
             </View>
             <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
             <View style={styles.statItem}>
@@ -709,10 +708,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "600",
     marginTop: 4,
-  },
-  modalSubtitle: {
-    fontSize: 15,
-    fontStyle: "italic",
   },
   modalText: {
     fontSize: 13,
