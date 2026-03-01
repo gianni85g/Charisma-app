@@ -1,5 +1,9 @@
 import React, { useState, useCallback } from "react";
-import { View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet, Pressable, LayoutAnimation, Platform, UIManager } from "react-native";
+
+if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
+  UIManager.setLayoutAnimationEnabledExperimental(true);
+}
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
@@ -45,6 +49,16 @@ export default function ProgressScreen() {
     useState<"tomorrow" | "previous">("tomorrow");
 
   const [lockStates, setLockStates] = useState<Record<number, boolean>>({});
+  const [openStages, setOpenStages] = useState<Record<number, boolean>>({
+    1: true,
+    2: false,
+    3: false,
+  });
+
+  const toggleStage = (stageId: number) => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setOpenStages((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -155,13 +169,13 @@ export default function ProgressScreen() {
           {/* HEADER */}
           <View>
             <ThemedText style={[styles.kicker, { color: theme.primary }]}>
-              YOUR JOURNEY
+              PROGRESS
             </ThemedText>
-            <ThemedText style={styles.title}>Progress</ThemedText>
+            <ThemedText style={styles.title}>Your Journey</ThemedText>
             <ThemedText
               style={[styles.subtitle, { color: theme.textSecondary }]}
             >
-              A reflection of how far you've come
+              Track your growth across the 30 days
             </ThemedText>
           </View>
 
@@ -243,7 +257,7 @@ export default function ProgressScreen() {
             <View style={[styles.divider, { backgroundColor: theme.border }]} />
 
             <ThemedText style={[styles.currentPhaseLabel, { color: theme.textSecondary }]}>
-              Current Phase
+              Current Module
             </ThemedText>
             <ThemedText style={[styles.currentPhaseName, { color: currentStage.color }]}>
               {currentStage.name}
@@ -253,36 +267,25 @@ export default function ProgressScreen() {
             </ThemedText>
           </View>
 
-          {/* STREAK CARD */}
-          <View
-            style={[
-              styles.streakCard,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-            ]}
-          >
-            <View style={styles.streakBlock}>
-              <ThemedText style={[styles.streakLabel, { color: theme.textSecondary }]}>Current Streak</ThemedText>
-              <ThemedText style={styles.streakValue}>
-                {userProgress.streakCount}{" "}
-                <ThemedText style={[styles.streakUnit, { color: theme.textSecondary }]}>days</ThemedText>
-              </ThemedText>
+          {/* STREAK ROW */}
+          <View style={styles.streakRow}>
+            <View style={styles.streakItem}>
+              <Feather name="zap" size={13} color={theme.warning} />
+              <ThemedText style={styles.streakItemValue}>{userProgress.streakCount}</ThemedText>
+              <ThemedText style={[styles.streakItemLabel, { color: theme.textSecondary }]}>streak</ThemedText>
             </View>
-
-            <View style={[styles.streakDivider, { backgroundColor: theme.border }]} />
-
-            <View style={styles.streakBlock}>
-              <ThemedText style={[styles.streakLabel, { color: theme.textSecondary }]}>Best Streak</ThemedText>
-              <ThemedText style={styles.streakValue}>
-                {userProgress.longestStreak}{" "}
-                <ThemedText style={[styles.streakUnit, { color: theme.textSecondary }]}>days</ThemedText>
-              </ThemedText>
+            <View style={[styles.streakItemDivider, { backgroundColor: theme.border }]} />
+            <View style={styles.streakItem}>
+              <Feather name="trending-up" size={13} color={theme.primary} />
+              <ThemedText style={[styles.streakItemValue, { color: theme.primary }]}>{userProgress.longestStreak}</ThemedText>
+              <ThemedText style={[styles.streakItemLabel, { color: theme.textSecondary }]}>best</ThemedText>
             </View>
           </View>
 
           {/* CHARISMA EVOLUTION */}
           <View>
             <ThemedText style={styles.sectionTitle}>
-              Charisma Evolution
+              Levels
             </ThemedText>
 
             <View style={styles.timeline}>
@@ -363,44 +366,56 @@ export default function ProgressScreen() {
           {/* YOUR JOURNEY */}
           <View>
             <ThemedText style={styles.sectionTitle}>
-              Your Journey
+              All Lessons
             </ThemedText>
 
             {stages.map((stage) => {
               const stageCompleted = isStageCompleted(stage);
               const stageStatus = getStageStatus(stage);
               const stageLessons = lessonsByStage(stage);
+              const isOpen = openStages[stage.id] ?? false;
 
               return (
                 <View key={stage.id} style={styles.stageSection}>
-                  {/* Stage Header */}
-                  <View style={styles.stageHeaderRow}>
-                    {stageCompleted && (
-                      <Feather name="check" size={16} color={theme.primary} style={{ marginRight: 8 }} />
-                    )}
-                    <ThemedText
-                      style={[
-                        styles.stageName,
-                        { 
-                          color: stageCompleted ? theme.primary : stage.color,
-                          opacity: stageStatus === "Locked" ? 0.5 : 1,
-                        },
-                      ]}
-                    >
-                      {stage.name}
-                    </ThemedText>
-                    <ThemedText 
-                      style={[
-                        styles.stageInfo,
-                        { color: theme.textSecondary },
-                        stageStatus === "Locked" && { opacity: 0.5 },
-                      ]}
-                    >
-                      Days {stage.start}–{stage.end} · {stageStatus}
-                    </ThemedText>
-                  </View>
+                  {/* Stage Header — Pressable toggle */}
+                  <Pressable
+                    onPress={() => toggleStage(stage.id)}
+                    style={styles.stageHeaderRow}
+                  >
+                    <View style={styles.stageHeaderLeft}>
+                      {stageCompleted ? (
+                        <Feather name="check" size={16} color={theme.primary} style={{ marginRight: 8 }} />
+                      ) : null}
+                      <ThemedText
+                        style={[
+                          styles.stageName,
+                          { 
+                            color: stageCompleted ? theme.primary : stage.color,
+                            opacity: stageStatus === "Locked" ? 0.5 : 1,
+                          },
+                        ]}
+                      >
+                        {stage.name}
+                      </ThemedText>
+                      <ThemedText 
+                        style={[
+                          styles.stageInfo,
+                          { color: theme.textSecondary },
+                          stageStatus === "Locked" && { opacity: 0.5 },
+                        ]}
+                      >
+                        Days {stage.start}–{stage.end}
+                      </ThemedText>
+                    </View>
+                    <Feather
+                      name={isOpen ? "chevron-up" : "chevron-down"}
+                      size={18}
+                      color={theme.textSecondary}
+                    />
+                  </Pressable>
 
-                  {/* Lessons */}
+                  {/* Lessons — collapsible */}
+                  {isOpen ? (
                   <View style={styles.lessonsContainer}>
                     {stageLessons.map((lesson: Lesson, idx: number) => {
                       const completed = completedDays.includes(lesson.day);
@@ -472,6 +487,7 @@ export default function ProgressScreen() {
                       );
                     })}
                   </View>
+                  ) : null}
                 </View>
               );
             })}
@@ -490,9 +506,28 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
 
-  kicker: { fontSize: 11, letterSpacing: 1.5, fontWeight: "600" },
-  title: { fontSize: 26, fontWeight: "700" },
-  subtitle: { fontSize: 13, marginTop: 3 },
+  kicker: {
+    fontSize: 11,
+    letterSpacing: 1.4,
+    fontWeight: "600",
+  },
+
+  title: {
+    fontSize: 22, // allineato con gerarchia Home
+    fontWeight: "700",
+  },
+
+  subtitle: {
+    fontSize: 13,
+    marginTop: 3,
+  },
+
+  sectionTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    letterSpacing: 0.2,
+    marginBottom: 8,
+  },
 
   card: {
     padding: Spacing.md,
@@ -543,19 +578,32 @@ const styles = StyleSheet.create({
   currentPhaseName: { fontSize: 16, fontWeight: "700", marginTop: 2 },
   currentPhaseDesc: { fontSize: 13, marginTop: 3, lineHeight: 18 },
 
-  streakCard: {
+  streakRow: {
     flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
     borderRadius: BorderRadius.large,
-    borderWidth: 1,
-    paddingVertical: 12,
   },
-  streakBlock: { flex: 1, alignItems: "center" },
-  streakLabel: { fontSize: 12 },
-  streakValue: { fontSize: 22, fontWeight: "700" },
-  streakUnit: { fontSize: 13 },
-  streakDivider: { width: StyleSheet.hairlineWidth },
-
-  sectionTitle: { fontSize: 17, fontWeight: "700", marginBottom: 10 },
+  streakItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  streakItemValue: {
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  streakItemLabel: {
+    fontSize: 11,
+    fontWeight: "400",
+  },
+  streakItemDivider: {
+    width: 1,
+    height: 16,
+  },
 
   timeline: { gap: 0 },
 
@@ -617,11 +665,16 @@ const styles = StyleSheet.create({
   stageHeaderRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 6,
+    justifyContent: "space-between",
+    paddingVertical: 8,
+  },
+  stageHeaderLeft: {
+    flexDirection: "row",
+    alignItems: "center",
   },
   stageName: {
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   stageInfo: {
     fontSize: 12,
