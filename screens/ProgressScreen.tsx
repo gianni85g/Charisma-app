@@ -173,15 +173,15 @@ export default function ProgressScreen() {
             ]}
           >
             <View style={styles.dayRow}>
-              <ThemedText style={styles.dayLabel}>Day</ThemedText>
+              <ThemedText style={[styles.dayLabel, { color: theme.textSecondary }]}>Day</ThemedText>
               <ThemedText style={styles.dayValue}>{currentDay}</ThemedText>
-              <ThemedText style={styles.dayTotal}>of 30</ThemedText>
+              <ThemedText style={[styles.dayTotal, { color: theme.textSecondary }]}>of 30</ThemedText>
             </View>
 
             {/* PROGRESS BAR - Three fixed-width phase segments */}
             <View style={styles.progressTrack}>
               {/* Presence phase (days 1-10) */}
-              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+              <View style={[styles.progressPhase, { backgroundColor: theme.border }]}>
                 <View 
                   style={[
                     styles.progressFill, 
@@ -193,7 +193,7 @@ export default function ProgressScreen() {
                 />
               </View>
               {/* Expression phase (days 11-20) */}
-              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+              <View style={[styles.progressPhase, { backgroundColor: theme.border }]}>
                 <View 
                   style={[
                     styles.progressFill, 
@@ -205,7 +205,7 @@ export default function ProgressScreen() {
                 />
               </View>
               {/* Connection phase (days 21-30) */}
-              <View style={[styles.progressPhase, { backgroundColor: "#E5E7EB" }]}>
+              <View style={[styles.progressPhase, { backgroundColor: theme.border }]}>
                 <View 
                   style={[
                     styles.progressFill, 
@@ -225,7 +225,7 @@ export default function ProgressScreen() {
                   <View
                     style={[
                       styles.phaseDot,
-                      { backgroundColor: s.id === currentStage.id ? s.color : "#CBD5E1" },
+                      { backgroundColor: s.id === currentStage.id ? s.color : theme.border },
                     ]}
                   />
                   <ThemedText
@@ -240,15 +240,15 @@ export default function ProgressScreen() {
               ))}
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: theme.border }]} />
 
-            <ThemedText style={styles.currentPhaseLabel}>
+            <ThemedText style={[styles.currentPhaseLabel, { color: theme.textSecondary }]}>
               Current Phase
             </ThemedText>
             <ThemedText style={[styles.currentPhaseName, { color: currentStage.color }]}>
               {currentStage.name}
             </ThemedText>
-            <ThemedText style={styles.currentPhaseDesc}>
+            <ThemedText style={[styles.currentPhaseDesc, { color: theme.textSecondary }]}>
               {currentStage.description}
             </ThemedText>
           </View>
@@ -261,20 +261,20 @@ export default function ProgressScreen() {
             ]}
           >
             <View style={styles.streakBlock}>
-              <ThemedText style={styles.streakLabel}>Current Streak</ThemedText>
+              <ThemedText style={[styles.streakLabel, { color: theme.textSecondary }]}>Current Streak</ThemedText>
               <ThemedText style={styles.streakValue}>
                 {userProgress.streakCount}{" "}
-                <ThemedText style={styles.streakUnit}>days</ThemedText>
+                <ThemedText style={[styles.streakUnit, { color: theme.textSecondary }]}>days</ThemedText>
               </ThemedText>
             </View>
 
-            <View style={styles.streakDivider} />
+            <View style={[styles.streakDivider, { backgroundColor: theme.border }]} />
 
             <View style={styles.streakBlock}>
-              <ThemedText style={styles.streakLabel}>Best Streak</ThemedText>
+              <ThemedText style={[styles.streakLabel, { color: theme.textSecondary }]}>Best Streak</ThemedText>
               <ThemedText style={styles.streakValue}>
                 {userProgress.longestStreak}{" "}
-                <ThemedText style={styles.streakUnit}>days</ThemedText>
+                <ThemedText style={[styles.streakUnit, { color: theme.textSecondary }]}>days</ThemedText>
               </ThemedText>
             </View>
           </View>
@@ -299,7 +299,7 @@ export default function ProgressScreen() {
                       <View
                         style={[
                           styles.evolutionLine,
-                          { backgroundColor: unlocked ? theme.primary : "#E5E7EB" },
+                          { backgroundColor: unlocked ? theme.primary : theme.border },
                         ]}
                       />
                     )}
@@ -313,8 +313,8 @@ export default function ProgressScreen() {
                             ? theme.primary
                             : unlocked
                             ? theme.primary
-                            : "#F8FAFC",
-                          borderColor: unlocked ? theme.primary : "#E5E7EB",
+                            : theme.backgroundDefault,
+                          borderColor: unlocked ? theme.primary : theme.border,
                         },
                       ]}
                     >
@@ -323,7 +323,7 @@ export default function ProgressScreen() {
                       ) : unlocked ? (
                         <Feather name="check" size={14} color="#fff" />
                       ) : (
-                        <Feather name="lock" size={12} color="#94A3B8" />
+                        <Feather name="lock" size={12} color={theme.textSecondary} />
                       )}
                     </View>
 
@@ -333,7 +333,7 @@ export default function ProgressScreen() {
                         <ThemedText
                           style={[
                             styles.evolutionLevelText,
-                            !unlocked && styles.evolutionLevelMuted,
+                            !unlocked && { color: theme.textSecondary },
                             isCurrent && { color: theme.text },
                           ]}
                         >
@@ -348,7 +348,7 @@ export default function ProgressScreen() {
                       <ThemedText
                         style={[
                           styles.evolutionTitle,
-                          !unlocked && styles.evolutionTitleMuted,
+                          { color: unlocked ? theme.textSecondary : theme.border },
                         ]}
                       >
                         {levelTitle}
@@ -392,6 +392,7 @@ export default function ProgressScreen() {
                     <ThemedText 
                       style={[
                         styles.stageInfo,
+                        { color: theme.textSecondary },
                         stageStatus === "Locked" && { opacity: 0.5 },
                       ]}
                     >
@@ -413,7 +414,7 @@ export default function ProgressScreen() {
                             <View
                               style={[
                                 styles.lessonTimeline,
-                                { backgroundColor: completed ? theme.primary : "#E5E7EB" },
+                                { backgroundColor: completed ? theme.primary : theme.border },
                               ]}
                             />
                           )}
@@ -437,12 +438,12 @@ export default function ProgressScreen() {
                                   backgroundColor: completed
                                     ? theme.primary
                                     : locked
-                                    ? "#E5E7EB"
+                                    ? theme.border
                                     : stage.color,
                                   borderColor: completed
                                     ? theme.primary
                                     : locked
-                                    ? "#CBD5E1"
+                                    ? theme.border
                                     : stage.color,
                                 },
                               ]}
@@ -450,7 +451,7 @@ export default function ProgressScreen() {
                               {completed ? (
                                 <Feather name="check" size={12} color="#fff" />
                               ) : locked ? (
-                                <Feather name="lock" size={10} color="#94A3B8" />
+                                <Feather name="lock" size={10} color={theme.textSecondary} />
                               ) : null}
                             </View>
 
@@ -495,14 +496,14 @@ const styles = StyleSheet.create({
 
   card: {
     padding: Spacing.md,
-    borderRadius: 18,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
 
   dayRow: { flexDirection: "row", alignItems: "baseline", gap: 4 },
-  dayLabel: { fontSize: 14, color: "#94A3B8" },
+  dayLabel: { fontSize: 14 },
   dayValue: { fontSize: 34, fontWeight: "700" },
-  dayTotal: { fontSize: 14, color: "#94A3B8" },
+  dayTotal: { fontSize: 14 },
 
   progressTrack: {
     flexDirection: "row",
@@ -535,27 +536,26 @@ const styles = StyleSheet.create({
 
   divider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: "#E5E7EB",
     marginVertical: 12,
   },
 
-  currentPhaseLabel: { fontSize: 11, color: "#64748B" },
+  currentPhaseLabel: { fontSize: 11 },
   currentPhaseName: { fontSize: 16, fontWeight: "700", marginTop: 2 },
-  currentPhaseDesc: { fontSize: 13, color: "#475569", marginTop: 3, lineHeight: 18 },
+  currentPhaseDesc: { fontSize: 13, marginTop: 3, lineHeight: 18 },
 
   streakCard: {
     flexDirection: "row",
-    borderRadius: 16,
+    borderRadius: BorderRadius.large,
     borderWidth: 1,
     paddingVertical: 12,
   },
   streakBlock: { flex: 1, alignItems: "center" },
-  streakLabel: { fontSize: 12, color: "#64748B" },
+  streakLabel: { fontSize: 12 },
   streakValue: { fontSize: 22, fontWeight: "700" },
-  streakUnit: { fontSize: 13, color: "#94A3B8" },
-  streakDivider: { width: StyleSheet.hairlineWidth, backgroundColor: "#E5E7EB" },
+  streakUnit: { fontSize: 13 },
+  streakDivider: { width: StyleSheet.hairlineWidth },
 
-  sectionTitle: { fontSize: 19, fontWeight: "700", marginBottom: 10 },
+  sectionTitle: { fontSize: 17, fontWeight: "700", marginBottom: 10 },
 
   timeline: { gap: 0 },
 
@@ -594,17 +594,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
   },
-  evolutionLevelMuted: {
-    color: "#94A3B8",
-  },
+  evolutionLevelMuted: {},
   evolutionTitle: {
     fontSize: 13,
-    color: "#475569",
     marginTop: 1,
   },
-  evolutionTitleMuted: {
-    color: "#CBD5E1",
-  },
+  evolutionTitleMuted: {},
   currentBadge: {
     paddingHorizontal: 7,
     paddingVertical: 2,
@@ -630,7 +625,6 @@ const styles = StyleSheet.create({
   },
   stageInfo: {
     fontSize: 12,
-    color: "#64748B",
     marginLeft: 8,
   },
 

@@ -520,7 +520,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
 
-  title: { fontSize: 24, fontWeight: "600" },
+  title: { fontSize: 24, fontWeight: "700" },
   description: { fontSize: 16, lineHeight: 24 },
 
   progressHeader: {
@@ -528,7 +528,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  sectionTitle: { fontSize: 18, fontWeight: "600" },
+  sectionTitle: { fontSize: 17, fontWeight: "700" },
   progressText: { fontSize: 14 },
 
   stepsContainer: { gap: Spacing.md },
@@ -554,7 +554,7 @@ const styles = StyleSheet.create({
   },
 
   practiceTextContent: { flex: 1 },
-  practiceTitle: { fontSize: 16, fontWeight: "600" },
+  practiceTitle: { fontSize: 16, fontWeight: "700" },
   practiceSubtitle: { fontSize: 13 },
 
   metaRow: {

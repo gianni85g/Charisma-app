@@ -146,7 +146,7 @@ export default function TodayTasksScreen() {
                           key={habit.id}
                           style={[
                             styles.habitCard,
-                            { backgroundColor: theme.background },
+                            { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
                           ]}
                         >
                           <View style={styles.cardRow}>
@@ -262,7 +262,7 @@ export default function TodayTasksScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: 20,
+    paddingHorizontal: Spacing.md,
     paddingBottom: Spacing.xl,
   },
   headerBlock: {
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   stageBlock: {
-    marginTop: 24,
+    marginTop: Spacing.lg,
   },
   stageHeader: {
     flexDirection: "row",
@@ -305,13 +305,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   habitCard: {
-    borderRadius: 16,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-    elevation: 2,
+    borderRadius: BorderRadius.large,
+    padding: Spacing.md,
+    borderWidth: 1,
   },
   cardRow: {
     flexDirection: "row",

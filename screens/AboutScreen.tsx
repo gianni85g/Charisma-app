@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   aboutTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "700",
     lineHeight: 28,
   },
@@ -206,8 +206,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   sectionHeader: {
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: "700",
+    letterSpacing: 0.2,
     paddingLeft: 4,
   },
   row: {

@@ -361,8 +361,9 @@ const styles = StyleSheet.create({
     marginTop: Spacing.sm,
   },
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: "700",
+    letterSpacing: 0.2,
     marginBottom: 2,
   },
   settingItem: {
