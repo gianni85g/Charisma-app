@@ -248,15 +248,15 @@ export default function LessonScreen() {
               {lesson.description}
             </ThemedText>
             {lesson.skillName ? (
-              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha(theme.primary, 0.08) }]}>
-                <Feather name="target" size={16} color={theme.primary} />
+              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha(theme.primary, 0.06) }]}>
+                <Feather name="target" size={14} color={theme.primary} />
                 <ThemedText style={[styles.metaLabel, { color: theme.textSecondary }]}>Skill Today</ThemedText>
                 <ThemedText style={[styles.metaValue, { color: theme.primary }]}>{lesson.skillName}</ThemedText>
               </View>
             ) : null}
             {lesson.identityFrame ? (
-              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha("#10B981", 0.08) }]}>
-                <Feather name="user" size={16} color="#10B981" />
+              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha("#10B981", 0.06) }]}>
+                <Feather name="user" size={14} color="#10B981" />
                 <ThemedText style={[styles.metaLabel, { color: theme.textSecondary }]}>Who You Are Becoming</ThemedText>
                 <ThemedText style={[styles.metaValueWrap, { color: theme.text }]}>{lesson.identityFrame}</ThemedText>
               </View>
@@ -329,7 +329,7 @@ export default function LessonScreen() {
                         },
                       ]}
                     >
-                      <Feather name="layers" size={20} color={theme.primary} />
+                      <Feather name="layers" size={18} color={theme.primary} />
                     </View>
                     <View style={styles.practiceTextContent}>
                       <ThemedText style={styles.practiceTitle}>
@@ -346,7 +346,7 @@ export default function LessonScreen() {
                     </View>
                     <Feather
                       name="chevron-right"
-                      size={20}
+                      size={18}
                       color={theme.textSecondary}
                     />
                   </View>
@@ -380,7 +380,7 @@ export default function LessonScreen() {
                     >
                       <Feather
                         name="check-circle"
-                        size={20}
+                        size={18}
                         color={theme.primary}
                       />
                     </View>
@@ -397,7 +397,7 @@ export default function LessonScreen() {
                     </View>
                     <Feather
                       name="chevron-right"
-                      size={20}
+                      size={18}
                       color={theme.textSecondary}
                     />
                   </View>
@@ -427,7 +427,7 @@ export default function LessonScreen() {
           {lesson.identityShift ? (
             <View style={[styles.identityShiftCard, { backgroundColor: getColorWithAlpha(theme.primary, 0.06), borderColor: getColorWithAlpha(theme.primary, 0.15) }]}>
               <View style={styles.identityShiftHeader}>
-                <Feather name="refresh-cw" size={18} color={theme.primary} />
+                <Feather name="refresh-cw" size={16} color={theme.primary} />
                 <ThemedText style={[styles.sectionTitle, { color: theme.primary }]}>Identity Shift</ThemedText>
               </View>
               <ThemedText style={[styles.identityShiftText, { color: theme.text }]}>
@@ -440,7 +440,7 @@ export default function LessonScreen() {
           {lesson.reflectionPrompts && lesson.reflectionPrompts.length > 0 ? (
             <View style={styles.reflectionSection}>
               <View style={styles.reflectionHeader}>
-                <Feather name="edit-3" size={18} color={theme.primary} />
+                <Feather name="edit-3" size={16} color={theme.primary} />
                 <ThemedText style={styles.sectionTitle}>Reflection</ThemedText>
               </View>
               {lesson.reflectionPrompts.map((prompt, index) => (
@@ -510,85 +510,85 @@ export default function LessonScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: Spacing.lg, gap: Spacing.xl },
+  container: { padding: Spacing.md, gap: Spacing.lg },
   center: { flex: 1, justifyContent: "center", alignItems: "center" },
 
   card: {
-    padding: Spacing.lg,
+    padding: Spacing.md,
     borderRadius: BorderRadius.large,
     borderWidth: 1,
-    gap: Spacing.md,
+    gap: 12,
   },
 
-  title: { fontSize: 24, fontWeight: "700" },
-  description: { fontSize: 16, lineHeight: 24 },
+  title: { fontSize: 20, fontWeight: "700", lineHeight: 28 },
+  description: { fontSize: 14, lineHeight: 22 },
 
   progressHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
-  sectionTitle: { fontSize: 17, fontWeight: "700" },
-  progressText: { fontSize: 14 },
+  sectionTitle: { fontSize: 15, fontWeight: "700", letterSpacing: 0.2 },
+  progressText: { fontSize: 13 },
 
-  stepsContainer: { gap: Spacing.md },
+  stepsContainer: { gap: 10 },
 
-  reviewSection: { gap: Spacing.md },
+  reviewSection: { gap: 10 },
   practiceButton: {
-    padding: Spacing.md,
+    padding: 14,
     borderRadius: BorderRadius.medium,
     borderWidth: 1,
   },
   practiceButtonContent: {
     flexDirection: "row",
     alignItems: "center",
-    gap: Spacing.md,
+    gap: 12,
   },
 
   practiceIcon: {
-    width: 44,
-    height: 44,
+    width: 40,
+    height: 40,
     justifyContent: "center",
     alignItems: "center",
     borderRadius: BorderRadius.medium,
   },
 
   practiceTextContent: { flex: 1 },
-  practiceTitle: { fontSize: 16, fontWeight: "700" },
-  practiceSubtitle: { fontSize: 13 },
+  practiceTitle: { fontSize: 15, fontWeight: "600" },
+  practiceSubtitle: { fontSize: 12 },
 
   metaRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: Spacing.sm,
-    padding: Spacing.md,
+    padding: 12,
     borderRadius: BorderRadius.medium,
     flexWrap: "wrap",
   },
   metaLabel: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: "600",
   },
   metaValue: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "700",
   },
   metaValueWrap: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "500",
-    lineHeight: 22,
+    lineHeight: 20,
     flexShrink: 1,
   },
 
   introSection: {
-    gap: Spacing.lg,
+    gap: Spacing.md,
   },
 
   identityShiftCard: {
-    padding: Spacing.lg,
+    padding: Spacing.md,
     borderRadius: BorderRadius.large,
     borderWidth: 1,
-    gap: Spacing.md,
+    gap: 10,
   },
   identityShiftHeader: {
     flexDirection: "row",
@@ -596,12 +596,12 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   identityShiftText: {
-    fontSize: 16,
-    lineHeight: 26,
+    fontSize: 14,
+    lineHeight: 24,
   },
 
   reflectionSection: {
-    gap: Spacing.md,
+    gap: 10,
   },
   reflectionHeader: {
     flexDirection: "row",
@@ -611,19 +611,19 @@ const styles = StyleSheet.create({
   reflectionItem: {
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: Spacing.md,
-    padding: Spacing.md,
+    gap: 12,
+    padding: 14,
     borderRadius: BorderRadius.medium,
     borderWidth: 1,
   },
   reflectionNumber: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "700",
-    marginTop: 2,
+    marginTop: 1,
   },
   reflectionText: {
-    fontSize: 15,
-    lineHeight: 24,
+    fontSize: 14,
+    lineHeight: 22,
     flex: 1,
   },
 
@@ -632,9 +632,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: Spacing.sm,
-    padding: Spacing.lg,
+    padding: Spacing.md,
     borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
-  completedText: { fontSize: 16, fontWeight: "600" },
+  completedText: { fontSize: 14, fontWeight: "600" },
 });

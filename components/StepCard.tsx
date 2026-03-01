@@ -3,6 +3,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { getColorWithAlpha } from "@/utils/color";
 import Animated, {
   FadeInDown,
   useSharedValue,
@@ -88,7 +89,7 @@ export function StepCard({
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             {isCompleted ? (
-              <Feather name="check" size={16} color="#fff" />
+              <Feather name="check" size={14} color="#fff" />
             ) : null}
           </Pressable>
           <View style={styles.titleContainer}>
@@ -114,8 +115,9 @@ export function StepCard({
           style={({ pressed }) => [
             styles.learnMoreButton,
             {
-              borderColor: theme.primary,
-              backgroundColor: pressed ? theme.primary + "10" : "transparent",
+              backgroundColor: pressed
+                ? getColorWithAlpha(theme.primary, 0.08)
+                : "transparent",
             },
           ]}
           onPress={onLearnMore}
@@ -123,7 +125,7 @@ export function StepCard({
           <ThemedText style={[styles.learnMoreText, { color: theme.primary }]}>
             Learn More
           </ThemedText>
-          <Feather name="chevron-right" size={16} color={theme.primary} />
+          <Feather name="chevron-right" size={14} color={getColorWithAlpha(theme.primary, 0.6)} />
         </Pressable>
       </Pressable>
     </Animated.View>
@@ -132,18 +134,18 @@ export function StepCard({
 
 const styles = StyleSheet.create({
   card: {
-    padding: Spacing.lg,
-    borderRadius: 16,
-    gap: Spacing.md,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.large,
+    gap: 10,
   },
   header: {
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: Spacing.md,
+    gap: 12,
   },
   checkbox: {
-    width: 28,
-    height: 28,
+    width: 24,
+    height: 24,
     borderRadius: BorderRadius.full,
     borderWidth: 2,
     justifyContent: "center",
@@ -152,37 +154,36 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     flex: 1,
-    gap: 2,
+    gap: 1,
   },
   stepLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 0.5,
   },
   title: {
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: "600",
-    lineHeight: 24,
+    lineHeight: 22,
   },
   description: {
-    fontSize: 14,
-    lineHeight: 22,
-    marginLeft: 40,
+    fontSize: 13,
+    lineHeight: 20,
+    marginLeft: 36,
   },
   learnMoreButton: {
     flexDirection: "row",
     alignItems: "center",
     alignSelf: "flex-start",
-    marginLeft: 40,
-    paddingVertical: Spacing.sm,
-    paddingHorizontal: Spacing.md,
+    marginLeft: 36,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
     borderRadius: BorderRadius.small,
-    borderWidth: 1,
-    gap: 4,
+    gap: 3,
   },
   learnMoreText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "600",
   },
 });

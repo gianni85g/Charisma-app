@@ -3,6 +3,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { getColorWithAlpha } from "@/utils/color";
 
 interface VideoButtonProps {
   url: string;
@@ -14,7 +15,6 @@ export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButton
 
   const handlePress = async () => {
     try {
-      // 🔴 FIX: do NOT use canOpenURL for https links on Android
       await Linking.openURL(url);
     } catch (error) {
       console.log("Error opening video:", error);
@@ -26,16 +26,19 @@ export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButton
       style={({ pressed }) => [
         styles.button,
         {
-          backgroundColor: theme.primary,
-          opacity: pressed ? 0.85 : 1,
+          backgroundColor: pressed
+            ? getColorWithAlpha(theme.primary, 0.08)
+            : getColorWithAlpha(theme.primary, 0.04),
+          borderColor: getColorWithAlpha(theme.primary, 0.2),
         },
       ]}
       onPress={handlePress}
     >
-      <Feather name="play-circle" size={20} color={theme.buttonText} />
-      <ThemedText style={[styles.label, { color: theme.buttonText }]}>
+      <Feather name="play-circle" size={18} color={theme.primary} />
+      <ThemedText style={[styles.label, { color: theme.primary }]}>
         {label}
       </ThemedText>
+      <Feather name="external-link" size={14} color={getColorWithAlpha(theme.primary, 0.5)} />
     </Pressable>
   );
 }
@@ -44,14 +47,15 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
     gap: Spacing.sm,
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
+    paddingVertical: 14,
+    paddingHorizontal: Spacing.md,
     borderRadius: BorderRadius.medium,
+    borderWidth: 1,
   },
   label: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
+    flex: 1,
   },
 });

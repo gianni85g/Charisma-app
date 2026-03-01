@@ -11,7 +11,6 @@ import {
 } from "react-native";
 
 import { ThemedText } from "@/components/ThemedText";
-import { Button } from "@/components/Button";
 import { VideoButton } from "@/components/VideoButton";
 import {
   ContentSection,
@@ -25,6 +24,7 @@ import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
+import { getColorWithAlpha } from "@/utils/color";
 
 interface StepModalProps {
   visible: boolean;
@@ -214,7 +214,22 @@ export function StepModal({
           </ScrollView>
 
           <View style={styles.footer}>
-            <Button title="Got It" onPress={onClose} />
+            <Pressable
+              style={({ pressed }) => [
+                styles.gotItButton,
+                {
+                  backgroundColor: pressed
+                    ? getColorWithAlpha(theme.primary, 0.08)
+                    : "transparent",
+                  borderColor: getColorWithAlpha(theme.primary, 0.25),
+                },
+              ]}
+              onPress={onClose}
+            >
+              <ThemedText style={[styles.gotItText, { color: theme.primary }]}>
+                Got It
+              </ThemedText>
+            </Pressable>
           </View>
         </Animated.View>
       </View>
@@ -237,22 +252,24 @@ const styles = StyleSheet.create({
     maxHeight: "90%",
   },
   header: {
-    paddingHorizontal: Spacing.xl,
-    paddingTop: 22,
+    paddingHorizontal: Spacing.lg,
+    paddingTop: 20,
     paddingBottom: 14,
     borderBottomWidth: 1,
     flexDirection: "row",
     alignItems: "center",
   },
   stepLabel: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: "700",
     textTransform: "uppercase",
+    letterSpacing: 0.5,
   },
   title: {
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: "700",
-    marginTop: 4,
+    marginTop: 3,
+    lineHeight: 28,
   },
   closeButton: {
     width: 40,
@@ -263,9 +280,9 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   content: {
-    paddingHorizontal: Spacing.xl,
-    paddingVertical: Spacing.xl,
-    gap: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.lg,
+    gap: Spacing.lg,
   },
   videoSection: {
     gap: Spacing.md,
@@ -276,7 +293,18 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   footer: {
-    paddingHorizontal: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
     paddingTop: 10,
+  },
+  gotItButton: {
+    height: 48,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  gotItText: {
+    fontSize: 16,
+    fontWeight: "600",
   },
 });
