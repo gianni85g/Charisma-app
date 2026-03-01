@@ -6,7 +6,8 @@ export interface TrainingStage {
   subtitle: string;
   startDay: number;
   endDay: number;
-  icon: string;       // "star" | "lock" | "check"
+  icon: string;
+  color: string;
 }
 
 export const trainingStages: TrainingStage[] = [
@@ -16,7 +17,8 @@ export const trainingStages: TrainingStage[] = [
     subtitle: "Days 1–10",
     startDay: 1,
     endDay: 10,
-    icon: "star"
+    icon: "star",
+    color: "#10B981",
   },
   {
     id: 2,
@@ -24,7 +26,8 @@ export const trainingStages: TrainingStage[] = [
     subtitle: "Days 11–20",
     startDay: 11,
     endDay: 20,
-    icon: "star"
+    icon: "star",
+    color: "#6366F1",
   },
   {
     id: 3,
@@ -32,6 +35,14 @@ export const trainingStages: TrainingStage[] = [
     subtitle: "Days 21–30",
     startDay: 21,
     endDay: 30,
-    icon: "star"
-  }
+    icon: "star",
+    color: "#6482B9",
+  },
 ];
+
+export function getStageForDay(day: number): TrainingStage {
+  return (
+    trainingStages.find((s) => day >= s.startDay && day <= s.endDay) ??
+    trainingStages[0]
+  );
+}

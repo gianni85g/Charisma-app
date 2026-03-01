@@ -10,6 +10,7 @@ import {
   getTeaserSentence,
 } from "@/utils/lessonPreview";
 import { getColorWithAlpha } from "@/utils/color";
+import { getStageForDay } from "@/data/trainingStages";
 
 interface CurrentLessonCardProps {
   lesson: Lesson;
@@ -87,6 +88,9 @@ function ActiveCard({
   theme: any;
 }) {
   const motivational = getReinforcingSentence(lesson);
+  const stage = getStageForDay(lesson.day);
+  const gradientStart = getColorWithAlpha(stage.color, 0.72);
+  const gradientEnd = getColorWithAlpha(stage.color, 0.58);
 
   return (
     <Pressable
@@ -94,7 +98,7 @@ function ActiveCard({
       style={styles.activeCardContainer}
     >
       <LinearGradient
-        colors={["rgba(124, 58, 237, 0.68)", "rgba(79, 70, 229, 0.68)"]}
+        colors={[gradientStart, gradientEnd]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.activeCard}
@@ -151,16 +155,17 @@ function CompletedCard({
   const showNextPreview = !!nextLesson && isNextUnlocked;
   const showLockedTeaser = !!nextLesson && !isNextUnlocked;
   const nextTeaser = showNextPreview ? getTeaserSentence(nextLesson!) : "";
+  const stage = getStageForDay(lesson.day);
 
   return (
     <View
       style={[
         styles.completedCard,
-        { backgroundColor: getColorWithAlpha(theme.primary, 0.06) },
+        { backgroundColor: getColorWithAlpha(stage.color, 0.06) },
       ]}
     >
       <View style={styles.completedHeader}>
-        <Feather name="check-circle" size={18} color={theme.success} />
+        <Feather name="check-circle" size={18} color={stage.color} />
         <ThemedText style={[styles.completedHeaderText, { color: theme.text }]}>
           Day {lesson.day} Complete
         </ThemedText>
@@ -210,7 +215,7 @@ function CompletedCard({
           </View>
           <Pressable
             onPress={() => onStartNextLesson(nextLesson!.day)}
-            style={[styles.completedButton, { backgroundColor: theme.primary }]}
+            style={[styles.completedButton, { backgroundColor: getStageForDay(nextLesson!.day).color }]}
           >
             <ThemedText style={styles.completedButtonText}>
               Start Day {nextLesson!.day}
