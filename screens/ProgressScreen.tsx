@@ -18,6 +18,7 @@ import {
   getCharismaTitle,
   CHARISMA_LEVEL_TITLES,
 } from "@/logic/charismaPoints";
+import { trainingStages } from "@/data/trainingStages";
 
 import { isLessonLocked } from "@/utils/lessonLock";
 import type { ProgressStackParamList } from "@/navigation/ProgressStackNavigator";
@@ -76,7 +77,7 @@ export default function ProgressScreen() {
     {
       id: 1,
       name: "Presence",
-      color: "#10B981",
+      color: trainingStages[0].color,
       start: 1,
       end: 10,
       description: "Awareness, attention, grounding, calm confidence",
@@ -84,7 +85,7 @@ export default function ProgressScreen() {
     {
       id: 2,
       name: "Expression",
-      color: "#6366F1",
+      color: trainingStages[1].color,
       start: 11,
       end: 20,
       description: "Voice, clarity, emotional expression, assertiveness",
@@ -92,7 +93,7 @@ export default function ProgressScreen() {
     {
       id: 3,
       name: "Connection",
-      color: "#CBD5E1",
+      color: trainingStages[2].color,
       start: 21,
       end: 30,
       description: "Empathy, listening, social flow, relational confidence",
@@ -185,7 +186,7 @@ export default function ProgressScreen() {
                   style={[
                     styles.progressFill, 
                     { 
-                      backgroundColor: "#10B981", 
+                      backgroundColor: trainingStages[0].color, 
                       width: `${Math.min(currentDay, 10) * 10}%` 
                     }
                   ]} 
@@ -197,7 +198,7 @@ export default function ProgressScreen() {
                   style={[
                     styles.progressFill, 
                     { 
-                      backgroundColor: "#6366F1", 
+                      backgroundColor: trainingStages[1].color, 
                       width: `${Math.max(0, Math.min(currentDay - 10, 10)) * 10}%` 
                     }
                   ]} 
@@ -209,7 +210,7 @@ export default function ProgressScreen() {
                   style={[
                     styles.progressFill, 
                     { 
-                      backgroundColor: "#94A3B8", 
+                      backgroundColor: trainingStages[2].color, 
                       width: `${Math.max(0, Math.min(currentDay - 20, 10)) * 10}%` 
                     }
                   ]} 

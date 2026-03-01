@@ -30,6 +30,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
 import { getColorWithAlpha } from "@/utils/color";
+import { getModuleForDay, getModuleProgress } from "@/utils/moduleUtils";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -339,6 +340,9 @@ export default function HomeScreen() {
               isUnlocked={!!isUnlocked}
               nextLesson={nextLessonObj ?? null}
               isNextUnlocked={isNextUnlocked}
+              moduleColor={getModuleForDay(displayLesson.day).color}
+              moduleName={getModuleForDay(displayLesson.day).name}
+              moduleProgress={getModuleProgress(displayLesson.day, completedDays)}
               onStartLesson={(day) => navigation.navigate("Lesson", { day })}
               onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
               onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
