@@ -1,0 +1,90 @@
+We want to improve visual module feedback in the Home Day Lesson block.
+
+IMPORTANT:
+The course already has 3 modules and each module already has an associated color in the codebase.
+
+You must first analyze how modules and colors are currently structured.
+Do NOT invent new module logic.
+
+--------------------------------------------------
+STEP 1 — ANALYZE CURRENT MODULE STRUCTURE
+--------------------------------------------------
+
+Review:
+
+- Where modules are defined
+- How lessons are associated with a module
+- Where module colors are defined
+- How module color is currently used (if at all)
+
+Explain clearly:
+- Current module → lesson mapping
+- How module color is retrieved
+- Whether the structure is centralized and scalable
+
+--------------------------------------------------
+STEP 2 — DESIGN GOAL
+--------------------------------------------------
+
+We want module color feedback to be visible in the Home Day Lesson block in BOTH states:
+
+1) When the lesson is NOT completed
+2) When the lesson IS completed
+
+The module visual identity must:
+- Clearly communicate which module the user is in
+- Be consistent across both states
+- Feel minimal and premium
+- Not introduce visual noise
+- Not break current theme system
+
+--------------------------------------------------
+STEP 3 — PROPOSE DESIGN OPTIONS
+--------------------------------------------------
+
+Suggest 2–3 clean approaches for applying module color to the Day Lesson block.
+
+For each option explain:
+
+- How it would look in NOT completed state
+- How it would look in COMPLETED state
+- Pros and cons
+- Impact on hierarchy
+- Risk of visual overload
+
+Examples (do not limit to these):
+- Thin accent bar
+- Module label in module color
+- Subtle background tint
+- Color applied to Day label
+- Color-coded border
+- Other minimal ideas
+
+--------------------------------------------------
+STEP 4 — RECOMMENDED APPROACH
+--------------------------------------------------
+
+Select ONE approach and explain:
+
+- Why it works for BOTH states
+- Why it scales across modules
+- Why it reinforces progression psychologically
+- Why it does not overpower the card
+
+--------------------------------------------------
+STEP 5 — IMPLEMENTATION PLAN
+--------------------------------------------------
+
+Provide:
+
+- How CurrentLessonCard should retrieve module + color
+- What minimal UI changes are required
+- How to keep HomeScreen untouched if possible
+- How to keep the solution future-proof
+
+Do NOT implement code yet.
+Return only:
+- Structural analysis
+- Design options
+- Final recommendation
+- Technical integration plan
