@@ -1,0 +1,99 @@
+Modify ONLY the Completed state of CurrentLessonCard.
+
+Do not change:
+- HomeScreen
+- Scoring
+- Lock logic
+- Active (not completed) state
+- Styling system
+
+--------------------------------------------------
+GOAL
+--------------------------------------------------
+
+Improve the CompletedCard when the NEXT lesson is unlocked.
+
+Currently:
+- Only the next lesson title is shown.
+- There is no skill preview.
+- There is no aspirational continuity.
+
+We need:
+- Clear visual confirmation that Day X is completed.
+- A small button to return to the completed lesson (Review).
+- A stronger, more aspirational “UP NEXT” section.
+- Keep layout minimal and clean.
+
+--------------------------------------------------
+REQUIRED STRUCTURE
+--------------------------------------------------
+
+TOP SECTION (Completion Confirmation):
+
+✓ Day {lesson.day} Complete
+
+Show:
+- One short reinforcing sentence from lesson.identityShift
+  (first paragraph, trimmed to 120 characters max)
+
+Add:
+Small secondary button:
+"Review Day {lesson.day}"
+This should be visually subtle (outline or text button style).
+Primary CTA must NOT compete with next lesson.
+
+--------------------------------------------------
+
+UP NEXT SECTION (when nextLesson is unlocked):
+
+UP NEXT
+Day {nextLesson.day}
+{nextLesson.title}
+
+Below title:
+Skill: {nextLesson.skillName}
+(same text style as skill in active card, but no heavy badge UI)
+
+Optional:
+Add one short teaser sentence extracted from:
+- nextLesson.introBlocks[0].text
+- fallback to nextLesson.description
+
+Teaser must:
+- Be first paragraph only
+- Max 100–120 characters
+- Not repeat title
+- Create curiosity
+- Not be instructional
+
+Primary CTA:
+"Start Day {nextLesson.day}"
+
+Only one primary CTA allowed.
+
+--------------------------------------------------
+STYLE RULES
+--------------------------------------------------
+
+- Completed card must remain visually lighter than active card.
+- No nested gray blocks.
+- No heavy borders.
+- Maintain spacing consistency.
+- Clear hierarchy:
+  Title > Skill > Teaser > CTA.
+
+--------------------------------------------------
+ACCEPTANCE CRITERIA
+--------------------------------------------------
+
+- Completed state clearly communicates achievement.
+- User can review completed lesson via small button.
+- Next lesson shows title + skill.
+- Optional teaser increases curiosity.
+- Only one strong primary CTA.
+- Layout remains clean and compact.
+
+Return:
+- Updated JSX for completed state only.
+- Helper function for extracting trimmed preview sentence.
+- Confirmation no other states were modified.

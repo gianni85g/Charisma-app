@@ -42,6 +42,18 @@ export function getMotivationalPreview(lesson: Lesson): string {
   return getPreviewSentence(lesson);
 }
 
+export function getTeaserSentence(lesson: Lesson): string {
+  if (
+    lesson.introBlocks &&
+    lesson.introBlocks.length > 0 &&
+    lesson.introBlocks[0].text
+  ) {
+    const sentence = firstSentence(lesson.introBlocks[0].text, 120);
+    if (sentence) return sentence;
+  }
+  return truncate(lesson.description || "", 120);
+}
+
 export function getReinforcingSentence(lesson: Lesson): string {
   if (lesson.identityShift) {
     const sentence = firstSentence(lesson.identityShift);

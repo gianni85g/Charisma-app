@@ -9,6 +9,7 @@ import { Lesson } from "@/data/lessons/types";
 import {
   getMotivationalPreview,
   getReinforcingSentence,
+  getTeaserSentence,
   getStepProgress,
 } from "@/utils/lessonPreview";
 import { useFocusEffect } from "@react-navigation/native";
@@ -183,6 +184,7 @@ function CompletedCard({
   const reinforcing = getReinforcingSentence(lesson);
   const showNextPreview = !!nextLesson && isNextUnlocked;
   const showLockedTeaser = !!nextLesson && !isNextUnlocked;
+  const nextTeaser = showNextPreview ? getTeaserSentence(nextLesson!) : "";
 
   return (
     <View
@@ -204,6 +206,15 @@ function CompletedCard({
         {reinforcing}
       </ThemedText>
 
+      <Pressable
+        onPress={() => onReviewLesson(lesson.day)}
+        style={[styles.reviewButton, { borderColor: getColorWithAlpha(theme.textSecondary, 0.3) }]}
+      >
+        <ThemedText style={[styles.reviewButtonText, { color: theme.textSecondary }]}>
+          Review Day {lesson.day}
+        </ThemedText>
+      </Pressable>
+
       {showNextPreview ? (
         <>
           <View style={[styles.completedDivider, { backgroundColor: theme.border }]} />
@@ -211,18 +222,34 @@ function CompletedCard({
             <ThemedText style={[styles.upNextLabel, { color: theme.textSecondary }]}>
               UP NEXT
             </ThemedText>
-            <ThemedText style={[styles.upNextTitle, { color: theme.text }]}>
-              {nextLesson.title}
+            <ThemedText style={[styles.upNextDay, { color: theme.textSecondary }]}>
+              Day {nextLesson!.day}
             </ThemedText>
-            {nextLesson.skillName ? (
+            <ThemedText style={[styles.upNextTitle, { color: theme.text }]}>
+              {nextLesson!.title}
+            </ThemedText>
+            {nextLesson!.skillName ? (
               <View style={styles.upNextSkill}>
                 <Feather name="target" size={12} color={theme.textSecondary} />
                 <ThemedText style={[styles.upNextSkillText, { color: theme.textSecondary }]}>
-                  {nextLesson.skillName}
+                  {nextLesson!.skillName}
                 </ThemedText>
               </View>
             ) : null}
+            {nextTeaser ? (
+              <ThemedText style={[styles.upNextTeaser, { color: theme.textSecondary }]}>
+                {nextTeaser}
+              </ThemedText>
+            ) : null}
           </View>
+          <Pressable
+            onPress={() => onStartNextLesson(nextLesson!.day)}
+            style={[styles.completedButton, { backgroundColor: theme.primary }]}
+          >
+            <ThemedText style={styles.completedButtonText}>
+              Start Day {nextLesson!.day}
+            </ThemedText>
+          </Pressable>
         </>
       ) : null}
 
@@ -233,32 +260,17 @@ function CompletedCard({
             <View style={styles.lockedTeaserHeader}>
               <Feather name="lock" size={13} color={getColorWithAlpha(theme.textSecondary, 0.6)} />
               <ThemedText style={[styles.lockedTeaserLabel, { color: getColorWithAlpha(theme.textSecondary, 0.6) }]}>
-                TOMORROW — DAY {nextLesson.day}
+                TOMORROW — DAY {nextLesson!.day}
               </ThemedText>
             </View>
-            {nextLesson.skillName ? (
+            {nextLesson!.skillName ? (
               <ThemedText style={[styles.lockedTeaserSkill, { color: theme.textSecondary }]}>
-                {nextLesson.skillName}
+                {nextLesson!.skillName}
               </ThemedText>
             ) : null}
           </View>
         </>
       ) : null}
-
-      <Pressable
-        onPress={() =>
-          showNextPreview
-            ? onStartNextLesson(nextLesson!.day)
-            : onReviewLesson(lesson.day)
-        }
-        style={[styles.completedButton, { backgroundColor: theme.primary }]}
-      >
-        <ThemedText style={styles.completedButtonText}>
-          {showNextPreview
-            ? `Start Day ${nextLesson!.day}`
-            : `Review Day ${lesson.day}`}
-        </ThemedText>
-      </Pressable>
     </View>
   );
 }
@@ -366,6 +378,17 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 19,
   },
+  reviewButton: {
+    marginTop: Spacing.sm,
+    paddingVertical: 8,
+    borderRadius: BorderRadius.medium,
+    alignItems: "center",
+    borderWidth: 1,
+  },
+  reviewButtonText: {
+    fontSize: 13,
+    fontWeight: "600",
+  },
   completedDivider: {
     height: 1,
     marginVertical: 10,
@@ -379,9 +402,19 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     marginBottom: 4,
   },
+  upNextDay: {
+    fontSize: 12,
+    fontWeight: "500",
+    marginBottom: 2,
+  },
   upNextTitle: {
     fontSize: 15,
     fontWeight: "600",
+  },
+  upNextTeaser: {
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 6,
   },
   upNextSkill: {
     flexDirection: "row",
