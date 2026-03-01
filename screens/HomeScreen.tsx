@@ -305,14 +305,16 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          {/* LEVEL TITLE */}
-          <ThemedText style={[styles.levelTitle, { color: theme.textSecondary }]}>
-            You're becoming {charismaTitle}
-          </ThemedText>
-
-          {/* MODULE PHASE BAR */}
+          {/* JOURNEY CARD */}
           {displayLesson ? (
-            <View style={styles.phaseBarContainer}>
+            <View style={[styles.journeyCard, { backgroundColor: theme.backgroundSecondary }]}>
+              <ThemedText style={[styles.journeyTitle, { color: theme.text }]}>
+                {charismaTitle}
+              </ThemedText>
+              <ThemedText style={[styles.journeySubtitle, { color: theme.textSecondary }]}>
+                Day {displayLesson.day} of 30
+              </ThemedText>
+
               <View style={styles.phaseBar}>
                 {trainingStages.map((stage, index) => {
                   const isCurrentModule =
@@ -342,19 +344,25 @@ export default function HomeScreen() {
                     displayLesson.day <= stage.endDay;
                   const progress = getModuleProgress(stage.startDay, completedDays);
                   return (
-                    <ThemedText
-                      key={stage.id}
-                      style={[
-                        styles.phaseLabel,
-                        {
-                          color: isCurrentModule
-                            ? stage.color
-                            : getColorWithAlpha(theme.textSecondary, 0.4),
-                        },
-                      ]}
-                    >
-                      {stage.name}{isCurrentModule ? ` · ${progress.completed} of ${progress.total}` : ""}
-                    </ThemedText>
+                    <View key={stage.id} style={styles.phaseLabelItem}>
+                      <ThemedText
+                        style={[
+                          styles.phaseLabel,
+                          {
+                            color: isCurrentModule
+                              ? stage.color
+                              : getColorWithAlpha(theme.textSecondary, 0.35),
+                          },
+                        ]}
+                      >
+                        {stage.name}
+                      </ThemedText>
+                      {isCurrentModule ? (
+                        <ThemedText style={[styles.phaseCount, { color: getColorWithAlpha(stage.color, 0.7) }]}>
+                          {progress.completed}/{progress.total}
+                        </ThemedText>
+                      ) : null}
+                    </View>
                   );
                 })}
               </View>
@@ -536,17 +544,24 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "700",
   },
-  levelTitle: {
-    fontSize: 13,
-    fontWeight: "500",
-    fontStyle: "italic",
-    textAlign: "center",
-    marginTop: 8,
+  journeyCard: {
+    marginTop: Spacing.sm,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: BorderRadius.large,
   },
-  phaseBarContainer: {
-    marginTop: 10,
-    marginBottom: 4,
-    gap: 5,
+  journeyTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    textAlign: "center",
+    letterSpacing: 0.2,
+  },
+  journeySubtitle: {
+    fontSize: 12,
+    fontWeight: "500",
+    textAlign: "center",
+    marginTop: 2,
+    marginBottom: 12,
   },
   phaseBar: {
     flexDirection: "row",
@@ -568,11 +583,21 @@ const styles = StyleSheet.create({
   phaseLabelRow: {
     flexDirection: "row",
     justifyContent: "space-between",
+    marginTop: 6,
+  },
+  phaseLabelItem: {
+    alignItems: "center",
+    flex: 1,
   },
   phaseLabel: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "600",
     letterSpacing: 0.3,
+  },
+  phaseCount: {
+    fontSize: 10,
+    fontWeight: "500",
+    marginTop: 1,
   },
   practiceSection: {
     marginTop: Spacing.md,
