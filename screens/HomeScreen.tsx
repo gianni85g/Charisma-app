@@ -30,7 +30,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
 import { getColorWithAlpha } from "@/utils/color";
-import { getModuleForDay, getModuleProgress } from "@/utils/moduleUtils";
+import { getModuleForDay } from "@/utils/moduleUtils";
+import { trainingStages } from "@/data/trainingStages";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -332,6 +333,34 @@ export default function HomeScreen() {
             </View>
           ) : null}
 
+          {/* MODULE PHASE BAR */}
+          {displayLesson ? (
+            <View style={styles.phaseBarContainer}>
+              <View style={styles.phaseBar}>
+                {trainingStages.map((stage, index) => {
+                  const isCurrentModule =
+                    displayLesson.day >= stage.startDay &&
+                    displayLesson.day <= stage.endDay;
+                  return (
+                    <View
+                      key={stage.id}
+                      style={[
+                        styles.phaseSegment,
+                        {
+                          backgroundColor: isCurrentModule
+                            ? stage.color
+                            : theme.border,
+                        },
+                        index === 0 && styles.phaseSegmentLeft,
+                        index === trainingStages.length - 1 && styles.phaseSegmentRight,
+                      ]}
+                    />
+                  );
+                })}
+              </View>
+            </View>
+          ) : null}
+
           {/* TODAY'S LESSON CARD */}
           {displayLesson && isUnlocked !== null ? (
             <CurrentLessonCard
@@ -340,9 +369,6 @@ export default function HomeScreen() {
               isUnlocked={!!isUnlocked}
               nextLesson={nextLessonObj ?? null}
               isNextUnlocked={isNextUnlocked}
-              moduleColor={getModuleForDay(displayLesson.day).color}
-              moduleName={getModuleForDay(displayLesson.day).name}
-              moduleProgress={getModuleProgress(displayLesson.day, completedDays)}
               onStartLesson={(day) => navigation.navigate("Lesson", { day })}
               onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
               onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
@@ -526,6 +552,27 @@ const styles = StyleSheet.create({
   progressBarLabel: {
     fontSize: 11,
     fontWeight: "500",
+  },
+  phaseBarContainer: {
+    marginTop: 12,
+    marginBottom: 4,
+  },
+  phaseBar: {
+    flexDirection: "row",
+    gap: 3,
+    height: 4,
+  },
+  phaseSegment: {
+    flex: 1,
+    height: 4,
+  },
+  phaseSegmentLeft: {
+    borderTopLeftRadius: 2,
+    borderBottomLeftRadius: 2,
+  },
+  phaseSegmentRight: {
+    borderTopRightRadius: 2,
+    borderBottomRightRadius: 2,
   },
   practiceSection: {
     marginTop: Spacing.md,
