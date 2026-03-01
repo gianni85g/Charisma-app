@@ -57,7 +57,7 @@ export default function HomeStackNavigator() {
         component={HomeScreen}
         options={{
           headerTitle: () => (
-            <HeaderTitle title="Charisma" subtitle="The 30-Day Presence Challenge" />
+            <HeaderTitle title="Charisma" subtitle="30-Day Challenge" />
           ),
         }}
       />

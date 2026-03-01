@@ -1,5 +1,4 @@
 import { View, StyleSheet, Pressable } from "react-native";
-import { useState } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
@@ -7,13 +6,9 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import { Lesson } from "@/data/lessons/types";
 import {
-  getMotivationalPreview,
   getReinforcingSentence,
   getTeaserSentence,
-  getStepProgress,
 } from "@/utils/lessonPreview";
-import { useFocusEffect } from "@react-navigation/native";
-import { useCallback } from "react";
 import { getColorWithAlpha } from "@/utils/color";
 
 interface CurrentLessonCardProps {
@@ -40,23 +35,6 @@ export function CurrentLessonCard({
   onLockedPress,
 }: CurrentLessonCardProps) {
   const { theme } = useTheme();
-  const [stepProgress, setStepProgress] = useState({ completed: 0, total: 0 });
-
-  useFocusEffect(
-    useCallback(() => {
-      const totalSteps = lesson.steps?.length ?? 0;
-      if (!isCompleted && isUnlocked && totalSteps > 0) {
-        loadStepProgress(totalSteps);
-      } else {
-        setStepProgress({ completed: 0, total: totalSteps });
-      }
-    }, [lesson.day, isCompleted, isUnlocked])
-  );
-
-  const loadStepProgress = async (totalSteps: number) => {
-    const progress = await getStepProgress(lesson.day, totalSteps);
-    setStepProgress(progress);
-  };
 
   if (!isUnlocked) {
     return (
@@ -93,7 +71,6 @@ export function CurrentLessonCard({
   return (
     <ActiveCard
       lesson={lesson}
-      stepProgress={stepProgress}
       onStartLesson={onStartLesson}
       theme={theme}
     />
@@ -102,17 +79,14 @@ export function CurrentLessonCard({
 
 function ActiveCard({
   lesson,
-  stepProgress,
   onStartLesson,
   theme,
 }: {
   lesson: Lesson;
-  stepProgress: { completed: number; total: number };
   onStartLesson: (day: number) => void;
   theme: any;
 }) {
-  const preview = getMotivationalPreview(lesson);
-  const hasStarted = stepProgress.completed > 0;
+  const motivational = getReinforcingSentence(lesson);
 
   return (
     <Pressable
@@ -144,20 +118,12 @@ function ActiveCard({
           ) : null}
         </View>
 
-        {hasStarted && stepProgress.total > 0 ? (
-          <View style={styles.progressSection}>
-            <ThemedText style={styles.stepStatusText}>
-              {stepProgress.completed} of {stepProgress.total} steps completed
-            </ThemedText>
-          </View>
-        ) : (
-          <ThemedText style={styles.previewText}>{preview}</ThemedText>
-        )}
+        <ThemedText style={styles.previewText}>{motivational}</ThemedText>
 
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
             <ThemedText style={styles.buttonText}>
-              {hasStarted ? `Continue Day ${lesson.day}` : `Begin Day ${lesson.day}`}
+              Start Day {lesson.day}
             </ThemedText>
           </View>
         </View>
@@ -332,15 +298,6 @@ const styles = StyleSheet.create({
     color: "rgba(255,255,255,0.9)",
     lineHeight: 20,
     marginTop: Spacing.sm,
-  },
-  progressSection: {
-    marginTop: Spacing.sm,
-    gap: 3,
-  },
-  stepStatusText: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: "rgba(255,255,255,0.9)",
   },
 
   buttonContainer: {
