@@ -17,9 +17,6 @@ import {
   getTotalCharismaScore,
   calculateCharismaLevel,
   getCharismaTitle,
-  getPointsForNextLevel,
-  getCurrentLevelThreshold,
-  getNextLevelThreshold,
 } from "@/logic/charismaPoints";
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
@@ -30,7 +27,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
 import { getColorWithAlpha } from "@/utils/color";
-import { getModuleForDay } from "@/utils/moduleUtils";
+import { getModuleForDay, getModuleProgress } from "@/utils/moduleUtils";
 import { trainingStages } from "@/data/trainingStages";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
@@ -46,7 +43,6 @@ export default function HomeScreen() {
 
   const [charismaPoints, setCharismaPoints] = useState(0);
   const [charismaLevel, setCharismaLevel] = useState(1);
-  const [pointsToNext, setPointsToNext] = useState(0);
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [scoreDelta, setScoreDelta] = useState<number | null>(null);
   const prevPointsRef = useRef<number | null>(null);
@@ -82,8 +78,6 @@ export default function HomeScreen() {
   const loadCharismaData = async () => {
     const totalScore = await getTotalCharismaScore();
     const level = calculateCharismaLevel(totalScore);
-    const nextPoints = getPointsForNextLevel(totalScore);
-
     if (prevPointsRef.current !== null && totalScore > prevPointsRef.current) {
       const delta = totalScore - prevPointsRef.current;
       setScoreDelta(delta);
@@ -97,8 +91,6 @@ export default function HomeScreen() {
 
     setCharismaPoints(totalScore);
     setCharismaLevel(level);
-    setPointsToNext(nextPoints);
-
     try {
       const storedLevel = await AsyncStorage.getItem(HIGHEST_SEEN_LEVEL_KEY);
       const highestSeenLevel = storedLevel ? parseInt(storedLevel, 10) : 1;
@@ -313,25 +305,10 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          {/* LEVEL PROGRESS */}
-          {charismaLevel < 5 ? (
-            <View style={styles.progressBarContainer}>
-              <ThemedText style={[styles.progressBarLabel, { color: theme.textSecondary }]}>
-                Level {charismaLevel} {" · "} {charismaPoints} / {getNextLevelThreshold(charismaPoints)} pts
-              </ThemedText>
-              <View style={[styles.progressBarTrack, { backgroundColor: theme.border }]}>
-                <View
-                  style={[
-                    styles.progressBarFill,
-                    {
-                      backgroundColor: theme.primary,
-                      width: `${Math.min(((charismaPoints - getCurrentLevelThreshold(charismaPoints)) / (getNextLevelThreshold(charismaPoints) - getCurrentLevelThreshold(charismaPoints))) * 100, 100)}%`,
-                    },
-                  ]}
-                />
-              </View>
-            </View>
-          ) : null}
+          {/* LEVEL TITLE */}
+          <ThemedText style={[styles.levelTitle, { color: theme.textSecondary }]}>
+            You're becoming {charismaTitle}
+          </ThemedText>
 
           {/* MODULE PHASE BAR */}
           {displayLesson ? (
@@ -358,6 +335,9 @@ export default function HomeScreen() {
                   );
                 })}
               </View>
+              <ThemedText style={[styles.phaseLabel, { color: getModuleForDay(displayLesson.day).color }]}>
+                {getModuleForDay(displayLesson.day).name} · {getModuleProgress(displayLesson.day, completedDays).completed} of {getModuleProgress(displayLesson.day, completedDays).total}
+              </ThemedText>
             </View>
           ) : null}
 
@@ -536,26 +516,17 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "700",
   },
-  progressBarContainer: {
-    marginTop: 6,
-    gap: 4,
-  },
-  progressBarTrack: {
-    height: 4,
-    borderRadius: 2,
-    overflow: "hidden" as const,
-  },
-  progressBarFill: {
-    height: 4,
-    borderRadius: 2,
-  },
-  progressBarLabel: {
-    fontSize: 11,
+  levelTitle: {
+    fontSize: 13,
     fontWeight: "500",
+    fontStyle: "italic",
+    textAlign: "center",
+    marginTop: 8,
   },
   phaseBarContainer: {
-    marginTop: 12,
+    marginTop: 10,
     marginBottom: 4,
+    gap: 5,
   },
   phaseBar: {
     flexDirection: "row",
@@ -573,6 +544,11 @@ const styles = StyleSheet.create({
   phaseSegmentRight: {
     borderTopRightRadius: 2,
     borderBottomRightRadius: 2,
+  },
+  phaseLabel: {
+    fontSize: 12,
+    fontWeight: "600",
+    letterSpacing: 0.3,
   },
   practiceSection: {
     marginTop: Spacing.md,
