@@ -335,9 +335,29 @@ export default function HomeScreen() {
                   );
                 })}
               </View>
-              <ThemedText style={[styles.phaseLabel, { color: getModuleForDay(displayLesson.day).color }]}>
-                {getModuleForDay(displayLesson.day).name} · {getModuleProgress(displayLesson.day, completedDays).completed} of {getModuleProgress(displayLesson.day, completedDays).total}
-              </ThemedText>
+              <View style={styles.phaseLabelRow}>
+                {trainingStages.map((stage) => {
+                  const isCurrentModule =
+                    displayLesson.day >= stage.startDay &&
+                    displayLesson.day <= stage.endDay;
+                  const progress = getModuleProgress(stage.startDay, completedDays);
+                  return (
+                    <ThemedText
+                      key={stage.id}
+                      style={[
+                        styles.phaseLabel,
+                        {
+                          color: isCurrentModule
+                            ? stage.color
+                            : getColorWithAlpha(theme.textSecondary, 0.4),
+                        },
+                      ]}
+                    >
+                      {stage.name}{isCurrentModule ? ` · ${progress.completed} of ${progress.total}` : ""}
+                    </ThemedText>
+                  );
+                })}
+              </View>
             </View>
           ) : null}
 
@@ -545,8 +565,12 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 2,
     borderBottomRightRadius: 2,
   },
+  phaseLabelRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
   phaseLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "600",
     letterSpacing: 0.3,
   },
