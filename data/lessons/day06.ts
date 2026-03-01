@@ -30,7 +30,7 @@ export const day06: Lesson = {
     }
   ],
 
-  identityShift: "You are becoming someone who creates comfort.\n\nListening built trust.\n\nMirroring builds comfort.\n\nPeople feel good around you.",
+  identityShift: "You are becoming someone who creates comfort.\nListening built trust.\nMirroring builds comfort.\nPeople feel good around you.",
 
   reflectionPrompts: [
     "When did mirroring feel natural today?",

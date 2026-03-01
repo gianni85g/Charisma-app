@@ -32,7 +32,7 @@ export const day01: Lesson = {
 
 
 
-  identityShift: "You are becoming someone who stays calm.\n\nYou are not trying to be charismatic.\n\nYou are becoming someone who:\n\nControls their breath.\nStays steady.\nListens fully.\n\nThat is real presence.",
+  identityShift: "You are becoming someone who stays calm.\nYou are not trying to be charismatic.\nYou are becoming someone who:\n• Controls their breath.\n• Stays steady.\n• Listens fully.\nThat is real presence.",
 
   reflectionPrompts: [
     "When will you use one slow breath tomorrow?",

@@ -30,7 +30,7 @@ export const day03: Lesson = {
     }
   ],
 
-  identityShift: "You are becoming someone who carries calm confidence.\n\nYou no longer collapse under pressure.\nYou hold space calmly.\n\nPeople can feel it.",
+  identityShift: "You are becoming someone who carries calm confidence.\nYou no longer collapse under pressure.\nYou hold space calmly.\nPeople can feel it.",
 
   reflectionPrompts: [
     "When did open posture change how I felt today?",

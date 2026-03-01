@@ -30,7 +30,7 @@ export const day05: Lesson = {
     }
   ],
 
-  identityShift: "You are becoming someone who makes others feel heard.\n\nStillness made your presence calm.\n\nActive listening makes your presence warm.\n\nCalm + Warm = Charismatic Connection.",
+  identityShift: "You are becoming someone who makes others feel heard.\nStillness made your presence calm.\nActive listening makes your presence warm.\nCalm + Warm = Charismatic Connection.",
 
   reflectionPrompts: [
     "When did someone relax because I listened fully?",

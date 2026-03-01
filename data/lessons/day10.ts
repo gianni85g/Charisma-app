@@ -42,9 +42,9 @@ export const day10: Lesson = {
     }
   ],
 
-  identityShift: "You are no longer learning presence.\n\n" +
-      "You can activate it on demand.\n\n" +
-      "Presence Mastery is complete.\n\n" +
+  identityShift: "You are no longer learning presence.\n" +
+      "You can activate it on demand.\n" +
+      "Presence Mastery is complete.\n" +
       "Phase 2 begins tomorrow.",
 
   reflectionPrompts: [

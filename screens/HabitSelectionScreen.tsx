@@ -8,9 +8,10 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
 import { day1HabitOptions, HabitOption } from "@/data/day1_habitOptions";
-import {
-  activateSelectedHabits,
-} from "@/logic/habits/habitActivation";
+import { activateSelectedHabits } from "@/logic/habits/habitActivation";
+import { trainingStages } from "@/data/trainingStages";
+import { getModuleForDay } from "@/utils/moduleUtils";
+import { getColorWithAlpha } from "@/utils/color";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
 type HabitSelectionRouteProp = RouteProp<HomeStackParamList, "HabitSelection">;
@@ -26,6 +27,8 @@ export default function HabitSelectionScreen() {
   const [loading, setLoading] = useState(false);
 
   const habitOptions = day === 1 ? day1HabitOptions : [];
+  const currentModule = getModuleForDay(day);
+  const phaseColor = currentModule.color;
 
   const toggleHabit = (habitId: string) => {
     const newSelected = new Set(selected);
@@ -46,7 +49,6 @@ export default function HabitSelectionScreen() {
     setLoading(true);
 
     try {
-      // Create a map of habit details for activation
       const habitDetailsMap = habitOptions.reduce(
         (acc, habit) => {
           acc[habit.id] = {
@@ -65,12 +67,10 @@ export default function HabitSelectionScreen() {
 
       await activateSelectedHabits(Array.from(selected), habitDetailsMap);
 
-      // Show success message
       alert(
         `Successfully added ${selected.size} habit${selected.size === 1 ? "" : "s"} to your daily practice!`
       );
 
-      // Navigate back
       navigation.goBack();
     } catch (error) {
       console.error("Error activating habits:", error);
@@ -82,7 +82,7 @@ export default function HabitSelectionScreen() {
 
   return (
     <ScreenScrollView>
-      <View style={[styles.container, { backgroundColor: theme.backgroundDefault }]}>
+      <View style={styles.container}>
         <View style={styles.header}>
           <ThemedText style={styles.title}>Build Your Daily Practice</ThemedText>
           <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
@@ -90,85 +90,179 @@ export default function HabitSelectionScreen() {
           </ThemedText>
         </View>
 
-        <View style={styles.habitsContainer}>
-          {habitOptions.map((habit) => (
-            <Pressable
-              key={habit.id}
-              onPress={() => toggleHabit(habit.id)}
-              style={[
-                styles.habitItem,
-                {
-                  backgroundColor: selected.has(habit.id)
-                    ? theme.primary
-                    : theme.background,
-                  borderColor: theme.border,
-                },
-              ]}
-            >
-              <View style={styles.checkboxContainer}>
-                <View
-                  style={[
-                    styles.checkbox,
-                    {
-                      backgroundColor: selected.has(habit.id)
-                        ? theme.primary
-                        : "transparent",
-                      borderColor: theme.primary,
-                    },
-                  ]}
-                >
-                  {selected.has(habit.id) && (
-                    <Feather name="check" size={16} color={theme.buttonText} />
+        <View style={styles.phaseRow}>
+          {trainingStages.map((stage) => {
+            const isActive = day >= stage.startDay && day <= stage.endDay;
+            const isPast = day > stage.endDay;
+            return (
+              <View
+                key={stage.id}
+                style={[
+                  styles.phasePill,
+                  {
+                    borderColor: isActive
+                      ? getColorWithAlpha(stage.color, 0.3)
+                      : "transparent",
+                    backgroundColor: isActive
+                      ? getColorWithAlpha(stage.color, 0.06)
+                      : "transparent",
+                  },
+                ]}
+              >
+                <View style={styles.phasePillInner}>
+                  {isPast ? (
+                    <View style={[styles.phaseDot, { backgroundColor: stage.color }]}>
+                      <Feather name="check" size={7} color="#fff" />
+                    </View>
+                  ) : (
+                    <View
+                      style={[
+                        styles.phaseDot,
+                        {
+                          backgroundColor: isActive
+                            ? stage.color
+                            : theme.border,
+                        },
+                      ]}
+                    />
                   )}
+                  <ThemedText
+                    style={[
+                      styles.phaseName,
+                      {
+                        color: isActive
+                          ? stage.color
+                          : isPast
+                          ? theme.text
+                          : getColorWithAlpha(theme.textSecondary, 0.4),
+                      },
+                    ]}
+                  >
+                    {stage.name}
+                  </ThemedText>
                 </View>
               </View>
+            );
+          })}
+        </View>
 
-              <View style={styles.habitContent}>
-                <ThemedText
-                  style={[
-                    styles.habitTitle,
-                    {
-                      color: selected.has(habit.id)
-                        ? theme.buttonText
-                        : theme.text,
-                    },
-                  ]}
-                >
-                  {habit.title}
-                </ThemedText>
-                <ThemedText
-                  style={[
-                    styles.habitDescription,
-                    {
-                      color: selected.has(habit.id)
-                        ? theme.buttonText
-                        : theme.textSecondary,
-                    },
-                  ]}
-                >
-                  {habit.description}
-                </ThemedText>
-              </View>
-            </Pressable>
-          ))}
+        <View style={styles.sectionHeader}>
+          <View style={[styles.sectionDot, { backgroundColor: phaseColor }]} />
+          <ThemedText style={[styles.sectionTitle, { color: phaseColor }]}>
+            {currentModule.name} Habits
+          </ThemedText>
+          <ThemedText style={[styles.sectionCount, { color: getColorWithAlpha(phaseColor, 0.6) }]}>
+            {habitOptions.length} available
+          </ThemedText>
+        </View>
+
+        <View style={styles.habitsContainer}>
+          {habitOptions.map((habit, index) => {
+            const isSelected = selected.has(habit.id);
+            return (
+              <Pressable
+                key={habit.id}
+                onPress={() => toggleHabit(habit.id)}
+                style={({ pressed }) => [
+                  styles.habitItem,
+                  {
+                    backgroundColor: isSelected
+                      ? getColorWithAlpha(phaseColor, 0.06)
+                      : theme.backgroundDefault,
+                    borderColor: isSelected
+                      ? getColorWithAlpha(phaseColor, 0.3)
+                      : theme.border,
+                  },
+                  pressed && { opacity: 0.85 },
+                ]}
+              >
+                <View style={styles.checkboxContainer}>
+                  <View
+                    style={[
+                      styles.checkbox,
+                      {
+                        backgroundColor: isSelected ? phaseColor : "transparent",
+                        borderColor: isSelected
+                          ? phaseColor
+                          : getColorWithAlpha(phaseColor, 0.35),
+                      },
+                    ]}
+                  >
+                    {isSelected ? (
+                      <Feather name="check" size={13} color="#fff" />
+                    ) : null}
+                  </View>
+                </View>
+
+                <View style={styles.habitContent}>
+                  <ThemedText
+                    style={[
+                      styles.habitTitle,
+                      { color: theme.text },
+                    ]}
+                  >
+                    {habit.title}
+                  </ThemedText>
+                  <ThemedText
+                    style={[
+                      styles.habitDescription,
+                      { color: theme.textSecondary },
+                    ]}
+                  >
+                    {habit.description}
+                  </ThemedText>
+                </View>
+
+                {isSelected ? (
+                  <View style={[styles.selectedBadge, { backgroundColor: getColorWithAlpha(phaseColor, 0.12) }]}>
+                    <Feather name="check-circle" size={14} color={phaseColor} />
+                  </View>
+                ) : null}
+              </Pressable>
+            );
+          })}
         </View>
 
         <View style={styles.footer}>
-          <ThemedText style={[styles.selectedCount, { color: theme.textSecondary }]}>
-            {selected.size} habit{selected.size === 1 ? "" : "s"} selected
-          </ThemedText>
+          <View style={styles.footerInfo}>
+            <View style={[styles.countBadge, { backgroundColor: getColorWithAlpha(phaseColor, 0.08) }]}>
+              <ThemedText style={[styles.countText, { color: phaseColor }]}>
+                {selected.size}
+              </ThemedText>
+            </View>
+            <ThemedText style={[styles.selectedLabel, { color: theme.textSecondary }]}>
+              habit{selected.size === 1 ? "" : "s"} selected
+            </ThemedText>
+          </View>
 
           <Pressable
             onPress={handleActivateHabits}
             disabled={loading || selected.size === 0}
-            style={[
+            style={({ pressed }) => [
               styles.button,
               {
-                backgroundColor: selected.size === 0 ? theme.textSecondary : theme.primary,
+                backgroundColor:
+                  selected.size === 0
+                    ? getColorWithAlpha(theme.textSecondary, 0.15)
+                    : phaseColor,
+                opacity: pressed ? 0.9 : 1,
               },
             ]}
           >
-            <ThemedText style={[styles.buttonText, { color: theme.buttonText }]}>
+            <Feather
+              name="plus-circle"
+              size={18}
+              color={selected.size === 0 ? theme.textSecondary : "#fff"}
+              style={{ marginRight: 8 }}
+            />
+            <ThemedText
+              style={[
+                styles.buttonText,
+                {
+                  color: selected.size === 0 ? theme.textSecondary : "#fff",
+                },
+              ]}
+            >
               {loading ? "Adding..." : "Add to Daily Practice"}
             </ThemedText>
           </Pressable>
@@ -180,39 +274,91 @@ export default function HabitSelectionScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.md,
   },
   header: {
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.lg,
   },
   title: {
-    fontSize: 24,
-    fontWeight: "600",
-    marginBottom: Spacing.sm,
+    fontSize: 20,
+    fontWeight: "700",
+    lineHeight: 28,
+    marginBottom: 4,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 13,
     lineHeight: 20,
   },
+  phaseRow: {
+    flexDirection: "row",
+    gap: 6,
+    marginBottom: Spacing.lg,
+  },
+  phasePill: {
+    flex: 1,
+    alignItems: "center",
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+  },
+  phasePillInner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  phaseDot: {
+    width: 9,
+    height: 9,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  phaseName: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 0.2,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginBottom: 12,
+  },
+  sectionDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  sectionTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 0.2,
+  },
+  sectionCount: {
+    fontSize: 12,
+    fontWeight: "500",
+    marginLeft: "auto",
+  },
   habitsContainer: {
-    gap: Spacing.md,
-    marginBottom: Spacing.xl,
+    gap: 10,
+    marginBottom: Spacing.lg,
   },
   habitItem: {
     flexDirection: "row",
     alignItems: "flex-start",
-    padding: Spacing.md,
+    padding: 14,
     borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
   checkboxContainer: {
-    marginRight: Spacing.md,
-    paddingTop: 2,
+    marginRight: 12,
+    paddingTop: 1,
   },
   checkbox: {
-    width: 24,
-    height: 24,
+    width: 22,
+    height: 22,
     borderRadius: BorderRadius.small,
     borderWidth: 2,
     justifyContent: "center",
@@ -222,30 +368,58 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   habitTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
-    marginBottom: Spacing.xs,
+    lineHeight: 22,
+    marginBottom: 2,
   },
   habitDescription: {
-    fontSize: 14,
-    lineHeight: 18,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  selectedBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 8,
+    alignSelf: "center",
   },
   footer: {
-    gap: Spacing.md,
-    marginTop: Spacing.lg,
+    gap: 14,
+    marginTop: Spacing.sm,
   },
-  selectedCount: {
-    fontSize: 12,
-    textAlign: "center",
+  footerInfo: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+  },
+  countBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  countText: {
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  selectedLabel: {
+    fontSize: 13,
+    fontWeight: "500",
   },
   button: {
-    paddingVertical: Spacing.md,
-    borderRadius: BorderRadius.large,
+    flexDirection: "row",
+    paddingVertical: 14,
+    borderRadius: BorderRadius.full,
     alignItems: "center",
     justifyContent: "center",
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
   },
 });

@@ -30,7 +30,7 @@ export const day07: Lesson = {
     }
   ],
 
-  identityShift: "You are becoming someone who stays calm under pressure.\n\nGrounding makes your calm reliable.\n\nReliable calm creates strong presence.",
+  identityShift: "You are becoming someone who stays calm under pressure.\nGrounding makes your calm reliable.\nReliable calm creates strong presence.",
 
   reflectionPrompts: [
     "When did grounding help most today?",

@@ -30,7 +30,7 @@ export const day08: Lesson = {
     }
   ],
 
-  identityShift: "You are becoming someone who speaks with calm authority.\n\nYour voice now has structure.\n\nBreath-paced delivery.\nSteady speed.\nClean endings.\nNo fillers.",
+  identityShift: "You are becoming someone who speaks with calm authority.\nYour voice now has structure.\nBreath-paced delivery.\nSteady speed.\nClean endings.\nNo fillers.",
 
   reflectionPrompts: [
     "When did slower speech improve my message?",

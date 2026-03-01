@@ -30,7 +30,7 @@ export const day02: Lesson = {
     }
   ],
 
-  identityShift: "You are becoming someone who shows calm and warmth.\n\nYou are not trying to \"look friendly.\"\n\nYou are becoming someone who:\n\n• Holds calm eye contact\n• Smiles with sincerity\n• Makes others feel safe\n\nTrust starts here.",
+  identityShift: "You are becoming someone who shows calm and warmth.\nYou are not trying to \"look friendly.\"\nYou are becoming someone who:\n• Holds calm eye contact\n• Smiles with sincerity\n• Makes others feel safe\nTrust starts here.",
 
   reflectionPrompts: [
     "In which conversation tomorrow will you focus on your eyes?",

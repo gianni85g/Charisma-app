@@ -35,7 +35,7 @@ export const day04: Lesson = {
     ],
 
   identityShift:
-    "You are becoming someone who moves with intention.\n\nStillness is controlled power.\n\nYou do not move from tension.\nYou move with intention.\n\nCalm control becomes your default presence.",
+    "You are becoming someone who moves with intention.\nStillness is controlled power.\nYou do not move from tension.\nYou move with intention.\nCalm control becomes your default presence.",
 
   reflectionPrompts: [
     "Which small movement did I notice first today?",

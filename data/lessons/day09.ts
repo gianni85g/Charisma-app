@@ -30,7 +30,7 @@ export const day09: Lesson = {
     }
   ],
 
-  identityShift: "You are becoming someone with natural presence.\n\nYou are no longer practicing separate skills.\n\nCalm.\nWarm.\nClear.\nConnected.",
+  identityShift: "You are becoming someone with natural presence.\nYou are no longer practicing separate skills.\nCalm.\nWarm.\nClear.\nConnected.",
 
   reflectionPrompts: [
     "Which skill felt most natural today?",
