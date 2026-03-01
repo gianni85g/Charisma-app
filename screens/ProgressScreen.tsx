@@ -21,8 +21,11 @@ import {
   calculateCharismaLevel,
   getCharismaTitle,
   CHARISMA_LEVEL_TITLES,
+  getNextLevelThreshold,
+  getCurrentLevelThreshold,
 } from "@/logic/charismaPoints";
 import { trainingStages } from "@/data/trainingStages";
+import { getColorWithAlpha } from "@/utils/color";
 
 import { isLessonLocked } from "@/utils/lessonLock";
 import type { ProgressStackParamList } from "@/navigation/ProgressStackNavigator";
@@ -192,66 +195,51 @@ export default function ProgressScreen() {
               <ThemedText style={[styles.dayTotal, { color: theme.textSecondary }]}>of 30</ThemedText>
             </View>
 
-            {/* PROGRESS BAR - Three fixed-width phase segments */}
-            <View style={styles.progressTrack}>
-              {/* Presence phase (days 1-10) */}
-              <View style={[styles.progressPhase, { backgroundColor: theme.border }]}>
-                <View 
-                  style={[
-                    styles.progressFill, 
-                    { 
-                      backgroundColor: trainingStages[0].color, 
-                      width: `${Math.min(currentDay, 10) * 10}%` 
-                    }
-                  ]} 
-                />
-              </View>
-              {/* Expression phase (days 11-20) */}
-              <View style={[styles.progressPhase, { backgroundColor: theme.border }]}>
-                <View 
-                  style={[
-                    styles.progressFill, 
-                    { 
-                      backgroundColor: trainingStages[1].color, 
-                      width: `${Math.max(0, Math.min(currentDay - 10, 10)) * 10}%` 
-                    }
-                  ]} 
-                />
-              </View>
-              {/* Connection phase (days 21-30) */}
-              <View style={[styles.progressPhase, { backgroundColor: theme.border }]}>
-                <View 
-                  style={[
-                    styles.progressFill, 
-                    { 
-                      backgroundColor: trainingStages[2].color, 
-                      width: `${Math.max(0, Math.min(currentDay - 20, 10)) * 10}%` 
-                    }
-                  ]} 
-                />
-              </View>
-            </View>
-
-            {/* PHASE DOTS */}
-            <View style={styles.phaseRow}>
-              {stages.map((s) => (
-                <View key={s.id} style={styles.phaseItem}>
+            {/* PROGRESS BAR - Matches Home screen style */}
+            <View style={styles.phaseBar}>
+              {trainingStages.map((stage, index) => {
+                const isCurrentModule =
+                  currentDay >= stage.startDay && currentDay <= stage.endDay;
+                const isPastModule = currentDay > stage.endDay;
+                return (
                   <View
+                    key={stage.id}
                     style={[
-                      styles.phaseDot,
-                      { backgroundColor: s.id === currentStage.id ? s.color : theme.border },
+                      styles.phaseSegment,
+                      {
+                        backgroundColor: isCurrentModule || isPastModule
+                          ? stage.color
+                          : theme.border,
+                      },
+                      index === 0 && styles.phaseSegmentLeft,
+                      index === trainingStages.length - 1 && styles.phaseSegmentRight,
                     ]}
                   />
-                  <ThemedText
-                    style={[
-                      styles.phaseLabel,
-                      { color: s.id === currentStage.id ? s.color : theme.textSecondary },
-                    ]}
-                  >
-                    {s.name}
-                  </ThemedText>
-                </View>
-              ))}
+                );
+              })}
+            </View>
+
+            {/* PHASE LABELS */}
+            <View style={styles.phaseLabelRow}>
+              {stages.map((s) => {
+                const isActive = currentDay >= s.start && currentDay <= s.end;
+                return (
+                  <View key={s.id} style={styles.phaseLabelItem}>
+                    <ThemedText
+                      style={[
+                        styles.phaseLabel,
+                        {
+                          color: isActive
+                            ? s.color
+                            : getColorWithAlpha(theme.textSecondary, 0.35),
+                        },
+                      ]}
+                    >
+                      {s.name}
+                    </ThemedText>
+                  </View>
+                );
+              })}
             </View>
 
             <View style={[styles.divider, { backgroundColor: theme.border }]} />
@@ -282,84 +270,96 @@ export default function ProgressScreen() {
             </View>
           </View>
 
-          {/* CHARISMA EVOLUTION */}
+          {/* CHARISMA LEVEL */}
           <View>
             <ThemedText style={styles.sectionTitle}>
-              Levels
+              Charisma Level
             </ThemedText>
 
-            <View style={styles.timeline}>
-              {[5, 4, 3, 2, 1].map((lvl, index) => {
-                const unlocked = lvl <= level;
-                const isCurrent = lvl === level;
-                const isLast = lvl === 1;
-                const levelTitle = CHARISMA_LEVEL_TITLES[lvl] || getCharismaTitle(lvl);
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+              ]}
+            >
+              <View style={styles.levelHeader}>
+                <ThemedText style={[styles.levelCurrentNumber, { color: theme.primary }]}>
+                  Lv.{level}
+                </ThemedText>
+                <ThemedText style={styles.levelCurrentTitle}>
+                  {getCharismaTitle(level)}
+                </ThemedText>
+              </View>
 
-                return (
-                  <View key={lvl} style={styles.evolutionRow}>
-                    {/* Timeline connector line */}
-                    {!isLast && (
+              {level < 5 ? (
+                <ThemedText style={[styles.levelSubtext, { color: theme.textSecondary }]}>
+                  {getNextLevelThreshold(points) - getCurrentLevelThreshold(points) > 0
+                    ? `${points - getCurrentLevelThreshold(points)} / ${getNextLevelThreshold(points) - getCurrentLevelThreshold(points)} pts to next level`
+                    : `${points} pts`}
+                </ThemedText>
+              ) : (
+                <ThemedText style={[styles.levelSubtext, { color: theme.primary }]}>
+                  Max level reached
+                </ThemedText>
+              )}
+
+              <View style={styles.levelTrack}>
+                <View style={[styles.levelTrackLine, { backgroundColor: theme.border }]} />
+                {[1, 2, 3, 4, 5].map((lvl) => {
+                  const unlocked = lvl <= level;
+                  const isCurrent = lvl === level;
+                  return (
+                    <View key={lvl} style={styles.levelStep}>
                       <View
                         style={[
-                          styles.evolutionLine,
-                          { backgroundColor: unlocked ? theme.primary : theme.border },
+                          styles.levelDot,
+                          isCurrent && styles.levelDotCurrent,
+                          {
+                            backgroundColor: unlocked ? theme.primary : theme.backgroundDefault,
+                            borderColor: unlocked ? theme.primary : theme.border,
+                          },
                         ]}
-                      />
-                    )}
-
-                    {/* Level indicator */}
-                    <View
-                      style={[
-                        styles.evolutionDot,
-                        {
-                          backgroundColor: isCurrent
-                            ? theme.primary
-                            : unlocked
-                            ? theme.primary
-                            : theme.backgroundDefault,
-                          borderColor: unlocked ? theme.primary : theme.border,
-                        },
-                      ]}
-                    >
-                      {isCurrent ? (
-                        <Feather name="star" size={14} color="#fff" />
-                      ) : unlocked ? (
-                        <Feather name="check" size={14} color="#fff" />
-                      ) : (
-                        <Feather name="lock" size={12} color={theme.textSecondary} />
-                      )}
-                    </View>
-
-                    {/* Level info */}
-                    <View style={styles.evolutionInfo}>
-                      <View style={styles.evolutionLevelRow}>
-                        <ThemedText
-                          style={[
-                            styles.evolutionLevelText,
-                            !unlocked && { color: theme.textSecondary },
-                            isCurrent && { color: theme.text },
-                          ]}
-                        >
-                          Level {lvl}
-                        </ThemedText>
-                        {isCurrent && (
-                          <View style={[styles.currentBadge, { backgroundColor: theme.primary }]}>
-                            <ThemedText style={styles.currentBadgeText}>Current</ThemedText>
-                          </View>
-                        )}
+                      >
+                        {isCurrent ? (
+                          <Feather name="star" size={isCurrent ? 12 : 10} color="#fff" />
+                        ) : unlocked ? (
+                          <Feather name="check" size={10} color="#fff" />
+                        ) : null}
                       </View>
                       <ThemedText
                         style={[
-                          styles.evolutionTitle,
-                          { color: unlocked ? theme.textSecondary : theme.border },
+                          styles.levelStepLabel,
+                          {
+                            color: isCurrent
+                              ? theme.primary
+                              : unlocked
+                              ? theme.text
+                              : getColorWithAlpha(theme.textSecondary, 0.4),
+                            fontWeight: isCurrent ? "700" : "400",
+                          },
                         ]}
                       >
-                        {levelTitle}
+                        {lvl}
+                      </ThemedText>
+                      <ThemedText
+                        style={[
+                          styles.levelStepTitle,
+                          {
+                            color: isCurrent
+                              ? theme.primary
+                              : unlocked
+                              ? theme.textSecondary
+                              : getColorWithAlpha(theme.textSecondary, 0.3),
+                            fontWeight: isCurrent ? "600" : "400",
+                          },
+                        ]}
+                      >
+                        {CHARISMA_LEVEL_TITLES[lvl]}
                       </ThemedText>
                     </View>
-                  </View>
-                );
-              })}
+                  );
+                })}
+              </View>
             </View>
           </View>
 
@@ -540,34 +540,38 @@ const styles = StyleSheet.create({
   dayValue: { fontSize: 34, fontWeight: "700" },
   dayTotal: { fontSize: 14 },
 
-  progressTrack: {
+  phaseBar: {
     flexDirection: "row",
-    height: 6,
-    borderRadius: 3,
-    overflow: "hidden",
+    gap: 3,
+    height: 4,
     marginTop: 12,
-    gap: 2,
   },
-  progressPhase: {
+  phaseSegment: {
     flex: 1,
-    height: "100%",
-    borderRadius: 3,
-    overflow: "hidden",
+    height: 4,
   },
-  progressFill: {
-    height: "100%",
-    borderRadius: 3,
+  phaseSegmentLeft: {
+    borderTopLeftRadius: 2,
+    borderBottomLeftRadius: 2,
   },
-  progressSegment: { height: "100%" },
-
-  phaseRow: {
+  phaseSegmentRight: {
+    borderTopRightRadius: 2,
+    borderBottomRightRadius: 2,
+  },
+  phaseLabelRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 10,
+    marginTop: 6,
   },
-  phaseItem: { alignItems: "center", flex: 1 },
-  phaseDot: { width: 6, height: 6, borderRadius: 3, marginBottom: 3 },
-  phaseLabel: { fontSize: 11, fontWeight: "600" },
+  phaseLabelItem: {
+    alignItems: "center",
+    flex: 1,
+  },
+  phaseLabel: {
+    fontSize: 10,
+    fontWeight: "600",
+    letterSpacing: 0.3,
+  },
 
   divider: {
     height: StyleSheet.hairlineWidth,
@@ -605,58 +609,63 @@ const styles = StyleSheet.create({
     height: 16,
   },
 
-  timeline: { gap: 0 },
-
-  evolutionRow: {
+  levelHeader: {
     flexDirection: "row",
+    alignItems: "baseline",
+    gap: 8,
+  },
+  levelCurrentNumber: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  levelCurrentTitle: {
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  levelSubtext: {
+    fontSize: 12,
+    marginTop: 2,
+  },
+  levelTrack: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "flex-start",
-    paddingBottom: 16,
+    marginTop: 20,
     position: "relative",
   },
-  evolutionLine: {
+  levelTrackLine: {
     position: "absolute",
-    left: 12,
-    top: 26,
-    bottom: 0,
-    width: 2,
+    top: 11,
+    left: 16,
+    right: 16,
+    height: 2,
   },
-  evolutionDot: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
+  levelStep: {
+    alignItems: "center",
+    width: 52,
+  },
+  levelDot: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
     zIndex: 1,
   },
-  evolutionInfo: {
-    marginLeft: 10,
-    flex: 1,
+  levelDotCurrent: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
   },
-  evolutionLevelRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
+  levelStepLabel: {
+    fontSize: 11,
+    marginTop: 6,
   },
-  evolutionLevelText: {
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  evolutionLevelMuted: {},
-  evolutionTitle: {
-    fontSize: 13,
+  levelStepTitle: {
+    fontSize: 9,
     marginTop: 1,
-  },
-  evolutionTitleMuted: {},
-  currentBadge: {
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: 8,
-  },
-  currentBadgeText: {
-    fontSize: 10,
-    fontWeight: "600",
-    color: "#fff",
+    letterSpacing: 0.2,
   },
 
   stageSection: {
