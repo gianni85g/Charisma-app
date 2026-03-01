@@ -370,26 +370,19 @@ export default function HomeScreen() {
           </View>
 
           {/* TODAY'S LESSON CARD */}
-          {displayLesson && isUnlocked !== null ? (() => {
-            const mod = getModuleForDay(displayLesson.day);
-            const modProgress = getModuleProgress(displayLesson.day, completedDays);
-            return (
-              <CurrentLessonCard
-                lesson={displayLesson}
-                isCompleted={isCompletedToday}
-                isUnlocked={!!isUnlocked}
-                nextLesson={nextLessonObj ?? null}
-                isNextUnlocked={isNextUnlocked}
-                onStartLesson={(day) => navigation.navigate("Lesson", { day })}
-                onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
-                onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
-                onLockedPress={() => setLockedVisible(true)}
-                moduleColor={mod.color}
-                moduleName={mod.name}
-                moduleProgress={modProgress}
-              />
-            );
-          })() : null}
+          {displayLesson && isUnlocked !== null ? (
+            <CurrentLessonCard
+              lesson={displayLesson}
+              isCompleted={isCompletedToday}
+              isUnlocked={!!isUnlocked}
+              nextLesson={nextLessonObj ?? null}
+              isNextUnlocked={isNextUnlocked}
+              onStartLesson={(day) => navigation.navigate("Lesson", { day })}
+              onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
+              onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
+              onLockedPress={() => setLockedVisible(true)}
+            />
+          ) : null}
 
           {/* DAILY PRACTICE SECTION */}
           <View style={styles.practiceSection}>

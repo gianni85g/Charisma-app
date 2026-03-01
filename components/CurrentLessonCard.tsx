@@ -10,12 +10,6 @@ import {
   getTeaserSentence,
 } from "@/utils/lessonPreview";
 import { getColorWithAlpha } from "@/utils/color";
-import { darkenColor } from "@/utils/moduleUtils";
-
-interface ModuleProgress {
-  completed: number;
-  total: number;
-}
 
 interface CurrentLessonCardProps {
   lesson: Lesson;
@@ -27,45 +21,6 @@ interface CurrentLessonCardProps {
   onReviewLesson: (day: number) => void;
   onStartNextLesson: (day: number) => void;
   onLockedPress: () => void;
-  moduleColor: string;
-  moduleName: string;
-  moduleProgress: ModuleProgress;
-}
-
-function ModuleProgressBar({
-  moduleName,
-  moduleProgress,
-  color,
-  variant,
-}: {
-  moduleName: string;
-  moduleProgress: ModuleProgress;
-  color: string;
-  variant: "light" | "dark";
-}) {
-  const fillWidth = moduleProgress.total > 0
-    ? `${(moduleProgress.completed / moduleProgress.total) * 100}%`
-    : "0%";
-
-  const textColor = variant === "light" ? "rgba(255,255,255,0.85)" : color;
-  const trackColor = variant === "light" ? "rgba(255,255,255,0.2)" : getColorWithAlpha(color, 0.15);
-  const fillColor = variant === "light" ? "rgba(255,255,255,0.7)" : color;
-
-  return (
-    <View style={styles.moduleProgressContainer}>
-      <ThemedText style={[styles.moduleProgressText, { color: textColor }]}>
-        {moduleName} · {moduleProgress.completed} / {moduleProgress.total}
-      </ThemedText>
-      <View style={[styles.moduleProgressTrack, { backgroundColor: trackColor }]}>
-        <View
-          style={[
-            styles.moduleProgressFill,
-            { backgroundColor: fillColor, width: fillWidth as any },
-          ]}
-        />
-      </View>
-    </View>
-  );
 }
 
 export function CurrentLessonCard({
@@ -78,9 +33,6 @@ export function CurrentLessonCard({
   onReviewLesson,
   onStartNextLesson,
   onLockedPress,
-  moduleColor,
-  moduleName,
-  moduleProgress,
 }: CurrentLessonCardProps) {
   const { theme } = useTheme();
 
@@ -112,9 +64,6 @@ export function CurrentLessonCard({
         onReviewLesson={onReviewLesson}
         onStartNextLesson={onStartNextLesson}
         theme={theme}
-        moduleColor={moduleColor}
-        moduleName={moduleName}
-        moduleProgress={moduleProgress}
       />
     );
   }
@@ -124,9 +73,6 @@ export function CurrentLessonCard({
       lesson={lesson}
       onStartLesson={onStartLesson}
       theme={theme}
-      moduleColor={moduleColor}
-      moduleName={moduleName}
-      moduleProgress={moduleProgress}
     />
   );
 }
@@ -135,20 +81,12 @@ function ActiveCard({
   lesson,
   onStartLesson,
   theme,
-  moduleColor,
-  moduleName,
-  moduleProgress,
 }: {
   lesson: Lesson;
   onStartLesson: (day: number) => void;
   theme: any;
-  moduleColor: string;
-  moduleName: string;
-  moduleProgress: ModuleProgress;
 }) {
   const motivational = getReinforcingSentence(lesson);
-  const gradientStart = getColorWithAlpha(moduleColor, 0.68);
-  const gradientEnd = getColorWithAlpha(darkenColor(moduleColor, 0.25), 0.68);
 
   return (
     <Pressable
@@ -156,19 +94,12 @@ function ActiveCard({
       style={styles.activeCardContainer}
     >
       <LinearGradient
-        colors={[gradientStart, gradientEnd]}
+        colors={["rgba(124, 58, 237, 0.68)", "rgba(79, 70, 229, 0.68)"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.activeCard}
       >
         <ThemedText style={styles.cardLabel}>DAY {lesson.day}</ThemedText>
-
-        <ModuleProgressBar
-          moduleName={moduleName}
-          moduleProgress={moduleProgress}
-          color={moduleColor}
-          variant="light"
-        />
 
         <ThemedText style={styles.activeTitle}>{lesson.title}</ThemedText>
 
@@ -208,9 +139,6 @@ function CompletedCard({
   onReviewLesson,
   onStartNextLesson,
   theme,
-  moduleColor,
-  moduleName,
-  moduleProgress,
 }: {
   lesson: Lesson;
   nextLesson: Lesson | null;
@@ -218,9 +146,6 @@ function CompletedCard({
   onReviewLesson: (day: number) => void;
   onStartNextLesson: (day: number) => void;
   theme: any;
-  moduleColor: string;
-  moduleName: string;
-  moduleProgress: ModuleProgress;
 }) {
   const reinforcing = getReinforcingSentence(lesson);
   const showNextPreview = !!nextLesson && isNextUnlocked;
@@ -231,16 +156,9 @@ function CompletedCard({
     <View
       style={[
         styles.completedCard,
-        { backgroundColor: getColorWithAlpha(moduleColor, 0.06) },
+        { backgroundColor: getColorWithAlpha(theme.primary, 0.06) },
       ]}
     >
-      <ModuleProgressBar
-        moduleName={moduleName}
-        moduleProgress={moduleProgress}
-        color={moduleColor}
-        variant="dark"
-      />
-
       <View style={styles.completedHeader}>
         <Feather name="check-circle" size={18} color={theme.success} />
         <ThemedText style={[styles.completedHeaderText, { color: theme.text }]}>
@@ -292,7 +210,7 @@ function CompletedCard({
           </View>
           <Pressable
             onPress={() => onStartNextLesson(nextLesson!.day)}
-            style={[styles.completedButton, { backgroundColor: moduleColor }]}
+            style={[styles.completedButton, { backgroundColor: theme.primary }]}
           >
             <ThemedText style={styles.completedButtonText}>
               Start Day {nextLesson!.day}
@@ -492,24 +410,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "600",
     color: "#fff",
-  },
-
-  moduleProgressContainer: {
-    marginBottom: 8,
-    gap: 4,
-  },
-  moduleProgressText: {
-    fontSize: 12,
-    fontWeight: "600",
-    letterSpacing: 0.3,
-  },
-  moduleProgressTrack: {
-    height: 3,
-    borderRadius: 1.5,
-    overflow: "hidden",
-  },
-  moduleProgressFill: {
-    height: "100%",
-    borderRadius: 1.5,
   },
 });
