@@ -273,100 +273,101 @@ export default function HomeScreen() {
             "{quote}"
           </ThemedText>
 
-          {/* STATS ROW */}
-          <View style={[styles.statsRow, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-            <View style={styles.statItem}>
-              <Feather name="shield" size={14} color={theme.primary} />
-              <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaTitle}</ThemedText>
-            </View>
-            <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
-            <View style={styles.statItem}>
-              <Feather name="award" size={14} color={theme.primary} />
-              <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
-              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>pts</ThemedText>
-              {scoreDelta !== null ? (
-                <Animated.View
-                  entering={SlideInUp.duration(300).springify()}
-                  exiting={FadeOut.duration(400)}
-                  style={styles.deltaContainer}
-                >
-                  <ThemedText style={[styles.deltaText, { color: theme.success }]}>
-                    +{scoreDelta}
-                  </ThemedText>
-                </Animated.View>
+          {/* JOURNEY CARD */}
+          <View style={[styles.journeyCard, { backgroundColor: theme.backgroundSecondary }]}>
+            <View style={styles.journeyHeader}>
+              <ThemedText style={[styles.journeyTitle, { color: theme.text }]}>
+                Lv.{charismaLevel} · {charismaTitle}
+              </ThemedText>
+              {displayLesson ? (
+                <ThemedText style={[styles.journeyDay, { color: theme.textSecondary }]}>
+                  Day {displayLesson.day}/30
+                </ThemedText>
               ) : null}
             </View>
-            <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
-            <View style={styles.statItem}>
-              <Feather name="zap" size={14} color={theme.warning} />
-              <ThemedText style={styles.statValue}>{userProgress.streakCount}</ThemedText>
-              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>streak</ThemedText>
-            </View>
-          </View>
 
-          {/* JOURNEY CARD */}
-          {displayLesson ? (
-            <View style={[styles.journeyCard, { backgroundColor: theme.backgroundSecondary }]}>
-              <ThemedText style={[styles.journeyTitle, { color: theme.text }]}>
-                {charismaTitle}
-              </ThemedText>
-              <ThemedText style={[styles.journeySubtitle, { color: theme.textSecondary }]}>
-                Day {displayLesson.day} of 30
-              </ThemedText>
-
-              <View style={styles.phaseBar}>
-                {trainingStages.map((stage, index) => {
-                  const isCurrentModule =
-                    displayLesson.day >= stage.startDay &&
-                    displayLesson.day <= stage.endDay;
-                  return (
-                    <View
-                      key={stage.id}
-                      style={[
-                        styles.phaseSegment,
-                        {
-                          backgroundColor: isCurrentModule
-                            ? stage.color
-                            : theme.border,
-                        },
-                        index === 0 && styles.phaseSegmentLeft,
-                        index === trainingStages.length - 1 && styles.phaseSegmentRight,
-                      ]}
-                    />
-                  );
-                })}
+            <View style={styles.statsRow}>
+              <View style={styles.statItem}>
+                <Feather name="award" size={13} color={theme.primary} />
+                <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
+                <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>pts</ThemedText>
+                {scoreDelta !== null ? (
+                  <Animated.View
+                    entering={SlideInUp.duration(300).springify()}
+                    exiting={FadeOut.duration(400)}
+                    style={styles.deltaContainer}
+                  >
+                    <ThemedText style={[styles.deltaText, { color: theme.success }]}>
+                      +{scoreDelta}
+                    </ThemedText>
+                  </Animated.View>
+                ) : null}
               </View>
-              <View style={styles.phaseLabelRow}>
-                {trainingStages.map((stage) => {
-                  const isCurrentModule =
-                    displayLesson.day >= stage.startDay &&
-                    displayLesson.day <= stage.endDay;
-                  const progress = getModuleProgress(stage.startDay, completedDays);
-                  return (
-                    <View key={stage.id} style={styles.phaseLabelItem}>
-                      <ThemedText
+              <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
+              <View style={styles.statItem}>
+                <Feather name="zap" size={13} color={theme.warning} />
+                <ThemedText style={styles.statValue}>{userProgress.streakCount}</ThemedText>
+                <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>streak</ThemedText>
+              </View>
+            </View>
+
+            {displayLesson ? (
+              <>
+                <View style={[styles.journeyDivider, { backgroundColor: theme.border }]} />
+                <View style={styles.phaseBar}>
+                  {trainingStages.map((stage, index) => {
+                    const isCurrentModule =
+                      displayLesson.day >= stage.startDay &&
+                      displayLesson.day <= stage.endDay;
+                    return (
+                      <View
+                        key={stage.id}
                         style={[
-                          styles.phaseLabel,
+                          styles.phaseSegment,
                           {
-                            color: isCurrentModule
+                            backgroundColor: isCurrentModule
                               ? stage.color
-                              : getColorWithAlpha(theme.textSecondary, 0.35),
+                              : theme.border,
                           },
+                          index === 0 && styles.phaseSegmentLeft,
+                          index === trainingStages.length - 1 && styles.phaseSegmentRight,
                         ]}
-                      >
-                        {stage.name}
-                      </ThemedText>
-                      {isCurrentModule ? (
-                        <ThemedText style={[styles.phaseCount, { color: getColorWithAlpha(stage.color, 0.7) }]}>
-                          {progress.completed}/{progress.total}
+                      />
+                    );
+                  })}
+                </View>
+                <View style={styles.phaseLabelRow}>
+                  {trainingStages.map((stage) => {
+                    const isCurrentModule =
+                      displayLesson.day >= stage.startDay &&
+                      displayLesson.day <= stage.endDay;
+                    const progress = getModuleProgress(stage.startDay, completedDays);
+                    return (
+                      <View key={stage.id} style={styles.phaseLabelItem}>
+                        <ThemedText
+                          style={[
+                            styles.phaseLabel,
+                            {
+                              color: isCurrentModule
+                                ? stage.color
+                                : getColorWithAlpha(theme.textSecondary, 0.35),
+                            },
+                          ]}
+                        >
+                          {stage.name}
                         </ThemedText>
-                      ) : null}
-                    </View>
-                  );
-                })}
-              </View>
-            </View>
-          ) : null}
+                        {isCurrentModule ? (
+                          <ThemedText style={[styles.phaseCount, { color: getColorWithAlpha(stage.color, 0.7) }]}>
+                            {progress.completed}/{progress.total}
+                          </ThemedText>
+                        ) : null}
+                      </View>
+                    );
+                  })}
+                </View>
+              </>
+            ) : null}
+          </View>
 
           {/* TODAY'S LESSON CARD */}
           {displayLesson && isUnlocked !== null ? (
@@ -504,22 +505,41 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: 4,
   },
+  journeyCard: {
+    marginTop: Spacing.md,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: BorderRadius.large,
+  },
+  journeyHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "baseline",
+    marginBottom: 10,
+  },
+  journeyTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    letterSpacing: 0.2,
+  },
+  journeyDay: {
+    fontSize: 12,
+    fontWeight: "500",
+  },
+  journeyDivider: {
+    height: 1,
+    marginVertical: 10,
+  },
   statsRow: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: Spacing.md,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: BorderRadius.large,
-    borderWidth: 1,
+    justifyContent: "center",
+    gap: 12,
   },
   statItem: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    flex: 1,
-    justifyContent: "center",
   },
   statValue: {
     fontSize: 14,
@@ -531,8 +551,7 @@ const styles = StyleSheet.create({
   },
   statDivider: {
     width: 1,
-    height: 24,
-    marginHorizontal: 4,
+    height: 16,
   },
   deltaContainer: {
     position: "absolute",
@@ -542,25 +561,6 @@ const styles = StyleSheet.create({
   deltaText: {
     fontSize: 13,
     fontWeight: "700",
-  },
-  journeyCard: {
-    marginTop: Spacing.sm,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: BorderRadius.large,
-  },
-  journeyTitle: {
-    fontSize: 15,
-    fontWeight: "700",
-    textAlign: "center",
-    letterSpacing: 0.2,
-  },
-  journeySubtitle: {
-    fontSize: 12,
-    fontWeight: "500",
-    textAlign: "center",
-    marginTop: 2,
-    marginBottom: 12,
   },
   phaseBar: {
     flexDirection: "row",
