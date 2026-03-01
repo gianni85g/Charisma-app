@@ -27,7 +27,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
 import { getColorWithAlpha } from "@/utils/color";
-import { getModuleForDay, getModuleProgress } from "@/utils/moduleUtils";
+import { getModuleProgress } from "@/utils/moduleUtils";
 import { trainingStages } from "@/data/trainingStages";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
@@ -274,11 +274,16 @@ export default function HomeScreen() {
           </ThemedText>
 
           {/* JOURNEY CARD */}
-          <View style={[styles.journeyCard, { backgroundColor: theme.backgroundSecondary }]}>
-            <View style={styles.journeyHeader}>
-              <ThemedText style={[styles.journeyTitle, { color: theme.text }]}>
-                Lv.{charismaLevel} · {charismaTitle}
-              </ThemedText>
+          <View style={[styles.journeyCard, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+            <View style={styles.journeyTopRow}>
+              <View style={styles.journeyLevelRow}>
+                <ThemedText style={[styles.journeyLevelNumber, { color: theme.primary }]}>
+                  Lv.{charismaLevel}
+                </ThemedText>
+                <ThemedText style={styles.journeyLevelTitle}>
+                  {charismaTitle}
+                </ThemedText>
+              </View>
               {displayLesson ? (
                 <ThemedText style={[styles.journeyDay, { color: theme.textSecondary }]}>
                   Day {displayLesson.day}/30
@@ -288,7 +293,7 @@ export default function HomeScreen() {
 
             <View style={styles.statsRow}>
               <View style={styles.statItem}>
-                <Feather name="award" size={13} color={theme.primary} />
+                <Feather name="award" size={12} color={theme.primary} />
                 <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
                 <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>pts</ThemedText>
                 {scoreDelta !== null ? (
@@ -305,7 +310,7 @@ export default function HomeScreen() {
               </View>
               <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
               <View style={styles.statItem}>
-                <Feather name="zap" size={13} color={theme.warning} />
+                <Feather name="zap" size={12} color={theme.warning} />
                 <ThemedText style={styles.statValue}>{userProgress.streakCount}</ThemedText>
                 <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>streak</ThemedText>
               </View>
@@ -313,19 +318,19 @@ export default function HomeScreen() {
 
             {displayLesson ? (
               <>
-                <View style={[styles.journeyDivider, { backgroundColor: theme.border }]} />
                 <View style={styles.phaseBar}>
                   {trainingStages.map((stage, index) => {
                     const isCurrentModule =
                       displayLesson.day >= stage.startDay &&
                       displayLesson.day <= stage.endDay;
+                    const isPastModule = displayLesson.day > stage.endDay;
                     return (
                       <View
                         key={stage.id}
                         style={[
                           styles.phaseSegment,
                           {
-                            backgroundColor: isCurrentModule
+                            backgroundColor: isCurrentModule || isPastModule
                               ? stage.color
                               : theme.border,
                           },
@@ -336,31 +341,59 @@ export default function HomeScreen() {
                     );
                   })}
                 </View>
-                <View style={styles.phaseLabelRow}>
+                <View style={styles.moduleRow}>
                   {trainingStages.map((stage) => {
-                    const isCurrentModule =
+                    const isActive =
                       displayLesson.day >= stage.startDay &&
                       displayLesson.day <= stage.endDay;
+                    const isPast = displayLesson.day > stage.endDay;
                     const progress = getModuleProgress(stage.startDay, completedDays);
                     return (
-                      <View key={stage.id} style={styles.phaseLabelItem}>
+                      <View
+                        key={stage.id}
+                        style={[
+                          styles.moduleItem,
+                          isActive && styles.moduleItemActive,
+                          isActive && { borderColor: getColorWithAlpha(stage.color, 0.25) },
+                        ]}
+                      >
+                        <View style={styles.moduleItemHeader}>
+                          {isPast ? (
+                            <View style={[styles.moduleStatusDot, { backgroundColor: stage.color }]}>
+                              <Feather name="check" size={8} color="#fff" />
+                            </View>
+                          ) : isActive ? (
+                            <View style={[styles.moduleStatusDot, { backgroundColor: stage.color }]} />
+                          ) : (
+                            <View style={[styles.moduleStatusDot, { backgroundColor: theme.border }]} />
+                          )}
+                          <ThemedText
+                            style={[
+                              styles.moduleName,
+                              {
+                                color: isActive
+                                  ? stage.color
+                                  : isPast
+                                  ? theme.text
+                                  : getColorWithAlpha(theme.textSecondary, 0.4),
+                              },
+                            ]}
+                          >
+                            {stage.name}
+                          </ThemedText>
+                        </View>
                         <ThemedText
                           style={[
-                            styles.phaseLabel,
+                            styles.moduleProgress,
                             {
-                              color: isCurrentModule
-                                ? stage.color
+                              color: isActive
+                                ? getColorWithAlpha(stage.color, 0.7)
                                 : getColorWithAlpha(theme.textSecondary, 0.35),
                             },
                           ]}
                         >
-                          {stage.name}
+                          {progress.completed}/{progress.total}
                         </ThemedText>
-                        {isCurrentModule ? (
-                          <ThemedText style={[styles.phaseCount, { color: getColorWithAlpha(stage.color, 0.7) }]}>
-                            {progress.completed}/{progress.total}
-                          </ThemedText>
-                        ) : null}
                       </View>
                     );
                   })}
@@ -507,51 +540,57 @@ const styles = StyleSheet.create({
   },
   journeyCard: {
     marginTop: Spacing.md,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
+    padding: Spacing.md,
     borderRadius: BorderRadius.large,
+    borderWidth: 1,
   },
-  journeyHeader: {
+  journeyTopRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "baseline",
+    alignItems: "flex-start",
     marginBottom: 10,
   },
-  journeyTitle: {
+  journeyLevelRow: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: 6,
+  },
+  journeyLevelNumber: {
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  journeyLevelTitle: {
     fontSize: 15,
     fontWeight: "700",
-    letterSpacing: 0.2,
   },
   journeyDay: {
     fontSize: 12,
     fontWeight: "500",
-  },
-  journeyDivider: {
-    height: 1,
-    marginVertical: 10,
+    paddingTop: 2,
   },
   statsRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 12,
+    marginBottom: 12,
   },
   statItem: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
+    gap: 3,
   },
   statValue: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "600",
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "400",
   },
   statDivider: {
     width: 1,
-    height: 16,
+    height: 12,
   },
   deltaContainer: {
     position: "absolute",
@@ -579,24 +618,44 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 2,
     borderBottomRightRadius: 2,
   },
-  phaseLabelRow: {
+  moduleRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 6,
+    gap: 6,
+    marginTop: 12,
   },
-  phaseLabelItem: {
-    alignItems: "center",
+  moduleItem: {
     flex: 1,
+    alignItems: "center",
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    borderColor: "transparent",
   },
-  phaseLabel: {
-    fontSize: 10,
+  moduleItemActive: {
+    borderWidth: 1,
+  },
+  moduleItemHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  moduleStatusDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  moduleName: {
+    fontSize: 11,
     fontWeight: "600",
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   },
-  phaseCount: {
+  moduleProgress: {
     fontSize: 10,
     fontWeight: "500",
-    marginTop: 1,
+    marginTop: 2,
   },
   practiceSection: {
     marginTop: Spacing.md,
