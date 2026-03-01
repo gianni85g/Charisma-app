@@ -189,13 +189,29 @@ export default function ProgressScreen() {
               { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
             ]}
           >
-            <View style={styles.dayRow}>
-              <ThemedText style={[styles.dayLabel, { color: theme.textSecondary }]}>Day</ThemedText>
-              <ThemedText style={styles.dayValue}>{currentDay}</ThemedText>
-              <ThemedText style={[styles.dayTotal, { color: theme.textSecondary }]}>of 30</ThemedText>
+            <View style={styles.overviewTopRow}>
+              <View style={styles.dayRow}>
+                <ThemedText style={[styles.dayLabel, { color: theme.textSecondary }]}>Day</ThemedText>
+                <ThemedText style={styles.dayValue}>{currentDay}</ThemedText>
+                <ThemedText style={[styles.dayTotal, { color: theme.textSecondary }]}>of 30</ThemedText>
+              </View>
+
+              <View style={styles.streakGroup}>
+                <View style={styles.streakItem}>
+                  <Feather name="zap" size={12} color={theme.warning} />
+                  <ThemedText style={styles.streakItemValue}>{userProgress.streakCount}</ThemedText>
+                  <ThemedText style={[styles.streakItemLabel, { color: theme.textSecondary }]}>streak</ThemedText>
+                </View>
+                <View style={[styles.streakItemDivider, { backgroundColor: theme.border }]} />
+                <View style={styles.streakItem}>
+                  <Feather name="trending-up" size={12} color={theme.primary} />
+                  <ThemedText style={[styles.streakItemValue, { color: theme.primary }]}>{userProgress.longestStreak}</ThemedText>
+                  <ThemedText style={[styles.streakItemLabel, { color: theme.textSecondary }]}>best</ThemedText>
+                </View>
+              </View>
             </View>
 
-            {/* PROGRESS BAR - Matches Home screen style */}
+            {/* PROGRESS BAR */}
             <View style={styles.phaseBar}>
               {trainingStages.map((stage, index) => {
                 const isCurrentModule =
@@ -219,54 +235,64 @@ export default function ProgressScreen() {
               })}
             </View>
 
-            {/* PHASE LABELS */}
-            <View style={styles.phaseLabelRow}>
+            {/* MODULE INDICATORS */}
+            <View style={styles.moduleRow}>
               {stages.map((s) => {
                 const isActive = currentDay >= s.start && currentDay <= s.end;
+                const isPast = currentDay > s.end;
+                const completedInStage = completedDays.filter(
+                  (d) => d >= s.start && d <= s.end
+                ).length;
+                const totalInStage = s.end - s.start + 1;
                 return (
-                  <View key={s.id} style={styles.phaseLabelItem}>
+                  <View
+                    key={s.id}
+                    style={[
+                      styles.moduleItem,
+                      isActive && styles.moduleItemActive,
+                      isActive && { borderColor: getColorWithAlpha(s.color, 0.25) },
+                    ]}
+                  >
+                    <View style={styles.moduleItemHeader}>
+                      {isPast ? (
+                        <View style={[styles.moduleStatusDot, { backgroundColor: s.color }]}>
+                          <Feather name="check" size={8} color="#fff" />
+                        </View>
+                      ) : isActive ? (
+                        <View style={[styles.moduleStatusDot, { backgroundColor: s.color }]} />
+                      ) : (
+                        <View style={[styles.moduleStatusDot, { backgroundColor: theme.border }]} />
+                      )}
+                      <ThemedText
+                        style={[
+                          styles.moduleName,
+                          {
+                            color: isActive
+                              ? s.color
+                              : isPast
+                              ? theme.text
+                              : getColorWithAlpha(theme.textSecondary, 0.4),
+                          },
+                        ]}
+                      >
+                        {s.name}
+                      </ThemedText>
+                    </View>
                     <ThemedText
                       style={[
-                        styles.phaseLabel,
+                        styles.moduleProgress,
                         {
                           color: isActive
-                            ? s.color
+                            ? getColorWithAlpha(s.color, 0.7)
                             : getColorWithAlpha(theme.textSecondary, 0.35),
                         },
                       ]}
                     >
-                      {s.name}
+                      {completedInStage}/{totalInStage}
                     </ThemedText>
                   </View>
                 );
               })}
-            </View>
-
-            <View style={[styles.divider, { backgroundColor: theme.border }]} />
-
-            <ThemedText style={[styles.currentPhaseLabel, { color: theme.textSecondary }]}>
-              Current Module
-            </ThemedText>
-            <ThemedText style={[styles.currentPhaseName, { color: currentStage.color }]}>
-              {currentStage.name}
-            </ThemedText>
-            <ThemedText style={[styles.currentPhaseDesc, { color: theme.textSecondary }]}>
-              {currentStage.description}
-            </ThemedText>
-          </View>
-
-          {/* STREAK ROW */}
-          <View style={styles.streakRow}>
-            <View style={styles.streakItem}>
-              <Feather name="zap" size={13} color={theme.warning} />
-              <ThemedText style={styles.streakItemValue}>{userProgress.streakCount}</ThemedText>
-              <ThemedText style={[styles.streakItemLabel, { color: theme.textSecondary }]}>streak</ThemedText>
-            </View>
-            <View style={[styles.streakItemDivider, { backgroundColor: theme.border }]} />
-            <View style={styles.streakItem}>
-              <Feather name="trending-up" size={13} color={theme.primary} />
-              <ThemedText style={[styles.streakItemValue, { color: theme.primary }]}>{userProgress.longestStreak}</ThemedText>
-              <ThemedText style={[styles.streakItemLabel, { color: theme.textSecondary }]}>best</ThemedText>
             </View>
           </View>
 
@@ -535,10 +561,39 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
 
+  overviewTopRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+  },
   dayRow: { flexDirection: "row", alignItems: "baseline", gap: 4 },
   dayLabel: { fontSize: 14 },
   dayValue: { fontSize: 34, fontWeight: "700" },
   dayTotal: { fontSize: 14 },
+
+  streakGroup: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingTop: 6,
+  },
+  streakItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+  },
+  streakItemValue: {
+    fontSize: 13,
+    fontWeight: "600",
+  },
+  streakItemLabel: {
+    fontSize: 10,
+    fontWeight: "400",
+  },
+  streakItemDivider: {
+    width: 1,
+    height: 12,
+  },
 
   phaseBar: {
     flexDirection: "row",
@@ -558,55 +613,45 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 2,
     borderBottomRightRadius: 2,
   },
-  phaseLabelRow: {
+
+  moduleRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 6,
+    gap: 6,
+    marginTop: 12,
   },
-  phaseLabelItem: {
-    alignItems: "center",
+  moduleItem: {
     flex: 1,
-  },
-  phaseLabel: {
-    fontSize: 10,
-    fontWeight: "600",
-    letterSpacing: 0.3,
-  },
-
-  divider: {
-    height: StyleSheet.hairlineWidth,
-    marginVertical: 12,
-  },
-
-  currentPhaseLabel: { fontSize: 11 },
-  currentPhaseName: { fontSize: 16, fontWeight: "700", marginTop: 2 },
-  currentPhaseDesc: { fontSize: 13, marginTop: 3, lineHeight: 18 },
-
-  streakRow: {
-    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: BorderRadius.large,
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+    borderColor: "transparent",
   },
-  streakItem: {
+  moduleItemActive: {
+    borderWidth: 1,
+  },
+  moduleItemHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
   },
-  streakItemValue: {
-    fontSize: 14,
-    fontWeight: "600",
+  moduleStatusDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  streakItemLabel: {
+  moduleName: {
     fontSize: 11,
-    fontWeight: "400",
+    fontWeight: "600",
+    letterSpacing: 0.2,
   },
-  streakItemDivider: {
-    width: 1,
-    height: 16,
+  moduleProgress: {
+    fontSize: 10,
+    fontWeight: "500",
+    marginTop: 2,
   },
 
   levelHeader: {
