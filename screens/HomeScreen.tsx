@@ -282,11 +282,10 @@ export default function HomeScreen() {
 
           {/* STATS ROW */}
           <View style={[styles.statsRow, { backgroundColor: theme.backgroundDefault, borderColor: theme.border }]}>
-            <View style={styles.levelItem}>
-              <View style={[styles.levelBadge, { borderColor: theme.primary, backgroundColor: getColorWithAlpha(theme.primary, 0.08) }]}>
-                <ThemedText style={[styles.levelBadgeText, { color: theme.primary }]}>{charismaLevel}</ThemedText>
-              </View>
-              <ThemedText style={styles.levelTitle} numberOfLines={1}>{charismaTitle}</ThemedText>
+            <View style={styles.statItem}>
+              <Feather name="shield" size={14} color={theme.primary} />
+              <ThemedText style={[styles.statValue, { color: theme.primary }]}>Lv.{charismaLevel}</ThemedText>
+              <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]} numberOfLines={1}>{charismaTitle}</ThemedText>
             </View>
             <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
             <View style={styles.statItem}>
@@ -479,36 +478,12 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.large,
     borderWidth: 1,
   },
-  levelItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    flex: 1.4,
-    justifyContent: "center",
-  },
   statItem: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     flex: 1,
     justifyContent: "center",
-  },
-  levelBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1.5,
-  },
-  levelBadgeText: {
-    fontSize: 14,
-    fontWeight: "800",
-  },
-  levelTitle: {
-    fontSize: 13,
-    fontWeight: "600",
-    flexShrink: 1,
   },
   statValue: {
     fontSize: 14,
