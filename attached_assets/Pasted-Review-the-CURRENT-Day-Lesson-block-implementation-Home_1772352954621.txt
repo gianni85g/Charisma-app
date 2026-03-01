@@ -1,0 +1,66 @@
+Review the CURRENT Day Lesson block implementation (HomeScreen + CurrentLessonCard).
+
+Do NOT implement changes yet.
+Do NOT rewrite the component.
+Provide analysis + a clear modification plan only.
+
+--------------------------------------------------
+YOUR TASK
+--------------------------------------------------
+
+1) Analyze how the block currently works:
+   - How lesson state is determined
+   - What is shown when the lesson is NOT completed
+   - What is shown when the lesson IS completed
+   - How the next lesson lock state is displayed
+
+2) Propose a concrete plan to improve the block content and structure.
+
+--------------------------------------------------
+REQUIREMENTS
+--------------------------------------------------
+
+A) When the lesson is NOT completed:
+
+- Suggest what should stay in the block.
+- Suggest what should be removed.
+- Suggest what should be added (if anything).
+
+The content must come ONLY from the CURRENT lesson object:
+(title, description, skillName, introBlocks, identityShift, etc.)
+
+You must decide:
+- Which sentence or field increases engagement most.
+- Whether to show description, skill name, first intro sentence, etc.
+- What creates strongest motivation to start immediately.
+
+Explain WHY you selected that content.
+
+--------------------------------------------------
+
+B) When the lesson IS completed and the next lesson is locked:
+
+- The block must clearly show that the lesson is completed.
+- The next lesson must still appear LOCKED (visual lock feedback must remain).
+
+You must propose:
+- What reinforcing sentence should be shown from the CURRENT lesson.
+- What motivating teaser (sentence or skill) should be shown from the NEXT lesson.
+- Which field from the next lesson should be used (introBlocks, description, skillName, etc.).
+- How much of the next lesson to reveal to create curiosity without over-explaining.
+
+Explain WHY your content selection increases motivation to return tomorrow.
+
+--------------------------------------------------
+
+Return:
+
+- Short structural analysis of current implementation
+- Clear modification plan (bullet points)
+- Content selection logic rules (which lesson fields to use and why)
+- What to add, what to remove, and why
+- How to visually keep the next lesson locked while still motivating
+
+Keep it minimal.
+Keep it scalable for future modules.
+Focus only on improving the Day Lesson block.

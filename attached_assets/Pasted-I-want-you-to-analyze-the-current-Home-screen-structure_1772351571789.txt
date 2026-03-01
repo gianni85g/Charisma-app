@@ -1,0 +1,69 @@
+I want you to analyze the current Home screen structure and propose improvements to better display the “Day Lesson” block.
+
+GOAL
+Improve how the current lesson is shown on Home, especially in three states:
+
+1) Lesson not started
+2) Lesson in progress
+3) Lesson completed
+
+The block should clearly communicate:
+- What day the user is on
+- What skill they are training
+- Whether the lesson is complete
+- What to do next
+
+In addition, when:
+- The lesson has NOT started → show a motivating sentence or key skill insight from that lesson.
+- The lesson IS completed → show a reinforcing sentence from that lesson OR a preview sentence from the next lesson.
+
+---
+
+STEP 1 — Analyze Current Structure
+
+Please:
+- Review the Home screen component structure.
+- Identify how the current lesson block is rendered.
+- Explain how lesson state is determined (not started / in progress / completed).
+- Identify weaknesses in hierarchy, clarity, or UX.
+
+---
+
+STEP 2 — Propose Improved UX Structure
+
+Suggest:
+- A clearer “Current Lesson Card” structure.
+- What text should be shown in each state:
+
+STATE A — Not Started
+- Show: day number, lesson title, skill name
+- Add: 1 short preview sentence (from lesson.description or first intro block summary)
+
+STATE B — In Progress
+- Show: progress (steps completed / total)
+- Show: key skill reminder sentence
+- CTA: “Continue Lesson”
+
+STATE C — Completed
+- Show: “Completed” badge
+- Show: 1 reinforcing sentence (identity shift or module completion)
+- OR preview of next lesson title + skill
+- CTA: “Start Next Lesson”
+
+Keep it minimal and clean (no gamification).
+
+---
+
+STEP 3 — Code-Level Proposal
+
+Provide:
+- Suggested component structure (e.g., <CurrentLessonCard />)
+- Conditional rendering logic for the three states
+- Example JSX implementation
+- How to extract preview text safely from lesson data (e.g., introBlocks[0].text first sentence)
+- Any required helper functions
+
+Do not rewrite the whole app.
+Focus only on improving the Day Lesson block.
+
+Keep the solution scalable for future modules (not hardcoded for Presence only).
