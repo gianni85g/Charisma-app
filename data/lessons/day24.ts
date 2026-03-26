@@ -3,208 +3,172 @@ import { Lesson } from "./types";
 export const day24: Lesson = {
   id: 24,
   day: 24,
-  title: "Warmth & Authority Balance",
-  description: "Learn to project confidence without losing approachability.",
+  title: "Advanced Emotional Regulation",
+  description: "Understand your emotional patterns and stay steady under pressure.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Advanced Emotional Intelligence",
+  identityFrame: "A person who notices emotions early, regulates them well, and responds with choice.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "Warmth and Competence",
-      url: "https://www.youtube.com/watch?v=uPVzqaEWgVY"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Emotions start in the body.\n\nBefore the mind reacts, the body speaks.\nToday you learn how to catch emotional spikes early and stay in control."
+    },
+    {
+      type: "paragraph",
+      title: "The Problem",
+      text: "When you miss the early signals, the emotion takes over.\nThen your response becomes automatic.\nNot chosen."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Awareness creates space.\n\nWhen you notice, label, and reframe, you regain control.\nThat is emotional steadiness."
     }
+  ],
+
+  identityShift: "You are becoming someone who stays grounded inside.\nYou are not trying to suppress emotion.\nYou are becoming someone who:\n\u2022 Notices body signals early\n\u2022 Reframes quickly\n\u2022 Stays calm under stress\nThat is emotional authority.",
+
+  reflectionPrompts: [
+    "What body signal showed up first today?",
+    "Which emotional shift did I regulate best?",
+    "Tomorrow I will focus on: noticing, reframing, or distancing."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Two Dimensions of Charisma",
-      description: "Warmth helps people feel comfortable. Authority helps people trust you.",
+      title: "Map Your Emotions in the Body",
+      description: "Learn where emotions show up physically.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Understand the two dimensions that shape how others experience you."
-        },
-        {
-          type: "bullets",
-          title: "Warmth Signals",
+          type: "numbered",
+          title: "Practice",
           items: [
-            "Soft eyes",
-            "Gentle smile",
-            "Open posture",
-            "Relaxed tone"
-          ]
-        },
-        {
-          type: "bullets",
-          title: "Authority Signals",
-          items: [
-            "Stillness",
-            "Slow, steady pace",
-            "Clear structure",
-            "Calm breathing"
+            "Scan your chest, stomach, shoulders, jaw, and face.",
+            "Notice where stress, anger, or fear appears first.",
+            "Name the sensation without judgment."
           ]
         },
         {
           type: "paragraph",
-          title: "Why This Matters",
-          text: "People feel safe with warmth and guided with authority. The balance creates natural charisma."
-        }
-      ],
-      videos: [
+          title: "Example",
+          text: "Before speaking, you notice tightness in your chest and jaw → you label it: \"tension.\""
+        },
         {
-          label: "Warmth and Competence",
-          url: "https://www.youtube.com/watch?v=uPVzqaEWgVY"
+          type: "callout",
+          title: "Check",
+          text: "Where do your emotions show up most?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are catching the pattern earlier.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Start Warm, End Strong",
-      description: "A simple sequence to make conversations feel safe and clear.",
+      title: "Reappraise the Story",
+      description: "Change the meaning you give the trigger.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Why It Helps",
-          text: "People relax when you begin with warmth. They trust your message when you finish with calm clarity."
-        },
-        {
           type: "numbered",
-          title: "Flow",
+          title: "Practice",
           items: [
-            "Warm greeting (gentle eye contact, small smile).",
-            "Listen fully before speaking.",
-            "Share your point using simple structure.",
-            "End with a slow, steady tone."
+            "Notice the automatic negative story.",
+            "Ask: what is a more neutral explanation?",
+            "Choose the calmer interpretation."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "You greet someone kindly, listen, then explain your idea with a calm and steady voice."
+          text: "\"They ignored my message\" →\n\"They might just be busy right now.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the emotion reduce when the story changed?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are creating mental flexibility.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 3
-    // ------------------------------------------------------------
     {
       id: 3,
-      title: "Tone Modulation",
-      description: "Adjust tone to move between warmth and authority naturally.",
-      content: "",
-      structuredContent: [
-        {
-          type: "bullets",
-          title: "Tone Adjustments",
-          items: [
-            "Warm → softer voice, gentle pace.",
-            "Authority → slower pace, grounded voice."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Use small changes, not big dramatic shifts. Subtle tone changes feel more authentic."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Boundary Statements",
-      description: "Set limits without becoming harsh.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Formula",
-          text: "“I appreciate ____. Right now I need ____.”"
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "“I appreciate your enthusiasm. Right now I need us to stay on this topic for a moment.”"
-        },
-        {
-          type: "paragraph",
-          title: "Why It Works",
-          text: "It combines warmth (acknowledging them) with authority (clear direction)."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 5
-    // ------------------------------------------------------------
-    {
-      id: 5,
-      title: "Evening Warmth–Authority Reflection",
-      description: "Notice how you used both qualities today.",
+      title: "Use Psychological Distancing",
+      description: "Step back from the emotion using third-person language.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Where was I warm today?",
-            "Where was I clear and steady?",
-            "Did people respond better when I used both?"
+            "In a stressful moment, use your name internally.",
+            "Ask: why is [your name] feeling this right now?",
+            "Observe instead of merge with it."
           ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did this create more space?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are detaching without disconnecting.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Start one conversation warm and finish with a clear point.",
-    "Use tone adjustments once today.",
-    "Try one boundary statement using the formula."
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" },
-    { id: 4, question: "", answer: "" },
-    { id: 5, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  habits: [
+    },
     {
-      id: "day24_balance",
-      title: "Warm–Authority Balance",
-      description: "Use one moment of warm authority during your day.",
-      reflectivePrompt: "Did I balance warmth and authority today?",
-      durationDays: 20,
-      day: 24
+      id: 4,
+      title: "Guard Against Assumptions",
+      description: "Verify meaning instead of mind-reading.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Notice the defensive assumption.",
+            "Say: \"It sounds like...\"",
+            "Ask: \"Did I get that right?\""
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"It sounds like you're concerned about the timing—did I get that right?\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did this prevent an unnecessary reaction?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are replacing guesswork with clarity.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

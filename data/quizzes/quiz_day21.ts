@@ -4,59 +4,60 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day21: QuizQuestion[] = [
   {
     id: 1,
-    question: "What should you focus on before the content of someone's words?",
+    question: "What signals should you watch to notice someone's emotion?",
     options: [
-      "Their exact phrasing",
-      "Their emotional tone and energy",
-      "Your response",
-      "The environment"
+      "The words they choose and their vocabulary level",
+      "Tone, pace, facial tension, sighs, and pauses",
+      "Their eye color and posture height",
+      "How long their sentences are"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "Which sentence is a good empathy reflection?",
+    question: "What is the correct sequence of the Empathy Loop?",
     options: [
-      "“Let me tell you what you should do.”",
-      "“It’s not that bad, don’t worry.”",
-      "“Sounds like that was frustrating.”",
-      "“I know exactly how you feel.”"
+      "Ask a question, then reflect, then share",
+      "Share your experience, then ask, then listen",
+      "Let them finish, reflect their feeling, ask one open question",
+      "Listen, summarize everything they said, then advise"
     ],
     correctAnswer: 2
   },
   {
     id: 3,
-    question: "Which nonverbal cue shows emotional attunement?",
+    question: "What nonverbal cues support empathic listening?",
     options: [
-      "Crossing arms",
-      "Staring intensely",
-      "Checking your phone",
-      "Soft eye contact and warm expression"
+      "Crossed arms, steady gaze, upright posture",
+      "Looking away occasionally to avoid pressure",
+      "Softened face, slight lean forward, slow nod",
+      "Taking notes while they speak"
     ],
-    correctAnswer: 3
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "Why is a short pause before responding helpful?",
+    question: "What is the benefit of the 2-second pause before replying?",
     options: [
-      "It gives you time to rehearse advice",
-      "It speeds up the conversation",
-      "It creates pressure for the other person",
-      "It gives space for emotions to emerge"
+      "It gives you time to think of a clever response",
+      "It signals patience and care, preventing premature responses",
+      "It makes the other person feel they need to say more",
+      "It shows that you are thinking seriously"
     ],
-    correctAnswer: 3
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "What is the main purpose of empathic listening?",
+    question: "What is empathic presence?",
     options: [
-      "To quickly solve problems",
-      "To respond to emotions, not just words",
-      "To appear knowledgeable",
-      "To control the conversation"
+      "Agreeing with everything the other person says",
+      "Listening for emotional truth—noticing feelings, reflecting with care, inviting deeper sharing",
+      "Fixing problems as quickly as possible",
+      "Staying silent throughout the conversation"
     ],
     correctAnswer: 1
   }

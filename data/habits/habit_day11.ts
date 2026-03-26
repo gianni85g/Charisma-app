@@ -2,12 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day11: HabitDefinition[] = [
   {
-    id: "day11_voice",
-    title: "Daily Vocal Warm-Up",
-    description: "Do a short, gentle warm-up to steady your voice.",
-    reflectivePrompt: "Did I warm up my voice today?",
-    durationDays: 7,
-    day: 11
+    id: "day11_vocal_variety",
+    title: "Use One Vocal Shift Daily",
+    description: "In one real conversation today, consciously change your volume, pitch, or rhythm. Make one word or phrase stand out intentionally.",
+    durationDays: 5,
+    day: 11,
+    reflectivePrompt: "Which vocal shift felt most natural today? Did your voice hold more attention?"
   }
-
 ];

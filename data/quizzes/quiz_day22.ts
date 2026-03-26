@@ -4,60 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day22: QuizQuestion[] = [
   {
     id: 1,
-    question: "What are the three main levels of meaning?",
+    question: "What are the three layers of communication to read?",
     options: [
-      "Tone, speed, and volume",
+      "Volume, clarity, and speed",
       "Words, tone, and body language",
-      "Eye contact, gestures, and posture",
-      "Facts, stories, and emotions"
+      "Questions, answers, and silence",
+      "Content, format, and delivery"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What is a 'micro-shift'?",
+    question: "What is the social temperature?",
     options: [
-      "A major emotional outburst",
-      "A sudden change in environment",
-      "A small shift in tone or posture revealing emotion",
-      "A new conversation topic"
+      "The physical room temperature affecting comfort",
+      "The level of formality expected in the interaction",
+      "The emotional energy of a room—warm, neutral, or tense",
+      "How energetic people are based on the time of day"
     ],
     correctAnswer: 2
   },
   {
     id: 3,
-    question: "Why is context important when reading cues?",
+    question: "What is incongruence in communication?",
     options: [
-      "It tells you how long to maintain eye contact",
-      "It prevents misinterpreting behavior",
-      "It helps you choose the right words",
-      "It increases your speaking confidence"
+      "Speaking too quickly or too slowly",
+      "When words and signals don't align—like tension during apparent agreement",
+      "When people use complex vocabulary",
+      "A conflict between two people's opinions"
     ],
     correctAnswer: 1
   },
   {
     id: 4,
-    question: "Which cue BEST indicates hidden meaning?",
+    question: "How should you respond when you notice subtext?",
     options: [
-      "Exact words",
-      "Topic of conversation",
-      "Body language and tone shifts",
-      "Length of the conversation"
+      "Directly state what you believe they are feeling",
+      "Ignore it to avoid making the person uncomfortable",
+      "Use soft language to acknowledge it and invite sharing without pressure",
+      "Ask other people what they think the person meant"
     ],
     correctAnswer: 2
   },
   {
     id: 5,
-    question: "What should you pay attention to when decoding subtext?",
+    question: "What is social intelligence?",
     options: [
-      "One isolated behavior",
-      "Only eye contact",
-      "Sudden changes in energy or expression",
-      "Your own assumptions"
+      "Memorizing social rules and applying them rigidly",
+      "Seeing the whole interaction—noticing shifts and responding to what is really there",
+      "Talking confidently in any social situation",
+      "Never causing offense in conversation"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   }
 ];

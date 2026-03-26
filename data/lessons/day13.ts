@@ -3,235 +3,166 @@ import { Lesson } from "./types";
 export const day13: Lesson = {
   id: 13,
   day: 13,
-  title: "Breathing for Resonance & Calm",
-  description: "Use grounded breathing to steady your emotions and strengthen your voice.",
+  title: "Purposeful Body Language",
+  description: "Use your hands and face to support your words with clarity and trust.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Visual Communication",
+  identityFrame: "A person whose body language looks calm, open, and intentional.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "Guided Box Breathing (10 min)",
-      url: "https://www.youtube.com/watch?v=buqs05FDqAA"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Your body speaks before your words do.\n\nYou already trained voice and silence.\nNow you train visible meaning.\n\nGood body language makes speech easier to trust."
     },
     {
-      label: "4-7-8 Breathing Technique",
-      url: "https://www.youtube.com/watch?v=gz4G31LGyog"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Random gestures create noise.\nHidden hands reduce trust.\nToo much movement distracts.\nToo little expression feels cold."
     },
     {
-      label: "Diaphragmatic Breathing Tutorial",
-      url: "https://www.youtube.com/watch?v=kgTL5G1ibIo"
+      type: "paragraph",
+      title: "The Insight",
+      text: "Controlled gestures create clarity.\n\nYour hands should support the message.\nNot compete with it.\n\nA calm face and clear gestures make communication stronger."
     }
   ],
 
+  identityShift: "You are becoming someone whose body supports their message.\nYou are not trying to perform.\nYou are becoming someone who:\n\u2022 Moves with purpose\n\u2022 Uses open signals\n\u2022 Looks clear and trustworthy\nThat is visual confidence.",
+
+  reflectionPrompts: [
+    "Which gesture felt most natural today?",
+    "When did my hands feel random?",
+    "Tomorrow I will focus on: gesture size, open palms, or resting position."
+  ],
+
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Breath Awareness
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Breath Awareness",
-      description: "Start by noticing how your breath moves through your body.",
+      title: "Stay Inside the Gesture Box",
+      description: "Keep your gestures centered and controlled.",
       content: "",
       structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Develop awareness of shallow versus deep breathing so you can shift toward calmer, fuller breaths."
-        },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Place one hand on your chest and one on your belly.",
-            "Notice which hand rises more as you breathe.",
-            "Gently shift your breath downward so only your belly moves."
+            "Imagine a box from waist to chest.",
+            "Keep your gestures inside it.",
+            "Avoid gestures above shoulders.",
+            "Return hands to rest after each point."
           ]
         },
         {
-          type: "paragraph",
-          title: "Why this helps",
-          text: "Belly-led breathing supports a steady voice and reduces tension in your upper body."
+          type: "callout",
+          title: "Check",
+          text: "Did your movements feel more controlled?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are reducing visual noise.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Box Breathing
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Box Breathing",
-      description: "A simple rhythm that calms the nervous system.",
+      title: "Use Open Palms",
+      description: "Show openness and calm.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use a steady breathing cycle to settle your mind and relax your voice."
-        },
-        {
           type: "numbered",
-          title: "4-4-4-4 Pattern",
+          title: "Practice",
           items: [
-            "Inhale for 4 seconds.",
-            "Hold for 4 seconds.",
-            "Exhale for 4 seconds.",
-            "Hold for 4 seconds."
+            "Relax your hands.",
+            "Turn palms slightly upward or outward.",
+            "Avoid pointing.",
+            "Use this when offering ideas or feedback."
           ]
         },
         {
-          type: "paragraph",
-          title: "Why it works",
-          text: "This pattern lowers stress and creates a smoother speaking rhythm."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did open palms make your message feel softer and more trustworthy?",
+          variant: "check"
+        },
         {
-          label: "Guided Box Breathing (10 min)",
-          url: "https://www.youtube.com/watch?v=buqs05FDqAA"
+          type: "callout",
+          title: "Small Win",
+          text: "You are signaling honesty.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 3 — 4-7-8 Breathing
-    // ------------------------------------------------------------
     {
       id: 3,
-      title: "4-7-8 Breathing",
-      description: "A slow exhale technique that reduces overwhelm.",
+      title: "Match the Gesture to the Point",
+      description: "Use one gesture for one meaning.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use extended exhalation to slow your heartbeat and soften tension."
-        },
-        {
           type: "numbered",
-          title: "Steps",
+          title: "Practice",
           items: [
-            "Inhale gently for 4 seconds.",
-            "Hold your breath for 7 seconds.",
-            "Exhale slowly for 8 seconds."
+            "Count on fingers for lists.",
+            "Use a small pinch for detail.",
+            "Open both hands for a bigger idea.",
+            "Then return to neutral."
           ]
         },
         {
-          type: "paragraph",
-          title: "Best use",
-          text: "Try this before bed, before a difficult conversation, or when emotions spike."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did the gesture make the point clearer?",
+          variant: "check"
+        },
         {
-          label: "4-7-8 Breathing Technique",
-          url: "https://www.youtube.com/watch?v=gz4G31LGyog"
+          type: "callout",
+          title: "Small Win",
+          text: "You are making ideas easier to see.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Diaphragmatic Breathing
-    // ------------------------------------------------------------
     {
       id: 4,
-      title: "Diaphragmatic Breathing",
-      description: "Build strength in your breath for a fuller, more resonant voice.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use deeper belly breathing to support a warm and steady vocal tone."
-        },
-        {
-          type: "bullets",
-          title: "How to Practice",
-          items: [
-            "Sit or lie comfortably.",
-            "Place a hand on your belly to feel movement.",
-            "Inhale so your belly rises gently.",
-            "Exhale slowly while keeping shoulders relaxed."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Keep the movement soft and smooth. Avoid forcing the belly outward."
-        }
-      ],
-      videos: [
-        {
-          label: "Diaphragmatic Breathing Tutorial",
-          url: "https://www.youtube.com/watch?v=kgTL5G1ibIo"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 5 — Evening Breath Reflection
-    // ------------------------------------------------------------
-    {
-      id: 5,
-      title: "Evening Breath Reflection",
-      description: "Review how breathing shaped your presence today.",
+      title: "Use the Steeple as a Rest Position",
+      description: "Train a calm, confident listening posture.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Which breathing technique felt most supportive?",
-            "Did deeper breathing help calm me today?",
-            "Did it change how my voice sounded?",
-            "Where could I use breath more intentionally tomorrow?"
+            "Lightly touch your fingertips together.",
+            "Keep your palms slightly apart.",
+            "Hold your hands at navel or chest height.",
+            "Relax your shoulders."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "While someone is speaking, bring your hands into a light steeple and hold eye contact without moving your hands.\n\nUse it while listening or pausing."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did it make you feel calmer and more composed?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building quiet authority.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // EXERCISES
-  // ------------------------------------------------------------
-  exercises: [
-    "Practice 3 minutes of box breathing.",
-    "Use 4-7-8 breathing once during the day.",
-    "Try diaphragmatic breathing for 2 minutes while sitting or lying down."
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (Placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" },
-    { id: 4, question: "", answer: "" },
-    { id: 5, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (Placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  // ------------------------------------------------------------
-  // HABIT
-  // ------------------------------------------------------------
-  habits: [
-    {
-      id: "day13_breath",
-      title: "Breath Control Habit",
-      description: "Use one calming breath technique during your day.",
-      reflectivePrompt: "Did I practice calm breathing today?",
-      durationDays: 20,
-      day: 13
     }
   ]
 };

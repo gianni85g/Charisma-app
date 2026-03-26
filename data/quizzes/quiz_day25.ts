@@ -4,59 +4,60 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day25: QuizQuestion[] = [
   {
     id: 1,
-    question: "What does it mean to speak in headlines?",
+    question: "What physical step prepares you to speak with conviction?",
     options: [
-      "Start with a long explanation",
-      "Start with the main idea first",
-      "Speak faster than usual",
-      "Use dramatic gestures"
+      "Standing up and raising your volume",
+      "Taking one slow breath, lowering your pace, and pausing after the first idea",
+      "Maintaining intense eye contact",
+      "Memorizing your key points word for word"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "Which phrase is considered verbal noise?",
+    question: "What is sincere framing?",
     options: [
-      "“Here’s the main idea…”",
-      "“Let me clarify…”",
-      "“To be honest…”",
-      "“My point is…”"
+      "Agreeing with others before sharing your view",
+      "Using phrases like 'What I realized is...' to signal personal truth",
+      "Framing your idea as a question first",
+      "Complimenting the other person before disagreeing"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "What improves clarity the most?",
+    question: "Why should you use 'I' instead of 'we all' in conversation?",
     options: [
-      "Sharing multiple ideas at once",
-      "Adding many examples",
-      "One idea → one example → stop",
-      "Speaking with high energy"
+      "Because 'we' sounds too formal",
+      "To avoid including others in your mistake",
+      "To own your perspective directly and build authenticity",
+      "Because it makes sentences shorter"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "What is the purpose of intentional pauses?",
+    question: "How long should a brief insight last?",
     options: [
-      "To think of unrelated things",
-      "To let your point land clearly",
-      "To make conversations longer",
-      "To appear uncertain"
+      "As long as needed to explain fully",
+      "At least 2 minutes to sound credible",
+      "Under 20 seconds—one idea, one example, then stop",
+      "Exactly 3 sentences"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "What defines high-value communication?",
+    question: "What is sincere conviction?",
     options: [
-      "More words, more impact",
-      "Speak less, say more with clarity",
-      "Predict what others want to hear",
-      "Impress with complexity"
+      "Speaking confidently regardless of what you believe",
+      "Using 'I' with confidence, speaking from truth, keeping insight simple",
+      "Never changing your position even when presented with new information",
+      "Rehearsing your speech until it is perfect"
     ],
     correctAnswer: 1
   }

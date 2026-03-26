@@ -3,30 +3,31 @@ export interface Flashcard {
   question: string;
   answer: string;
 }
+
 export const flashcards_day21: Flashcard[] = [
   {
     id: 1,
-    question: "What should you focus on before the content of someone's words?",
-    answer: "The emotion behind the message—the tone, energy, and feeling."
+    question: "What signals should you watch for to notice someone's emotion?",
+    answer: "Watch tone, pace, and facial tension. Notice sighs, pauses, or heavy energy beyond the words being spoken."
   },
   {
     id: 2,
-    question: "What is a simple example of an empathy reflection?",
-    answer: "“Sounds like that was frustrating.”"
+    question: "How does the Empathy Loop work?",
+    answer: "Let them finish, reflect what they feel or mean, ask one open question, and share briefly only if it helps connection."
   },
   {
     id: 3,
-    question: "What nonverbal signals show emotional attunement?",
-    answer: "Soft eye contact, warm expression, gentle nods, and matching pace."
+    question: "What nonverbal signals support empathic listening?",
+    answer: "Soften your face, lean in slightly, nod slowly once, and use light encouragers like 'I see.' Your body signals safety."
   },
   {
     id: 4,
-    question: "Why is a short pause before responding helpful?",
-    answer: "It gives space for the other person to express themselves fully."
+    question: "Why is the 2-second pause important in empathic listening?",
+    answer: "Waiting 1-2 seconds before replying shows patience and care, and prevents you from responding before truly hearing the feeling."
   },
   {
     id: 5,
-    question: "What is the main goal of empathic listening?",
-    answer: "To respond to emotions, not just words."
+    question: "What is empathic presence?",
+    answer: "Listening for the emotional truth—noticing feelings, reflecting with care, and inviting deeper sharing without trying to fix."
   }
 ];

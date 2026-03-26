@@ -3,30 +3,31 @@ export interface Flashcard {
   question: string;
   answer: string;
 }
+
 export const flashcards_day27: Flashcard[] = [
   {
     id: 1,
-    question: "What is the core of soft power influence?",
-    answer: "Calm clarity without pressure."
+    question: "What is the Verbal Hold?",
+    answer: "A calm sentence that pauses an interruption: 'Let me finish this point, then I'll come back to you.' It protects your space without conflict."
   },
   {
     id: 2,
-    question: "What is a gentle assertion?",
-    answer: "\"Here’s what I think… and I’m open to your thoughts too.\""
+    question: "How does an open palm support holding the floor?",
+    answer: "Raising one relaxed open palm while finishing your sentence visually signals 'wait' without aggression—reinforcing the verbal boundary."
   },
   {
     id: 3,
-    question: "What is a non-attached suggestion?",
-    answer: "Offering ideas without emotional pressure, like “One option could be…”"
+    question: "What is the purpose of the Repeat the Promise technique?",
+    answer: "Saying 'Let me finish this, and then Alex, I'd like your view' shows that the interrupter will be heard, reducing their defensiveness."
   },
   {
     id: 4,
-    question: "How can questions increase influence?",
-    answer: "They guide thinking without forcing agreement."
+    question: "How do you set group norms around interruptions?",
+    answer: "Wait for a natural moment, say 'Let's let people finish their thought,' and apply it evenly to everyone—leading the dynamic, not just reacting."
   },
   {
     id: 5,
-    question: "Why does soft power feel good to others?",
-    answer: "It respects autonomy and invites collaboration."
+    question: "What is boundary confidence?",
+    answer: "Holding the floor calmly, signaling respect while staying firm, and returning the floor with control—protecting your voice without force."
   }
 ];

@@ -3,30 +3,31 @@ export interface Flashcard {
   question: string;
   answer: string;
 }
+
 export const flashcards_day12: Flashcard[] = [
   {
     id: 1,
-    question: "Why are pauses important in speaking?",
-    answer: "They create clarity, confidence, and help listeners absorb key points."
+    question: "What is a micro-pause and when do you use it?",
+    answer: "A micro-pause is a brief pause where a comma would be. It slows your pace, making speech clearer and easier to follow."
   },
   {
     id: 2,
-    question: "What is a micro-pause?",
-    answer: "A small half-second pause used at natural break points."
+    question: "What is an impact pause?",
+    answer: "An impact pause is a 1-2 second silence before your most important phrase. It creates attention and makes the message stronger."
   },
   {
     id: 3,
-    question: "What is an impact pause?",
-    answer: "A 1–2 second pause used before or after an important point."
+    question: "How do you replace a filler word?",
+    answer: "Catch the urge to say a filler, close your mouth, take one silent breath, and speak when ready."
   },
   {
     id: 4,
-    question: "How do pauses reduce filler words?",
-    answer: "They give your brain a moment to think without saying 'um' or 'uh.'"
+    question: "Why do short sentences help clean speech?",
+    answer: "Short sentences force you to say one thought, stop, and start fresh—reducing fillers and making speech more precise."
   },
   {
     id: 5,
-    question: "What is the main sign you need more pausing?",
-    answer: "If you rush or use frequent fillers during speech."
+    question: "What is verbal composure?",
+    answer: "Speaking without clutter by pausing on purpose, replacing fillers with breath, and finishing sentences cleanly."
   }
 ];

@@ -3,184 +3,188 @@ import { Lesson } from "./types";
 export const day26: Lesson = {
   id: 26,
   day: 26,
-  title: "Speaking With Depth & Meaning",
-  description: "Learn to express ideas with clarity, emotional resonance, and memorable simplicity.",
+  title: "Warmth & Authority Balance",
+  description: "Help people feel safe and guided at the same time.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Balanced Charisma",
+  identityFrame: "A person who combines kindness with calm authority.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "How to Say Something Meaningful in Conversation",
-      url: "https://www.youtube.com/shorts/pJGt3i6OwZU"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Warmth makes people relax.\nAuthority makes people trust.\n\nReal charisma holds both.\nToday you practice the balance."
+    },
+    {
+      type: "paragraph",
+      title: "The Problem",
+      text: "Too much warmth can feel unclear.\nToo much authority can feel cold.\n\nThe balance creates magnetism."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Start warm.\nEnd strong.\n\nAcknowledge people.\nThen guide clearly."
     }
+  ],
+
+  identityShift: "You are becoming someone people both like and respect.\nYou are not trying to be dominant.\nYou are becoming someone who:\n\u2022 Opens with warmth\n\u2022 Leads with calm clarity\n\u2022 Sets direction without harshness\nThat is balanced leadership.",
+
+  reflectionPrompts: [
+    "When did I balance warmth and authority well?",
+    "Did I lean too soft or too hard?",
+    "Tomorrow I will focus on: opening warmly, ending strongly, or setting boundaries."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Preparing a Meaningful Moment (Combined Step)
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Preparing a Meaningful Moment",
-      description: "Slow down, breathe, and speak from sincere personal truth.",
+      title: "Learn the Two Dimensions",
+      description: "Know what warmth and authority each look like.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Depth comes from presence. A calm beginning helps your listener feel the weight of what you are about to say."
-        },
-        {
-          type: "numbered",
-          title: "How to Prepare",
+          type: "bullets",
+          title: "Warmth Cues",
           items: [
-            "Take one slow breath before speaking.",
-            "Start your sentence slightly slower than usual.",
-            "Give your first idea time to land."
+            "Soft eyes",
+            "Small smile",
+            "Open posture"
           ]
         },
         {
           type: "bullets",
-          title: "Helpful Starters",
+          title: "Authority Cues",
           items: [
-            "“What I realized is…”",
-            "“Something important to me is…”",
-            "“What I’ve learned is…”"
+            "Stillness",
+            "Slower pace",
+            "Calm breath"
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "“What I’ve learned is that slowing down makes conversations richer.”"
-        }
-      ],
-      videos: [
+          text: "You greet someone with a smile (warmth), then speak slowly and clearly when making your point (authority)."
+        },
         {
-          label: "How to Say Something Meaningful in Conversation",
-          url: "https://www.youtube.com/shorts/pJGt3i6OwZU"
+          type: "callout",
+          title: "Check",
+          text: "Which side is more natural for you?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning both channels.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — 20-Second Insights (Clarified)
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "20-Second Insights",
-      description: "Short messages with one clear idea feel deeper and are easier to remember.",
+      title: "Start Warm, End Strong",
+      description: "Open with connection, close with clarity.",
       content: "",
       structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Create small, focused insights instead of long explanations. Depth does not require length—it requires clarity."
-        },
-        {
-          type: "paragraph",
-          title: "How to Do It",
-          text: "Share one idea, give one short example, then stop. This keeps your message clean and impactful."
-        },
-        {
-          type: "example",
-          title: "Example",
-          text: "“Being present changes everything. Yesterday I put my phone down for two minutes, and the whole conversation improved.”"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Emotional Coloring (Clarified)
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Emotional Coloring",
-      description: "Use tone changes to highlight how you feel without using extra words.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why It Helps",
-          text: "Small tone shifts help your listener understand the emotion behind your message. It makes your words feel alive and sincere."
-        },
-        {
-          type: "bullets",
-          title: "Tone Cues",
-          items: [
-            "Softer tone → sharing something vulnerable",
-            "Warmer tone → expressing appreciation",
-            "Slower tone → emphasizing importance",
-            "More energy → showing excitement"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Keep shifts gentle. The goal is clarity, not performance."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Evening Depth Reflection
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Evening Depth Reflection",
-      description: "Review the moments where you expressed meaning today.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Purpose",
-          text: "Daily reflection strengthens your ability to speak with depth naturally."
-        },
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Did I slow down before meaningful points?",
-            "Did I speak from personal truth?",
-            "Did I share one short, memorable insight?"
+            "Greet warmly.",
+            "Listen fully.",
+            "State your point clearly.",
+            "End with a slower, firmer final sentence."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"I understand your concern—that makes sense. We'll move forward with this plan and review it next week.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the interaction feel safe and clear?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are sequencing charisma well.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Share one 20-second insight today.",
-    "Use a single slow breath before saying something important.",
-    "Add gentle emotional coloring to one sentence."
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  habits: [
+    },
     {
-      id: "day26_depth",
-      title: "Insight Habit",
-      description: "Share one short, genuine insight daily.",
-      reflectivePrompt: "Did I speak with depth today?",
-      durationDays: 20,
-      day: 26
+      id: 3,
+      title: "Use Boundary Statements",
+      description: "Set limits without sounding harsh.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Start with: \"I appreciate...\"",
+            "Then say: \"Right now I need...\"",
+            "Keep your tone steady."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"I appreciate the input. Right now I need us to stay focused on this decision.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the boundary feel respectful?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are leading without defensiveness.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: "Use a Visual Anchor",
+      description: "Shift physically when it is time to lead.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Notice when the room needs more focus.",
+            "Move to a clear spot in the room.",
+            "Place your hands lightly on a table or chair.",
+            "Deliver your point from there."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "You step slightly forward, place your hands on the table, and say:\n\"Let's align on the next step.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did attention change when you anchored yourself physically?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are using space to support authority.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

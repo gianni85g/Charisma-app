@@ -4,59 +4,60 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day26: QuizQuestion[] = [
   {
     id: 1,
-    question: "What creates depth in communication?",
+    question: "Which combination of cues signals warmth?",
     options: [
-      "Speaking faster",
-      "Adding dramatic gestures",
-      "Slowing down before important points",
-      "Using complex vocabulary"
-    ],
-    correctAnswer: 2
-  },
-  {
-    id: 2,
-    question: "Which sentence reflects personal truth?",
-    options: [
-      "“Everyone thinks this…”",
-      "“What I realized is…”",
-      "“You should learn this…”",
-      "“I guess maybe…”"
+      "Stillness, slower pace, calm breath",
+      "Soft eyes, small smile, open posture",
+      "Firm handshake, direct eye contact, upright stance",
+      "Raised eyebrows, loud voice, fast speech"
     ],
     correctAnswer: 1
   },
   {
-    id: 3,
-    question: "What is a 20-second insight?",
+    id: 2,
+    question: "Which combination of cues signals authority?",
     options: [
-      "A long monologue",
-      "A short idea + one example + stop",
-      "A complicated explanation",
-      "A list of unrelated thoughts"
+      "Soft eyes, nodding frequently, leaning back",
+      "Loud voice, quick movements, wide gestures",
+      "Stillness, slower pace, calm breath",
+      "Smiling constantly, open arms, casual posture"
+    ],
+    correctAnswer: 2
+  },
+  {
+    id: 3,
+    question: "What does 'Start Warm, End Strong' mean?",
+    options: [
+      "Begin with a warm drink and end the meeting sharply",
+      "Open with warmth and listening, then close with a clear, firmer statement",
+      "Always apologize first and then state your position",
+      "Be friendly at the start and strict throughout"
     ],
     correctAnswer: 1
   },
   {
     id: 4,
-    question: "How does tone add meaning?",
+    question: "What is the structure of a boundary statement?",
     options: [
-      "Speaking as loudly as possible",
-      "Keeping a flat tone",
-      "Using softer or slower tone for emotional impact",
-      "Changing topics frequently"
+      "Start with 'I need' and end with a request",
+      "Start with 'I appreciate...' then say 'Right now I need...'",
+      "Say your boundary first, then thank them afterward",
+      "Explain why you are setting the limit in full detail"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "What is the purpose of emotional coloring?",
+    question: "What is balanced charisma?",
     options: [
-      "To sound dramatic",
-      "To manipulate emotions",
-      "To highlight the importance of your message",
-      "To avoid emotion entirely"
+      "Being consistently warm in all situations",
+      "Switching between warmth and authority randomly",
+      "Combining kindness with calm authority—people both like and respect you",
+      "Acting formal at work and relaxed at home"
     ],
     correctAnswer: 2
   }

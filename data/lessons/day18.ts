@@ -3,250 +3,187 @@ import { Lesson } from "./types";
 export const day18: Lesson = {
   id: 18,
   day: 18,
-  title: "Vulnerability & Personal Stories",
-  description: "Learn how to share personal stories in a light and safe way.",
+  title: "Concrete & Credible Language",
+  description: "Sound practical, fair, and easy to trust.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Credible Communication",
+  identityFrame: "A person whose language feels clear, grounded, and believable.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "The Power of Vulnerability (TED Talk)",
-      url: "https://www.youtube.com/watch?v=iCvmsMzlF7o"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Specific language builds trust.\nVague words create doubt.\n\nToday you make your communication more concrete and more credible."
     },
     {
-      label: "Communicating with vulnerability",
-      url: "https://www.youtube.com/watch?v=c4CvGm44HvA"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Abstract language sounds weak.\nOver-selling sounds risky.\n\nPeople trust what they can picture."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Clarity + balance = credibility.\n\nBe specific.\nName the risk.\nGive the next step."
     }
+  ],
+
+  identityShift: "You are becoming someone whose words feel solid.\nYou are not trying to sound impressive.\nYou are becoming someone who:\n\u2022 Speaks with specifics\n\u2022 Sounds fair, not dramatic\n\u2022 Makes the next move clear\nThat is credible influence.",
+
+  reflectionPrompts: [
+    "Which vague word did I replace today?",
+    "Did I name risk calmly?",
+    "Tomorrow I will focus on: specificity, fairness, or next steps."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "What Vulnerability Really Means",
-      description: "Share something true, simple, and calm.",
+      title: "Replace Vague Words",
+      description: "Swap general words for specific ones.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Understand that vulnerability is about being honest in a gentle way. It is not dramatic or heavy."
+          title: "Make It Real",
+          text: "Vague words create distance.\nSpecific words create clarity.\nName the real thing people can picture."
         },
         {
-          type: "bullets",
-          title: "Healthy Vulnerability Looks Like",
+          type: "numbered",
+          title: "Your Practice",
           items: [
-            "Short and simple",
-            "Honest but light",
-            "Calm and grounded",
-            "Easy for others to receive"
+            "Notice one vague phrase.",
+            "Replace it with a specific noun, number, or date.",
+            "Say it again."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Examples",
+          text: "\"Soon\" → \"by Friday\"\n\"Improve the process\" → \"cut the form from 5 steps to 3\"\n\"We should fix this quickly\" → \"Let's fix this by tomorrow morning\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Was the message easier to picture?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You made your words clearer and stronger.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: "Use Evidence, Risk, Next",
+      description: "Balance optimism with realism.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Give one piece of evidence.",
+            "Name one risk.",
+            "Offer one next step."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "“I felt nervous before the meeting, so I took a slow breath. It helped me feel more steady.”"
-        }
-      ],
-      videos: [
-        {
-          label: "The Power of Vulnerability (TED Talk)",
-          url: "https://www.youtube.com/watch?v=iCvmsMzlF7o"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 2
-    // ------------------------------------------------------------
-    {
-      id: 2,
-      title: "The 3 Levels of Safe Vulnerability",
-      description: "Start with small, easy shares.",
-      content: "",
-      structuredContent: [
-        {
-          type: "bullets",
-          title: "Levels",
-          items: [
-            "Level 1: A light personal detail (example: “I used to be shy.”)",
-            "Level 2: A mild emotion (example: “I felt stressed this morning.”)",
-            "Level 3: A small insight (example: “I'm learning to slow down.”)"
-          ]
+          text: "\"The new process reduced delays last week (evidence).\nThere's still a risk of confusion during the transition (risk).\nLet's test it with one team before scaling (next step).\""
         },
         {
-          type: "paragraph",
-          title: "Tip",
-          text: "Most daily conversations only need Level 1 or Level 2."
+          type: "callout",
+          title: "Check",
+          text: "Did this make your message sound more objective?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building balanced credibility.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 3
-    // ------------------------------------------------------------
     {
       id: 3,
-      title: "Sharing a Grounded Emotion",
-      description: "Explain a feeling in a short and steady way.",
+      title: "Use Neutral Risk Language",
+      description: "Name downsides without drama.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Practice Steps",
+          title: "Practice",
           items: [
-            "Say the feeling: “I felt nervous.”",
-            "Say when it happened: “Before the meeting.”",
-            "Say how you stayed calm: “I took a slow breath.”",
-            "Share a small insight: “It helped me feel more present.”"
+            "Use words like constraint, trade-off, or uncertainty.",
+            "Avoid blame.",
+            "Stay factual."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "This style is honest but controlled. It builds trust without feeling heavy."
-        }
-      ],
-      videos: [
+          text: "Instead of: \"This is a problem because the team didn't deliver on time.\"\nSay: \"There's a timing constraint here, and a trade-off between speed and quality.\""
+        },
         {
-          label: "Communicating with vulnerability",
-          url: "https://www.youtube.com/watch?v=c4CvGm44HvA"
+          type: "callout",
+          title: "Check",
+          text: "Did the conversation stay calmer?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are sounding steady under pressure.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 4
-    // ------------------------------------------------------------
     {
       id: 4,
-      title: "Boundaries for Healthy Sharing",
-      description: "Keep your sharing safe and comfortable.",
+      title: "Make the Next Move Easy to See",
+      description: "End with one clear action.",
       content: "",
       structuredContent: [
         {
-          type: "bullets",
-          title: "Avoid",
+          type: "paragraph",
+          title: "Create Momentum",
+          text: "Good communication does not stop at clarity.\nIt creates movement."
+        },
+        {
+          type: "numbered",
+          title: "Your Practice",
           items: [
-            "Sharing trauma in casual conversations",
-            "Telling long emotional stories",
-            "Speaking before you feel calm",
-            "Using vulnerability to get comfort or attention"
+            "Say the action.",
+            "Say who will do it.",
+            "Say when."
           ]
         },
         {
           type: "paragraph",
-          title: "Reminder",
-          text: "Vulnerability is about openness, not intensity."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 5
-    // ------------------------------------------------------------
-    {
-      id: 5,
-      title: "Evening Vulnerability Review",
-      description: "Reflect on how you shared today.",
-      content: "",
-      structuredContent: [
+          title: "Examples",
+          text: "\"I'll send the draft today, and you can review it by tomorrow afternoon.\"\nOr: \"Let's finalize this now, and I'll share the update with the team by 5 PM.\""
+        },
         {
-          type: "numbered",
-          title: "Questions",
-          items: [
-            "Did I share something honest today?",
-            "Did I stay calm and balanced?",
-            "Did sharing help connection?",
-            "Was my sharing light and appropriate?"
-          ]
+          type: "callout",
+          title: "Check",
+          text: "Could everyone see the next move clearly?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You made action easier.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Share one light personal detail today.",
-    "Practice the grounded emotion formula.",
-    "Notice one moment when openness improved connection."
-  ],
-
-  habits: [
-    {
-      id: "day18_vulnerability",
-      title: "Vulnerability Habit",
-      description: "Share one small, honest insight each day.",
-      reflectivePrompt: "Did I share something honest today?",
-      durationDays: 20,
-      day: 18
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "What is healthy vulnerability?", answer: "Short, honest, calm sharing." },
-    { id: 2, question: "What is Level 1 vulnerability?", answer: "A light personal detail." },
-    { id: 3, question: "What helps a grounded emotion?", answer: "Feeling → context → calm step → insight." },
-    { id: 4, question: "What should you avoid?", answer: "Oversharing strong emotions or trauma." },
-    { id: 5, question: "What is the goal of vulnerability?", answer: "To build gentle connection." }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ
-  // ------------------------------------------------------------
-  quiz: [
-    {
-      id: 1,
-      question: "What is the purpose of vulnerability?",
-      options: [
-        "To impress others",
-        "To build gentle connection",
-        "To get attention",
-        "To share everything"
-      ],
-      correctAnswer: 1
-    },
-    {
-      id: 2,
-      question: "What is a Level 1 share?",
-      options: [
-        "A long emotional story",
-        "A light personal detail",
-        "A deep fear",
-        "A sad memory"
-      ],
-      correctAnswer: 1
-    },
-    {
-      id: 3,
-      question: "What is the first step of grounded emotional sharing?",
-      options: ["Add context", "Name the feeling", "Share insight", "Add calm regulation"],
-      correctAnswer: 1
-    },
-    {
-      id: 4,
-      question: "Which should you avoid?",
-      options: [
-        "Short, calm honesty",
-        "Level 1 and 2 sharing",
-        "Oversharing heavy stories",
-        "Simple insights"
-      ],
-      correctAnswer: 2
-    },
-    {
-      id: 5,
-      question: "What does healthy vulnerability feel like?",
-      options: [
-        "Dramatic",
-        "Intense",
-        "Calm and light",
-        "Confusing"
-      ],
-      correctAnswer: 2
     }
   ]
 };

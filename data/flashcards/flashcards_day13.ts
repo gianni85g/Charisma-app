@@ -3,30 +3,31 @@ export interface Flashcard {
   question: string;
   answer: string;
 }
+
 export const flashcards_day13: Flashcard[] = [
   {
     id: 1,
-    question: "What is the goal of breath awareness?",
-    answer: "To notice whether you're breathing shallowly or deeply and shift to calmer breathing."
+    question: "What is the gesture box?",
+    answer: "An imaginary zone from waist to chest where gestures should stay. Keeping gestures inside reduces visual noise and looks more controlled."
   },
   {
     id: 2,
-    question: "What is the box breathing pattern?",
-    answer: "Inhale 4 seconds, hold 4, exhale 4, hold 4."
+    question: "What do open palms signal to others?",
+    answer: "Open palms signal openness, honesty, and calm. They make your message feel softer and more trustworthy."
   },
   {
     id: 3,
-    question: "What is the 4-7-8 breathing technique used for?",
-    answer: "To reduce stress, calm anxiety, and help with sleep."
+    question: "How should gestures relate to what you are saying?",
+    answer: "Each gesture should support one meaning—counting for lists, a pinch for detail, open hands for bigger ideas. Return to neutral after each."
   },
   {
     id: 4,
-    question: "How do you perform diaphragmatic breathing?",
-    answer: "Breathe so only the belly rises while the chest stays relatively still."
+    question: "What is the steeple position used for?",
+    answer: "The steeple (fingertips lightly touching) is a calm rest position used while listening or pausing. It signals quiet authority."
   },
   {
     id: 5,
-    question: "Why does controlled breathing improve vocal resonance?",
-    answer: "It stabilizes airflow and supports a smoother, stronger voice."
+    question: "What is visual confidence?",
+    answer: "Using purposeful, controlled body language—moving with intention, using open signals—so you look clear and trustworthy."
   }
 ];

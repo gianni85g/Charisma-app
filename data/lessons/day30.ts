@@ -3,188 +3,193 @@ import { Lesson } from "./types";
 export const day30: Lesson = {
   id: 30,
   day: 30,
-  title: "Phase 3 Assessment & Charisma Identity Integration",
-  description: "Review your growth and integrate all Phase 3 skills into your long-term identity.",
+  title: "Connection Integration",
+  description: "Close the Connection phase by defining your style, assessing your progress, and anchoring your new identity.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Identity Integration",
+  identityFrame: "A person who embodies calm, warmth, clarity, and influence as part of who they are.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "Charisma Identity Integration",
-      url: "https://www.youtube.com/watch?v=Ot-mbY_Q7ig"
+      type: "paragraph",
+      title: "Start Here",
+      text: "This is not the end.\nIt is the integration point.\n\nYou completed the Connection phase.\nYou trained presence, expression, and connection.\n\nNow you make it yours.\nKeep what works.\nLet it become natural."
+    },
+    {
+      type: "paragraph",
+      title: "The Problem",
+      text: "Skills fade when they stay disconnected.\n\nIf charisma feels like a checklist, it will not last.\nYou cannot think your way through every interaction.\n\nIt must become automatic."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "What you repeat becomes who you are.\n\nWhen you define your style and anchor it physically, your progress becomes stable.\nThis is how practice becomes personality."
     }
+  ],
+
+  identityShift: "You are becoming someone who no longer performs charisma.\nYou live it.\nYou are someone who:\n\u2022 Shows calm presence\n\u2022 Speaks with clarity\n\u2022 Connects with depth\n\u2022 Leads with warmth and strength\nThat is integrated charisma.",
+
+  reflectionPrompts: [
+    "Which charisma skill now feels natural?",
+    "What is my personal charisma style?",
+    "Which one skill will I keep training next?"
   ],
 
   steps: [
     {
       id: 1,
-      title: "Morning Reflection",
-      description: "Start with awareness, gratitude, and grounding.",
-      content: "",
-      structuredContent: [
-        {
-          type: "bullets",
-          title: "3 Questions",
-          items: [
-            "What skill improved most during this phase?",
-            "What connection moment am I proud of?",
-            "What felt most natural to me?"
-          ]
-        }
-      ]
-    },
-
-    {
-      id: 2,
-      title: "Phase 3 Skills Assessment",
-      description: "Rate your competence across Phase 3 abilities to understand your progress.",
+      title: "Assess Your Phase 3 Skills",
+      description: "Measure your progress in connection and influence.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Instructions",
-          text: "Rate each skill from 1 to 5, where 1 means it still feels unfamiliar and 5 means you apply it naturally."
+          title: "The Key Idea",
+          text: "Awareness shows growth.\nYou improve what you measure."
         },
         {
           type: "bullets",
-          title: "Skills to Rate",
+          title: "Rate yourself from 1 to 5 on:",
           items: [
             "Empathic listening",
             "Reading social cues",
-            "Group presence",
-            "Warm–authority balance",
-            "High-value communication",
-            "Speaking with depth",
-            "Soft power influence",
-            "Emotional intelligence",
-            "Social calibration"
+            "Mirroring and calibration",
+            "Emotional regulation",
+            "Warmth and authority",
+            "Respectful disagreement",
+            "Soft power influence"
           ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Which skill feels automatic now?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are seeing how far you have come.",
+          variant: "win"
         }
       ]
     },
-
     {
-      id: 3,
-      title: "Identity Integration Exercise",
-      description: "Define the kind of charismatic person you are becoming.",
+      id: 2,
+      title: "Define Your Charisma Style",
+      description: "Name the natural flavor of your presence.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Your charisma becomes more stable when you connect it to your identity rather than isolated techniques."
+          title: "The Key Idea",
+          text: "Clarity creates consistency.\nWhen you name your style, you reinforce it."
         },
         {
-          type: "paragraph",
-          title: "Prompt",
-          text: "Complete the sentence: 'My natural charisma style is…' (examples: warm, calm, vibrant, thoughtful, confident)."
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Choose 2 to 3 words that feel true.",
+            "Examples: calm, thoughtful, warm, steady, observant, confident.",
+            "Complete this sentence: \"My natural charisma style is...\""
+          ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "My natural style is calm presence with thoughtful communication."
+          text: "\"My natural charisma style is calm, clear, and grounded.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Does the sentence feel real, not performative?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are making charisma personal.",
+          variant: "win"
         }
       ]
     },
-
     {
-      id: 4,
-      title: "Presence Integration Meditation",
-      description: "Use breath and awareness to embody your charisma identity.",
+      id: 3,
+      title: "Anchor It with a Short Meditation",
+      description: "Use breath to embody your identity.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Tip",
-          text: "Use the guided video to reinforce stillness, grounding, and intention."
-        }
-      ],
-      videos: [
+          title: "The Key Idea",
+          text: "The body learns through repetition.\nFeeling reinforces identity.\n\nReturn to the app and complete your daily habits, revisit previous lessons.\nBuild your own daily rhythm.\nThis is how the change becomes permanent."
+        },
         {
-          label: "Charisma Identity Integration",
-          url: "https://www.youtube.com/watch?v=Ot-mbY_Q7ig"
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Sit upright.",
+            "Inhale slowly.",
+            "Repeat your identity statement silently.",
+            "Exhale and let your body match it.",
+            "Continue for 3 minutes."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "Inhale → \"calm and clear\"\nExhale → relax shoulders and slow breath"
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did your body begin to align with the words?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are turning identity into felt experience.",
+          variant: "win"
         }
       ]
     },
-
     {
-      id: 5,
-      title: "Evening Identity Reflection",
-      description: "Finalize and strengthen your updated charisma identity.",
+      id: 4,
+      title: "Choose Your Long-Term Focus",
+      description: "Keep one deliberate growth path beyond Day 30.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Which behaviors now feel natural and effortless?",
-            "What skill do I want to keep practicing long-term?",
-            "How do I want to show up in conversations from now on?"
-          ]
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // NEW STEP 6 — COURSE COMPLETION MESSAGE
-    // ------------------------------------------------------------
-    {
-      id: 6,
-      title: "Course Completed",
-      description: "You have completed the full 30-day Charisma Training Program.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Congratulations",
-          text: "You have successfully completed all three phases of the program. You have built awareness, expression, presence, emotional intelligence, and influence skills that will continue to grow with practice."
-        },
-        {
-          type: "bullets",
-          title: "Your Next Options",
-          items: [
-            "Continue practicing any skill you want to strengthen further.",
-            "Use the daily habits to reinforce your charisma long-term.",
-            "Revisit any past lesson for targeted improvement.",
-            "Restart the program from Day 1 to deepen your mastery."
+            "Pick one skill that still needs practice.",
+            "Keep one daily trigger from the course.",
+            "Choose a future date to review your progress."
           ]
         },
         {
           type: "paragraph",
-          title: "Final Note",
-          text: "Charisma is not a performance. It is a way of showing up—calm, confident, and connected. You now have the tools to continue growing independently."
+          title: "Example",
+          text: "Focus: pausing\nTrigger: before every important sentence\nReview: in 2 weeks"
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Do you have a clear path forward?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building long-term mastery.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Complete your Phase 3 skill ratings.",
-    "Write your charisma identity sentence.",
-    "Do the presence integration meditation."
-  ],
-
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" }
-  ],
-
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  habits: [
-    {
-      id: "day30_review",
-      title: "Charisma Review Habit",
-      description: "Reflect for 60 seconds each day on how you expressed your charisma.",
-      reflectivePrompt: "Did I embody my chosen charisma identity today?",
-      durationDays: 20,
-      day: 30
     }
   ]
 };

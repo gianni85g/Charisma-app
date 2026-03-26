@@ -4,59 +4,60 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day11: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of the vocal warm-up?",
+    question: "What happens when you lower your volume for an important point?",
     options: [
-      "To make you speak louder",
-      "To prepare your voice to sound clearer and more controlled",
-      "To increase vocal speed",
-      "To avoid using pauses"
+      "People get confused and lose attention",
+      "People lean in and pay closer attention",
+      "The message becomes less credible",
+      "It signals low confidence"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "Why is pitch variation important?",
+    question: "What does a monotone voice create in listeners?",
     options: [
-      "It makes speech longer",
-      "It prevents monotone delivery and adds engagement",
-      "It lowers your vocal tone permanently",
-      "It stops you from pausing"
-    ],
-    correctAnswer: 1
-  },
-  {
-    id: 3,
-    question: "When should you slow your speaking pace?",
-    options: [
-      "During unimportant details",
-      "When explaining important or emotional ideas",
-      "Only when reading a script",
-      "Never—faster is always better"
-    ],
-    correctAnswer: 1
-  },
-  {
-    id: 4,
-    question: "Where should you feel vibration during resonant humming?",
-    options: [
-      "Only in the nose",
-      "Only in the throat",
-      "In the chest and head areas",
-      "In your shoulders"
+      "A sense of calm authority",
+      "Clearer understanding of the message",
+      "A robotic feeling that loses engagement",
+      "More trust in the speaker"
     ],
     correctAnswer: 2
   },
   {
-    id: 5,
-    question: "What is a benefit of speaking on a slow exhale?",
+    id: 3,
+    question: "When is sharp rhythm most effective?",
     options: [
-      "It makes you sound robotic",
-      "It reduces vocal clarity",
-      "It creates a calmer, more stable vocal tone",
-      "It increases speed automatically"
+      "When telling personal stories",
+      "When speaking about emotions",
+      "When stating facts or lists",
+      "When slowing down for reflection"
+    ],
+    correctAnswer: 2
+  },
+  {
+    id: 4,
+    question: "What is the correct way to highlight one word?",
+    options: [
+      "Say every word with equal emphasis",
+      "Pause before it, say it with more energy, then finish normally",
+      "Say the whole sentence louder",
+      "Use a different language to emphasize it"
+    ],
+    correctAnswer: 1
+  },
+  {
+    id: 5,
+    question: "What does expressive vocal control rely on?",
+    options: [
+      "Speaking as loudly as possible",
+      "Repeating the key message three times",
+      "Intentional changes in volume, pitch, and rhythm",
+      "Talking faster to hold attention"
     ],
     correctAnswer: 2
   }

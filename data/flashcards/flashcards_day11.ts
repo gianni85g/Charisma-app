@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day11: Flashcard[] = [
   {
     id: 1,
-    question: "What is the purpose of the vocal warm-up?",
-    answer: "To prepare your voice so it sounds warmer, clearer, and more controlled."
+    question: "What is the effect of lowering your volume for important points?",
+    answer: "A slight drop in volume makes people lean in and pay closer attention, creating more impact than getting louder."
   },
   {
     id: 2,
-    question: "Why is pitch variation important?",
-    answer: "It prevents monotone speech and makes you sound more engaging."
+    question: "Why does a monotone voice hurt charisma?",
+    answer: "A monotone voice feels robotic and loses people's attention. Small pitch changes make speech feel human and engaging."
   },
   {
     id: 3,
-    question: "When should you slow your speaking pace?",
-    answer: "When explaining something important or emotional."
+    question: "What is the difference between sharp rhythm and smooth rhythm?",
+    answer: "Sharp rhythm uses short, crisp beats—ideal for facts. Smooth rhythm lets words flow together—ideal for stories. Good speakers use both."
   },
   {
     id: 4,
-    question: "What is resonance?",
-    answer: "A warm, rich vocal quality created by using chest and head vibration."
+    question: "How do you highlight one word for emphasis?",
+    answer: "Pick the most emotional or descriptive word, pause slightly before it, say it with a little more energy, then finish normally."
   },
   {
     id: 5,
-    question: "What is the benefit of speaking on a slow exhale?",
-    answer: "It immediately creates a calmer, more stable vocal tone."
+    question: "What is expressive vocal control?",
+    answer: "Using intentional changes in volume, pitch, and rhythm to make your voice hold attention and convey energy and confidence."
   }
 ];

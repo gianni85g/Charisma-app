@@ -4,55 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day23: QuizQuestion[] = [
   {
     id: 1,
-    question: "Which three elements form the Group Presence Triangle?",
+    question: "How long should you wait before mirroring a body cue?",
     options: [
-      "High energy, fast talking, wide gestures",
-      "Grounded posture, stillness, steady eye contact",
-      "Smiling, nodding, speaking loudly",
-      "Walking around the room, leaning forward, fast pacing"
+      "Immediately—quick mirroring is most effective",
+      "2 to 3 seconds, so it looks natural and not copied",
+      "At least 10 seconds to be subtle",
+      "Only at the end of the conversation"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "How long should you hold eye contact with one person in a group?",
-    options: ["Less than 1 second", "1–2 seconds", "5–6 seconds", "Until they look away"],
-    correctAnswer: 1
+    question: "When mirroring vocal cues, what should you adjust?",
+    options: [
+      "Your vocabulary and word choice",
+      "Your accent to match theirs",
+      "One element—pace, tone, or energy",
+      "The length of your sentences"
+    ],
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "What does it mean to 'speak from the chest'?",
+    question: "In Pace, Then Lead, what do you do after matching the energy?",
     options: [
-      "Speak louder than everyone",
-      "Use rapid breathing",
-      "Project with calm, resonant breath support",
-      "Raise your shoulders while speaking"
+      "Continue matching indefinitely",
+      "Increase your own energy further",
+      "Slow your breathing, drop shoulders, and soften your pace to guide others",
+      "Abruptly change topic to redirect"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "Why is stillness important when speaking to groups?",
+    question: "How do you know if you've over-mirrored?",
     options: [
-      "It reduces distractions and signals authority",
-      "It makes you look serious",
-      "It makes the talk shorter",
-      "It allows others to speak instead"
+      "The other person stops talking",
+      "You no longer feel like yourself—you've lost your natural baseline",
+      "The conversation becomes too comfortable",
+      "People start mirroring you back"
     ],
-    correctAnswer: 0
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "What helps project both warmth and authority?",
+    question: "What is social calibration?",
     options: [
-      "Fast pacing and smiling",
-      "Clear tone with warm expression",
-      "Minimal eye contact",
-      "Crossed arms and steady pace"
+      "Copying someone's behavior exactly to build trust",
+      "Changing who you are to fit in with any group",
+      "Adjusting naturally to others—matching and leading—without losing authenticity",
+      "Speaking formally in all professional settings"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   }
 ];

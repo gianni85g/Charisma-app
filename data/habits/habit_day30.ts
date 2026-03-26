@@ -2,14 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day30: HabitDefinition[] = [
   {
-    id: "day30_review",
-    title: "Charisma Review Habit",
-    description:
-      "Reflect for 60 seconds each evening on how well you embodied your chosen charisma identity.",
-    reflectivePrompt:
-      "Did I consciously show up as the charismatic version of myself today?",
-    durationDays: 7,
-    day: 30
+    id: "day30_identity_anchor",
+    title: "Daily Identity Anchor",
+    description: "Each morning, take 3 minutes: sit upright, breathe slowly, and repeat your personal charisma style silently on the inhale. Let your body match it on the exhale.",
+    durationDays: 5,
+    day: 30,
+    reflectivePrompt: "Does your identity statement feel real? Which charisma quality felt most natural to embody today?"
   }
-
 ];

@@ -4,60 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day29: QuizQuestion[] = [
   {
     id: 1,
-    question: "What does 'match, don't mimic' mean?",
+    question: "What is the core principle of the Soft Power Mindset?",
     options: [
-      "Copy someone’s energy exactly",
-      "Adapt your energy slightly toward theirs",
-      "Act dramatically different",
-      "Mirror their gestures precisely"
+      "Speak confidently and don't show weakness",
+      "Listen only when you agree with the other person",
+      "Lead through respect and curiosity—listen first, ask for their view early",
+      "Assert your idea before anyone else does"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 2,
-    question: "What is social temperature?",
+    question: "Why do questions influence more than statements?",
     options: [
-      "A room’s physical temperature",
-      "The emotional tone of an environment",
-      "How loud people are talking",
-      "Your own mood"
+      "Questions sound less threatening",
+      "People trust their own conclusions more than yours—questions lead them there",
+      "Statements create confusion in complex topics",
+      "Questions are easier to understand"
     ],
     correctAnswer: 1
   },
   {
     id: 3,
-    question: "How should you shift your energy?",
+    question: "What is a non-attached suggestion?",
     options: [
-      "Abruptly and dramatically",
-      "By changing your personality",
-      "With subtle tonal and pace adjustments",
-      "By matching every gesture"
+      "An idea presented as optional, using phrases like 'One option could be...'",
+      "A suggestion made without any evidence",
+      "An idea that does not relate to the current problem",
+      "Advice given without caring about the outcome"
     ],
-    correctAnswer: 2
+    correctAnswer: 0
   },
   {
     id: 4,
-    question: "What is the rule for avoiding over-calibration?",
+    question: "What is the SBI feedback structure?",
     options: [
-      "Adapt completely until people like you",
-      "Stay authentic—adapt subtly",
-      "Hide your personality",
-      "Shift your energy constantly"
+      "Subject, Background, Intention",
+      "Situation, Behavior, Impact",
+      "Summary, Behavior, Instruction",
+      "Start, Build, Improve"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "Why is calibration important?",
+    question: "What is soft power influence?",
     options: [
-      "It helps you manipulate emotions",
-      "It makes communication predictable",
-      "It helps you connect naturally across situations",
-      "It lets you dominate conversations"
+      "Being passive and letting others decide",
+      "Guiding with questions, offering ideas lightly, and giving feedback clearly and fairly",
+      "Using emotional appeals to get what you want",
+      "Avoiding confrontation at all costs"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   }
 ];

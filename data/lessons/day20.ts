@@ -3,181 +3,175 @@ import { Lesson } from "./types";
 export const day20: Lesson = {
   id: 20,
   day: 20,
-  title: "Week 2 Assessment",
-  description: "Reflect on your growth, understand your strengths, and choose what to improve next.",
+  title: "Expression Integration",
+  description: "Assess your speaking tools and combine them under pressure.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Expression Integration",
+  identityFrame: "A person who uses voice, structure, and body language naturally in real situations.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "Discover Your Charisma Type (7 min)",
-      url: "https://www.youtube.com/watch?v=Takobi8jsEI"
+      type: "paragraph",
+      title: "Start Here",
+      text: "A skill becomes real when you can use it under pressure.\n\nNot in theory.\nIn a real moment.\n\nToday you stop practicing in pieces.\nToday you blend your tools.\n\nKeep it simple.\nUse what you can, not everything at once."
     },
     {
-      label: "Presence Integration Meditation (15 min)",
-      url: "https://www.youtube.com/watch?v=GGn1Vhdv0jw"
+      type: "paragraph",
+      title: "The Problem",
+      text: "It is easy to remember a skill alone.\nIt is harder to use it in real time.\n\nUnder pressure, old habits return.\nThat is where confidence is built."
+    },
+    {
+      type: "paragraph",
+      title: "The Shift",
+      text: "Real presence is integration.\n\nPause.\nVoice.\nGesture.\nClarity.\n\nAll working together in one moment.\nToday you train that shift."
     }
   ],
 
+  identityShift: "You are becoming someone who communicates with fluid confidence.\nYou are not trying to remember every tool.\nYou are becoming someone who:\n\u2022 Uses strengths naturally\n\u2022 Improves weak spots intentionally\n\u2022 Stays composed under challenge\nThat is integrated expression.",
+
+  reflectionPrompts: [
+    "Which skill helped me most today?",
+    "Which skill disappeared under pressure?",
+    "Tomorrow I will focus on one tool that I want to keep stronger."
+  ],
+
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — MORNING CHECK-IN + PRESENCE RESET (MERGED)
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Morning Check-In & Presence Reset",
-      description: "Begin with calm awareness and reconnect with your natural presence.",
+      title: "Assess Your Phase 2 Skills",
+      description: "Score your current communication tools.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Start the day grounded. A calm mind helps you reflect honestly and understand your progress."
-        },
-        {
           type: "bullets",
-          title: "Try This",
+          title: "Rate yourself from 1 to 5 on:",
           items: [
-            "Take 3 slow breaths to settle your body.",
-            "Name your current emotion in one simple word.",
-            "Recall one communication moment from this week that felt positive or steady."
+            "Expressive voice",
+            "Pausing",
+            "Gestures",
+            "Group attention",
+            "Storytelling"
           ]
         },
         {
-          type: "paragraph",
-          title: "Presence Reset",
-          text: "Use the meditation in the video section. Sit comfortably and let your attention soften into your body. This prepares you for clear reflection."
+          type: "callout",
+          title: "Check",
+          text: "Which skill is strongest? Which needs work?",
+          variant: "check"
         },
         {
-          type: "paragraph",
-          title: "Why This Helps",
-          text: "Reflection becomes easier when you begin from a calm, centered place instead of rushing."
-        }
-      ],
-      videos: [
-        {
-          label: "Presence Integration Meditation",
-          url: "https://www.youtube.com/watch?v=GGn1Vhdv0jw"
+          type: "callout",
+          title: "Small Win",
+          text: "You are measuring real progress.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — SKILL ASSESSMENT
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Communication Skill Assessment",
-      description: "Look at how your skills have changed during Week 2.",
+      title: "Combine One Strength + One Weakness",
+      description: "Use two skills together in one conversation.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Get a simple picture of your strengths and the areas you want to improve next."
-        },
-        {
-          type: "bullets",
-          title: "Rate Each Skill (1 = weak, 5 = strong)",
+          type: "numbered",
+          title: "Practice",
           items: [
-            "Vocal variation",
-            "Strategic pausing",
-            "Breath control",
-            "Conversational flow",
-            "Expressiveness",
-            "Storytelling",
-            "Vulnerability",
-            "Reduced fillers"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Do not judge yourself. These numbers guide your focus for the next days."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — REAL-WORLD TEST
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Real-World Conversation Test",
-      description: "Combine several skills in one natural conversation.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "See how your skills work together in real life."
-        },
-        {
-          type: "bullets",
-          title: "Try Using",
-          items: [
-            "Open posture",
-            "A warm or soft expression",
-            "One short story",
-            "A calm pause",
-            "Steady breathing",
-            "Less or no fillers"
+            "Pick one strong skill.",
+            "Pick one weak skill.",
+            "Use both in a low-stakes conversation today."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "During a conversation, you smile softly, tell a short story, pause once, and breathe steadily. The interaction feels smoother and more relaxed."
+          text: "Strong: clear structure\nWeak: pausing\n\nYou explain a point clearly and add one pause before your key message."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the strong skill support the weaker one?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are moving from practice to integration.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 4 — EVENING REFLECTION + CHOOSING NEXT HABITS
-    // ------------------------------------------------------------
     {
-      id: 4,
-      title: "Evening Reflection & Choosing Next Habits",
-      description: "Reflect on your growth and decide which habits to continue.",
+      id: 3,
+      title: "Use the Pushback Pivot",
+      description: "Stay warm and structured when challenged.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use your reflection to choose 1–2 habits you want to continue practicing over the next days."
-        },
-        {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Which skill grew the most this week?",
-            "Which skill still feels difficult or new?",
-            "Which habit helped me the most?",
-            "Which 1–2 habits do I want to continue next?"
+            "Pause one second.",
+            "Keep open body language.",
+            "Validate the concern.",
+            "Return to your point clearly."
           ]
         },
         {
           type: "paragraph",
-          title: "Tip",
-          text: "You do not need to continue all habits. Choose the ones that feel meaningful right now."
+          title: "Example",
+          text: "\"I see your concern about timing. That makes sense. We still need to move forward, so let's keep the current plan and adjust if needed.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did you stay calmer during disagreement?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building resilient confidence.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Complete the Week 2 self-assessment.",
-    "Use multiple communication skills in one real conversation.",
-    "Choose 1–2 habits to continue practicing next."
-  ],
-
-  habits: [
+    },
     {
-      id: "day20_review",
-      title: "Week 2 Review Habit",
-      description: "Do a short communication reflection in the evening.",
-      reflectivePrompt: "Did I reflect on my communication today?",
-      durationDays: 20,
-      day: 20
+      id: 4,
+      title: "Choose One Focus for Next Week",
+      description: "Go deeper on one communication skill.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Choose your lowest-scoring skill.",
+            "Write one if-then plan for tomorrow.",
+            "Let the other skills run lightly in the background."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"If I start speaking too fast, then I will pause and slow down before my next sentence.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Does this reduce overwhelm?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are choosing depth over perfection.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

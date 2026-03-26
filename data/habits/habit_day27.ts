@@ -1,14 +1,12 @@
-
 import { HabitDefinition } from "./types";
 
 export const habit_day27: HabitDefinition[] = [
   {
-    id: "day27_softpower",
-    title: "Soft Power Habit",
-    description: "Apply soft influence once per day by using a calm tone, one open question, or one gentle assertion in real interactions.",
-    reflectivePrompt: "Did I influence calmly and respectfully today, without pushing?",
-    durationDays: 7,
-    day: 27
+    id: "day27_verbal_hold",
+    title: "Practice the Verbal Hold",
+    description: "If you are interrupted today, use one calm verbal hold: 'Let me finish this point, then I'll come back to you.' Then invite them back in.",
+    durationDays: 5,
+    day: 27,
+    reflectivePrompt: "Did the verbal hold work? How did your tone stay calm during the interruption?"
   }
-
 ];

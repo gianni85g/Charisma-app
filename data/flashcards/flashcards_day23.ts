@@ -3,30 +3,31 @@ export interface Flashcard {
   question: string;
   answer: string;
 }
+
 export const flashcards_day23: Flashcard[] = [
   {
     id: 1,
-    question: "Which three elements form the 'Group Presence Triangle'?",
-    answer: "Grounded posture, stillness, and steady eye contact."
+    question: "How do you mirror one body cue effectively?",
+    answer: "Notice their posture, lean, or head angle, wait 2-3 seconds, match it slightly, then return to neutral later. Keep it subtle."
   },
   {
     id: 2,
-    question: "How long should you hold eye contact before shifting in a group?",
-    answer: "1–2 seconds."
+    question: "Why should mirroring be done with a delay?",
+    answer: "Immediate copying feels fake or mocking. A 2-3 second delay makes mirroring look natural and creates comfort without awareness."
   },
   {
     id: 3,
-    question: "What does 'speak from the chest' mean?",
-    answer: "Use slow breathing and resonance to project confidence."
+    question: "What is the Pace, Then Lead technique?",
+    answer: "Match the room's energy for a short moment, then slow your breathing, drop shoulders, and soften your pace to guide others to a calmer state."
   },
   {
     id: 4,
-    question: "How do you balance warmth and authority in groups?",
-    answer: "Warm expression + clear tone + confident posture."
+    question: "How do you know if you've over-mirrored?",
+    answer: "Ask yourself: do I still feel like myself? If you've lost your natural baseline, return to it. Adaptation should not erase authenticity."
   },
   {
     id: 5,
-    question: "What is the purpose of intentional stillness?",
-    answer: "It projects calm authority and reduces nervous energy."
+    question: "What is social calibration?",
+    answer: "Adjusting naturally to others—matching body and vocal cues subtly, then leading gently—without losing your own authentic presence."
   }
 ];

@@ -1,14 +1,12 @@
 import { HabitDefinition } from "./types";
 
 export const habit_day28: HabitDefinition[] = [
-
   {
-    id: "day28_ei",
-    title: "Daily Emotional Check-In",
-    description: "Once per day, pause, take one breath, and name the emotion you feel in the moment.",
-    reflectivePrompt: "Did I pause and name my emotional state today?",
-    durationDays: 7,
-    day: 28
-  },
-  
+    id: "day28_find_merit_first",
+    title: "Find the Merit Before Disagreeing",
+    description: "Whenever you disagree with someone today, first say out loud what is valid in their idea before expressing your concern.",
+    durationDays: 5,
+    day: 28,
+    reflectivePrompt: "What merit did you acknowledge first today? Did the other person become more open after you did?"
+  }
 ];

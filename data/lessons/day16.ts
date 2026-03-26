@@ -3,219 +3,183 @@ import { Lesson } from "./types";
 export const day16: Lesson = {
   id: 16,
   day: 16,
-  title: "Animated but Authentic Expression",
-  description: "Use natural facial and vocal animation to appear warm and engaging without feeling forced.",
+  title: "Get to the Point",
+  description: "Help people understand you faster with simple, clear structure.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Clear Framing",
+  identityFrame: "A person who speaks clearly, stays focused, and makes their point easy to follow.",
+
   content: "",
 
-  // TOP-LEVEL VIDEOS (verified working)
-  videos: [
+  introBlocks: [
     {
-      label: "Best Hand Gestures For Public Speaking",
-      url: "https://www.youtube.com/watch?v=vRinF8fo6Mc"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Clarity is attractive.\n\nWhen you speak clearly, people relax.\nThey do not have to work hard to understand you.\nThey can simply follow you.\n\nToday you learn how to make your point faster and cleaner."
     },
     {
-      label: "Crash Course on Vocal Expression",
-      url: "https://www.youtube.com/watch?v=9FKz3BINy04"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Many people lose impact before they reach the point.\n\nThey add too much background.\nThey circle the message.\nThe listener starts guessing where this is going.\n\nThat weakens confidence."
+    },
+    {
+      type: "paragraph",
+      title: "The Shift",
+      text: "Simple structure creates strong communication.\n\nYou do not need more words.\nYou need clearer order.\n\nWeak: \"So basically what's happening is... and there are a few things...\"\nStrong: \"Context. Problem. Recommendation.\"\n\nWhat is happening? What is the issue? What should happen next?\nThat is enough."
     }
+  ],
+
+  identityShift: "You are becoming someone who speaks with clean direction.\nYou are not trying to sound formal.\nYou are becoming someone who:\n\u2022 Knows the point\n\u2022 Says it simply\n\u2022 Helps people follow fast\nThat is clear communication.",
+
+  reflectionPrompts: [
+    "Where did CPR make my message easier to understand?",
+    "When did I still ramble?",
+    "Tomorrow I will focus on: context, problem, or recommendation."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Baseline Expressiveness Check",
-      description: "Notice your natural level of expression before adjusting it.",
+      title: "Learn the CPR Formula",
+      description: "Use three lines: Context, Problem, Recommendation.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Get a sense of how expressive you already are so you can make small, natural changes."
+          title: "The Key Idea",
+          text: "Clarity comes from order.\nSay what is happening.\nSay what is wrong.\nSay what should happen next."
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "Practice",
           items: [
-            "Say a simple sentence in your normal voice.",
-            "Repeat it with a little more energy (around 10%).",
-            "Repeat it again with slightly more animation (around 20%).",
-            "Choose the version that feels natural and comfortable."
+            "State the background.",
+            "Name the issue.",
+            "Say what should happen next.",
+            "Keep it under 45 seconds."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "A small increase in tone or emphasis often feels enough. You do not need big changes."
+          text: "\"Context: The project is running behind schedule.\nProblem: We are missing key updates from the team.\nRecommendation: Let's set a short daily check-in to stay aligned.\"\n\nUse this once today in a real conversation."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did your point land faster?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building decision-ready communication.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Facial Animation",
-      description: "Use small, natural facial expressions to show interest.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Add light expression to your face so you look engaged without overacting."
-        },
-        {
-          type: "bullets",
-          title: "Simple Cues",
-          items: [
-            "Soft smile when listening",
-            "Gentle eyebrow lift to show curiosity",
-            "Small head tilt to show interest"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "When someone shares something important, you soften your face and gently raise your eyebrows. It feels warm, not exaggerated."
-        }
-      ],
-      videos: [
-        {
-          label: "Best Hand Gestures For Public Speaking",
-          url: "https://www.youtube.com/watch?v=vRinF8fo6Mc"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Vocal Animation",
-      description: "Use tone, pace, and emphasis to make your voice feel alive and clear.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Bring gentle variation into your voice so you sound present and warm."
-        },
-        {
-          type: "bullets",
-          title: "Techniques",
-          items: [
-            "Add light tone changes on key words",
-            "Slow down slightly during emotional moments",
-            "Use a gentle rise in volume to highlight important ideas"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Saying one key word with a little emphasis makes your message clearer without sounding dramatic."
-        }
-      ],
-      videos: [
-        {
-          label: "Crash Course on Vocal Expression",
-          url: "https://www.youtube.com/watch?v=9FKz3BINy04"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Match Expression to the Moment",
-      description: "Keep expression aligned with the tone of the conversation.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Stay authentic by adjusting your expression to the emotional tone of the moment."
-        },
-        {
-          type: "bullets",
-          title: "Guidelines",
-          items: [
-            "Soft expression for calm or serious topics",
-            "Warm smile for friendly moments",
-            "A bit more energy for enthusiastic topics"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "You keep your tone light when someone shares good news, and softer when they talk about something difficult."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 5
-    // ------------------------------------------------------------
-    {
-      id: 5,
-      title: "Evening Expression Reflection",
-      description: "Review how your expression supported your communication today.",
+      title: "Cut the Clutter",
+      description: "Mentally edit before speaking.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "When did I naturally express emotion?",
-            "Did anything feel exaggerated or too strong?",
-            "What expression felt most comfortable?",
-            "Where can I soften or add warmth tomorrow?"
+            "Notice the urge to over-explain.",
+            "Ask: what is the context?",
+            "What is the real problem?",
+            "What is my recommendation?",
+            "Say only that."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "Instead of: \"So I was thinking that maybe we could kind of change how we do this because it's been a bit slow lately...\"\nSay: \"We're moving slower than expected. Let's simplify the process to speed it up.\"\n\nUse this once today in a real conversation."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did this reduce rambling?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are thinking with more discipline.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" },
-    { id: 4, question: "", answer: "" },
-    { id: 5, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  exercises: [
-    "Practice facial animation for one minute in the mirror.",
-    "Record one sentence using two different tones.",
-    "Use one subtle expressive cue in a conversation today."
-  ],
-
-  habits: [
+    },
     {
-      id: "day16_expression",
-      title: "Expressiveness Habit",
-      description: "Use one warm, natural expression during your day.",
-      reflectivePrompt: "Did I use gentle expression today?",
-      durationDays: 20,
-      day: 16
+      id: 3,
+      title: "Front-Load Emails",
+      description: "Use CPR at the top of written messages.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Write the email.",
+            "Find the context.",
+            "Find the problem.",
+            "Find the recommendation.",
+            "Put those lines at the top.",
+            "Then add details below if needed."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"Context: The report is due tomorrow.\nProblem: We are still missing the final data.\nRecommendation: Please send the data by 3 PM so we can complete it on time.\"\n\nUse this once today in a real message."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the message feel easier to scan?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are making written communication sharper.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: "Use CPR Live",
+      description: "Practice the structure in real conversations.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Choose 2 situations today.",
+            "Use CPR once in each.",
+            "Watch how quickly people understand you."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did people respond faster?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are training real-time clarity.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

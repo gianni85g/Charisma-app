@@ -4,60 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day17: QuizQuestion[] = [
   {
     id: 1,
-    question: "What are the three parts of a simple story?",
+    question: "What does the 'S' in 4S Story stand for (in order)?",
     options: [
-      "Hook, body, ending",
-      "Beginning, Middle, Insight",
-      "Problem, solution, summary",
-      "Emotion, explanation, analysis"
+      "Setting, Story, Scene, Summary",
+      "Situation, Struggle, Solution, Success",
+      "Start, Speed, Story, Stop",
+      "Subject, Sequence, Strength, Suggestion"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What makes a story emotionally engaging?",
+    question: "Where should you start a story to create curiosity?",
     options: [
-      "Adding many details",
-      "Highlighting how you felt and why it mattered",
-      "Speaking quickly",
-      "Using complex vocabulary"
+      "At the very beginning with full context",
+      "With a detailed background explanation",
+      "At the most interesting moment, not the start",
+      "With a summary of what happened"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "How long should a short story usually be?",
+    question: "How does using one metric improve a story?",
     options: [
-      "1–2 minutes",
-      "5 minutes",
-      "20–40 seconds",
-      "10 seconds"
+      "It makes the story longer and more detailed",
+      "It confuses the listener with too much data",
+      "It anchors the result with evidence, blending emotion and credibility",
+      "It replaces the need for a struggle"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "What is a story hook?",
+    question: "What do 'but' and 'so' create in storytelling?",
     options: [
-      "A sentence that captures attention at the beginning",
-      "A long introduction",
-      "An unrelated fact",
-      "A joke"
+      "A list structure that organizes facts",
+      "Movement—conflict and response that drives the story forward",
+      "Repetition for emphasis",
+      "A slower, more relaxed pace"
     ],
-    correctAnswer: 0
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "Why is story economy useful?",
+    question: "What is the target time for a 4S story?",
     options: [
-      "It makes stories longer",
-      "It keeps stories focused and engaging",
-      "It removes emotion",
-      "It forces you to memorize scripts"
+      "Under 10 seconds",
+      "Between 2 and 5 minutes",
+      "Exactly 30 seconds",
+      "Under 60 seconds"
     ],
-    correctAnswer: 1
+    correctAnswer: 3
   }
 ];

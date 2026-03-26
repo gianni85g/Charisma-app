@@ -4,60 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day15: QuizQuestion[] = [
   {
     id: 1,
-    question: "Why do hand gestures improve communication?",
+    question: "What is measured vulnerability?",
     options: [
-      "They distract people",
-      "They make your message clearer and more confident",
-      "They make you speak faster",
-      "They replace verbal content"
-    ],
-    correctAnswer: 1
-  },
-  {
-    id: 2,
-    question: "What is the gesture zone?",
-    options: [
-      "Above your head",
-      "Below your knees",
-      "The natural space between chest and waist",
-      "Behind your back"
+      "Sharing all your personal struggles openly",
+      "Avoiding any personal disclosure to appear strong",
+      "Sharing small, honest truths calmly and briefly, matched to the relationship",
+      "Asking others to share their problems first"
     ],
     correctAnswer: 2
   },
   {
-    id: 3,
-    question: "What is a framing gesture?",
+    id: 2,
+    question: "According to the Safety Ladder, what should you share with acquaintances?",
     options: [
-      "Hiding your hands",
-      "Outlining an idea with your hands",
-      "Waving randomly",
-      "Pointing aggressively"
+      "Deep personal struggles and fears",
+      "Light habits or preferences",
+      "Strong opinions about controversial topics",
+      "Detailed life history"
+    ],
+    correctAnswer: 1
+  },
+  {
+    id: 3,
+    question: "What does the Resolution Arc add to a vulnerable share?",
+    options: [
+      "A dramatic ending that surprises the listener",
+      "Movement—not just what was hard, but what you did about it",
+      "More emotional intensity to create connection",
+      "A request for advice from the listener"
     ],
     correctAnswer: 1
   },
   {
     id: 4,
-    question: "Which gesture indicates something small or precise?",
+    question: "When should you hold back a personal share?",
     options: [
-      "Wide arm gesture",
-      "Pointing with whole hand",
-      "Precision pinch",
-      "Arms crossed"
+      "When you are speaking to a close friend",
+      "When the share would help the conversation",
+      "When the motivation is to release emotion or gain attention rather than connect",
+      "Always—personal shares are never appropriate"
     ],
     correctAnswer: 2
   },
   {
     id: 5,
-    question: "Why should gestures match key words?",
+    question: "Why does appearing too polished create distance?",
     options: [
-      "To distract the audience",
-      "To emphasize meaning and improve clarity",
-      "To make you look bigger",
-      "To replace vocal tone"
+      "People feel inferior and stop sharing",
+      "It is difficult to understand",
+      "People may admire you but won't fully relax around you—small honesty creates safety",
+      "It leads to misunderstandings"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   }
 ];

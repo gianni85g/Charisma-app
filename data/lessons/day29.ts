@@ -3,207 +3,200 @@ import { Lesson } from "./types";
 export const day29: Lesson = {
   id: 29,
   day: 29,
-  title: "Social Calibration & Adaptability",
-  description:
-    "Learn how to adjust your energy, tone, and presence so interactions feel natural, comfortable, and well-timed.",
+  title: "Influence & Constructive Feedback",
+  description: "Guide people through respect, questions, and clear feedback.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Soft Power Influence",
+  identityFrame: "A person who influences gently, asks smart questions, and gives feedback with respect.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "How to Adapt Socially",
-      url: "https://www.youtube.com/watch?v=y0tVnE-8mwU"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Force creates resistance.\nRespect creates influence.\n\nToday you learn how to guide others without pushing them."
+    },
+    {
+      type: "paragraph",
+      title: "The Problem",
+      text: "When people feel pushed, they defend.\nWhen they feel respected, they stay open.\n\nInfluence works better through safety than pressure."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Ask more.\nPush less.\nOffer ideas lightly.\nUse facts when giving feedback."
     }
+  ],
+
+  identityShift: "You are becoming someone who influences without force.\nYou are not trying to control people.\nYou are becoming someone who:\n\u2022 Guides with questions\n\u2022 Offers ideas lightly\n\u2022 Gives feedback clearly and fairly\nThat is mature influence.",
+
+  reflectionPrompts: [
+    "Which question guided someone best today?",
+    "Did my suggestion feel light or pushy?",
+    "Tomorrow I will focus on: questions, suggestions, or SBI feedback."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Match, Don’t Mimic
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Match, Don’t Mimic",
-      description:
-        "Adapt subtly to others’ energy so you feel aligned with them—not copying, just attuning.",
+      title: "Use the Soft Power Mindset",
+      description: "Lead through respect and curiosity.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Background",
-          text:
-            "People feel most comfortable when the person they're speaking with matches their emotional and energetic rhythm. Too much difference creates friction; too much similarity feels unnatural."
+          title: "The Key Idea",
+          text: "People resist pressure.\nThey accept guidance.\nCuriosity keeps the conversation open."
         },
         {
-          type: "bullets",
-          title: "What You Can Gently Match",
-          items: ["Speaking volume", "Pace of speech", "Facial expressiveness", "Overall energy level"]
-        },
-        {
-          type: "paragraph",
-          title: "Guideline",
-          text:
-            "Shift only 10–20% toward their energy. This keeps you aligned while staying authentic."
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Keep your voice calm.",
+            "Listen first.",
+            "Ask for their view early.",
+            "Keep your ideas short."
+          ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text:
-            "If someone speaks calmly and slowly, you slow down a little—not dramatically—so the rhythm feels comfortable."
-        }
-      ],
-      videos: [
+          text: "\"What's your view on this before I share mine?\""
+        },
         {
-          label: "How to Adapt Socially",
-          url: "https://www.youtube.com/watch?v=y0tVnE-8mwU"
+          type: "callout",
+          title: "Check",
+          text: "Did the person stay more open?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are reducing resistance.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Social Temperature Reading
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Social Temperature Reading",
-      description:
-        "Before speaking, quickly sense whether the environment feels warm, neutral, or tense.",
+      title: "Influence Through Questions",
+      description: "Use open questions to guide thinking.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Why This Matters",
-          text:
-            "Great communicators adjust to the emotional climate. When you understand the room’s energy, your tone, pace, and posture will feel naturally timed."
-        },
-        {
-          type: "bullets",
-          title: "The 3 Social Temperatures",
-          items: [
-            "Warm → smile, relaxed tone, open body language",
-            "Neutral → polite, balanced energy, steady rhythm",
-            "Tense → short responses, quiet tone, tight posture"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text:
-            "Before joining a conversation, ask yourself: “What energy is already here?” This simple awareness prevents misalignment."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Shift Smoothly
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Shift Smoothly",
-      description:
-        "When you adjust your energy, do it gradually so the shift feels natural, not sudden.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Background",
-          text:
-            "Abrupt changes in tone or energy can feel forced. Smooth micro-adjustments help others feel comfortable, even if they're meeting you for the first time."
+          title: "The Key Idea",
+          text: "People trust their own conclusions more than yours.\nGood questions lead them there."
         },
         {
           type: "numbered",
-          title: "How to Adjust Smoothly",
+          title: "Practice",
           items: [
-            "Lower or raise your tone slightly—not dramatically.",
-            "Slow or speed your speech by just a little.",
-            "Shift your posture toward more open (warm) or more grounded (authoritative)."
+            "Ask: what outcome do we want?",
+            "Ask: what is the simplest next step?",
+            "Let them think.",
+            "Resist the urge to answer too fast."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text:
-            "If a conversation becomes more serious, gradually soften your expression and slow your speech rather than switching suddenly."
+          text: "\"What do you think is the simplest way to move this forward?\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did they move toward the solution themselves?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building autonomy, not dependence.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Don’t Over-Calibrate
-    // ------------------------------------------------------------
     {
-      id: 4,
-      title: "Don’t Over-Calibrate",
-      description:
-        "Adapting is helpful—losing yourself is not. Stay grounded in your authentic style.",
+      id: 3,
+      title: "Offer Non-Attached Suggestions",
+      description: "Present ideas as options, not commands.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Guideline",
-          text:
-            "Calibration is about connection, not performance. If you adapt too much, you may feel drained or inauthentic, and the interaction will feel less natural."
+          title: "The Key Idea",
+          text: "An idea feels lighter when it is not forced.\nOptions invite collaboration."
+        },
+        {
+          type: "bullets",
+          title: "Practice",
+          items: [
+            "Say: \"One option could be...\"",
+            "Or: \"Another possibility is...\"",
+            "Then invite feedback."
+          ]
         },
         {
           type: "paragraph",
-          title: "Healthy Adaptation Test",
-          text:
-            "Ask yourself: “Do I still feel like myself?” If yes, you're calibrating well. If not, step back toward your natural energy."
+          title: "Example",
+          text: "\"One option could be to test this with a small group first—what do you think?\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did your idea feel easier to receive?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are making collaboration easier.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 5 — Evening Calibration Reflection
-    // ------------------------------------------------------------
     {
-      id: 5,
-      title: "Evening Calibration Reflection",
-      description:
-        "Assess how naturally you adapted today and where calibration improved connection.",
+      id: 4,
+      title: "Use SBI for Feedback",
+      description: "Give feedback with Situation, Behavior, Impact.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "The Key Idea",
+          text: "Specific feedback feels fair.\nFacts reduce defensiveness."
+        },
+        {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Did I match energy without mimicking?",
-            "Did I adjust smoothly and naturally?",
-            "Did I stay authentic while adapting?",
-            "Did calibration improve the interaction?"
+            "Name the situation.",
+            "Describe the behavior.",
+            "Explain the impact.",
+            "Ask for their perspective."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"In yesterday's meeting (situation), you interrupted a few times (behavior), and it made it harder for others to share (impact). How did you see it?\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the feedback stay objective?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are correcting behavior without blame.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Match someone's pace or tone for 10–20% of the conversation.",
-    "Identify the social temperature of one environment today.",
-    "Practice shifting your energy smoothly during one interaction."
-  ],
-
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" }
-  ],
-
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  habits: [
-    {
-      id: "day29_calibration",
-      title: "Social Adaptability Habit",
-      description:
-        "Once per day, adjust your tone, pace, or energy by 10–20% to better match the person or environment.",
-      reflectivePrompt: "Did I calibrate socially in a natural way today?",
-      durationDays: 20,
-      day: 29
     }
   ]
 };

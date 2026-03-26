@@ -3,30 +3,31 @@ export interface Flashcard {
   question: string;
   answer: string;
 }
+
 export const flashcards_day14: Flashcard[] = [
   {
     id: 1,
-    question: "What is the basic flow formula?",
-    answer: "Listen → Reflect → Expand → Share."
+    question: "What is conversational threading?",
+    answer: "Picking one part of what the other person said and continuing from there with a comment and a light question."
   },
   {
     id: 2,
-    question: "What is the purpose of open-ended questions?",
-    answer: "To keep the conversation moving and explore deeper topics."
+    question: "How does the conversational echo work?",
+    answer: "Repeat 1 to 3 of their last important words back with an upward tone, then stay silent. This invites them to say more naturally."
   },
   {
     id: 3,
-    question: "What is 'short sharing' in conversational flow?",
-    answer: "Adding a small, relevant personal detail to create balance."
+    question: "What is the rule for sharing briefly?",
+    answer: "Match their topic with a short memory or opinion under 20 seconds, then return the focus to them with a question."
   },
   {
     id: 4,
-    question: "What should you do when a conversation slows?",
-    answer: "Ask a soft open question or comment on something around you."
+    question: "How do you recover the flow after silence?",
+    answer: "Accept the silence, notice the environment, make one positive observation, then link it to one light question."
   },
   {
     id: 5,
-    question: "What is the goal of conversational flow?",
-    answer: "To create smooth, natural, two-way conversations."
+    question: "What is social ease?",
+    answer: "The ability to keep conversations moving naturally by listening for threads, sharing briefly, and recovering smoothly from silence."
   }
 ];

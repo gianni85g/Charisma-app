@@ -3,195 +3,170 @@ import { Lesson } from "./types";
 export const day23: Lesson = {
   id: 23,
   day: 23,
-  title: "Charismatic Confidence in Groups",
-  description: "Project calm authority and warm presence when speaking in groups.",
+  title: "Natural Mirroring & Social Calibration",
+  description: "Match rhythm and energy subtly so people feel comfortable around you.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Social Calibration",
+  identityFrame: "A person who adjusts naturally to others without losing themselves.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "Six behaviors to increase your confidence TEDx",
-      url: "https://www.youtube.com/watch?v=IitIl2C3Iy8"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Comfort grows through alignment.\n\nPeople relax when your energy fits the moment.\nToday you learn how to mirror naturally and calibrate with skill."
+    },
+    {
+      type: "paragraph",
+      title: "The Problem",
+      text: "Too much mismatch creates friction.\nToo much copying feels fake.\n\nGood calibration is subtle."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Mirror lightly.\nMatch first.\nThen lead gently.\n\nThat is how rapport grows."
     }
   ],
 
+  identityShift: "You are becoming someone who adapts with ease.\nYou are not trying to imitate.\nYou are becoming someone who:\n\u2022 Matches naturally\n\u2022 Leads smoothly\n\u2022 Stays authentic\nThat is social fluidity.",
+
+  reflectionPrompts: [
+    "When did mirroring feel natural?",
+    "When did it feel forced?",
+    "Tomorrow I will focus on: body, voice, or energy."
+  ],
+
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Group Presence Essentials (Merged 1 & 2)
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Group Presence Essentials",
-      description:
-        "Use posture, stillness, and gentle eye contact to create calm confidence in group settings.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Create a grounded, steady presence that helps people feel comfortable and attentive."
-        },
-        {
-          type: "bullets",
-          title: "Core Elements",
-          items: [
-            "Posture: stand tall and relaxed.",
-            "Stillness: minimize fidgeting or shifting.",
-            "Eye contact: look at one person for 1–2 seconds, then move to another slowly."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "When speaking to a small group, you stand with relaxed shoulders, pause your movements, and connect with each person briefly. This makes your presence feel stable and calm."
-        }
-      ],
-      videos: [
-        {
-          label: "Six behaviors to increase your confidence TEDx",
-          url: "https://www.youtube.com/watch?v=IitIl2C3Iy8"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Speaking from the Chest
-    // ------------------------------------------------------------
-    {
-      id: 2,
-      title: "Speaking from the Chest",
-      description: "Use breath and gentle resonance to sound confident without pushing your voice.",
-      content: "",
-      structuredContent: [
-        {
-          type: "bullets",
-          title: "Practice",
-          items: [
-            "Breathe from the diaphragm.",
-            "Let your voice travel forward instead of speaking louder.",
-            "Pause every sentence or two to stay steady."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "A calmer, steady voice often feels more confident than a loud one."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Warm Authority
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Warm Authority",
-      description: "Balance friendliness with confidence to feel grounded and approachable.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Use small nonverbal cues to show that you are confident but also open and easy to talk to."
-        },
-        {
-          type: "bullets",
-          title: "Elements",
-          items: [
-            "Open, relaxed posture",
-            "Warm facial expression",
-            "Clear and steady tone",
-            "Short, simple sentences"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Before sharing an idea, you take one breath, soften your expression, and speak slowly. This helps people feel both safe and attentive."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Evening Reflection
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Evening Group Confidence Review",
-      description: "Reflect on how you showed presence in group interactions today.",
+      title: "Mirror One Body Cue",
+      description: "Match one physical signal lightly.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Did I stand tall and avoid fidgeting?",
-            "Did I connect with the group using calm eye contact?",
-            "Did my voice feel steady and grounded?",
-            "What small improvement can I try tomorrow?"
+            "Notice posture, lean, or head angle.",
+            "Wait 2 to 3 seconds.",
+            "Match it slightly.",
+            "Return to neutral later."
           ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the interaction feel smoother?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are creating comfort without words.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Use the 1–2 second eye sweep in one group moment today.",
-    "Take one grounding breath before speaking in a group.",
-    "Hold stillness for the first 3 seconds before you begin talking."
-  ],
-
-  flashcards: [
-    { id: 1, question: "What are the three core elements of group presence?", answer: "Posture, stillness, and eye contact." },
-    { id: 2, question: "How long should you hold eye contact in a group?", answer: "1–2 seconds before moving on." },
-    { id: 3, question: "What does speaking from the chest help with?", answer: "It creates a calm, confident voice without pushing." },
-    { id: 4, question: "What is warm authority?", answer: "Confidence balanced with friendliness and openness." },
-    { id: 5, question: "What is one way to show calm authority?", answer: "Use a steady tone and relaxed expression." }
-  ],
-
-  quiz: [
-    {
-      id: 1,
-      question: "Which element is part of strong group presence?",
-      options: ["Fast scanning eye movements", "Tall posture and stillness", "Avoiding eye contact", "Speaking very loudly"],
-      correctAnswer: 1
     },
     {
       id: 2,
-      question: "How long should you look at each person in a group?",
-      options: ["Half a second", "1–2 seconds", "5 seconds", "Only once per talk"],
-      correctAnswer: 1
+      title: "Mirror One Vocal Cue",
+      description: "Match pace, tone, or energy.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Listen first.",
+            "Choose one vocal element.",
+            "Adjust your reply slightly.",
+            "Keep it natural."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "They speak slowly and calmly → you slow your pace and soften your tone."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did your voice feel more familiar to them?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are reducing social friction.",
+          variant: "win"
+        }
+      ]
     },
     {
       id: 3,
-      question: "Speaking from the chest helps you sound:",
-      options: ["Forceful", "Aggressive", "Calm and confident", "Monotone"],
-      correctAnswer: 2
+      title: "Pace, Then Lead",
+      description: "Match the energy first, then guide it.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Match the room for a short moment.",
+            "Then slow your breathing.",
+            "Drop your shoulders.",
+            "Soften your pace and tone."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "They speak quickly and with tension → you match briefly, then slow your speech and relax your tone."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did others begin to follow your calmer state?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning quiet influence.",
+          variant: "win"
+        }
+      ]
     },
     {
       id: 4,
-      question: "Warm authority means:",
-      options: ["Being very serious", "Being friendly only", "Mixing confidence with warmth", "Avoiding pauses"],
-      correctAnswer: 2
-    },
-    {
-      id: 5,
-      question: "Stillness helps because:",
-      options: ["It makes you look tense", "It reduces nervous energy and increases presence", "It forces people to listen", "It hides your emotions"],
-      correctAnswer: 1
-    }
-  ],
-
-  habits: [
-    {
-      id: "day23_group_presence",
-      title: "Group Presence Habit",
-      description: "Use grounded posture and calm eye contact once per day in any group moment.",
-      reflectivePrompt: "Did I show calm, confident presence in a group today?",
-      durationDays: 20,
-      day: 23
+      title: "Stay Authentic",
+      description: "Adapt without losing yourself.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Ask: do I still feel like myself?",
+            "If yes, continue.",
+            "If no, return closer to your natural baseline."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did you stay real while adjusting?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building flexible authenticity.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

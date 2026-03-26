@@ -3,226 +3,180 @@ import { Lesson } from "./types";
 export const day27: Lesson = {
   id: 27,
   day: 27,
-  title: "Influence Without Forcing",
-  description: "Use calm, respectful communication to guide others without pressure.",
+  title: "Holding the Floor & Respectful Boundaries",
+  description: "Protect your speaking space without losing warmth.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Interruption Control",
+  identityFrame: "A person who keeps the floor calmly, sets boundaries clearly, and stays respectful.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "How to Influence Softly with Calm Communication",
-      url: "https://www.youtube.com/watch?v=EiTrl0W1QrM"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Strong communicators do not fight for space.\nThey hold it calmly.\n\nToday you learn how to handle interruptions without tension.\nStay relaxed.\nStay in control."
+    },
+    {
+      type: "paragraph",
+      title: "The Problem",
+      text: "When interrupted, many people either freeze or become sharp.\nBoth weaken presence.\nThe message gets lost.\n\nYou need calm control."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "A respectful boundary protects clarity.\n\nWarmth plus firmness works better than force.\nYou do not need to push.\nYou only need to hold."
     }
   ],
 
+  identityShift: "You are becoming someone who protects their voice with ease.\nYou are not trying to overpower others.\nYou are becoming someone who:\n\u2022 Holds the floor calmly\n\u2022 Signals respect while staying firm\n\u2022 Returns the floor with control\nThat is boundary confidence.",
+
+  reflectionPrompts: [
+    "How did I respond to interruption today?",
+    "Did my tone stay calm?",
+    "Tomorrow I will focus on: verbal hold, open palm, or returning the floor."
+  ],
+
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — The Soft Power Mindset
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "The Soft Power Mindset",
-      description: "Influence others through respect, not pressure.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "People are more open to ideas when they feel respected and heard. Influence that feels safe creates space for collaboration, not resistance."
-        },
-        {
-          type: "paragraph",
-          title: "What to Notice",
-          text: "When someone feels rushed or pushed, they often pull back. When they feel heard, they stay engaged."
-        },
-        {
-          type: "bullets",
-          title: "Soft Power Habits",
-          items: [
-            "Use a calm and steady voice",
-            "Share short, clear ideas",
-            "Ask open questions",
-            "Listen before offering your view"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of immediately offering your idea, you first ask, “What do you think about this?” This shows you value the other person’s perspective."
-        }
-      ],
-      videos: [
-        {
-          label: "How to Influence Softly with Calm Communication",
-          url: "https://www.youtube.com/watch?v=EiTrl0W1QrM"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Gentle Assertion
-    // ------------------------------------------------------------
-    {
-      id: 2,
-      title: "Gentle Assertion",
-      description: "State your idea clearly while leaving room for others’ views.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Express your idea with calm confidence — not urgency or force."
-        },
-        {
-          type: "paragraph",
-          title: "Why It Helps",
-          text: "When an idea is stated clearly and calmly, others can understand without feeling pushed."
-        },
-        {
-          type: "paragraph",
-          title: "Practice Formula",
-          text: "“Here’s what I think… and I’d love your thoughts.”"
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "“I believe this approach is simpler. What do you think?” This invites response rather than resistance."
-        },
-        {
-          type: "paragraph",
-          title: "What to Notice",
-          text: "Pay attention to your tone. A calm, steady voice feels easier for others to receive."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Non-Attached Suggestions
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Non-Attached Suggestions",
-      description: "Offer options without attaching strong emotional need.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "When a suggestion feels optional, people explore it more openly. This keeps the conversation collaborative rather than competitive."
-        },
-        {
-          type: "paragraph",
-          title: "How to Phrase It",
-          text: "Use language that feels possible, not obligatory. This makes the idea feel like an invitation rather than a rule."
-        },
-        {
-          type: "bullets",
-          title: "Phrases to Use",
-          items: [
-            "“One option could be…”",
-            "“We could try…”",
-            "“Another possibility is…”"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of: “We should do it this way,” try: “One option could be this—what do you think?” This supports thought without pressure."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Influence Through Questions
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Influence Through Questions",
-      description: "Guide others’ thinking by asking open questions.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why Questions Work",
-          text: "Questions help people think for themselves rather than feel told what to do. This builds autonomy and cooperation."
-        },
-        {
-          type: "paragraph",
-          title: "How to Ask Effective Questions",
-          text: "Choose questions that help clarify goals, simplify decisions, or explore options."
-        },
-        {
-          type: "bullets",
-          title: "Examples of Strong Questions",
-          items: [
-            "“What outcome do we want here?”",
-            "“What would make this easier?”",
-            "“What’s the simplest next step?”"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of directing someone, you say: “What would make this easier for us to do?” This encourages shared thinking."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 5 — Evening Influence Reflection
-    // ------------------------------------------------------------
-    {
-      id: 5,
-      title: "Evening Influence Reflection",
-      description: "Review how gently and clearly you influenced others today.",
+      title: "Use the Verbal Hold",
+      description: "Pause the interruption with one calm sentence.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Reflection Questions",
+          title: "Practice",
           items: [
-            "Did my influence feel calm and respectful?",
-            "Did I avoid pushing others?",
-            "Which moment of influence felt most effective?"
+            "Acknowledge briefly.",
+            "Ask for a short moment to finish.",
+            "Complete your thought.",
+            "Then invite them back in."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Examples",
+          text: "\"Let me finish this point, then I'll come back to you.\"\nOr: \"One second—I'll finish this, then I'm interested in your view.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the person pause more easily than expected?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are keeping clarity without conflict.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Use one gentle assertion in a real conversation today.",
-    "Ask one open and guiding question.",
-    "Offer one non-attached suggestion with calm language."
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  habits: [
+    },
     {
-      id: "day27_softpower",
-      title: "Soft Power Habit",
-      description: "Use calm, open influence in one interaction each day.",
-      reflectivePrompt: "Did I influence without forcing today?",
-      durationDays: 20,
-      day: 27
+      id: 2,
+      title: "Support It with an Open Palm",
+      description: "Use a nonverbal cue that looks firm, not aggressive.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Raise one relaxed open palm.",
+            "Keep eye contact calm.",
+            "Finish your sentence slowly.",
+            "Lower the hand once done."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "(interruption starts → you raise a calm open palm)\n\"Just a moment—let me finish this.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did your body help hold the floor?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are reinforcing your boundary visually.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "Repeat the Promise",
+      description: "Show them they will be heard.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Say when you will return to them.",
+            "Finish your point.",
+            "Use their name.",
+            "Invite them back in clearly."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"Let me finish this, and then Alex, I'd like your view.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did this reduce defensiveness?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are protecting trust while holding your space.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: "Set Group Norms",
+      description: "Create a gentle rule for the whole room.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Wait for a natural moment.",
+            "Say: \"Let's let people finish their thought.\"",
+            "Apply it evenly to everyone."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"Let's make sure everyone can finish—then we'll open it up.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did this improve the room dynamic?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are leading the interaction, not just reacting to it.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

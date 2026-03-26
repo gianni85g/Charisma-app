@@ -4,60 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day18: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is healthy vulnerability?",
+    question: "What should you replace vague words with?",
     options: [
-      "Sharing everything about your past",
-      "Balanced openness about thoughts or feelings",
-      "Telling intense emotional stories",
-      "Avoiding emotional expression"
+      "More adjectives and descriptions",
+      "Technical jargon",
+      "Specific nouns, numbers, or dates that people can picture",
+      "Longer sentences with more context"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 2,
-    question: "What is Level 1 vulnerability?",
+    question: "What does the Evidence, Risk, Next structure provide?",
     options: [
-      "Trauma sharing",
-      "Safe personal detail",
-      "Deep emotional confession",
-      "Angry expression"
+      "A way to argue without emotion",
+      "Balance between optimism and realism, sounding objective and credible",
+      "A method for avoiding difficult conversations",
+      "A structure for complaining professionally"
     ],
     correctAnswer: 1
   },
   {
     id: 3,
-    question: "How do you share a grounded emotion?",
+    question: "What is neutral risk language?",
     options: [
-      "Only name the emotion",
-      "Name it, give context, show regulation, add insight",
-      "Show strong emotion",
-      "Hide your feelings"
-    ],
-    correctAnswer: 1
-  },
-  {
-    id: 4,
-    question: "What should you avoid when being vulnerable?",
-    options: [
-      "Sharing insights",
-      "Being honest",
-      "Oversharing or emotional dumping",
-      "Speaking calmly"
+      "Avoiding any mention of risks",
+      "Using dramatic language to highlight dangers",
+      "Using words like 'constraint' or 'trade-off' instead of blame",
+      "Blaming others while staying polite"
     ],
     correctAnswer: 2
   },
   {
-    id: 5,
-    question: "Why is vulnerability important for charisma?",
+    id: 4,
+    question: "What three elements should you include when making the next move clear?",
     options: [
-      "It makes interactions longer",
-      "It builds trust and emotional connection",
-      "It increases volume",
-      "It creates awkwardness"
+      "The problem, the cause, and the delay",
+      "The action, who will do it, and when",
+      "The context, the solution, and the risks",
+      "The goal, the path, and the budget"
     ],
     correctAnswer: 1
+  },
+  {
+    id: 5,
+    question: "What is credible communication?",
+    options: [
+      "Speaking with authority and volume",
+      "Using many examples and stories",
+      "Language that is clear, grounded, specific, fair, and points toward a next step",
+      "Avoiding any expression of uncertainty"
+    ],
+    correctAnswer: 2
   }
 ];

@@ -4,59 +4,60 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day19: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the first step to removing fillers?",
+    question: "When should you name the goal in a group conversation?",
     options: [
-      "Speak faster",
-      "Identify your most common filler words",
-      "Pause less",
-      "Use more gestures"
+      "At the very end as a summary",
+      "Only when asked by a senior person",
+      "Near the beginning in one clear sentence",
+      "Only when the group seems confused"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 2,
-    question: "What replaces filler words?",
+    question: "What does showing the path in a group conversation do?",
     options: [
-      "Long sentences",
-      "Short, confident pauses",
-      "Faster speaking",
-      "Louder volume"
+      "Makes the meeting longer",
+      "Confuses people with too much structure",
+      "Helps people listen better because they know how the conversation will unfold",
+      "Forces people to follow a strict agenda"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "Why do fillers appear?",
+    question: "How should you redirect group drift?",
     options: [
-      "Because breathing stops",
-      "Because the brain fills silence while thinking",
-      "Because listeners demand them",
-      "Because speaking is too slow"
+      "Abruptly cut off the person speaking",
+      "Ignore the drift and let it resolve itself",
+      "Acknowledge briefly, then return to the goal warmly but clearly",
+      "Raise your voice to regain attention"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "What pace strategy reduces fillers?",
+    question: "Why should you end a group conversation with the outcome?",
     options: [
-      "Speaking as fast as possible",
-      "Speaking 10% slower with natural breaths",
-      "Never pausing",
-      "Raising pitch"
+      "To fill time before ending the meeting",
+      "To show who was most important in the discussion",
+      "To complete the loop—people leave knowing what was decided and what happens next",
+      "To summarize everything that was said in detail"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "What is a linking phrase?",
+    question: "What is leadership presence in a group?",
     options: [
-      "A filler word",
-      "A smooth transition like 'The main point is…'",
-      "A shout for attention",
-      "A joke to change topic"
+      "Talking the most and having the loudest voice",
+      "Setting direction early and moving the group forward calmly without dominating",
+      "Making all decisions for the group",
+      "Taking notes and summarizing others' ideas"
     ],
     correctAnswer: 1
   }

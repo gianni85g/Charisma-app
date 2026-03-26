@@ -3,232 +3,172 @@ import { Lesson } from "./types";
 export const day12: Lesson = {
   id: 12,
   day: 12,
-  title: "Strategic Pausing & Control",
-  description: "Use steady pauses to speak with calm confidence and clarity.",
+  title: "Pausing & Clean Speech",
+  description: "Replace fillers and rushing with calm silence.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Intentional Silence",
+  identityFrame: "A person who speaks clearly, pauses calmly, and never rushes to fill space.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "The Power of Pausing When You Speak",
-      url: "https://www.youtube.com/watch?v=-3PORS6gWF0"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Silence is part of strong speech.\n\nYesterday you trained vocal energy.\nToday you train vocal control.\n\nMany people fear silence.\nBut silence gives your words weight."
     },
     {
-      label: "Make Your Pause Powerful",
-      url: "https://www.youtube.com/watch?v=k4diRYzYpC0"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Rushing weakens your message.\n\nWhen you fill every gap with \"um\" or \"like,\" your speech feels less clear.\nFast speech can sound nervous.\n\nSilence feels risky.\nBut it is powerful."
     },
     {
-      label: "Thought Groups & Natural Pauses",
-      url: "https://www.youtube.com/watch?v=cjcYjsvU1e0"
+      type: "paragraph",
+      title: "The Insight",
+      text: "Pauses create confidence.\n\nA small pause gives your brain time.\nIt gives your listener time too.\n\nStrong speakers do not fear space.\nThey use it."
     }
+  ],
+
+  identityShift: "You are becoming someone who speaks without clutter.\nYou are not trying to sound perfect.\nYou are becoming someone who:\n\u2022 Pauses on purpose\n\u2022 Replaces fillers with breath\n\u2022 Finishes cleanly\nThat is verbal composure.",
+
+  reflectionPrompts: [
+    "When did I pause instead of rushing?",
+    "Which filler word appeared most today?",
+    "Tomorrow I will focus on: micro-pause, impact pause, or short sentences."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Understanding the Power of Pausing
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Understanding the Power of Pausing",
-      description: "Pauses help you sound grounded and intentional.",
+      title: "Use the Micro-Pause",
+      description: "Add tiny pauses between ideas.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Notice how a simple pause can steady your voice and give your words more weight."
-        },
-        {
-          type: "bullets",
-          title: "What Pausing Supports",
+          type: "numbered",
+          title: "Your Practice",
           items: [
-            "Clarity — your message becomes easier to follow.",
-            "Calmness — your voice slows down naturally.",
-            "Presence — you sound more deliberate.",
-            "Connection — listeners have time to absorb your words."
+            "Speak one sentence.",
+            "Pause briefly where a comma would be.",
+            "Keep eye contact steady.",
+            "Continue calmly.",
+            "Repeat with 3 sentences."
           ]
         },
         {
           type: "paragraph",
-          title: "Example",
-          text: "Try saying a sentence with no pause. Then say it again with one short pause. Notice how the second version feels steadier."
-        }
-      ],
-      videos: [
+          title: "Examples",
+          text: "\"I finished the work, ... and sent it this morning.\"\nOr: \"We can start now, ... or wait until later.\"\n\nUse this once today in a real conversation."
+        },
         {
-          label: "The Power of Pausing When You Speak",
-          url: "https://www.youtube.com/watch?v=-3PORS6gWF0"
+          type: "callout",
+          title: "Check",
+          text: "Did your pace feel slower and clearer?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are making your speech easier to follow.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Micro-Pauses
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Micro-Pauses",
-      description: "Use small pauses to slow down without losing flow.",
+      title: "Use the Impact Pause",
+      description: "Pause before the most important phrase.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Use subtle half-second pauses to create a calmer, clearer rhythm."
+          title: "The Key Idea",
+          text: "Silence creates attention.\nA short pause makes people focus on what comes next."
         },
         {
           type: "numbered",
-          title: "How to Practice",
-          items: [
-            "Choose one simple sentence.",
-            "Break it into small phrases.",
-            "Add a tiny pause between each one.",
-            "Record yourself and listen for clarity."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "“I think… this idea… could work well.”"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Impact Pauses
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Impact Pauses",
-      description: "Pause briefly before or after an important idea.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use a 1–2 second pause to highlight key moments without forcing emphasis."
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "“There’s one thing… that matters most to me.” (short pause)"
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Keep your face relaxed during the pause. Stillness helps your message land."
-        }
-      ],
-      videos: [
-        {
-          label: "Make Your Pause Powerful",
-          url: "https://www.youtube.com/watch?v=k4diRYzYpC0"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Breath-Control Pauses
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Breath-Control Pauses",
-      description: "Let your breath set a slower, steadier pace.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use your breath to create natural pauses instead of pushing through sentences."
-        },
-        {
-          type: "bullets",
           title: "Practice",
           items: [
-            "Inhale gently before speaking.",
-            "Start your sentence on the exhale.",
-            "Pause naturally when your breath ends.",
-            "Avoid rushing to fill silence."
+            "Choose one key idea.",
+            "Stop for 1 to 2 seconds before saying it.",
+            "Stay relaxed.",
+            "Then speak clearly."
           ]
         },
         {
-          type: "paragraph",
-          title: "Why this works",
-          text: "Breath-led pauses soften your delivery and make your voice sound calmer."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did the pause make the message stronger?",
+          variant: "check"
+        },
         {
-          label: "Thought Groups & Natural Pauses",
-          url: "https://www.youtube.com/watch?v=cjcYjsvU1e0"
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning emphasis without force.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 5 — Evening Pause Reflection
-    // ------------------------------------------------------------
     {
-      id: 5,
-      title: "Evening Pause Reflection",
-      description: "Notice how pausing shaped your presence today.",
+      id: 3,
+      title: "Replace Fillers with Breath",
+      description: "Use silence instead of \"um.\"",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Where did I use pauses naturally?",
-            "Did pausing help me sound calmer or clearer?",
-            "Did any pause feel forced or too long?",
-            "Where could I add a small pause tomorrow?"
+            "Catch the urge to say a filler.",
+            "Close your mouth.",
+            "Take one silent breath.",
+            "Speak when ready."
           ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Was the pause more powerful than the filler?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are training calm speech.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // EXERCISES
-  // ------------------------------------------------------------
-  exercises: [
-    "Use three micro-pauses in a short conversation.",
-    "Try one impact pause during an important point.",
-    "Record yourself speaking and listen for natural pauses."
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (Placeholders for now)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" },
-    { id: 4, question: "", answer: "" },
-    { id: 5, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (Placeholders for now)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  // ------------------------------------------------------------
-  // HABIT
-  // ------------------------------------------------------------
-  habits: [
+    },
     {
-      id: "day12_pausing",
-      title: "Pausing Habit",
-      description: "Use one deliberate pause in daily conversations.",
-      reflectivePrompt: "Did I practice an intentional pause today?",
-      durationDays: 20,
-      day: 12
+      id: 4,
+      title: "Use Short Sentences",
+      description: "Keep ideas clean and easy to deliver.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Say one thought.",
+            "Stop.",
+            "Start the next thought fresh.",
+            "Avoid linking everything with \"and...\""
+          ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did shorter sentences reduce fillers?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are sounding more precise.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

@@ -3,222 +3,190 @@ import { Lesson } from "./types";
 export const day17: Lesson = {
   id: 17,
   day: 17,
-  title: "Storytelling Fundamentals",
-  description: "Learn to tell short, engaging stories that build connection.",
+  title: "Concise Storytelling",
+  description: "Use short stories to make ideas memorable.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "4S Storytelling",
+  identityFrame: "A person who explains ideas through simple, memorable stories.",
+
   content: "",
 
-  // — VERIFIED WORKING VIDEOS
-  videos: [
+  introBlocks: [
     {
-      label: "How to Tell a Story in Public Speaking",
-      url: "https://www.youtube.com/watch?v=_wt9dWtDywg"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Facts inform.\nStories stay.\n\nToday you learn how to tell a short story that people remember.\nKeep it simple.\nKeep it focused."
     },
     {
-      label: "5 Storytelling Tips for Great Stories",
-      url: "https://www.youtube.com/watch?v=vrxIlFfqKEE"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Many stories are too long.\nThey wander.\nThe point gets lost.\n\nPeople stop listening before the message lands."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "A short structure creates impact.\n\nSituation.\nStruggle.\nSolution.\nSuccess.\n\nThat is enough."
     }
   ],
 
+  identityShift: "You are becoming someone whose stories are clear and useful.\nYou are not trying to entertain for attention.\nYou are becoming someone who:\n\u2022 Hooks attention quickly\n\u2022 Makes the lesson memorable\n\u2022 Ends with a clear result\nThat is persuasive storytelling.",
+
+  reflectionPrompts: [
+    "Which short story landed best today?",
+    "Did I keep the point clear?",
+    "Did I stay under 60 seconds?",
+    "Tomorrow I will focus on: hook, struggle, solution, or metric."
+  ],
+
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — STORY STRUCTURE (WHAT MAKES A CLEAR STORY)
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "The 3-Part Story Structure",
-      description: "Use a simple structure to make your stories easy to follow.",
+      title: "Use the 4S Story",
+      description: "Tell the story in four simple beats.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Why This Matters",
-          text: "A clear beginning, middle, and ending helps the listener understand what happened and why it matters."
-        },
-        {
-          type: "paragraph",
-          title: "Structure",
-          text: "Think of your story as three parts:"
+          title: "The Key Idea",
+          text: "Structure makes stories easier to follow.\nEach part has a role.\nKeep it short and clear."
         },
         {
           type: "bullets",
-          title: "Parts",
+          title: "The Four Parts",
           items: [
-            "Beginning: where you set the context or scene",
-            "Middle: the main event or challenge",
-            "Insight: what you noticed, learned, or felt"
+            "Situation: what was happening?",
+            "Struggle: what went wrong?",
+            "Solution: what did you do?",
+            "Success: what changed?"
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Beginning: “I was nervous before a meeting.” Middle: “My talk started with a tech issue.” Insight: “I took a breath and felt calmer, and the talk went smoothly.”"
+          text: "\"Last week I had a presentation (Situation).\nI felt really unprepared and nervous (Struggle).\nSo I practiced the key points the night before (Solution).\nIt went much better than I expected (Success).\"\n\nUse this once today in a real conversation."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Could you tell it in under 60 seconds?\nDid the point come through clearly?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning compact storytelling.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — MAKING STORIES MEANINGFUL
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Emotional Highlighting",
-      description: "Share what you felt so listeners connect with your experience.",
+      title: "Start with Curiosity",
+      description: "Open with a line that makes people want the next line.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Why This Helps",
-          text: "When you share how you felt, the listener can imagine themselves in your story. This deepens connection."
+          title: "The Key Idea",
+          text: "The first line sets attention.\nIf it creates curiosity, people stay with you.\nStart where it gets interesting."
         },
         {
-          type: "bullets",
-          title: "How to Highlight Emotion",
+          type: "numbered",
+          title: "Practice",
           items: [
-            "Name one feeling you had (ex: nervous, curious, relieved).",
-            "Say WHY that feeling mattered.",
-            "Keep it simple and honest."
+            "Pick the most interesting part.",
+            "Start there.",
+            "Pause one second.",
+            "Then continue."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "“I felt nervous because I cared about doing well, and that made what happened next feel bigger.”"
-        }
-      ],
-      videos: [
+          text: "\"I almost canceled at the last minute...\" (pause)\n\"...but it turned out to be the best decision I made.\"\n\nUse this once today in a real conversation."
+        },
         {
-          label: "5 Storytelling Tips for Great Stories",
-          url: "https://www.youtube.com/watch?v=vrxIlFfqKEE"
+          type: "callout",
+          title: "Check",
+          text: "Did people lean in more?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning to hook attention.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 3 — KEEP IT BRIEF
-    // ------------------------------------------------------------
     {
       id: 3,
-      title: "Story Economy",
-      description: "Keep your stories short and focused.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Short stories are easier to follow and more likely to be remembered."
-        },
-        {
-          type: "bullets",
-          title: "Tips for Brevity",
-          items: [
-            "One main point only.",
-            "One clear feeling.",
-            "One insight or small lesson."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Stories that last about 20–40 seconds often feel complete without unnecessary detail."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4 — STARTING STRONG
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Story Hooks",
-      description: "Begin with a line that gently catches attention.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "What a Hook Is",
-          text: "A hook is a first sentence that invites curiosity and sets the scene."
-        },
-        {
-          type: "bullets",
-          title: "Simple Hooks to Try",
-          items: [
-            "“Something interesting happened today…”",
-            "“I learned something unexpected…”",
-            "“Yesterday, I saw something that changed how I think…”"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "“I wasn’t sure what would happen when…”, then continue with your story."
-        }
-      ],
-      videos: [
-        {
-          label: "How to Tell a Story in Public Speaking",
-          url: "https://www.youtube.com/watch?v=_wt9dWtDywg"
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 5 — EVENING REFLECTION
-    // ------------------------------------------------------------
-    {
-      id: 5,
-      title: "Evening Story Reflection",
-      description: "Notice one time your story helped someone understand you.",
+      title: "Use One Metric",
+      description: "Anchor the result with one number.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Reflection Questions",
+          title: "Practice",
           items: [
-            "Was my story clear and easy to follow?",
-            "Did I share one feeling?",
-            "Was the ending simple and meaningful?"
+            "Pick one useful metric.",
+            "Put it in the success line.",
+            "Avoid too many numbers."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Examples",
+          text: "\"It went much better—I finished 30% faster than before.\"\nOr: \"We reduced the process from 5 steps to 3.\"\n\nUse this once today in a real conversation."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the number make the story more credible?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are blending emotion and evidence.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" },
-    { id: 4, question: "", answer: "" },
-    { id: 5, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  exercises: [
-    "Tell one short story today using the 3-part structure.",
-    "Practice your story hook aloud.",
-    "Keep one story to 20–40 seconds and try it with a friend."
-  ],
-
-  habits: [
+    },
     {
-      id: "day17_story",
-      title: "Storytelling Habit",
-      description: "Share one short story with someone today.",
-      reflectivePrompt: "Did I tell a short, meaningful story today?",
-      durationDays: 20,
-      day: 17
+      id: 4,
+      title: "Use \"But\" and \"So\"",
+      description: "Create movement instead of listing events.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Replace \"and then\" with \"but.\"",
+            "Replace \"and then\" with \"so.\"",
+            "Let conflict and response drive the story."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "Flat: \"I started the project, and then I had some issues, and then I fixed them.\"\n\nWith movement: \"I started the project, but I ran into issues, so I simplified the approach.\"\n\nUse this once today in a real conversation."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the story feel more alive?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are creating narrative momentum.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

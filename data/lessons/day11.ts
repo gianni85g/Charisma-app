@@ -3,243 +3,191 @@ import { Lesson } from "./types";
 export const day11: Lesson = {
   id: 11,
   day: 11,
-  title: "Vocal Variation & Resonance",
-  description:
-    "Develop a calm, steady, expressive voice using simple practices you can repeat daily.",
+  title: "Expressive Voice",
+  description: "Use vocal variety to sound alive, confident, and engaging.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Expressive Vocal Control",
+  identityFrame: "A person whose voice carries energy, clarity, and quiet authority.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "5-Minute Daily Voice Warm-Up",
-      url: "https://www.youtube.com/watch?v=vyA7dD2p4Ck"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Your voice carries your presence.\n\nYou already trained calm.\nNow you make your voice more alive.\n\nMany people speak with good ideas.\nBut their delivery feels flat.\nToday you learn how to make your voice hold attention."
     },
     {
-      label: "How Resonance Works (Simple Guide)",
-      url: "https://www.youtube.com/watch?v=0B7D5VZKxZ8"
+      type: "paragraph",
+      title: "The Problem",
+      text: "A flat voice loses people.\n\nWhen your voice stays the same, attention drops.\nEven strong ideas can sound weak.\n\nPeople do not only hear your words.\nThey hear your energy."
     },
     {
-      label: "How to Sound Confident and Clear",
-      url: "https://www.youtube.com/watch?v=qJ8eN1aG6R4"
+      type: "paragraph",
+      title: "The Insight",
+      text: "Vocal variety creates interest.\n\nA strong voice is not loud.\nIt changes with intention.\n\nSmall shifts in volume, pitch, and rhythm make people listen."
     }
   ],
 
+  identityShift: "You are becoming someone whose voice has life.\nYou are not trying to sound dramatic.\nYou are becoming someone who:\n\u2022 Speaks with energy\n\u2022 Uses contrast well\n\u2022 Sounds confident and clear\nThat is expressive presence.",
+
+  reflectionPrompts: [
+    "Which part of my voice felt most alive today?",
+    "When did I sound flat?",
+    "Tomorrow I will focus on: volume, pitch, rhythm, or emphasis."
+  ],
+
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Warm-Up for a Confident Voice
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Warm-Up for a Confident Voice",
-      description:
-        "A short warm-up that relaxes your body and helps your voice sound steadier and warmer.",
+      title: "Use Softer Volume for Important Points",
+      description: "Lower volume slightly to pull people in.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text:
-            "Help your voice settle before you speak. A relaxed jaw and steady breath make your voice sound warmer and more grounded."
+          title: "The Key Idea",
+          text: "Most people get louder when something matters.\nSometimes the opposite works better.\nA slight drop in volume makes people lean in."
         },
         {
           type: "numbered",
-          title: "Warm-Up Routine (3 minutes)",
+          title: "Your Practice",
           items: [
-            "Relax your shoulders and soften your jaw.",
-            "Hum gently for 20–30 seconds. Notice the vibration in your chest.",
-            "Say “mmm-hmm” with a soft rise and fall, staying relaxed.",
-            "Speak one slow sentence while exhaling, such as “I’m here and I’m steady.”"
+            "Choose one key sentence.",
+            "Say it at normal volume.",
+            "Now say it 20% softer.",
+            "Keep your words clear.",
+            "Hold eye contact."
           ]
         },
         {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Before a call, you hum for a moment and speak on a long exhale. Your voice becomes calmer and fuller without effort."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did the quieter version feel more focused?",
+          variant: "check"
+        },
         {
-          label: "5-Minute Daily Voice Warm-Up",
-          url: "https://www.youtube.com/watch?v=vyA7dD2p4Ck"
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning controlled emphasis.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Pitch Variation
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Pitch Variation",
-      description:
-        "Use gentle rises and falls in your voice to create a more engaging, natural sound.",
+      title: "Add Pitch on Key Words",
+      description: "Use small pitch changes to avoid sounding flat.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text:
-            "Avoid a flat, monotone delivery. Small, natural changes in pitch help your voice feel more alive and easier to listen to."
-        },
-        {
-          type: "numbered",
-          title: "How to Practice",
-          items: [
-            "Read one short sentence using flat pitch on purpose.",
-            "Read the same sentence again, letting your pitch rise slightly on one key word.",
-            "Record both versions and notice the difference in energy."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "Saying “I think this could work” with a gentle rise on “think” adds warmth and interest without trying to sound dramatic."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Pace Variation
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Pace Variation",
-      description:
-        "Adjust your speaking speed to create clarity, calm, and presence.",
-      content: "",
-      structuredContent: [
-        {
-          type: "bullets",
-          title: "Pace Guidelines",
-          items: [
-            "Slow down slightly when explaining something important.",
-            "Use a comfortable, steady pace for everyday conversation.",
-            "Use a slightly faster pace when you want to express light energy."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text:
-            "You slow down a little on the key point of your message, then return to your natural pace. The person listening feels more guided and at ease."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Resonance Training
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Resonance Training",
-      description:
-        "Develop a fuller, grounded tone by feeling vibration in your chest and head.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text:
-            "Let your voice vibrate more freely. Resonance adds warmth and clarity without forcing volume."
+          title: "The Key Idea",
+          text: "A monotone voice feels robotic.\nA small rise or drop makes speech feel human."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Place a hand on your chest and hum gently. Notice the vibration.",
-            "Say “mmm-hmm” softly and feel vibration around your face or head.",
-            "Combine both by saying: “My voice is grounded.” Let the sound resonate naturally."
+            "Pick one sentence.",
+            "Choose one important word.",
+            "Slightly lift your pitch on that word.",
+            "Return to your normal tone after it.",
+            "Repeat with 2 new sentences."
           ]
         },
         {
-          type: "paragraph",
-          title: "Why It Helps",
-          text:
-            "Resonance makes your voice feel fuller and calmer. People often describe a resonant voice as confident without being loud."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did the sentence sound more natural?",
+          variant: "check"
+        },
         {
-          label: "How Resonance Works (Simple Guide)",
-          url: "https://www.youtube.com/watch?v=0B7D5VZKxZ8"
+          type: "callout",
+          title: "Small Win",
+          text: "You are making your voice more engaging.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 5 — Evening Voice Review
-    // ------------------------------------------------------------
     {
-      id: 5,
-      title: "Evening Voice Review",
-      description:
-        "A short reflection to notice how your voice changed through the day.",
+      id: 3,
+      title: "Use Rhythm: Sharp and Smooth",
+      description: "Alternate between short, crisp delivery and smooth, flowing speech.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "The Key Idea",
+          text: "Facts sound strong when they are crisp.\nStories sound better when they flow.\nGood speakers use both."
+        },
+        {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Did I use small pitch changes during conversations?",
-            "Did slowing my pace help me feel calmer?",
-            "Did my voice feel more resonant or grounded?",
-            "Where could I practice again tomorrow?"
+            "Say one list in short, clear beats. Pause slightly between each word.",
+            "Example: \"Three things matter: clarity. Speed. Focus.\"",
+            "Say one sentence more smoothly. Let the words flow together.",
+            "Example: \"Yesterday I tried something different, and it actually worked better than I expected.\"",
+            "Now say both back-to-back. Notice the difference.",
+            "Use this contrast once today in real conversation."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Which rhythm fit better: sharp or smooth?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning vocal contrast.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: "Highlight One Word",
+      description: "Make one word stand out.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "The Key Idea",
+          text: "Not every word needs energy.\nOne well-chosen word is enough."
+        },
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Take one sentence.",
+            "Pick the most emotional or descriptive word.",
+            "Pause slightly before it.",
+            "Say it with a little more energy.",
+            "Then finish normally."
           ]
         },
         {
           type: "paragraph",
-          title: "Why It Matters",
-          text:
-            "Noticing small improvements helps your voice grow naturally over time. Reflection creates awareness without pressure."
+          title: "Examples",
+          text: "\"This was a really ... important moment for me.\"\nOr: \"That idea made a huge difference.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did that word carry the message more clearly?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are painting with your voice.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // EXERCISES
-  // ------------------------------------------------------------
-  exercises: [
-    "Practice the 3-minute voice warm-up once today.",
-    "Record one sentence with two different pitch patterns.",
-    "Slow your pace during one important moment.",
-    "Practice chest resonance for 20–30 seconds."
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" },
-    { id: 4, question: "", answer: "" },
-    { id: 5, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  // ------------------------------------------------------------
-  // HABIT
-  // ------------------------------------------------------------
-  habits: [
-    {
-      id: "day11_voice",
-      title: "Daily Vocal Warm-Up",
-      description: "Do a short, gentle warm-up to steady your voice.",
-      reflectivePrompt: "Did I warm up my voice today?",
-      durationDays: 20,
-      day: 11
     }
   ]
 };

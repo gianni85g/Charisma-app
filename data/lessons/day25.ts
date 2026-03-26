@@ -3,171 +3,177 @@ import { Lesson } from "./types";
 export const day25: Lesson = {
   id: 25,
   day: 25,
-  title: "High-Value Communication",
-  description: "Learn to speak less but say more with clarity, brevity, and impact.",
+  title: "Speaking With Conviction & Depth",
+  description: "Share meaningful thoughts with sincerity, simplicity, and emotional weight.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Depth in Communication",
+  identityFrame: "A person whose words feel thoughtful, sincere, and memorable.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "How to Speak With Impact",
-      url: "https://www.youtube.com/watch?v=lukeZyNHZzk"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Depth does not come from many words.\n\nIt comes from presence.\nFrom truth.\nFrom simplicity.\n\nToday you practice meaningful speech that lands.\nSay less.\nMean more."
+    },
+    {
+      type: "paragraph",
+      title: "The Problem",
+      text: "When people try to sound deep, they often over-explain.\nThey add too many ideas.\nThe message becomes heavy or vague.\n\nDepth gets lost in noise."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Slow down.\nOwn your perspective.\nSay one true thing clearly.\nLet it land.\n\nThat is enough."
     }
+  ],
+
+  identityShift: "You are becoming someone whose words carry meaning.\nYou are not trying to sound profound.\nYou are becoming someone who:\n\u2022 Speaks from truth\n\u2022 Uses \"I\" with confidence\n\u2022 Keeps insight simple\nThat is sincere conviction.",
+
+  reflectionPrompts: [
+    "Which sentence felt most meaningful today?",
+    "Did I slow down enough?",
+    "Tomorrow I will focus on: pace, framing, or \"I\" statements."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Speak in Headlines
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Speak in Headlines",
-      description: "Start with the core point before adding details.",
+      title: "Prepare the Moment",
+      description: "Slow your body before speaking something important.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "People process information more easily when you begin with the main idea. It sets direction and reduces confusion."
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Take one slow breath.",
+            "Lower your pace slightly.",
+            "Pause after the first idea."
+          ]
         },
         {
           type: "paragraph",
-          title: "Formula",
-          text: "“Here’s the main idea…” → then details only if needed."
-        },
-        {
-          type: "example",
           title: "Example",
-          text: "“The main idea is: we need a simpler approach.”"
+          text: "(breath)\n\"I've been thinking about this...\" (pause)\n\"I believe we should simplify the plan.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the room feel more attentive?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are giving your words more weight.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Remove Verbal Noise
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Remove Verbal Noise",
-      description: "Cut filler phrases that dilute your message.",
+      title: "Use Sincere Framing",
+      description: "Signal personal truth.",
       content: "",
       structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why",
-          text: "Some phrases weaken your message without adding meaning."
-        },
         {
           type: "bullets",
-          title: "Remove Phrases Like:",
+          title: "Practice",
           items: [
-            "“To be honest…”",
-            "“I guess…”",
-            "“So basically…”",
-            "“Kind of…”"
+            "Start with: \"What I realized is...\"",
+            "Or: \"Something important to me is...\"",
+            "Then speak simply."
           ]
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — One Idea at a Time
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "One Idea at a Time",
-      description: "Avoid stacking multiple ideas together.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Clear communication = one idea → one example → stop."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Intentional Pauses
-    // ------------------------------------------------------------
-    {
-      id: 4,
-      title: "Intentional Pauses",
-      description: "Use silence to emphasize your message.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why It Helps",
-          text: "Pauses give your message weight and help listeners absorb your point."
         },
         {
-          type: "numbered",
-          title: "How to Practice",
-          items: [
-            "Make a short point.",
-            "Pause for one second.",
-            "Continue only if needed."
-          ]
-        }
-      ],
-      videos: [
+          type: "paragraph",
+          title: "Example",
+          text: "Instead of: \"We all think this is confusing\"\nSay: \"I find this confusing, and I'd like to simplify it.\""
+        },
         {
-          label: "How to Speak With Impact",
-          url: "https://www.youtube.com/watch?v=lukeZyNHZzk"
+          type: "callout",
+          title: "Check",
+          text: "Did this shift the tone of the conversation?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are opening emotional space.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 5 — Evening Clarity Reflection
-    // ------------------------------------------------------------
     {
-      id: 5,
-      title: "Evening Clarity Reflection",
-      description: "Assess how concise and clear you were today.",
+      id: 3,
+      title: "Use \"I\" Statements",
+      description: "Own your perspective directly.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Did I get to the point quickly?",
-            "Did I avoid filler sentences?",
-            "Where can I say less tomorrow?"
+            "Notice the urge to generalize.",
+            "Replace \"we all\" with \"I.\"",
+            "State your actual experience clearly."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "Instead of: \"We all think this is confusing\"\nSay: \"I find this confusing, and I'd like to simplify it.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the message feel more honest?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building authenticity and courage.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Speak one sentence using the headline formula.",
-    "Remove one filler phrase from your speech.",
-    "Pause after your main point once today."
-  ],
-
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" }
-  ],
-
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  habits: [
+    },
     {
-      id: "day25_value",
-      title: "Concise Communication Habit",
-      description: "Start at least one sentence with the main idea first.",
-      reflectivePrompt: "Did I speak with clarity and brevity today?",
-      durationDays: 20,
-      day: 25
+      id: 4,
+      title: "Keep Insights Short",
+      description: "Say one meaningful thing in under 20 seconds.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Choose one idea.",
+            "Give one short example.",
+            "Stop."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"I think we're overcomplicating this. Last time we kept it simple, it worked better.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did brevity make the point stronger?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning concise depth.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

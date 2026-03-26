@@ -3,212 +3,199 @@ import { Lesson } from "./types";
 export const day28: Lesson = {
   id: 28,
   day: 28,
-  title: "Advanced Emotional Intelligence",
-  description: "Strengthen your ability to understand, regulate, and respond to emotions—yours and others.",
+  title: "Respectful Disagreement",
+  description: "Disagree clearly without damaging connection.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "The Steelman Approach",
+  identityFrame: "A person who stays thoughtful, fair, and collaborative during disagreement.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "Emotional Intelligence Explained",
-      url: "https://www.youtube.com/watch?v=weuLejJdUu0"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Disagreement does not need friction.\n\nHandled well, it creates respect.\nToday you learn how to challenge ideas without attacking people."
     },
     {
-      label: "Emotional Regulation Skills",
-      url: "https://www.youtube.com/watch?v=Cy2_pKIQPLA"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Most disagreement becomes defensive too fast.\nPeople feel unheard.\nThen collaboration breaks."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Acknowledge first.\nThen offer your view.\nThen test ideas together.\n\nThat is mature disagreement."
     }
+  ],
+
+  identityShift: "You are becoming someone who stays calm in disagreement.\nYou are not trying to win by force.\nYou are becoming someone who:\n\u2022 Finds merit first\n\u2022 Challenges ideas fairly\n\u2022 Moves conflict toward learning\nThat is collaborative strength.",
+
+  reflectionPrompts: [
+    "What valid point did I acknowledge first?",
+    "Did the other person become less defensive?",
+    "Tomorrow I will focus on: merit, steelman, or testing."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Name It to Tame It
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Name It to Tame It",
-      description: "Labeling emotions reduces their intensity and increases clarity.",
+      title: "Find the Merit",
+      description: "Identify what is strong in their idea.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Background",
-          text: "When emotions rise, the body reacts first. Heart rate increases, muscles tighten, and thoughts become less clear. Naming the feeling shifts the brain from the emotional center to the thinking center. This reduces intensity and gives you more control."
+          title: "The Key Idea",
+          text: "People relax when they feel understood.\nAcknowledgment reduces resistance."
+        },
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Listen fully.",
+            "Ask: what is valid here?",
+            "Say that part out loud before disagreeing."
+          ]
         },
         {
           type: "paragraph",
-          title: "Formula",
-          text: `"I'm feeling ___ because ___."`
-        },
-        {
-          type: "example",
           title: "Example",
-          text: `"I'm feeling tense because the deadline is near."`
+          text: "\"I see why this approach could save time.\""
         },
         {
-          type: "paragraph",
-          title: "Why It Helps",
-          text: "Naming the emotion does not remove it, but it makes the emotion easier to carry and prevents it from controlling your behavior."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did the conversation feel less tense?",
+          variant: "check"
+        },
         {
-          label: "Emotional Intelligence Explained",
-          url: "https://www.youtube.com/watch?v=weuLejJdUu0"
+          type: "callout",
+          title: "Small Win",
+          text: "You are lowering defensiveness before critique.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Emotional Mapping
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Emotional Mapping",
-      description: "Learn where emotions show up in your body so you can catch them earlier.",
+      title: "Use the Steelman Framework",
+      description: "Present their best case before your concern.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Background",
-          text: "Every emotion has a physical signature. These signals appear before thoughts do. Recognizing them early helps you understand what you feel before the emotion becomes overwhelming."
-        },
-        {
-          type: "bullets",
-          title: "Common Signals",
-          items: [
-            "Chest tightness → stress",
-            "Stomach drop → anxiety",
-            "Shoulders rising → tension",
-            "Warmth in face → embarrassment"
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Do not judge the sensation. Simply notice it. Awareness alone reduces emotional confusion."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Regulate Before You Communicate
-    // ------------------------------------------------------------
-    {
-      id: 3,
-      title: "Regulate Before You Communicate",
-      description: "Pause and reset your emotional state before responding.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Background",
-          text: "Strong emotions make communication unclear. A short pause helps the body return to balance. Even one breath is enough to reduce adrenaline and restore clarity."
+          title: "The Key Idea",
+          text: "Fairness builds trust.\nWhen you represent their idea well, they listen to yours."
         },
         {
           type: "numbered",
-          title: "Regulation Steps",
+          title: "Practice",
           items: [
-            "Pause for a moment before speaking.",
-            "Take one slow breath to calm the body.",
-            "Name the emotion you notice.",
-            "Respond with your simplest, calmest thought."
+            "Summarize their view fairly.",
+            "Confirm you got it right.",
+            "State one thing you agree with.",
+            "Then add your concern."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Instead of reacting quickly, you pause and say: “Give me a second to think.” This creates space for a calmer response."
-        }
-      ],
-      videos: [
+          text: "\"So your idea is to speed things up by simplifying the process—is that right? I agree that speed matters. My concern is we might lose quality if we move too fast.\""
+        },
         {
-          label: "Emotional Regulation Skills",
-          url: "https://www.youtube.com/watch?v=Cy2_pKIQPLA"
+          type: "callout",
+          title: "Check",
+          text: "Did they feel understood first?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are disagreeing with integrity.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 4 — Read Emotional Energy
-    // ------------------------------------------------------------
     {
-      id: 4,
-      title: "Read Emotional Energy",
-      description: "Tune into the overall emotional atmosphere before reacting.",
+      id: 3,
+      title: "Define a Small Test",
+      description: "Move from opinion to experiment.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Background",
-          text: "Every interaction has an emotional tone. When you can sense the atmosphere—calm, tense, excited, tired—you adapt more naturally. This makes your communication feel more respectful and attuned."
-        },
-        {
-          type: "paragraph",
-          title: "Quick Check",
-          text: "Before responding, ask: “What emotion seems strongest in this room right now?” You don’t need to be perfect—just more aware."
-        },
-        {
-          type: "paragraph",
-          title: "Tip",
-          text: "Matching the emotional pace (slower, calmer, softer) helps build trust quickly."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 5 — Evening EI Reflection
-    // ------------------------------------------------------------
-    {
-      id: 5,
-      title: "Evening EI Reflection",
-      description: "Review how you managed emotions today.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why Reflection Matters",
-          text: "Emotional intelligence grows through awareness. Reviewing your day helps you notice patterns and adjust gently—without judgment."
+          title: "The Key Idea",
+          text: "Tests reduce conflict.\nEvidence replaces opinion."
         },
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Did I regulate before speaking during emotional moments?",
-            "Did I understand my emotions clearly today?",
-            "Did I sense others' emotional states and respond calmly?"
+            "Suggest a low-risk test.",
+            "Choose one metric.",
+            "Set one time frame."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"Let's try this approach for one week and track how much time we save.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the conversation shift from argument to problem-solving?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are turning conflict into collaboration.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  exercises: [
-    "Use the 'Name It to Tame It' formula once today.",
-    "Identify one physical emotion signal.",
-    "Pause and regulate before responding at least once."
-  ],
-
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" }
-  ],
-
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  habits: [
+    },
     {
-      id: "day28_ei",
-      title: "Daily Emotional Check-In",
-      description: "Once per day, pause, take one breath, and name the emotion you feel in the moment.",
-      reflectivePrompt: "Did I pause and name my emotional state today?",
-      durationDays: 20,
-      day: 28
+      id: 4,
+      title: "Invite Their Response",
+      description: "Co-design the next step.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "The Key Idea",
+          text: "People support what they help create.\nShared ownership increases commitment."
+        },
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Ask what they would change in the test.",
+            "Listen openly.",
+            "Adjust together.",
+            "Confirm the shared plan."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"What would you adjust in this test to make it work better?\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did buy-in increase?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are leading disagreement toward agreement.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

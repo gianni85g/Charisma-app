@@ -3,263 +3,201 @@ import { Lesson } from "./types";
 export const day19: Lesson = {
   id: 19,
   day: 19,
-  title: "Removing Fillers",
-  description: "Reduce filler words and speak with more calm and clarity.",
+  title: "Guide Group Attention",
+  description: "Help a group focus, follow, and move toward a clear outcome.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Group Direction",
+  identityFrame: "A person who brings calm structure to group conversations.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "How to Stop Saying UM When Speaking",
-      url: "https://www.youtube.com/shorts/zM0gAd2SjPA"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Groups need direction.\n\nWithout it, energy scatters.\nPeople talk, but the room does not move.\n\nToday you learn how to guide group attention without forcing it."
     },
     {
-      label: "How to Stop Using Filler Words When Speaking",
-      url: "https://www.youtube.com/watch?v=hUY8DiQgUUg"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Many group conversations drift.\n\nThere is no clear focus.\nNo clear path.\nNo clear end.\n\nThat creates friction and wasted energy."
+    },
+    {
+      type: "paragraph",
+      title: "The Shift",
+      text: "Strong group presence starts with direction.\n\nWhen people know the goal, the path, and the outcome, they relax.\nClarity reduces noise.\n\nToday you practice calm leadership in a group setting."
     }
+  ],
+
+  identityShift: "You are becoming someone who helps groups focus.\nYou are not trying to dominate the room.\nYou are becoming someone who:\n\u2022 Sets direction early\n\u2022 Keeps attention on what matters\n\u2022 Moves the group forward calmly\nThat is leadership presence.",
+
+  reflectionPrompts: [
+    "When did I help a group focus today?",
+    "When did a conversation start to drift?",
+    "Tomorrow I will focus on: goal, path, or outcome."
   ],
 
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — Awareness + First Correction
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Notice Your Fillers",
-      description: "A calm first step: simply hear the fillers you use.",
+      title: "Name the Goal Early",
+      description: "Tell the group why this conversation matters.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Become aware of the filler words you use most often. Awareness makes change easier."
-        },
-        {
-          type: "bullets",
-          title: "Common Fillers",
-          items: [
-            "Um",
-            "Uh",
-            "Like",
-            "You know",
-            "Basically",
-            "So..."
-          ]
-        },
-        {
-          type: "paragraph",
-          title: "Practice",
-          text: "Record yourself speaking for 30 seconds. Listen back and count how many fillers you hear. Do not judge yourself. Just notice."
-        },
-        {
-          type: "paragraph",
-          title: "Small First Correction",
-          text: "Choose one filler you want to reduce. For today, focus only on that one."
-        }
-      ]
-    },
-
-    // ------------------------------------------------------------
-    // STEP 2 — Replace Fillers (pause + slow pace)
-    // ------------------------------------------------------------
-    {
-      id: 2,
-      title: "Replace Fillers With Pauses",
-      description: "A short pause is calmer and clearer than a filler word.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use a small pause when you feel a filler coming."
+          title: "Create Orientation",
+          text: "At the start, say what the group is here to do."
         },
         {
           type: "numbered",
-          title: "How to Practice",
+          title: "Your Practice",
           items: [
-            "When you feel a filler coming, stop for half a second.",
-            "Take a small breath.",
-            "Then continue speaking calmly."
+            "State the goal in one sentence.",
+            "Keep it simple.",
+            "Say it near the beginning."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Instead of 'Um… I want to say,' pause and say, 'I want to say.'"
+          text: "\"The goal today is to decide on the final timeline.\""
         },
         {
-          type: "paragraph",
-          title: "Why This Works",
-          text: "Pauses sound natural and confident. Fillers appear when the mind feels rushed."
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did the room feel more focused once the goal was clear?",
+          variant: "check"
+        },
         {
-          label: "How to Stop Saying UM When Speaking",
-          url: "https://www.youtube.com/shorts/zM0gAd2SjPA"
+          type: "callout",
+          title: "Small Win",
+          text: "You gave the group a clear center.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 3 — Speak With More Space (slow + linking phrases)
-    // ------------------------------------------------------------
     {
-      id: 3,
-      title: "Create Space When You Speak",
-      description: "Speaking slightly slower gives your mind time to form words.",
+      id: 2,
+      title: "Show the Path",
+      description: "Tell people how you will move through the conversation.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Goal",
-          text: "Reduce fillers by slowing down gently and using simple transitions."
+          title: "Reduce Friction",
+          text: "People listen better when they know the path."
         },
         {
-          type: "bullets",
-          title: "Tips",
+          type: "numbered",
+          title: "Your Practice",
           items: [
-            "Speak about 10 percent slower.",
-            "Breathe naturally between ideas.",
-            "Finish one thought before starting the next."
-          ]
-        },
-        {
-          type: "bullets",
-          title: "Helpful Linking Phrases",
-          items: [
-            "The main point is...",
-            "What I mean is...",
-            "Another example is...",
-            "Let me think for a moment..."
+            "Name the 2 or 3 parts.",
+            "Keep the order simple.",
+            "Move through them clearly."
           ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "Instead of 'So, um… another thing,' try 'Another example is…'"
-        }
-      ],
-      videos: [
+          text: "\"First, we'll review the current status. Then we'll discuss the issues. Finally, we'll decide next steps.\""
+        },
         {
-          label: "How to Stop Using Filler Words When Speaking",
-          url: "https://www.youtube.com/watch?v=hUY8DiQgUUg"
+          type: "callout",
+          title: "Check",
+          text: "Did the group follow more easily?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You made the conversation easier to track.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // EXERCISES
-  // ------------------------------------------------------------
-  exercises: [
-    "Record yourself speaking for 30 seconds.",
-    "Replace one filler with a pause today.",
-    "Use one linking phrase in conversation."
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS
-  // ------------------------------------------------------------
-  flashcards: [
-    {
-      id: 1,
-      question: "What is the first step in reducing filler words?",
-      answer: "Noticing them clearly in your speech."
-    },
-    {
-      id: 2,
-      question: "What replaces fillers most effectively?",
-      answer: "Short, calm pauses."
     },
     {
       id: 3,
-      question: "Why does slowing down help?",
-      answer: "It gives your mind time to form thoughts."
+      title: "Bring Attention Back When It Drifts",
+      description: "Redirect gently when the group loses focus.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Stay Warm, Stay Clear",
+          text: "You do not need to cut people off sharply.\nYou only need to bring the room back."
+        },
+        {
+          type: "numbered",
+          title: "Your Practice",
+          items: [
+            "Notice drift.",
+            "Acknowledge briefly.",
+            "Return to the goal."
+          ]
+        },
+        {
+          type: "bullets",
+          title: "Useful Lines",
+          items: [
+            "\"That matters. Let's come back to the main decision first.\"",
+            "\"Good point—let's finish this part, then we can return to that.\"",
+            "\"Let's focus on the key decision for a moment.\""
+          ]
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Could you redirect without creating tension?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You protected the group's attention.",
+          variant: "win"
+        }
+      ]
     },
     {
       id: 4,
-      question: "What is one useful linking phrase?",
-      answer: "The main point is..."
-    },
-    {
-      id: 5,
-      question: "What is a sign of progress?",
-      answer: "Pauses feeling natural in your speech."
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ
-  // ------------------------------------------------------------
-  quiz: [
-    {
-      id: 1,
-      question: "What is the purpose of Step 1?",
-      options: [
-        "To eliminate fillers immediately",
-        "To notice your own filler habits",
-        "To learn new vocabulary",
-        "To speak faster"
-      ],
-      correctAnswer: 1
-    },
-    {
-      id: 2,
-      question: "What is the best replacement for filler words?",
-      options: [
-        "Speaking louder",
-        "Pausing briefly",
-        "Using more words",
-        "Interrupting yourself"
-      ],
-      correctAnswer: 1
-    },
-    {
-      id: 3,
-      question: "Why does slightly slower speech reduce fillers?",
-      options: [
-        "It makes you sound dramatic",
-        "It gives your brain more space",
-        "It confuses listeners",
-        "It removes emotion"
-      ],
-      correctAnswer: 1
-    },
-    {
-      id: 4,
-      question: "Which phrase is a helpful transition?",
-      options: [
-        "Uh…",
-        "So… like…",
-        "Let me think for a moment...",
-        "You know…"
-      ],
-      correctAnswer: 2
-    },
-    {
-      id: 5,
-      question: "What is one sign of improvement?",
-      options: [
-        "More fillers",
-        "Rushed speech",
-        "Pauses feeling natural",
-        "Longer sentences"
-      ],
-      correctAnswer: 2
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // HABIT
-  // ------------------------------------------------------------
-  habits: [
-    {
-      id: "day19_fillers",
-      title: "Filler Reduction Habit",
-      description: "Pause instead of using filler sounds.",
-      reflectivePrompt: "Did I use pauses instead of fillers today?",
-      durationDays: 20,
-      day: 19
+      title: "End with the Outcome",
+      description: "Close with what was decided or what happens next.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Complete the Loop",
+          text: "Strong group communication ends with clarity."
+        },
+        {
+          type: "numbered",
+          title: "Your Practice",
+          items: [
+            "Summarize the outcome.",
+            "Say the next move.",
+            "Keep it short."
+          ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "\"So we agreed on the timeline, and I'll send the final version by tomorrow.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did people leave with a clear understanding?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You helped the group finish with direction.",
+          variant: "win"
+        }
+      ]
     }
   ]
 };

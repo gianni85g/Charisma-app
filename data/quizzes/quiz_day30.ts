@@ -4,59 +4,60 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day30: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of the Phase 3 assessment?",
+    question: "Why should you define your personal charisma style?",
     options: [
-      "To judge your mistakes",
-      "To evaluate growth and identify next steps",
-      "To compare yourself to others",
-      "To repeat previous lessons"
+      "So you can imitate successful people more accurately",
+      "Naming your style creates clarity and consistency, reinforcing it naturally",
+      "Because charisma requires a specific personality type",
+      "To create a personal brand for social media"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What does a charisma identity sentence describe?",
+    question: "What does the identity anchor meditation do?",
     options: [
-      "Your job title",
-      "Your preferred clothing style",
-      "Your natural communication style",
-      "Your favorite social situations"
+      "Replaces the need for daily practice",
+      "Teaches you new communication techniques through relaxation",
+      "Links your identity statement to a felt physical experience through breath",
+      "Helps you memorize all 30 days of lessons"
     ],
     correctAnswer: 2
   },
   {
     id: 3,
-    question: "Why is identity integration important?",
+    question: "What happens to skills that stay disconnected from identity?",
     options: [
-      "It makes charisma feel natural and authentic",
-      "It helps you memorize scripts",
-      "It removes the need for practice",
-      "It makes you seem more mysterious"
-    ],
-    correctAnswer: 0
-  },
-  {
-    id: 4,
-    question: "Which technique supports charisma identity embodiment?",
-    options: [
-      "Speaking faster",
-      "Presence integration meditation",
-      "Avoiding self-reflection",
-      "Focusing on outcomes only"
+      "They become stronger through repetition alone",
+      "They fade because they feel like a checklist rather than who you are",
+      "They transfer automatically to new situations",
+      "They work best in formal settings"
     ],
     correctAnswer: 1
   },
   {
-    id: 5,
-    question: "What is the long-term goal of Phase 3?",
+    id: 4,
+    question: "What three elements make up a good long-term focus plan?",
     options: [
-      "Impress others",
-      "Use more advanced vocabulary",
-      "Embody charisma automatically and genuinely",
-      "Become highly dramatic"
+      "A skill to practice, a daily trigger, and a future review date",
+      "A goal, a partner, and a reward",
+      "A new skill to learn, a course to take, and a journal",
+      "A habit, a script, and a coach"
+    ],
+    correctAnswer: 0
+  },
+  {
+    id: 5,
+    question: "What is integrated charisma?",
+    options: [
+      "Using a checklist of charisma techniques in every interaction",
+      "Performing confidence even when you don't feel it",
+      "Living charisma naturally—calm presence, clarity, depth, warmth, and strength as who you are",
+      "Mastering one communication skill perfectly"
     ],
     correctAnswer: 2
   }

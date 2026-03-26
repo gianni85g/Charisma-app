@@ -4,59 +4,60 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day12: QuizQuestion[] = [
   {
     id: 1,
-    question: "Why are pauses powerful when speaking?",
+    question: "What is a micro-pause?",
     options: [
-      "They make you talk slower",
-      "They create clarity and confidence in your message",
-      "They confuse listeners",
-      "They reduce vocal energy"
+      "A long silence before a new topic",
+      "A brief pause where a comma would be, between ideas",
+      "Stopping mid-sentence to think",
+      "A pause after every single word"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What is a micro-pause?",
+    question: "When should you use an impact pause?",
     options: [
-      "A 5-second silent moment",
-      "A half-second pause at a natural break point",
-      "A pause only used at the end of sentences",
-      "A technique for shouting"
+      "After every sentence to look thoughtful",
+      "Before your most important phrase to create attention",
+      "When you forget what to say next",
+      "Only when speaking in a group setting"
     ],
     correctAnswer: 1
   },
   {
     id: 3,
-    question: "What is an impact pause?",
+    question: "What should you do instead of saying a filler word?",
     options: [
-      "A pause used randomly",
-      "A 1–2 second pause before or after an important point",
-      "A pause used only when forgetting words",
-      "A pause used only in presentations"
+      "Repeat the last word you said",
+      "Smile and look around the room",
+      "Close your mouth and take one silent breath",
+      "Speak faster to fill the gap"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "How do pauses help reduce fillers?",
+    question: "How do short sentences help clean speech?",
     options: [
-      "They stop the need to think",
-      "They give the brain space without saying 'um' or 'uh'",
-      "They speed up speech",
-      "They eliminate mistakes completely"
+      "They force you to pause after every word",
+      "They make you sound less intelligent",
+      "They reduce fillers and make speech more precise",
+      "They slow the conversation down too much"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "What indicates that you need more pausing?",
+    question: "What does verbal composure mean?",
     options: [
-      "You rarely breathe",
-      "You talk too slowly",
-      "You rush or use fillers often",
-      "You smile too much"
+      "Speaking without any pauses",
+      "Using a formal vocabulary at all times",
+      "Speaking without clutter by pausing on purpose and finishing cleanly",
+      "Avoiding all emotional words"
     ],
     correctAnswer: 2
   }

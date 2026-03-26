@@ -4,60 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day20: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of the Week 2 assessment?",
+    question: "What is expression integration?",
     options: [
-      "To learn a new communication skill",
-      "To evaluate your communication progress and prepare for Week 3",
-      "To choose a new habit",
-      "To repeat Week 1"
-    ],
-    correctAnswer: 1
-  },
-  {
-    id: 2,
-    question: "What should you rate during the assessment?",
-    options: [
-      "Only your posture",
-      "Only your voice",
-      "Multiple communication skills like variation, flow, pacing, and expression",
-      "Only your eye contact"
+      "Memorizing all your communication skills",
+      "Using only your strongest skill in every situation",
+      "Using voice, structure, pausing, and body language together naturally in real situations",
+      "Practicing one skill at a time until perfect"
     ],
     correctAnswer: 2
   },
   {
-    id: 3,
-    question: "What is the real-world conversation test?",
+    id: 2,
+    question: "When combining a strength with a weakness, what is the goal?",
     options: [
-      "A written test",
-      "A conversation where you apply multiple skills together",
-      "A silent exercise",
-      "A speed-talking challenge"
+      "Replace the weakness entirely",
+      "Use the strong skill to support and carry the weaker one in a real conversation",
+      "Ignore the weakness for now",
+      "Find a way to avoid situations that need the weak skill"
     ],
     correctAnswer: 1
   },
   {
-    id: 4,
-    question: "What is the purpose of the presence booster meditation?",
+    id: 3,
+    question: "What is the Pushback Pivot?",
     options: [
-      "To speed up talking",
-      "To reinforce calm communication presence",
-      "To memorize scripts",
-      "To eliminate pauses"
+      "A technique for winning arguments quickly",
+      "A way to end a conversation when challenged",
+      "Pausing, keeping open body language, validating the concern, then returning to your point",
+      "Changing your position when someone disagrees"
+    ],
+    correctAnswer: 2
+  },
+  {
+    id: 4,
+    question: "What is the format of an effective if-then plan?",
+    options: [
+      "If I feel nervous, then I avoid the situation",
+      "If a trigger happens, then I apply a specific response",
+      "If someone challenges me, then I repeat my point louder",
+      "If I fail, then I apologize immediately"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "Why is evening reflection important?",
+    question: "Why does real confidence build under pressure?",
     options: [
-      "It helps track growth and set intentions for the next phase",
-      "It makes conversations longer",
-      "It replaces practice",
-      "It reduces confidence"
+      "Because pressure removes the need to think",
+      "Because you can practice longer under pressure",
+      "Because old habits disappear automatically over time",
+      "Because choosing to use your skills in real moments—not just practice—creates integration"
     ],
-    correctAnswer: 0
+    correctAnswer: 3
   }
 ];

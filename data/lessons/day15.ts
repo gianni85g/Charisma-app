@@ -3,175 +3,194 @@ import { Lesson } from "./types";
 export const day15: Lesson = {
   id: 15,
   day: 15,
-  title: "Purposeful Hand Gestures",
-  description: "Use simple, meaningful gestures to support your message.",
+  title: "Authenticity & Relational Trust",
+  description: "Use small, honest self-disclosure to create deeper trust.",
+  estimatedDurationMinutes: 15,
+
+  skillName: "Measured Vulnerability",
+  identityFrame: "A person who feels real, grounded, and safe to connect with.",
+
   content: "",
 
-  videos: [
+  introBlocks: [
     {
-      label: "Powerful hand gestures for public speaking",
-      url: "https://www.youtube.com/watch?v=aX8xuXTK5p4"
+      type: "paragraph",
+      title: "Start Here",
+      text: "Connection grows when the mask drops.\n\nYou do not need to overshare.\nYou do not need to perform strength all the time.\n\nToday you practice honest, measured openness."
     },
     {
-      label: "Body language for leaders",
-      url: "https://www.youtube.com/watch?v=P4TnDLv4z4Y"
+      type: "paragraph",
+      title: "The Problem",
+      text: "Perfection creates distance.\n\nWhen you always seem polished, people may admire you.\nBut they do not always relax around you.\n\nSmall honesty creates safety."
+    },
+    {
+      type: "paragraph",
+      title: "The Insight",
+      text: "Measured vulnerability builds trust.\n\nA simple truth is enough.\nNot heavy.\nNot dramatic.\nJust real.\n\nKeep it appropriate to the situation and the person."
     }
   ],
 
+  identityShift: "You are becoming someone who feels real and approachable.\nYou are not trying to be dramatic.\nYou are becoming someone who:\n\u2022 Shares honestly\n\u2022 Matches openness to the relationship\n\u2022 Builds trust without oversharing\nThat is grounded authenticity.",
+
+  reflectionPrompts: [
+    "What small truth did I share today?",
+    "Did it create more trust or more tension?",
+    "Tomorrow I will focus on: honesty, level of sharing, or staying brief."
+  ],
+
   steps: [
-    // ------------------------------------------------------------
-    // STEP 1 — WHY GESTURES MATTER + THE GESTURE ZONE
-    // ------------------------------------------------------------
     {
       id: 1,
-      title: "Why Gestures Matter",
-      description: "Learn how simple gesture habits improve clarity and presence.",
+      title: "Reframe Vulnerability",
+      description: "See vulnerability as honesty, not emotional dumping.",
       content: "",
       structuredContent: [
         {
-          type: "paragraph",
-          title: "Goal",
-          text: "Use calm, controlled gestures that make your message clearer and help you feel more grounded."
-        },
-        {
-          type: "bullets",
-          title: "Benefits",
+          type: "numbered",
+          title: "Practice",
           items: [
-            "Supports your message",
-            "Makes ideas easier to follow",
-            "Helps you speak with more ease",
-            "Creates a confident and open impression"
+            "Choose one simple truth.",
+            "Say it calmly.",
+            "Keep it short.",
+            "Move on naturally."
           ]
         },
         {
           type: "paragraph",
-          title: "The Gesture Zone",
-          text: "Keep your gestures in a natural space between your chest and waist. This keeps movement controlled and comfortable."
+          title: "Examples",
+          text: "\"I get a bit nervous before presentations, but it usually goes away once I start.\"\nOr: \"I'm still figuring that out, to be honest.\"\n\nUse this once today in a real conversation."
         },
         {
-          type: "bullets",
-          title: "Guidelines",
-          items: [
-            "Hands visible and relaxed",
-            "Movements smooth, not fast",
-            "Avoid hiding hands or crossing arms"
-          ]
-        }
-      ],
-      videos: [
+          type: "callout",
+          title: "Check",
+          text: "Did it feel honest without feeling heavy?",
+          variant: "check"
+        },
         {
-          label: "Powerful hand gestures for public speaking",
-          url: "https://www.youtube.com/watch?v=aX8xuXTK5p4"
+          type: "callout",
+          title: "Small Win",
+          text: "You are making connection safer.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 2 — GESTURE TYPES + TIMING
-    // ------------------------------------------------------------
     {
       id: 2,
-      title: "Gesture Types and Timing",
-      description: "Use simple gestures that match your message.",
+      title: "Use the Safety Ladder",
+      description: "Match the depth of sharing to the relationship.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "The Key Idea",
+          text: "Not every situation needs deep sharing.\nTrust builds in layers.\nStart light, then go deeper when it feels safe."
+        },
+        {
           type: "bullets",
-          title: "Gesture Types",
+          title: "Practice",
           items: [
-            "Counting gestures: show numbers with your fingers",
-            "Comparison gestures: show two sides or options",
-            "Framing gestures: outline an idea with your hands",
-            "Precision gesture: small pinch for detail"
+            "With acquaintances: share a light habit or preference. Example: \"I've been trying to wake up earlier lately—it's still a work in progress.\"",
+            "With colleagues: share a mild feeling. Example: \"I was a bit stressed about that deadline, but it worked out.\"",
+            "With friends: share a real struggle. Example: \"I've been feeling a bit overwhelmed with everything recently, so I'm trying to slow things down.\""
           ]
         },
         {
           type: "paragraph",
-          title: "Timing",
-          text: "Use gestures when you reach a key point or important word. This makes your message clearer and easier to follow."
+          text: "Do not jump too deep too fast. Keep it appropriate to the situation.\nUse this once today in a real conversation."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did your sharing fit the level of trust?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are learning social judgment.",
+          variant: "win"
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "Use the Resolution Arc",
+      description: "Share the challenge and how you handled it.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "The Key Idea",
+          text: "Vulnerability feels stronger when it includes movement.\nNot just what was hard—what you did about it.\nThis keeps your message grounded."
+        },
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Name the feeling.",
+            "Give brief context.",
+            "Say what you did.",
+            "End with the result."
+          ]
         },
         {
           type: "paragraph",
           title: "Example",
-          text: "When saying “There are three things to remember…”, hold up three fingers as you say the word “three”."
-        }
-      ],
-      videos: [
+          text: "\"I was pretty stressed about my exams last week, so I made a simple study plan and stuck to it. It actually helped me feel more in control.\"\n\nUse this once today in a real conversation."
+        },
         {
-          label: "Body language for leaders",
-          url: "https://www.youtube.com/watch?v=P4TnDLv4z4Y"
+          type: "callout",
+          title: "Check",
+          text: "Did it sound grounded instead of like a complaint?\nDid it feel balanced, not heavy?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are sharing strength through honesty.",
+          variant: "win"
         }
       ]
     },
-
-    // ------------------------------------------------------------
-    // STEP 3 — APPLY & REFLECT
-    // ------------------------------------------------------------
     {
-      id: 3,
-      title: "Gesture Practice and Reflection",
-      description: "Use one or two gestures today and notice how they feel.",
+      id: 4,
+      title: "Run the Overshare Check",
+      description: "Pause before sharing something personal.",
       content: "",
       structuredContent: [
         {
-          type: "bullets",
-          title: "Your practice today",
-          items: [
-            "Use one gesture during a natural moment",
-            "Keep gestures slow and small",
-            "Stay within the gesture zone"
-          ]
+          type: "paragraph",
+          title: "The Key Idea",
+          text: "Not every thought needs to be said.\nGood sharing has a purpose.\nClarity creates trust."
         },
         {
           type: "numbered",
-          title: "Questions",
+          title: "Practice",
           items: [
-            "Did my gestures support what I was saying?",
-            "Did my hands stay relaxed and visible?",
-            "Did gestures feel natural or forced?",
-            "What will I try again tomorrow?"
+            "Ask yourself: why am I saying this?",
+            "If it is for connection, continue.",
+            "If it is for attention or rescue, stop.",
+            "Keep the moment clean and appropriate."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "You feel the urge to say: \"I've been really overwhelmed with everything lately...\"\nPause and ask why.\nIf it's just to release emotion, hold it.\nIf it helps the conversation, say a lighter version:\n\"It's been a busy week, I'm trying to manage it better.\""
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did this help you stay clear and balanced?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are building trust with maturity.",
+          variant: "win"
         }
       ]
-    }
-  ],
-
-  // ------------------------------------------------------------
-  // FLASHCARDS (placeholders)
-  // ------------------------------------------------------------
-  flashcards: [
-    { id: 1, question: "", answer: "" },
-    { id: 2, question: "", answer: "" },
-    { id: 3, question: "", answer: "" },
-    { id: 4, question: "", answer: "" },
-    { id: 5, question: "", answer: "" }
-  ],
-
-  // ------------------------------------------------------------
-  // QUIZ (placeholders)
-  // ------------------------------------------------------------
-  quiz: [
-    { id: 1, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 2, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 3, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 4, question: "", options: ["", "", "", ""], correctAnswer: 0 },
-    { id: 5, question: "", options: ["", "", "", ""], correctAnswer: 0 }
-  ],
-
-  exercises: [
-    "Practice gestures for 1 minute in front of a mirror.",
-    "Use one framing or counting gesture in a conversation.",
-    "Record yourself speaking for 20 seconds using simple gestures."
-  ],
-
-  habits: [
-    {
-      id: "day15_gestures",
-      title: "Gestures Habit",
-      description: "Use one meaningful gesture during your day.",
-      reflectivePrompt: "Did I use purposeful gestures today?",
-      durationDays: 20,
-      day: 15
     }
   ]
 };

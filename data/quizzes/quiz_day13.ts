@@ -4,60 +4,61 @@ export interface QuizQuestion {
   options: string[];
   correctAnswer: number;
 }
+
 export const quiz_day13: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of breath awareness?",
+    question: "What is the gesture box?",
     options: [
-      "To speak faster",
-      "To notice shallow vs deep breathing and shift to calmer breath",
-      "To stop speaking completely",
-      "To increase vocal pitch"
+      "An area above your head for big ideas",
+      "An imaginary zone from waist to chest where gestures should stay",
+      "The space around your head for head movements",
+      "The area below your waist for grounded gestures"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What is the box breathing pattern?",
+    question: "What do open palms signal to others?",
     options: [
-      "4 in, 7 hold, 8 out",
-      "2 in, 2 out",
-      "4-4-4-4",
-      "10-10-10-10"
+      "Dominance and control",
+      "Nervousness and uncertainty",
+      "Openness, honesty, and calm",
+      "Boredom and disinterest"
     ],
     correctAnswer: 2
   },
   {
     id: 3,
-    question: "What is the 4-7-8 technique best used for?",
+    question: "How should you use the steeple position?",
     options: [
-      "Increasing heart rate",
-      "Reducing stress and helping with sleep",
-      "Speeding up your breath",
-      "Raising vocal volume"
+      "While making your strongest argument to appear powerful",
+      "While listening or pausing as a calm rest position",
+      "When walking into a room to establish presence",
+      "Only during formal presentations"
     ],
     correctAnswer: 1
   },
   {
     id: 4,
-    question: "What should move during diaphragmatic breathing?",
+    question: "What should you do after each deliberate gesture?",
     options: [
-      "The chest only",
-      "Only the shoulders",
-      "The belly, while the chest stays still",
-      "The jaw"
+      "Hold it for several seconds",
+      "Immediately start a new gesture",
+      "Return to a neutral position",
+      "Cross your arms to reset"
     ],
     correctAnswer: 2
   },
   {
     id: 5,
-    question: "How does calm breathing help your voice?",
+    question: "Why should gestures match the meaning of what you say?",
     options: [
-      "It weakens resonance",
-      "It creates choppy airflow",
-      "It supports a smoother, stronger tone",
-      "It removes all pauses"
+      "It makes you look more theatrical",
+      "It distracts listeners from your words",
+      "It reduces trust in your message",
+      "It supports the message and makes ideas easier to see"
     ],
-    correctAnswer: 2
+    correctAnswer: 3
   }
 ];
