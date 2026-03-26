@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day09: Lesson = {
   id: 9,
   day: 9,
-  title: "Presence Integration",
-  description: "Combine all skills into one natural flow.",
+  title: "Natural Mirroring & Synchronization",
+  description: "Mirror subtly. Build comfort without words.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Integrated Presence",
-  identityFrame: "A person whose calm, warm presence flows naturally in every interaction.",
+  skillName: "Natural Mirroring",
+  identityFrame: "A person who makes others feel comfortable through subtle alignment.",
 
   content: "",
 
@@ -16,290 +16,217 @@ export const day09: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Now you blend all skills together.\n\nYou have trained breath, posture, eye contact, listening, mirroring, grounding, and voice.\n\nToday, you blend them all.\n\nThe goal is not perfection.\nThe goal is natural, integrated presence."
+      text: "Soft alignment creates comfort.\n\nYou learned to listen deeply.\n\nNow you make people feel comfortable without words.\n\nYou will not copy others.\nYou will softly match their rhythm."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "Presence comes from integration.\n\nIndividual skills mean nothing if they feel separate.\n\nToday you practice using multiple skills together, naturally.\n\nPresence is the result."
+      text: "Similarity builds trust.\n\nPeople trust those who feel similar to them.\n\nSmall, natural mirroring creates that feeling without words.\n\nYou will mirror lightly and naturally."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Flow replaces effort.\n\nCharismatic people do not think about each skill.\n\nThey flow.\n\nToday, you practice that flow."
+      text: "People feel comfortable with people who feel similar.\n\nYou do not copy behavior.\nYou match rhythm.\n\nMatch pace.\nMatch energy.\nMatch tone.\n\nSmall alignment creates comfort."
     }
   ],
 
-  identityShift: "You are becoming someone with natural presence.\nYou are no longer practicing separate skills.\nCalm.\nWarm.\nClear.\nConnected.",
+  identityShift: "You are becoming someone who creates comfort without effort.\n\nListening built trust.\nMirroring builds ease.\n\nPeople feel relaxed around you.",
 
   reflectionPrompts: [
-    "Which skill felt most natural today?",
-    "Where did I overthink?",
-    "How many touchpoints did I use? (Target: 6+)",
-    "Tomorrow, what will I blend more smoothly?"
+    "When did mirroring feel natural today?",
+    "Which cue was easiest to match?",
+    "When did it feel forced?",
+    "Tomorrow, which element will I mirror first?"
   ],
 
   videos: [
     {
-      label: "How to Make Anyone Feel Comfortable Around You",
-      url: "https://www.youtube.com/shorts/wHCUZudKw9s?app=desktop",
+      label: "How to Build Rapport | Tony Robbins",
+      url: "https://www.youtube.com/watch?v=-9uHBEGpJm4",
     },
     {
-      label: "The Habit Loop: Cue, Routine, and Reward",
-      url: "https://www.youtube.com/shorts/oi4K6B1jK40",
+      label: "Mirroring / Chris Voss",
+      url: "https://www.youtube.com/shorts/U8ZmB4pWlAs",
+    },
+    {
+      label: "Trick to Make Anyone Agree With You",
+      url: "https://www.youtube.com/watch?v=EV_ewfdViKM",
     },
   ],
 
   steps: [
     {
       id: 1,
-      title: "Morning Alignment (60 Seconds)",
-      description: "Activate posture, breath, and intention before your day begins.",
+      title: "Mirror Body Language Softly",
+      description: "Mirror one element, slowly and naturally.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Starting aligned sets the foundation for your day."
+          title: "Awareness",
+          text: "Notice posture, head angle, or leaning.\n\nMirror one element only.\nMore than that feels fake."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Stand tall. Roll shoulders back once, then drop.",
-            "3 cycles of box breathing (4 in, 4 hold, 4 out, 4 hold).",
-            "Name one sensation: My feet feel heavy on the floor.",
-            "Say internally: I am present, warm, and clear."
+            "Notice one cue: posture, lean, or head tilt.",
+            "Wait 2-3 seconds.",
+            "Match it slightly, not exactly.",
+            "Hold briefly, then return to neutral."
           ]
         },
         {
           type: "callout",
           title: "Insight",
-          text: "You wake up anxious about a deadline. You do the 60-second reset. The tightness in your chest softens before you check email.",
+          text: "They lean forward. You lean slightly after a few seconds.",
           variant: "insight"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You start the day grounded and open.",
-          variant: "win"
-        }
-      ]
-    },
-    {
-      id: 2,
-      title: "Triple-Threat Interaction",
-      description: "Combine posture, breath, and voice in one conversation.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Insight",
-          text: "Entry, presence, and delivery make every interaction intentional."
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Entry: Before speaking, take one slow breath. Relax your jaw.",
-            "Presence: Hold warm eye contact (2-5 seconds). Slight natural smile.",
-            "Delivery: Speak your first sentence on an exhale. Land the last word clearly."
-          ]
-        },
-        {
-          type: "callout",
-          title: "Insight",
-          text: "Ordering coffee: you breathe first, make warm eye contact, and land your words. The barista smiles and responds warmly.",
-          variant: "insight"
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "Small interactions feel intentional and connected.",
+          text: "The interaction feels smoother.",
           variant: "win"
         }
       ],
       videos: [
         {
-          label: "How to Make Anyone Feel Comfortable Around You",
-          url: "https://www.youtube.com/shorts/wHCUZudKw9s?app=desktop"
+          label: "How to Build Rapport | Tony Robbins",
+          url: "https://www.youtube.com/watch?v=-9uHBEGpJm4",
         }
       ]
     },
+
     {
-      id: 3,
-      title: "Mindful Transitions",
-      description: "Use routine moments to practice active presence.",
+      id: 2,
+      title: "Mirror Voice Style",
+      description: "Match one vocal element: pace, tone, or energy.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "Presence is not just for conversations. Train it during daily actions."
+          text: "Voice rhythm creates emotional comfort."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Walking: Feel each step. Keep chest open.",
-            "Listening: Observe tone and pace without planning your reply.",
-            "Eating: Focus on texture and flavor for the first three bites."
+            "If they speak slowly, slow slightly.",
+            "If they speak softly, soften your tone.",
+            "If they speak energetically, raise energy slightly.",
+            "Do not exaggerate."
           ]
         },
         {
           type: "callout",
           title: "Insight",
-          text: "Walking to a meeting, you notice each step and keep your chest open. You arrive calm instead of rushed.",
+          text: "They speak slowly. You slow slightly. The flow becomes easy.",
           variant: "insight"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You train presence in every moment.",
-          variant: "win"
-        }
-      ]
-    },
-    {
-      id: 4,
-      title: "Presence Touchpoints",
-      description: "Link micro-resets to everyday triggers.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Insight",
-          text: "Environmental cues turn charisma into a reflex."
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Pick 3 cues: doorknob, phone notification, sitting down.",
-            "When the cue happens: breathe, drop shoulders, feel your feet.",
-            "Pause one second before your next action.",
-            "Target: 6+ touchpoints today."
-          ]
-        },
-        {
-          type: "callout",
-          title: "Insight",
-          text: "Every time your phone pings, you breathe and relax shoulders before looking. You stay in control of your attention.",
-          variant: "insight"
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "Presence becomes automatic.",
+          text: "Your voice feels familiar.",
           variant: "win"
         }
       ],
       videos: [
         {
-          label: "The Habit Loop: Cue, Routine, and Reward",
-          url: "https://www.youtube.com/shorts/oi4K6B1jK40"
+          label: "Mirroring / Chris Voss",
+          url: "https://www.youtube.com/shorts/U8ZmB4pWlAs",
+        }
+      ]
+    },
+
+    {
+      id: 3,
+      title: "Real-Life Mirroring Drill",
+      description: "Mirror one element at a time.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Insight",
+          text: "Delayed, small matching feels natural.\nInstant copying feels fake."
+        },
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Choose ONE element before the conversation.",
+            "Mirror posture OR voice OR energy.",
+            "Wait 2-3 seconds.",
+            "Keep movements small."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Insight",
+          text: "You match their relaxed stance and slower pace.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "Rapport increases naturally.",
+          variant: "win"
+        }
+      ]
+    },
+
+    {
+      id: 4,
+      title: "Combine Body and Voice",
+      description: "Use one body cue and one vocal cue.",
+      content: "",
+      structuredContent: [
+        {
+          type: "paragraph",
+          title: "Insight",
+          text: "Real connection happens when body and voice align."
+        },
+        {
+          type: "numbered",
+          title: "Practice",
+          items: [
+            "Mirror one body signal.",
+            "Match one vocal element.",
+            "Return to your natural style."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Insight",
+          text: "You match tone and posture. The interaction feels easy.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You create natural synchronization.",
+          variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Trick to Make Anyone Agree With You",
+          url: "https://www.youtube.com/watch?v=EV_ewfdViKM",
         }
       ]
     }
-  ],
-
-  flashcards: [
-    {
-      id: 1,
-      question: "What is the Morning Alignment?",
-      answer: "A 60-second reset using posture, breath, and intention."
-    },
-    {
-      id: 2,
-      question: "What are the three parts of the Triple-Threat?",
-      answer: "Open posture, calm breath, clear voice."
-    },
-    {
-      id: 3,
-      question: "What is a Presence Touchpoint?",
-      answer: "A daily cue that reminds you to reset and be present."
-    },
-    {
-      id: 4,
-      question: "How many touchpoints should you aim for each day?",
-      answer: "6 or more."
-    },
-    {
-      id: 5,
-      question: "What should you do before speaking in a conversation?",
-      answer: "Take one slow breath and relax your jaw."
-    }
-  ],
-
-  
-  quiz: [
-    {
-      id: 1,
-      question: "What is the purpose of the Morning Alignment?",
-      options: [
-        "To increase energy quickly",
-        "To start the day centered and physically open",
-        "To speak more confidently",
-        "To improve eye contact",
-      ],
-      correctAnswer: 1,
-    },
-    {
-      id: 2,
-      question: "In the \"Triple-Threat\" interaction, when should you take a breath?",
-      options: [
-        "After speaking",
-        "Before speaking",
-        "Only during long conversations",
-        "When you feel nervous",
-      ],
-      correctAnswer: 1,
-    },
-    {
-      id: 3,
-      question: "What is one example of a Mindful Transition?",
-      options: [
-        "Speaking louder",
-        "Planning your reply quickly",
-        "Feeling each step while walking",
-        "Checking your phone faster",
-      ],
-      correctAnswer: 2,
-    },
-    {
-      id: 4,
-      question: "What is a Presence Touchpoint?",
-      options: [
-        "A long meditation session",
-        "A daily trigger that reminds you to reset",
-        "A public speaking technique",
-        "A way to impress others",
-      ],
-      correctAnswer: 1,
-    },
-    {
-      id: 5,
-      question: "What is the daily target for touchpoints?",
-      options: [
-        "2",
-        "4",
-        "6 or more",
-        "10",
-      ],
-      correctAnswer: 2,
-    },
   ],
 
   habits: [
     {
-      id: "day9_morning_alignment",
-      title: "60-Second Morning Alignment",
+      id: "day9_pacematch",
+      title: "The Pace Match Habit",
       description:
-        "Stand tall. Take 3 box breaths. Notice how you feel. Set one clear intention.",
+        "In every conversation, match the other person's speaking speed for the first 60 seconds.",
       reflectivePrompt:
-        "Did I begin my day grounded and physically open?",
-      durationDays: 5,
+        "Did I match their pace naturally today?",
+      durationDays: 3,
       day: 9,
-    }
+    },
   ],
 };

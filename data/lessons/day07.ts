@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day07: Lesson = {
   id: 7,
   day: 7,
-  title: "Grounding & Emotional Regulation",
-  description: "Stay calm when emotions rise. Respond by choice.",
+  title: "Spatial Presence & Positioning",
+  description: "Use angle, distance, and openness to make interactions feel natural and comfortable.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Emotional Grounding",
-  identityFrame: "A person who stays calm and chooses their response, even under pressure.",
+  skillName: "Spatial Presence",
+  identityFrame: "A person who positions themselves in a way that feels calm, open, and easy to engage with.",
 
   content: "",
 
@@ -16,202 +16,164 @@ export const day07: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Calm control must work under stress.\n\nYou can listen. You can mirror.\n\nBut under stress, these skills collapse.\n\nToday you train calm control when emotions rise."
+      text: "Space communicates before words do.\n\nDistance, angle, and barriers change how safe an interaction feels.\n\nToo direct feels intense.\nToo close feels intrusive.\n\nToday you learn how to reduce friction through positioning."
     },
     {
       type: "paragraph",
-      title: "1. Why This Matters",
-      text: "Calm under pressure builds real charisma.\n\nCharisma is not loud confidence.\n\nIt is calm control under pressure.\n\nGrounding keeps your voice steady and your mind clear."
+      title: "The Problem",
+      text: "Standing too directly can feel confrontational.\n\nStanding too close can feel intrusive.\n\nHolding objects in front of your body creates subtle distance.\n\nSmall positioning mistakes create tension."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
-      text: "Pause before you respond.\n\nCharismatic communicators choose their response.\n\nThey do not react emotionally.\nThey pause, breathe, and proceed with intention.\n\nToday, you practice chosen response."
+      title: "The Insight",
+      text: "Good spatial presence feels open, not invasive.\n\nSlight angles.\nClear space.\nRespect for distance.\n\nLess pressure → more connection."
     }
   ],
 
-  identityShift: "You are becoming someone who stays calm under pressure.\nGrounding makes your calm reliable.\nReliable calm creates strong presence.",
+  identityShift: "You are becoming someone who uses space naturally.\n\nYou do not crowd.\nYou do not close off.\n\nYou position yourself so others feel at ease.\n\nThat is spatial ease.",
 
   reflectionPrompts: [
-    "When did grounding help most today?",
-    "Which method worked best for me?",
-    "Where will I pause earlier tomorrow?"
-  ],
-
-  videos: [
-    {
-      label: "60-Second Anxiety Relief",
-      url: "https://www.youtube.com/shorts/tZVM8lo9FbU"
-    },
-    {
-      label: "How to do PMR",
-      url: "https://www.youtube.com/watch?v=1nZEdqcGVzo"
-    },
-    {
-      label: "1-Minute Box Breathing",
-      url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y"
-    },
-    {
-      label: "The STOP Technique",
-      url: "https://www.youtube.com/watch?v=tStXi7f7Vgk"
-    }
+    "Which positioning choice helped most today?",
+    "When did distance feel off?",
+    "Tomorrow I will focus on: angle, barriers, or personal space."
   ],
 
   steps: [
     {
       id: 1,
-      title: "5-4-3-2-1 Grounding Reset",
-      description: "Calm your mind fast before important moments.",
+      title: "Use the 45-Degree Angle",
+      description: "Angle your body slightly instead of facing head-on.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "Focusing on senses brings you back to the present."
+          text: "Facing someone directly can feel intense.\n\nA slight angle feels more relaxed and collaborative."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Name 5 things you see.",
-            "Name 4 things you feel.",
-            "Name 3 things you hear.",
-            "Name 2 smells.",
-            "Name 1 taste."
+            "Turn your body about 30–45 degrees.",
+            "Keep your head and eyes toward the person.",
+            "Stay open (do not cross your arms)."
           ]
         },
         {
           type: "callout",
-          text: "Before a call, nerves rise. You do the reset. Your breath slows.",
+          title: "Insight",
+          text: "Standing side-by-side often feels easier than standing directly face-to-face.",
           variant: "insight"
         },
         {
           type: "callout",
-          text: "You regain mental control quickly.",
+          title: "Small Win",
+          text: "You reduce pressure instantly.",
           variant: "win"
-        }
-      ],
-      videos: [
-        {
-          label: "60-Second Anxiety Relief",
-          url: "https://www.youtube.com/shorts/tZVM8lo9FbU"
         }
       ]
     },
     {
       id: 2,
-      title: "Release Body Tension",
-      description: "Release tension in seconds.",
+      title: "Clear the Space",
+      description: "Remove barriers between you and the other person.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "When the body relaxes, the mind follows."
+          text: "Objects between you and someone create subtle distance.\n\nOpenness feels easier when your body is unobstructed."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Lift shoulders, hold 3 seconds, release.",
-            "Make a fist, hold 3 seconds, relax.",
-            "Scrunch face, hold 3 seconds, release."
+            "Move your phone or objects away from your chest.",
+            "Uncross your arms.",
+            "Keep your hands visible.",
+            "Keep the front of your body open."
           ]
         },
         {
           type: "callout",
-          text: "Before a social event, you do the quick routine. Your body feels lighter immediately.",
+          title: "Insight",
+          text: "Holding a phone close to your chest feels closed. Relaxed arms feel open.",
           variant: "insight"
         },
         {
           type: "callout",
-          text: "You remove physical stress signals.",
+          title: "Small Win",
+          text: "You signal openness without speaking.",
           variant: "win"
-        }
-      ],
-      videos: [
-        {
-          label: "How to do PMR",
-          url: "https://www.youtube.com/watch?v=1nZEdqcGVzo"
         }
       ]
     },
     {
       id: 3,
-      title: "Box Breathing for Control",
-      description: "Use a 4-4-4-4 breathing cycle.",
+      title: "Use the Lean-In",
+      description: "Lean slightly forward to show interest.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "Breath rhythm controls heart rate and calmness."
+          text: "A small forward lean shows attention and care.\n\nToo much feels intense. A little feels engaged."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Inhale 4 seconds.",
-            "Hold 4 seconds.",
-            "Exhale 4 seconds.",
-            "Hold 4 seconds.",
-            "Repeat 5 cycles."
+            "Lean slightly forward from the hips.",
+            "Hold for a few seconds while listening.",
+            "Return to a relaxed neutral position."
           ]
         },
         {
           type: "callout",
-          text: "Before sharing your opinion in a meeting, you breathe calmly. Your voice becomes steady.",
+          title: "Insight",
+          text: "Someone shares something important. You lean in slightly. They feel heard.",
           variant: "insight"
         },
         {
           type: "callout",
-          text: "You create confident vocal control.",
+          title: "Small Win",
+          text: "Your attention becomes visible.",
           variant: "win"
-        }
-      ],
-      videos: [
-        {
-          label: "1-Minute Box Breathing",
-          url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y"
         }
       ]
     },
     {
       id: 4,
-      title: "STOP Technique",
-      description: "Create space before responding.",
+      title: "Manage Distance",
+      description: "Respect personal space based on context.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "Pause breaks emotional reactions."
+          text: "Too close feels intrusive.\nToo far feels disconnected.\n\nComfort comes from the right distance."
         },
         {
           type: "numbered",
-          title: "The STOP Method",
+          title: "Practice",
           items: [
-            "S - Stop.",
-            "T - Take a slow breath.",
-            "O - Observe thoughts and feelings.",
-            "P - Proceed calmly."
+            "Default to about arm’s length.",
+            "Watch how the other person reacts.",
+            "If they lean back, give more space.",
+            "If they lean in, you can stay or match slightly."
           ]
         },
         {
           type: "callout",
-          text: "Someone interrupts you. You pause, breathe, then reply clearly.",
+          title: "Insight",
+          text: "You step slightly back. The conversation immediately feels more relaxed.",
           variant: "insight"
         },
         {
           type: "callout",
-          text: "You respond with intention, not impulse.",
+          title: "Small Win",
+          text: "You create physical comfort.",
           variant: "win"
-        }
-      ],
-      videos: [
-        {
-          label: "The STOP Technique",
-          url: "https://www.youtube.com/watch?v=tStXi7f7Vgk"
         }
       ]
     }
@@ -220,103 +182,70 @@ export const day07: Lesson = {
   flashcards: [
     {
       id: 1,
-      question: "What does the 5-4-3-2-1 reset do?",
-      answer:
-        "It brings your focus back to the present moment."
+      question: "Why use a 45-degree angle?",
+      answer: "It reduces pressure and feels more natural than direct positioning."
     },
     {
       id: 2,
-      question: "Why use muscle release?",
-      answer:
-        "To remove physical tension and soften posture."
+      question: "What do physical barriers create?",
+      answer: "Distance and reduced openness."
     },
     {
       id: 3,
-      question: "How long is each part of box breathing?",
-      answer:
-        "Four seconds each."
+      question: "What does a slight lean-in signal?",
+      answer: "Attention and interest."
     },
     {
       id: 4,
-      question: "What does STOP help prevent?",
-      answer:
-        "Impulsive emotional reactions."
+      question: "What is a good default distance?",
+      answer: "About arm’s length."
     },
     {
       id: 5,
-      question: "Why is grounding important?",
-      answer:
-        "Calm presence builds trust and authority."
+      question: "Why does positioning matter?",
+      answer: "It affects comfort, trust, and connection."
     }
   ],
 
-  
   quiz: [
     {
       id: 1,
-      question: "What does the 5-4-3-2-1 technique focus on?",
-      options: [
-        "Memories",
-        "Future planning",
-        "Physical senses",
-        "Problem solving"
-      ],
+      question: "Facing someone directly can feel:",
+      options: ["Relaxing", "Collaborative", "Confrontational", "Neutral"],
       correctAnswer: 2
     },
     {
       id: 2,
-      question: "What is the purpose of muscle release?",
-      options: [
-        "Increase energy",
-        "Remove stiffness",
-        "Speak louder",
-        "Think faster"
-      ],
-      correctAnswer: 1
+      question: "What creates subtle distance?",
+      options: ["Eye contact", "Open posture", "Objects in front of your body", "Smiling"],
+      correctAnswer: 2
     },
     {
       id: 3,
-      question: "Box breathing helps regulate the:",
-      options: [
-        "Vocabulary",
-        "Nervous system",
-        "Memory",
-        "Posture only"
-      ],
-      correctAnswer: 1
+      question: "A slight lean-in shows:",
+      options: ["Discomfort", "Confidence", "Attention", "Distance"],
+      correctAnswer: 2
     },
     {
       id: 4,
-      question: "What does STOP stand for?",
-      options: [
-        "Sit, Think, Observe, Perform",
-        "Stop, Take a breath, Observe, Proceed",
-        "Slow, Talk, Organize, Pause",
-        "Stand, Turn, Open, Present"
-      ],
-      correctAnswer: 1
+      question: "If someone leans back, you should:",
+      options: ["Lean closer", "Stay the same", "Give more space", "Look away"],
+      correctAnswer: 2
     },
     {
       id: 5,
-      question: "Why does calm presence build trust?",
-      options: [
-        "It shows control and stability",
-        "It increases speed",
-        "It avoids silence",
-        "It impresses others"
-      ],
-      correctAnswer: 0
+      question: "Good spatial presence feels:",
+      options: ["Dominant", "Invasive", "Open and comfortable", "Strict"],
+      correctAnswer: 2
     }
   ],
 
   habits: [
     {
-      id: "day7_grounding",
-      title: "Grounding Reset",
-      description:
-        "Before stress, pause and use one grounding method (5-4-3-2-1, tension release, box breathing, or STOP).",
-      reflectivePrompt:
-        "Did I intentionally reset before a stressful moment today?",
+      id: "day7_spatial_presence",
+      title: "Positioning Awareness",
+      description: "In conversations, adjust your angle, distance, and openness to reduce pressure.",
+      reflectivePrompt: "Did I position myself in a way that felt natural and comfortable?",
       durationDays: 5,
       day: 7
     }

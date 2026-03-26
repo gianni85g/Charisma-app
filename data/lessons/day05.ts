@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day05: Lesson = {
   id: 5,
   day: 5,
-  title: "Basic Active Listening",
-  description: "Listen deeply. Reflect clearly. Ask with purpose.",
+  title: "Grounding & Emotional Regulation",
+  description: "Stay calm when emotions rise. Respond by choice.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Active Listening",
-  identityFrame: "A person who listens so well that others feel truly understood.",
+  skillName: "Emotional Grounding",
+  identityFrame: "A person who stays calm and chooses their response, even under pressure.",
 
   content: "",
 
@@ -16,312 +16,308 @@ export const day05: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Listening is the start of charisma.\n\nOn Day 4 you trained calm stillness.\n\nToday you use that calm to truly listen.\n\nMost people think charisma comes from speaking well.\nIt actually starts with listening well."
+      text: "You’ve learned to control your body.\n\nYou can slow down.\nYou can reduce tension.\n\nBut under stress, control can disappear.\n\nToday you train calm control when emotions rise."
     },
     {
       type: "paragraph",
       title: "1. Why This Matters",
-      text: "Feeling heard builds trust.\n\nWhen people feel heard, they relax.\n\nWhen they relax, they trust you more.\n\nTrust makes your presence stronger and more charismatic.\n\nToday you learn a simple loop:\nReflect, then ask one open question."
+      text: "Calm under pressure builds real charisma.\n\nCharisma is not loud confidence.\n\nIt is calm control under pressure.\n\nStress does not start suddenly.\n\nIt shows up first as small signals:\n\nTight chest.\nFaster thoughts.\nUrge to react.\n\nIf you catch it early, you stay in control."
     },
     {
       type: "paragraph",
       title: "2. The Insight",
-      text: "Pause, reflect, then ask.\n\nCharismatic communicators do not rush to reply.\nThey pause. They reflect. They ask.\n\nToday, you practice powerful listening."
+      text: "Pause before you respond.\n\nCharismatic communicators choose their response.\n\nThey do not react immediately.\nThey pause, breathe, and proceed with intention.\n\nUse the right tool for the moment:\n\nFast conversation → STOP or one breath\nBefore a stressful moment → Box breathing\nOverthinking → 5-4-3-2-1\nPhysical tension → Muscle release"
     }
   ],
 
-  identityShift: "You are becoming someone who makes others feel heard.\nStillness made your presence calm.\nActive listening makes your presence warm.\nCalm + Warm = Charismatic Connection.",
+  identityShift: "You are becoming someone who does not react immediately.\n\nYou pause.\nYou breathe.\nYou choose your response.\n\nReliable calm creates strong presence.",
 
   reflectionPrompts: [
-    "When did someone relax because I listened fully?",
-    "When did I want to interrupt?",
-    "Which open question created deeper talk?",
-    "Tomorrow, where will I use Reflect then Open?"
+    "When did grounding help most today?",
+    "Which method worked best for me?",
+    "Where will I pause earlier tomorrow?"
   ],
 
   videos: [
     {
-      label: "Active Listening Skills",
-      url: "https://www.youtube.com/watch?v=7wUCyjiyXdg",
+      label: "60-Second Anxiety Relief",
+      url: "https://www.youtube.com/shorts/tZVM8lo9FbU"
     },
     {
-      label: "Labeling Emotions Will CHANGE Their Perception Of YOU | Chris Voss",
-      url: "https://www.youtube.com/watch?v=ThQ8xPGg-QQ",
+      label: "How to do PMR",
+      url: "https://www.youtube.com/watch?v=1nZEdqcGVzo"
     },
     {
-      label: "Become a Better Listener | Robert Greene",
-      url: "https://www.youtube.com/watch?v=A48dPik3d3U",
+      label: "1-Minute Box Breathing",
+      url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y"
     },
+    {
+      label: "The STOP Technique",
+      url: "https://www.youtube.com/watch?v=tStXi7f7Vgk"
+    }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Reflect, Then Open",
-      description: "Let them finish. Reflect once. Ask one open question.",
+      title: "5-4-3-2-1 Grounding Reset",
+      description: "Calm your mind fast before important moments.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Awareness",
-          text: "Think of your last talk.\n\nDid you reply before fully understanding?\n\nThat breaks connection."
-        },
-        {
-          type: "callout",
-          variant: "insight",
-          text: "Let them finish. Reflect once. Ask one open question."
+          title: "Insight",
+          text: "Focusing on senses brings you back to the present."
         },
         {
           type: "numbered",
-          title: "Practice (5-10 minutes)",
+          title: "Practice",
           items: [
-            "Let them finish speaking.",
-            "Wait calmly: count 1-2 in your head.",
-            "Reflect in one sentence: Sounds like... or So you are saying...",
-            "Ask one open question: What was hardest? or How do you feel about it?"
+            "Name 5 things you see.",
+            "Name 4 things you feel.",
+            "Name 3 things you hear.",
+            "Name 2 smells.",
+            "Name 1 taste."
           ]
         },
         {
           type: "callout",
-          variant: "insight",
-          text: "Friend says: Work has been stressful. You say: Sounds like the pace increased a lot. Then: What part feels most difficult?"
+          text: "Before a call, nerves rise. You do the reset. Your breath slows.",
+          variant: "insight"
         },
         {
           type: "callout",
-          variant: "win",
-          text: "You show calm attention. People feel understood."
+          text: "You regain mental control quickly.",
+          variant: "win"
         }
       ],
       videos: [
         {
-          label: "Active Listening Skills",
-          url: "https://www.youtube.com/watch?v=7wUCyjiyXdg",
-        },
-      ],
+          label: "60-Second Anxiety Relief",
+          url: "https://www.youtube.com/shorts/tZVM8lo9FbU"
+        }
+      ]
     },
-
     {
       id: 2,
-      title: "Show Listening with Your Body",
-      description: "Use posture, eye contact, and small signals.",
+      title: "Release Body Tension",
+      description: "Release tension in seconds.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "Your body can say I am listening before your words do."
+          text: "When the body relaxes, the mind follows.\n\nTension in your body shows up in your voice and face."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Face the person, shoulders relaxed.",
-            "Hold eye contact 3-4 seconds, then look away briefly.",
-            "Nod once or say I see or mm-hmm.",
-            "Pause one breath before replying."
+            "Lift shoulders, hold 3 seconds, release.",
+            "Make a fist, hold 3 seconds, relax.",
+            "Scrunch face, hold 3 seconds, release."
           ]
         },
         {
           type: "callout",
-          variant: "insight",
-          text: "You stay still, nod once, then reflect calmly. Your words feel more sincere."
+          text: "Before a social event, you do the quick routine. Your body feels lighter immediately.",
+          variant: "insight"
         },
         {
           type: "callout",
-          variant: "win",
-          text: "Your calm body increases trust."
+          text: "You remove physical stress signals.",
+          variant: "win"
         }
       ],
+      videos: [
+        {
+          label: "How to do PMR",
+          url: "https://www.youtube.com/watch?v=1nZEdqcGVzo"
+        }
+      ]
     },
-
     {
       id: 3,
-      title: "Capture Facts and Feelings",
-      description: "Paraphrase facts. Name the feeling.",
+      title: "Box Breathing for Control",
+      description: "Use a 4-4-4-4 breathing cycle.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "People want to feel understood and emotionally seen."
+          text: "Breath rhythm controls heart rate and calmness.\n\nUse this when you have 30–60 seconds before speaking or entering a situation."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Restate the situation: So the deadline moved earlier.",
-            "Name the emotion: That sounds frustrating.",
-            "Check accuracy: Did I get that right?",
-            "Ask one open question."
+            "Inhale 4 seconds.",
+            "Hold 4 seconds.",
+            "Exhale 4 seconds.",
+            "Hold 4 seconds.",
+            "Repeat 5 cycles."
           ]
         },
         {
           type: "callout",
-          variant: "insight",
-          text: "Teammate says: The client added new tasks. You say: So scope increased last minute. That sounds stressful. Did I get that right? How will you approach it?"
+          text: "Before sharing your opinion in a meeting, you breathe calmly. Your voice becomes steady.",
+          variant: "insight"
         },
         {
           type: "callout",
-          variant: "win",
-          text: "You feel present and emotionally intelligent."
+          text: "You create confident vocal control.",
+          variant: "win"
         }
       ],
       videos: [
         {
-          label: "Labeling Emotions Will CHANGE Their Perception Of YOU | Chris Voss",
-          url: "https://www.youtube.com/watch?v=ThQ8xPGg-QQ",
-        },
-      ],
+          label: "1-Minute Box Breathing",
+          url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y"
+        }
+      ]
     },
-
     {
       id: 4,
-      title: "Listen Without Fixing",
-      description: "Stay with their story, not yours.",
+      title: "STOP Technique",
+      description: "Create space before responding.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "Interrupting, advising, or telling your own story breaks connection."
+          text: "Pause breaks emotional reactions."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "The STOP Method",
           items: [
-            "Reflect once.",
-            "Ask one open question.",
-            "Do NOT give advice unless asked.",
-            "Do NOT interrupt.",
-            "Do NOT shift to your own story."
+            "S - Stop.",
+            "T - Take a slow breath.",
+            "O - Observe thoughts and feelings.",
+            "P - Proceed calmly."
           ]
         },
         {
           type: "callout",
-          variant: "check",
-          text: "Close by summarizing in one line."
+          text: "Someone interrupts you. You pause, breathe, then reply clearly.",
+          variant: "insight"
         },
         {
           type: "callout",
-          variant: "insight",
-          text: "Colleague vents. You reflect, ask, then summarize their next step. They feel supported, not corrected."
-        },
-        {
-          type: "callout",
-          variant: "win",
-          text: "You are becoming someone people trust."
+          text: "You respond with intention, not impulse.",
+          variant: "win"
         }
       ],
       videos: [
         {
-          label: "Become a Better Listener | Robert Greene",
-          url: "https://www.youtube.com/watch?v=A48dPik3d3U",
-        },
-      ],
-    },
+          label: "The STOP Technique",
+          url: "https://www.youtube.com/watch?v=tStXi7f7Vgk"
+        }
+      ]
+    }
   ],
 
   flashcards: [
     {
       id: 1,
-      question: "What is the Reflect and Invite loop?",
+      question: "What does the 5-4-3-2-1 reset do?",
       answer:
-        "Reflect what you heard, then ask one open question.",
+        "It brings your focus back to the present moment."
     },
     {
       id: 2,
-      question: "Why is the 2-beat pause useful?",
+      question: "Why use muscle release?",
       answer:
-        "It shows you are thinking and not interrupting.",
+        "To remove physical tension and soften posture."
     },
     {
       id: 3,
-      question: "What does labeling a feeling do?",
+      question: "How long is each part of box breathing?",
       answer:
-        "It helps the other person feel understood.",
+        "Four seconds each."
     },
     {
       id: 4,
-      question: "What is the Anti-Fix rule?",
+      question: "What does STOP help prevent?",
       answer:
-        "Do not give advice unless the person asks.",
+        "Impulsive emotional reactions."
     },
     {
       id: 5,
-      question: "Why are \"What\" and \"How\" questions important?",
+      question: "Why is grounding important?",
       answer:
-        "They keep the conversation focused on the other person.",
-    },
+        "Calm presence builds trust and authority."
+    }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "What comes first in the Reflect and Invite loop?",
+      question: "What does the 5-4-3-2-1 technique focus on?",
       options: [
-        "Give advice",
-        "Reflect what you heard",
-        "Ask many questions",
-        "Share your story",
+        "Memories",
+        "Future planning",
+        "Physical senses",
+        "Problem solving"
       ],
-      correctAnswer: 1,
+      correctAnswer: 2
     },
     {
       id: 2,
-      question: "What does the 2-beat pause help you avoid?",
+      question: "What is the purpose of muscle release?",
       options: [
-        "Silence",
-        "Listening",
-        "Interrupting",
-        "Eye contact",
+        "Increase energy",
+        "Remove stiffness",
+        "Speak louder",
+        "Think faster"
       ],
-      correctAnswer: 2,
+      correctAnswer: 1
     },
     {
       id: 3,
-      question: "Why should you label emotions?",
+      question: "Box breathing helps regulate the:",
       options: [
-        "To sound smart",
-        "To end the conversation",
-        "To build emotional safety",
-        "To give advice",
+        "Vocabulary",
+        "Nervous system",
+        "Memory",
+        "Posture only"
       ],
-      correctAnswer: 2,
+      correctAnswer: 1
     },
     {
       id: 4,
-      question: "What should you avoid unless asked?",
+      question: "What does STOP stand for?",
       options: [
-        "Listening",
-        "Summarizing",
-        "Giving advice",
-        "Asking questions",
+        "Sit, Think, Observe, Perform",
+        "Stop, Take a breath, Observe, Proceed",
+        "Slow, Talk, Organize, Pause",
+        "Stand, Turn, Open, Present"
       ],
-      correctAnswer: 2,
+      correctAnswer: 1
     },
     {
       id: 5,
-      question: "Which question supports active listening?",
+      question: "Why does calm presence build trust?",
       options: [
-        "Why didn't you fix it?",
-        "Are you sure?",
-        "What feels hardest right now?",
-        "Did you do it wrong?",
+        "It shows control and stability",
+        "It increases speed",
+        "It avoids silence",
+        "It impresses others"
       ],
-      correctAnswer: 2,
-    },
+      correctAnswer: 0
+    }
   ],
 
   habits: [
     {
-      id: "day5_whathow",
-      title: "The What / How habit",
+      id: "day5_grounding",
+      title: "Grounding Reset",
       description:
-        "In each conversation, ask at least one question that starts with \"What\" or \"How\" before sharing your opinion.",
+        "Before stress, pause and use one grounding method (5-4-3-2-1, tension release, box breathing, or STOP).",
       reflectivePrompt:
-        "Did I stay curious before giving my own view?",
-      durationDays: 7,
-      day: 5,
-    },
-  ],
+        "Did I intentionally reset before a stressful moment today?",
+      durationDays: 5,
+      day: 5
+    }
+  ]
 };
