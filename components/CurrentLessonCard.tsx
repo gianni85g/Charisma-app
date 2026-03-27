@@ -86,7 +86,7 @@ function ActiveCard({
   onStartLesson: (day: number) => void;
   theme: any;
 }) {
-  const motivational = getReinforcingSentence(lesson);
+  const identityText = lesson.identityFrame || getReinforcingSentence(lesson);
 
   return (
     <Pressable
@@ -118,7 +118,11 @@ function ActiveCard({
           ) : null}
         </View>
 
-        <ThemedText style={styles.previewText}>{motivational}</ThemedText>
+        <View style={styles.identitySection}>
+          <View style={styles.identityDivider} />
+          <ThemedText style={styles.identityLabel}>YOU'RE BECOMING</ThemedText>
+          <ThemedText style={styles.identityText}>{identityText}</ThemedText>
+        </View>
 
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
@@ -292,11 +296,26 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     color: "rgba(255,255,255,0.75)",
   },
-  previewText: {
+  identitySection: {
+    marginTop: Spacing.sm + 2,
+  },
+  identityDivider: {
+    height: 1,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    marginBottom: Spacing.sm,
+  },
+  identityLabel: {
+    fontSize: 10,
+    fontWeight: "600",
+    letterSpacing: 1.2,
+    color: "rgba(255,255,255,0.55)",
+    marginBottom: 4,
+  },
+  identityText: {
     fontSize: 14,
-    color: "rgba(255,255,255,0.9)",
+    fontWeight: "500",
+    color: "rgba(255,255,255,0.92)",
     lineHeight: 20,
-    marginTop: Spacing.sm,
   },
 
   buttonContainer: {
