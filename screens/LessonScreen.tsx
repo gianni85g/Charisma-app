@@ -1,5 +1,7 @@
 import { View, StyleSheet, Pressable, Alert } from "react-native";
 import { useState, useEffect, useCallback } from "react";
+import { Feather } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -8,25 +10,6 @@ import { StepCard } from "@/components/StepCard";
 import { StepModal } from "@/components/StepModal";
 import { CompletionModal } from "@/components/CompletionModal";
 import { VideoButton } from "@/components/VideoButton";
-
-import { useApp } from "@/context/AppContext";
-import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
-import { getFlashcardsForLesson } from "@/data/flashcards";
-import { getQuizForLesson } from "@/data/quizzes";
-
-
-type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
-
-import { Feather } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getColorWithAlpha } from "@/utils/color";
-import { Step, ContentBlock } from "@/data/lessons/types";
-import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius } from "@/constants/theme";
-import { isLessonLocked } from "@/utils/lessonLock";
-import { AUTHOR_MODE } from "@/constants/devConfig";
 import {
   ContentSection,
   Paragraph,
@@ -37,6 +20,21 @@ import {
 } from "@/components/ContentSection";
 import { WhyThisWorks } from "@/components/WhyThisWorks";
 
+import { useApp } from "@/context/AppContext";
+import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+
+import { getColorWithAlpha } from "@/utils/color";
+import { Step, ContentBlock } from "@/data/lessons/types";
+import { useTheme } from "@/hooks/useTheme";
+import { Spacing, BorderRadius } from "@/constants/theme";
+import { isLessonLocked } from "@/utils/lessonLock";
+import { AUTHOR_MODE } from "@/constants/devConfig";
+import { getFlashcardsForLesson } from "@/data/flashcards";
+import { getQuizForLesson } from "@/data/quizzes";
+
+type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 
 const getStorageKey = (day: number) => `day${day}-steps`;
