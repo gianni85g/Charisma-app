@@ -3,14 +3,18 @@ import { View, StyleSheet, Pressable } from "react-native";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import type { RouteProp } from "@react-navigation/native";
 import Animated, { FadeIn } from "react-native-reanimated";
+
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { FlashcardViewer } from "@/components/FlashcardViewer";
 import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
+
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { flashcards_day1, Flashcard } from "@/data/flashcards_day1";
-import { quiz_day1, QuizQuestion } from "@/data/quiz_day1";
+
+// ✅ NEW IMPORTS (THIS IS THE FIX)
+import { getFlashcardsForLesson } from "@/data/flashcards";
+import { getQuizForLesson } from "@/data/quizzes";
 
 type RouteParams = {
   FlashcardsQuiz: {
@@ -20,24 +24,6 @@ type RouteParams = {
 
 type Tab = "flashcards" | "quiz";
 
-const getFlashcardsForDay = (day: number): Flashcard[] => {
-  switch (day) {
-    case 1:
-      return flashcards_day1;
-    default:
-      return [];
-  }
-};
-
-const getQuizForDay = (day: number): QuizQuestion[] => {
-  switch (day) {
-    case 1:
-      return quiz_day1;
-    default:
-      return [];
-  }
-};
-
 export default function FlashcardsQuizScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation();
@@ -46,12 +32,16 @@ export default function FlashcardsQuizScreen() {
 
   const [activeTab, setActiveTab] = useState<Tab>("flashcards");
 
-  const flashcards = getFlashcardsForDay(day);
-  const quizQuestions = getQuizForDay(day);
-  const hasContent = flashcards.length > 0 && quizQuestions.length > 0;
+  // ✅ USE CENTRALIZED DATA
+  const flashcards = getFlashcardsForLesson(day);
+  const quizQuestions = getQuizForLesson(day);
+
+  const hasFlashcards = flashcards.length > 0;
+  const hasQuiz = quizQuestions.length > 0;
+  const hasContent = hasFlashcards || hasQuiz;
 
   const handleFlashcardsComplete = () => {
-    setActiveTab("quiz");
+    if (hasQuiz) setActiveTab("quiz");
   };
 
   const handleQuizComplete = (score: number, total: number) => {
@@ -60,11 +50,15 @@ export default function FlashcardsQuizScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.backgroundDefault }]}>
+      {/* SEGMENTED CONTROL */}
       <View style={[styles.segmentedControl, { backgroundColor: theme.backgroundSecondary }]}>
         <Pressable
           style={[
             styles.segment,
-            activeTab === "flashcards" && [styles.activeSegment, { backgroundColor: theme.background }],
+            activeTab === "flashcards" && [
+              styles.activeSegment,
+              { backgroundColor: theme.background },
+            ],
           ]}
           onPress={() => setActiveTab("flashcards")}
         >
@@ -77,10 +71,14 @@ export default function FlashcardsQuizScreen() {
             Flashcards
           </ThemedText>
         </Pressable>
+
         <Pressable
           style={[
             styles.segment,
-            activeTab === "quiz" && [styles.activeSegment, { backgroundColor: theme.background }],
+            activeTab === "quiz" && [
+              styles.activeSegment,
+              { backgroundColor: theme.background },
+            ],
           ]}
           onPress={() => setActiveTab("quiz")}
         >
@@ -95,22 +93,29 @@ export default function FlashcardsQuizScreen() {
         </Pressable>
       </View>
 
+      {/* CONTENT */}
       {hasContent ? (
-        <Animated.View 
+        <Animated.View
           key={activeTab}
           entering={FadeIn.duration(200)}
           style={styles.content}
         >
-          {activeTab === "flashcards" ? (
+          {activeTab === "flashcards" && hasFlashcards ? (
             <FlashcardViewer
               flashcards={flashcards}
               onComplete={handleFlashcardsComplete}
             />
-          ) : (
+          ) : activeTab === "quiz" && hasQuiz ? (
             <MultipleChoiceQuiz
               questions={quizQuestions}
               onComplete={handleQuizComplete}
             />
+          ) : (
+            <View style={styles.emptyContent}>
+              <ThemedText style={{ color: theme.textSecondary }}>
+                No content available for this section.
+              </ThemedText>
+            </View>
           )}
         </Animated.View>
       ) : (
@@ -125,9 +130,8 @@ export default function FlashcardsQuizScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1 },
+
   segmentedControl: {
     flexDirection: "row",
     marginHorizontal: Spacing.md,
@@ -135,12 +139,14 @@ const styles = StyleSheet.create({
     padding: 4,
     borderRadius: BorderRadius.medium,
   },
+
   segment: {
     flex: 1,
     paddingVertical: Spacing.sm,
     alignItems: "center",
     borderRadius: BorderRadius.small,
   },
+
   activeSegment: {
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
@@ -148,19 +154,23 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
   },
+
   segmentText: {
     fontSize: 15,
     fontWeight: "600",
   },
+
   content: {
     flex: 1,
   },
+
   emptyContent: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: Spacing.xl,
   },
+
   emptyText: {
     fontSize: 16,
     textAlign: "center",

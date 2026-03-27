@@ -13,6 +13,9 @@ import { useApp } from "@/context/AppContext";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+import { getFlashcardsForLesson } from "@/data/flashcards";
+import { getQuizForLesson } from "@/data/quizzes";
+
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 
@@ -181,8 +184,11 @@ export default function LessonScreen() {
   const completedCount = completedSteps.length;
   const allStepsCompleted = completedCount === totalSteps;
 
-  const hasFlashcards = (lesson.flashcards?.length ?? 0) > 0;
-  const hasQuiz = (lesson.quiz?.length ?? 0) > 0;
+  const flashcards = getFlashcardsForLesson(currentDay);
+  const quiz = getQuizForLesson(currentDay);
+
+  const hasFlashcards = flashcards.length > 0;
+  const hasQuiz = quiz.length > 0;
 
   const renderContentBlock = (block: ContentBlock, i: number) => {
     switch (block.type) {

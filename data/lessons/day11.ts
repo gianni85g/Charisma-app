@@ -47,12 +47,12 @@ export const day11: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Most people get louder when something matters.\nSometimes the opposite works better.\nA slight drop in volume makes people lean in."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Choose one key sentence.",
             "Say it at normal volume.",
@@ -83,7 +83,7 @@ export const day11: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "A monotone voice feels robotic.\nA small rise or drop makes speech feel human."
         },
         {
@@ -119,7 +119,7 @@ export const day11: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Facts sound strong when they are crisp.\nStories sound better when they flow.\nGood speakers use both."
         },
         {
@@ -127,12 +127,16 @@ export const day11: Lesson = {
           title: "Practice",
           items: [
             "Say one list in short, clear beats. Pause slightly between each word.",
-            "Example: \"Three things matter: clarity. Speed. Focus.\"",
             "Say one sentence more smoothly. Let the words flow together.",
-            "Example: \"Yesterday I tried something different, and it actually worked better than I expected.\"",
             "Now say both back-to-back. Notice the difference.",
             "Use this contrast once today in real conversation."
           ]
+        },
+        {
+          type: "callout",
+          title: "Real Example",
+          text: "\"Three things matter: clarity. Speed. Focus.\"\nOr\n\"Yesterday I tried something different, and it actually worked better than I expected.\"",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -156,7 +160,7 @@ export const day11: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Not every word needs energy.\nOne well-chosen word is enough."
         },
         {
@@ -171,9 +175,10 @@ export const day11: Lesson = {
           ]
         },
         {
-          type: "paragraph",
-          title: "Examples",
-          text: "\"This was a really ... important moment for me.\"\nOr: \"That idea made a huge difference.\""
+          type: "callout",
+          title: "Real Example",
+          text: "\"This was a really ... important moment for me.\"\nOr: \"That idea made a huge difference.\"",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -189,5 +194,104 @@ export const day11: Lesson = {
         }
       ]
     }
-  ]
+  ],
+
+  flashcards: [
+    {
+      id: 1,
+      question: "Why is vocal variety important?",
+      answer: "It keeps attention and makes your message feel alive and engaging.",
+    },
+    {
+      id: 2,
+      question: "What happens when your voice is flat?",
+      answer: "People lose attention and your ideas feel weaker.",
+    },
+    {
+      id: 3,
+      question: "How can lowering volume increase impact?",
+      answer: "A slightly softer voice makes people lean in and focus more.",
+    },
+    {
+      id: 4,
+      question: "What is the role of pitch variation?",
+      answer: "Small pitch changes make speech sound more natural and human.",
+    },
+    {
+      id: 5,
+      question: "What is the easiest way to add emphasis?",
+      answer: "Highlight one key word with slightly more energy.",
+    },
+  ],
+
+  quiz: [
+    {
+      id: 1,
+      question: "What does vocal variety primarily do?",
+      options: [
+        "Makes you louder",
+        "Keeps people engaged",
+        "Reduces speaking time",
+        "Removes pauses",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "What happens when you speak in a monotone?",
+      options: [
+        "You sound confident",
+        "You sound faster",
+        "You lose attention",
+        "You sound more formal",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "What is a powerful way to emphasize a point?",
+      options: [
+        "Speak faster",
+        "Repeat the sentence",
+        "Lower your volume slightly",
+        "Use more words",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "What does adding pitch variation do?",
+      options: [
+        "Makes speech robotic",
+        "Makes speech more natural",
+        "Makes speech louder",
+        "Removes pauses",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "How many words should you emphasize in a sentence?",
+      options: [
+        "All words",
+        "Three or more",
+        "One key word",
+        "None",
+      ],
+      correctAnswer: 2,
+    },
+  ],
+
+  habits: [
+    {
+      id: "day11_voice_variety",
+      title: "One Vocal Shift per Conversation",
+      description:
+        "In each conversation, apply one vocal variation: volume, pitch, rhythm, or emphasis.",
+      reflectivePrompt:
+        "Did I make my voice more engaging today?",
+      durationDays: 5,
+      day: 11,
+    },
+  ],
 };
