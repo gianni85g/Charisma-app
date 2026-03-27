@@ -12,8 +12,7 @@ export function HeaderTitle({ title, subtitle }: HeaderTitleProps) {
     <View style={styles.container}>
       <ThemedText
         style={styles.title}
-        numberOfLines={2}
-        adjustsFontSizeToFit
+        numberOfLines={1}
       >
         {title}
       </ThemedText>
@@ -22,7 +21,6 @@ export function HeaderTitle({ title, subtitle }: HeaderTitleProps) {
         <ThemedText
           style={styles.subtitle}
           numberOfLines={1}
-          adjustsFontSizeToFit
         >
           {subtitle}
         </ThemedText>
@@ -34,14 +32,12 @@ export function HeaderTitle({ title, subtitle }: HeaderTitleProps) {
 const styles = StyleSheet.create({
   container: {
     flexShrink: 1,
-    maxWidth: "90%",
-    alignItems: "flex-start",
+    maxWidth: "85%", // slightly tighter
+    alignItems: "center", // better header balance
   },
   title: {
-    fontSize: 20,
+    fontSize: 18, // slightly smaller → avoids truncation
     fontWeight: "700",
-    flexShrink: 1,
-    lineHeight: 24,
   },
   subtitle: {
     fontSize: 12,

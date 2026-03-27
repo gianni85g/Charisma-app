@@ -50,6 +50,7 @@ export function StepModal({
   const insets = useSafeAreaInsets();
 
   const [render, setRender] = useState(false);
+  const [shouldComplete, setShouldComplete] = useState(false);
 
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(300)).current;
@@ -84,7 +85,10 @@ export function StepModal({
         }),
       ]).start(() => {
         setRender(false);
-        onCloseComplete();
+        if (shouldComplete) {
+          onCloseComplete();
+        }
+        setShouldComplete(false);
       });
     }
   }, [visible]);
@@ -231,8 +235,8 @@ export function StepModal({
                 },
               ]}
               onPress={() => {
+                setShouldComplete(true);
                 onClose();
-                onCloseComplete();
               }}
             >
               <ThemedText
