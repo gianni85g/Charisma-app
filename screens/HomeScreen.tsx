@@ -274,16 +274,14 @@ export default function HomeScreen() {
           </ThemedText>
 
           {/* JOURNEY CARD */}
-          <View style={[styles.journeyCard, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+          <View style={[styles.journeyCard, { backgroundColor: "#FFFFFF", borderColor: "#E0E7FF" }]}>
+            {/* Subtle indigo tint overlay */}
+            <View style={[styles.journeyTint, { pointerEvents: "none" }]} />
+
             <View style={styles.journeyTopRow}>
-              <View style={styles.journeyLevelRow}>
-                <ThemedText style={[styles.journeyLevelNumber, { color: theme.primary }]}>
-                  Lv.{charismaLevel}
-                </ThemedText>
-                <ThemedText style={styles.journeyLevelTitle}>
-                  {charismaTitle}
-                </ThemedText>
-              </View>
+              <ThemedText style={styles.journeyLevelCombined}>
+                Lv.{charismaLevel} · {charismaTitle}
+              </ThemedText>
               {displayLesson ? (
                 <ThemedText style={[styles.journeyDay, { color: theme.textSecondary }]}>
                   Day {displayLesson.day}/30
@@ -292,34 +290,37 @@ export default function HomeScreen() {
             </View>
 
             <View style={styles.statsRow}>
-              <View style={styles.statItem}>
-                <Feather name="award" size={12} color={theme.primary} />
-                <ThemedText style={[styles.statValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
-                <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>pts</ThemedText>
-                {scoreDelta !== null ? (
-                  <Animated.View
-                    entering={SlideInUp.duration(300).springify()}
-                    exiting={FadeOut.duration(400)}
-                    style={styles.deltaContainer}
-                  >
-                    <ThemedText style={[styles.deltaText, { color: theme.success }]}>
-                      +{scoreDelta}
-                    </ThemedText>
-                  </Animated.View>
-                ) : null}
+              <View style={styles.statColumn}>
+                <ThemedText style={[styles.statColumnLabel, { color: theme.textSecondary }]}>POINTS</ThemedText>
+                <View>
+                  <ThemedText style={[styles.statColumnValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
+                  {scoreDelta !== null ? (
+                    <Animated.View
+                      entering={SlideInUp.duration(300).springify()}
+                      exiting={FadeOut.duration(400)}
+                      style={styles.deltaContainer}
+                    >
+                      <ThemedText style={[styles.deltaText, { color: theme.success }]}>
+                        +{scoreDelta}
+                      </ThemedText>
+                    </Animated.View>
+                  ) : null}
+                </View>
               </View>
               <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
-              <View style={styles.statItem}>
-                <Feather name="zap" size={12} color={theme.warning} />
-                <ThemedText style={styles.statValue}>{userProgress.streakCount}</ThemedText>
-                <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>streak</ThemedText>
+              <View style={styles.statColumn}>
+                <ThemedText style={[styles.statColumnLabel, { color: theme.textSecondary }]}>STREAK</ThemedText>
+                <View style={styles.streakRow}>
+                  <ThemedText style={[styles.statColumnValue, { color: theme.text }]}>{userProgress.streakCount}</ThemedText>
+                  <Feather name="zap" size={16} color={theme.warning} />
+                </View>
               </View>
             </View>
 
             {displayLesson ? (
               <>
                 <View style={styles.phaseBar}>
-                  {trainingStages.map((stage, index) => {
+                  {trainingStages.map((stage) => {
                     const isCurrentModule =
                       displayLesson.day >= stage.startDay &&
                       displayLesson.day <= stage.endDay;
@@ -334,8 +335,6 @@ export default function HomeScreen() {
                               ? stage.color
                               : theme.border,
                           },
-                          index === 0 && styles.phaseSegmentLeft,
-                          index === trainingStages.length - 1 && styles.phaseSegmentRight,
                         ]}
                       />
                     );
@@ -347,52 +346,30 @@ export default function HomeScreen() {
                       displayLesson.day >= stage.startDay &&
                       displayLesson.day <= stage.endDay;
                     const isPast = displayLesson.day > stage.endDay;
-                    const progress = getModuleProgress(stage.startDay, completedDays);
                     return (
                       <View
                         key={stage.id}
                         style={[
-                          styles.moduleItem,
-                          isActive && styles.moduleItemActive,
-                          isActive && { borderColor: getColorWithAlpha(stage.color, 0.25) },
+                          styles.modulePill,
+                          isActive && { backgroundColor: "#EEF2FF", borderColor: getColorWithAlpha(stage.color, 0.2) },
+                          isPast && { backgroundColor: "#FFFFFF", borderColor: theme.border },
+                          !isActive && !isPast && { backgroundColor: "#FFFFFF", borderColor: theme.border },
                         ]}
                       >
-                        <View style={styles.moduleItemHeader}>
-                          {isPast ? (
-                            <View style={[styles.moduleStatusDot, { backgroundColor: stage.color }]}>
-                              <Feather name="check" size={8} color="#fff" />
-                            </View>
-                          ) : isActive ? (
-                            <View style={[styles.moduleStatusDot, { backgroundColor: stage.color }]} />
-                          ) : (
-                            <View style={[styles.moduleStatusDot, { backgroundColor: theme.border }]} />
-                          )}
-                          <ThemedText
-                            style={[
-                              styles.moduleName,
-                              {
-                                color: isActive
-                                  ? stage.color
-                                  : isPast
-                                  ? theme.text
-                                  : getColorWithAlpha(theme.textSecondary, 0.4),
-                              },
-                            ]}
-                          >
-                            {stage.name}
-                          </ThemedText>
-                        </View>
                         <ThemedText
                           style={[
-                            styles.moduleProgress,
+                            styles.modulePillText,
                             {
                               color: isActive
-                                ? getColorWithAlpha(stage.color, 0.7)
-                                : getColorWithAlpha(theme.textSecondary, 0.35),
+                                ? theme.primary
+                                : isPast
+                                ? theme.textSecondary
+                                : getColorWithAlpha(theme.textSecondary, 0.4),
+                              fontWeight: isActive ? "700" : "500",
                             },
                           ]}
                         >
-                          {progress.completed}/{progress.total}
+                          {stage.name}
                         </ThemedText>
                       </View>
                     );
@@ -540,57 +517,62 @@ const styles = StyleSheet.create({
   },
   journeyCard: {
     marginTop: Spacing.md,
-    padding: Spacing.md,
-    borderRadius: BorderRadius.large,
+    padding: 20,
+    borderRadius: 20,
     borderWidth: 1,
+    overflow: "hidden",
+  },
+  journeyTint: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: "#EEF2FF",
+    opacity: 0.3,
   },
   journeyTopRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginBottom: 10,
+    alignItems: "center",
+    marginBottom: 16,
   },
-  journeyLevelRow: {
-    flexDirection: "row",
-    alignItems: "baseline",
-    gap: 6,
-  },
-  journeyLevelNumber: {
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  journeyLevelTitle: {
-    fontSize: 15,
-    fontWeight: "700",
+  journeyLevelCombined: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#374151",
   },
   journeyDay: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: "500",
-    paddingTop: 2,
   },
   statsRow: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    marginBottom: 12,
+    gap: 16,
+    marginBottom: 20,
   },
-  statItem: {
+  statColumn: {
+    flexDirection: "column",
+  },
+  statColumnLabel: {
+    fontSize: 11,
+    fontWeight: "500",
+    letterSpacing: 0.8,
+    marginBottom: 2,
+  },
+  statColumnValue: {
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  streakRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 3,
-  },
-  statValue: {
-    fontSize: 13,
-    fontWeight: "600",
-  },
-  statLabel: {
-    fontSize: 10,
-    fontWeight: "400",
+    gap: 4,
   },
   statDivider: {
     width: 1,
-    height: 12,
+    height: 32,
   },
   deltaContainer: {
     position: "absolute",
@@ -603,59 +585,28 @@ const styles = StyleSheet.create({
   },
   phaseBar: {
     flexDirection: "row",
-    gap: 3,
-    height: 4,
+    gap: 4,
+    height: 6,
+    marginBottom: 16,
   },
   phaseSegment: {
     flex: 1,
-    height: 4,
-  },
-  phaseSegmentLeft: {
-    borderTopLeftRadius: 2,
-    borderBottomLeftRadius: 2,
-  },
-  phaseSegmentRight: {
-    borderTopRightRadius: 2,
-    borderBottomRightRadius: 2,
+    height: 6,
+    borderRadius: 3,
   },
   moduleRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 6,
-    marginTop: 12,
   },
-  moduleItem: {
-    flex: 1,
-    alignItems: "center",
-    paddingVertical: 8,
-    paddingHorizontal: 4,
-    borderRadius: BorderRadius.medium,
-    borderWidth: 1,
-    borderColor: "transparent",
-  },
-  moduleItemActive: {
+  modulePill: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
     borderWidth: 1,
   },
-  moduleItemHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  moduleStatusDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  moduleName: {
-    fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 0.2,
-  },
-  moduleProgress: {
-    fontSize: 10,
-    fontWeight: "500",
-    marginTop: 2,
+  modulePillText: {
+    fontSize: 12,
   },
   practiceSection: {
     marginTop: Spacing.md,
