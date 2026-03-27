@@ -115,17 +115,19 @@ export function StepCard({
           style={({ pressed }) => [
             styles.learnMoreButton,
             {
+              borderTopColor: theme.border,
               backgroundColor: pressed
-                ? getColorWithAlpha(theme.primary, 0.08)
+                ? getColorWithAlpha(theme.primary, 0.06)
                 : "transparent",
             },
           ]}
           onPress={onLearnMore}
         >
+          <Feather name="book-open" size={14} color={getColorWithAlpha(theme.primary, 0.75)} />
           <ThemedText style={[styles.learnMoreText, { color: theme.primary }]}>
             Learn More
           </ThemedText>
-          <Feather name="chevron-right" size={14} color={getColorWithAlpha(theme.primary, 0.6)} />
+          <Feather name="arrow-right" size={14} color={getColorWithAlpha(theme.primary, 0.5)} style={styles.learnMoreArrow} />
         </Pressable>
       </Pressable>
     </Animated.View>
@@ -175,15 +177,17 @@ const styles = StyleSheet.create({
   learnMoreButton: {
     flexDirection: "row",
     alignItems: "center",
-    alignSelf: "flex-start",
-    marginLeft: 36,
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: BorderRadius.small,
-    gap: 3,
+    paddingVertical: 10,
+    marginHorizontal: -Spacing.md,
+    paddingHorizontal: Spacing.md,
+    borderTopWidth: 1,
+    gap: 8,
   },
   learnMoreText: {
+    flex: 1,
     fontSize: 13,
     fontWeight: "600",
+    textDecorationLine: "underline",
   },
+  learnMoreArrow: {},
 });
