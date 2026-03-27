@@ -257,7 +257,7 @@ export default function HomeScreen() {
             </Pressable>
           )}
 
-          {/* DAY LABEL + GREETING */}
+          {/* DAY LABEL + GREETING + QUOTE */}
           <View>
             <ThemedText style={[styles.dayLabel, { color: theme.primary }]}>
               DAY {nextDay} OF 30
@@ -266,12 +266,12 @@ export default function HomeScreen() {
               {getGreeting()}
               {userProgress.userName ? `, ${userProgress.userName}` : ""}
             </ThemedText>
+            <View style={[styles.quotePullQuote, { borderLeftColor: theme.primary }]}>
+              <ThemedText style={[styles.quoteText, { color: theme.textSecondary }]}>
+                "{quote}"
+              </ThemedText>
+            </View>
           </View>
-
-          {/* DAILY QUOTE */}
-          <ThemedText style={[styles.quoteText, { color: theme.textSecondary }]}>
-            "{quote}"
-          </ThemedText>
 
           {/* JOURNEY CARD */}
           <View style={[styles.journeyCard, { backgroundColor: "#FFFFFF", borderColor: "#E0E7FF" }]}>
@@ -381,17 +381,19 @@ export default function HomeScreen() {
 
           {/* TODAY'S LESSON CARD */}
           {displayLesson && isUnlocked !== null ? (
-            <CurrentLessonCard
-              lesson={displayLesson}
-              isCompleted={isCompletedToday}
-              isUnlocked={!!isUnlocked}
-              nextLesson={nextLessonObj ?? null}
-              isNextUnlocked={isNextUnlocked}
-              onStartLesson={(day) => navigation.navigate("Lesson", { day })}
-              onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
-              onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
-              onLockedPress={() => setLockedVisible(true)}
-            />
+            <View style={{ marginTop: 8 }}>
+              <CurrentLessonCard
+                lesson={displayLesson}
+                isCompleted={isCompletedToday}
+                isUnlocked={!!isUnlocked}
+                nextLesson={nextLessonObj ?? null}
+                isNextUnlocked={isNextUnlocked}
+                onStartLesson={(day) => navigation.navigate("Lesson", { day })}
+                onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
+                onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
+                onLockedPress={() => setLockedVisible(true)}
+              />
+            </View>
           ) : null}
 
           {/* DAILY PRACTICE SECTION */}
@@ -506,17 +508,22 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   greeting: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "700",
+    marginBottom: 16,
+  },
+  quotePullQuote: {
+    borderLeftWidth: 2,
+    paddingLeft: 12,
+    paddingVertical: 4,
   },
   quoteText: {
-    fontSize: 13,
+    fontSize: 14,
     fontStyle: "italic",
-    lineHeight: 18,
-    marginTop: 4,
+    lineHeight: 20,
   },
   journeyCard: {
-    marginTop: Spacing.md,
+    marginTop: Spacing.lg,
     padding: 20,
     borderRadius: 20,
     borderWidth: 1,
@@ -609,7 +616,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   practiceSection: {
-    marginTop: Spacing.md,
+    marginTop: Spacing.lg,
   },
   practiceHeader: {
     flexDirection: "row",
