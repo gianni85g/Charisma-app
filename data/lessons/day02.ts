@@ -101,7 +101,7 @@ export const day02: Lesson = {
         },
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "A real smile uses your eyes, cheeks, and relaxed face.\nThis makes you look warm and sincere."
         },
         {
@@ -160,7 +160,7 @@ export const day02: Lesson = {
         },
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "When face, voice, and words match, people trust you more."
         },
         {

@@ -47,7 +47,7 @@ export const day30: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Awareness shows growth.\nYou improve what you measure."
         },
         {
@@ -85,7 +85,7 @@ export const day30: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Clarity creates consistency.\nWhen you name your style, you reinforce it."
         },
         {
@@ -124,7 +124,7 @@ export const day30: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "The body learns through repetition.\nFeeling reinforces identity.\n\nReturn to the app and complete your daily habits, revisit previous lessons.\nBuild your own daily rhythm.\nThis is how the change becomes permanent."
         },
         {

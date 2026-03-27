@@ -22,13 +22,13 @@ export const day04: Lesson = {
       },
       {
         type: "paragraph",
-        title: "1. Why This Matters",
+        title: "Why This Matters",
         text:
           "Nervous movements weaken your message.\n\nSmall nervous movements steal attention.\n\nThey make people focus on your motion instead of your message.\n\nStillness does the opposite.\n\nIt lowers effort.\nIt increases authority.\nIt makes your words land clearly.\n\nToday you train calm physical control."
       },
       {
         type: "paragraph",
-        title: "2. The Insight",
+        title: "The Insight",
         text:
           "Stillness shows calm authority.\n\nCharismatic communicators do not move to release tension.\nThey move with intention.\n\nThey pause before they speak.\nThey stop when meaning is delivered.\n\nToday, you practice controlled stillness."
       }
@@ -69,12 +69,13 @@ export const day04: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "Awareness",
+          title: "Insight",
           text:
             "Think about your last conversation.\n\nDid you click a pen?\nBounce your leg?\nTouch your face?\nMove in your chair?\n\nThat is your #1 fidget."
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "Identify your main fidget. Replace it with one neutral parking position."
@@ -92,12 +93,14 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "In two conversations today: gesture once if needed, then return to your parking position."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text:
             "You remove visible tension. Your presence becomes calmer."
@@ -126,6 +129,7 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "Stability first. Movement second."
@@ -143,12 +147,14 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "In a meeting: forearms grounded, phone away, shoulders relaxed. Notice how much calmer you look."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text:
             "This is executive presence."
@@ -176,6 +182,7 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "One gesture per key point. Then return to stillness."
@@ -193,12 +200,14 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "You list three priorities. You count calmly on your fingers. Then your hands rest. The message feels stronger."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text:
             "Fewer gestures. Stronger impact."
@@ -226,6 +235,7 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "Move first. Pause. Then speak."
@@ -242,12 +252,14 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text:
             "You step to the whiteboard. Pause. Then explain. People focus on your words."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text:
             "You are training controlled authority."

@@ -20,12 +20,12 @@ export const day06: Lesson = {
     },
     {
       type: "paragraph",
-      title: "1. Why This Matters",
+      title: "Why This Matters",
       text: "Your voice signals confidence.\n\nPeople judge confidence by how you sound, not just what you say.\n\nRushed speech, rising pitch, and filler words weaken your message.\n\nControlled pacing and clear endings build authority."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
+      title: "The Insight",
       text: "Slow down and land your words.\n\nConfident speakers do not talk louder.\n\nThey slow down.\nThey pause.\nThey finish clearly.\n\nToday, you practice vocal control."
     }
   ],

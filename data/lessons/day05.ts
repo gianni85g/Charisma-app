@@ -20,12 +20,12 @@ export const day05: Lesson = {
     },
     {
       type: "paragraph",
-      title: "1. Why This Matters",
+      title: "Why This Matters",
       text: "Calm under pressure builds real charisma.\n\nCharisma is not loud confidence.\n\nIt is calm control under pressure.\n\nStress does not start suddenly.\n\nIt shows up first as small signals:\n\nTight chest.\nFaster thoughts.\nUrge to react.\n\nIf you catch it early, you stay in control."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
+      title: "The Insight",
       text: "Pause before you respond.\n\nCharismatic communicators choose their response.\n\nThey do not react immediately.\nThey pause, breathe, and proceed with intention.\n\nUse the right tool for the moment:\n\nFast conversation → STOP or one breath\nBefore a stressful moment → Box breathing\nOverthinking → 5-4-3-2-1\nPhysical tension → Muscle release"
     }
   ],
@@ -82,11 +82,13 @@ export const day05: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           text: "Before a call, nerves rise. You do the reset. Your breath slows.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Small Win",
           text: "You regain mental control quickly.",
           variant: "win"
         }
@@ -120,11 +122,13 @@ export const day05: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           text: "Before a social event, you do the quick routine. Your body feels lighter immediately.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Small Win",
           text: "You remove physical stress signals.",
           variant: "win"
         }
@@ -160,11 +164,13 @@ export const day05: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           text: "Before sharing your opinion in a meeting, you breathe calmly. Your voice becomes steady.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Small Win",
           text: "You create confident vocal control.",
           variant: "win"
         }
@@ -199,11 +205,13 @@ export const day05: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           text: "Someone interrupts you. You pause, breathe, then reply clearly.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Small Win",
           text: "You respond with intention, not impulse.",
           variant: "win"
         }

@@ -82,7 +82,7 @@ export const day15: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Not every situation needs deep sharing.\nTrust builds in layers.\nStart light, then go deeper when it feels safe."
         },
         {
@@ -120,7 +120,7 @@ export const day15: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Vulnerability feels stronger when it includes movement.\nNot just what was hard—what you did about it.\nThis keeps your message grounded."
         },
         {
@@ -160,7 +160,7 @@ export const day15: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Not every thought needs to be said.\nGood sharing has a purpose.\nClarity creates trust."
         },
         {

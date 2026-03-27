@@ -15,7 +15,7 @@ export const day01: Lesson = {
   introBlocks: [
     {
       type: "paragraph",
-      title: "Start",
+      title: "Start Here",
       text: "Charisma begins with calm.\n\nMost people think charisma is about talking well.\nIt isn’t.\n\nBefore people hear your words, they feel your state.\nIf your mind is distracted, they feel it.\nIf your body is tense, they see it.\n\nToday you train calm control."
     },
     {
@@ -25,7 +25,7 @@ export const day01: Lesson = {
     },
     {
       type: "paragraph",
-      title: "The Shift",
+      title: "The Insight",
       text: "Calm breath creates strong presence.\n\nPresence is not personality.\nIt is breathing + attention.\n\nSlow breath → relaxed body.\nRelaxed body → steady voice.\nSteady voice → clear mind.\n\nCalm breath creates calm presence."
     }
   ],

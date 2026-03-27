@@ -25,7 +25,7 @@ export const day19: Lesson = {
     },
     {
       type: "paragraph",
-      title: "The Shift",
+      title: "The Insight",
       text: "Strong group presence starts with direction.\n\nWhen people know the goal, the path, and the outcome, they relax.\nClarity reduces noise.\n\nToday you practice calm leadership in a group setting."
     }
   ],
@@ -47,7 +47,7 @@ export const day19: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "Create Orientation",
+          title: "Insight",
           text: "At the start, say what the group is here to do."
         },
         {

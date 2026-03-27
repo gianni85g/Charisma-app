@@ -20,12 +20,12 @@ export const day09: Lesson = {
     },
     {
       type: "paragraph",
-      title: "1. Why This Matters",
+      title: "Why This Matters",
       text: "Similarity builds trust.\n\nPeople trust those who feel similar to them.\n\nSmall, natural mirroring creates that feeling without words.\n\nYou will mirror lightly and naturally."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
+      title: "The Insight",
       text: "People feel comfortable with people who feel similar.\n\nYou do not copy behavior.\nYou match rhythm.\n\nMatch pace.\nMatch energy.\nMatch tone.\n\nSmall alignment creates comfort."
     }
   ],
@@ -63,7 +63,7 @@ export const day09: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "Awareness",
+          title: "Insight",
           text: "Notice posture, head angle, or leaning.\n\nMirror one element only.\nMore than that feels fake."
         },
         {

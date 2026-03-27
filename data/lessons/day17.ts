@@ -48,7 +48,7 @@ export const day17: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Structure makes stories easier to follow.\nEach part has a role.\nKeep it short and clear."
         },
         {
@@ -88,7 +88,7 @@ export const day17: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "The first line sets attention.\nIf it creates curiosity, people stay with you.\nStart where it gets interesting."
         },
         {

@@ -134,9 +134,9 @@ export const day11: Lesson = {
         },
         {
           type: "callout",
-          title: "Real Example",
+          title: "Example",
           text: "\"Three things matter: clarity. Speed. Focus.\"\nOr\n\"Yesterday I tried something different, and it actually worked better than I expected.\"",
-          variant: "insight"
+          variant: "example"
         },
         {
           type: "callout",
@@ -176,9 +176,9 @@ export const day11: Lesson = {
         },
         {
           type: "callout",
-          title: "Real Example",
+          title: "Example",
           text: "\"This was a really ... important moment for me.\"\nOr: \"That idea made a huge difference.\"",
-          variant: "insight"
+          variant: "example"
         },
         {
           type: "callout",

@@ -83,7 +83,7 @@ export const day12: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Silence creates attention.\nA short pause makes people focus on what comes next."
         },
         {

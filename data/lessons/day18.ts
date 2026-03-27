@@ -47,7 +47,7 @@ export const day18: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "Make It Real",
+          title: "Insight",
           text: "Vague words create distance.\nSpecific words create clarity.\nName the real thing people can picture."
         },
         {

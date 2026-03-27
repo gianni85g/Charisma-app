@@ -20,12 +20,12 @@ export const day08: Lesson = {
     },
     {
       type: "paragraph",
-      title: "1. Why This Matters",
+      title: "Why This Matters",
       text: "Feeling heard builds trust.\n\nWhen people feel heard, they relax.\n\nWhen they relax, they trust you more.\n\nTrust makes your presence stronger and more charismatic.\n\nToday you learn a simple loop:\nReflect, then ask one open question."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
+      title: "The Insight",
       text: "Most people listen while preparing what to say next.\n\nThat breaks connection.\n\nReal listening means staying with the speaker, not your reply.\n\nPause, reflect, then ask.\n\nToday, you practice powerful listening."
     }
   ],
@@ -63,11 +63,12 @@ export const day08: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "Awareness",
+          title: "Insight",
           text: "Think of your last talk.\n\nDid you reply before fully understanding?\n\nThat breaks connection."
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "Let them finish.\nReflect once.\nAsk one open question.\n\nThis is your default listening loop."
         },
@@ -83,11 +84,13 @@ export const day08: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "Friend says: Work has been stressful. You say: Sounds like the pace increased a lot. Then: What part feels most difficult?"
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "You show calm attention. People feel understood."
         }
@@ -123,11 +126,13 @@ export const day08: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "You stay still, nod once, then reflect calmly. Your words feel more sincere."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "Your calm body increases trust."
         }
@@ -157,11 +162,13 @@ export const day08: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "Teammate says: The client added new tasks. You say: So scope increased last minute. That sounds stressful. Did I get that right? How will you approach it?"
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "You feel present and emotionally intelligent."
         }
@@ -198,16 +205,19 @@ export const day08: Lesson = {
         },
         {
           type: "callout",
+          title: "Check",
           variant: "check",
           text: "Close by summarizing in one line."
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "Colleague vents. You reflect, ask, then summarize their next step. They feel supported, not corrected."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "You are becoming someone people trust."
         }

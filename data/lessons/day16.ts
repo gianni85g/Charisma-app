@@ -25,7 +25,7 @@ export const day16: Lesson = {
     },
     {
       type: "paragraph",
-      title: "The Shift",
+      title: "The Insight",
       text: "Simple structure creates strong communication.\n\nYou do not need more words.\nYou need clearer order.\n\nWeak: \"So basically what's happening is... and there are a few things...\"\nStrong: \"Context. Problem. Recommendation.\"\n\nWhat is happening? What is the issue? What should happen next?\nThat is enough."
     }
   ],
@@ -47,7 +47,7 @@ export const day16: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Clarity comes from order.\nSay what is happening.\nSay what is wrong.\nSay what should happen next."
         },
         {

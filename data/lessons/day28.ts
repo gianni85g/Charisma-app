@@ -47,7 +47,7 @@ export const day28: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "People relax when they feel understood.\nAcknowledgment reduces resistance."
         },
         {
@@ -86,7 +86,7 @@ export const day28: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Fairness builds trust.\nWhen you represent their idea well, they listen to yours."
         },
         {
@@ -126,7 +126,7 @@ export const day28: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Tests reduce conflict.\nEvidence replaces opinion."
         },
         {
@@ -165,7 +165,7 @@ export const day28: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "People support what they help create.\nShared ownership increases commitment."
         },
         {

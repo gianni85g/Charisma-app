@@ -12,7 +12,7 @@ export interface ContentBlock {
   items?: string[];
   image?: ImageSourcePropType;
   caption?: string;
-  variant?: "check" | "win" | "insight";
+  variant?: "check" | "win" | "insight" | "example";
 }
 
 export interface Step {

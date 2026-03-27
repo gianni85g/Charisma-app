@@ -87,7 +87,7 @@ export function NumberedList({ items }: NumberedListProps) {
 interface CalloutProps {
   title?: string;
   text: string;
-  variant?: "check" | "win" | "insight";
+  variant?: "check" | "win" | "insight" | "example";
 }
 
 export function Callout({ title, text, variant = "insight" }: CalloutProps) {
@@ -97,6 +97,7 @@ export function Callout({ title, text, variant = "insight" }: CalloutProps) {
     check: { icon: "help-circle" as const, color: theme.primary },
     win: { icon: "award" as const, color: "#10B981" },
     insight: { icon: "zap" as const, color: "#F59E0B" },
+    example: { icon: "message-square" as const, color: "#6366F1" },
   };
 
   const config = variantConfig[variant];

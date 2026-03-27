@@ -20,12 +20,12 @@ export const day10: Lesson = {
     },
     {
       type: "paragraph",
-      title: "1. Why This Matters",
+      title: "Why This Matters",
       text: "Skills fade when they stay disconnected.\n\nWithout repetition and structure, progress becomes temporary.\n\nYou need a system that makes presence reliable."
     },
     {
       type: "paragraph",
-      title: "2. The Insight",
+      title: "The Insight",
       text: "Assessment creates clarity.\n\nRitual creates consistency.\n\nFocus creates progress.\n\nToday, you lock in your presence."
     }
   ],
@@ -75,11 +75,13 @@ export const day10: Lesson = {
         },
         {
           type: "callout",
+          title: "Check",
           variant: "check",
           text: "Identify one strong skill and one weak skill."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "You are measuring real progress."
         }
@@ -109,11 +111,13 @@ export const day10: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "Before a conversation, you breathe, relax, think Clear, and picture your first sentence."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "You can activate presence on demand."
         }
@@ -142,11 +146,13 @@ export const day10: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "Low: before ordering coffee. Medium: before a call. High: before a meeting."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "Your presence becomes reliable."
         }
@@ -175,11 +181,13 @@ export const day10: Lesson = {
         },
         {
           type: "callout",
+          title: "Insight",
           variant: "insight",
           text: "After a tense moment, you reset and move on cleanly."
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "You protect your baseline state."
         }
@@ -209,11 +217,13 @@ export const day10: Lesson = {
         },
         {
           type: "callout",
+          title: "Check",
           variant: "check",
           text: "Do you have one clear focus for tomorrow?"
         },
         {
           type: "callout",
+          title: "Small Win",
           variant: "win",
           text: "Presence Mastery complete.\n\nYou can now activate calm, clear presence before any interaction."
         }

@@ -47,7 +47,7 @@ export const day29: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "People resist pressure.\nThey accept guidance.\nCuriosity keeps the conversation open."
         },
         {
@@ -87,7 +87,7 @@ export const day29: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "People trust their own conclusions more than yours.\nGood questions lead them there."
         },
         {
@@ -127,7 +127,7 @@ export const day29: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "An idea feels lighter when it is not forced.\nOptions invite collaboration."
         },
         {
@@ -166,7 +166,7 @@ export const day29: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Specific feedback feels fair.\nFacts reduce defensiveness."
         },
         {

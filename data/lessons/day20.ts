@@ -25,7 +25,7 @@ export const day20: Lesson = {
     },
     {
       type: "paragraph",
-      title: "The Shift",
+      title: "The Insight",
       text: "Real presence is integration.\n\nPause.\nVoice.\nGesture.\nClarity.\n\nAll working together in one moment.\nToday you train that shift."
     }
   ],

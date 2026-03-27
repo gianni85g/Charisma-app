@@ -20,12 +20,12 @@ export const day03: Lesson = {
       },
     {
       type: "paragraph",
-      title: "1. Why This Matters",
+      title: "Why This Matters",
       text: "Your posture affects how you feel and how others see you.\n\nPosture shapes two things instantly:\n\nHow others read you.\nHow your nervous system settles.\n\nStand tall and open:\nYour breath deepens.\nYour voice steadies.\nYou appear calm and in control."
       },
     {
       type: "paragraph",
-      title: "2. The Insight",
+      title: "The Insight",
       text: "Steady posture creates calm presence.\n\nCharismatic people do not look tense.\nThey look relaxed and grounded.\n\nPosture is not about looking bigger.\nIt is about looking steady.\n\nToday, you train steadiness."
     }
   ],

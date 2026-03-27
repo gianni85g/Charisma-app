@@ -152,7 +152,7 @@ export const day14: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Key Idea",
+          title: "Insight",
           text: "Silence is normal. You do not need to force a topic.\nA simple observation can restart the flow."
         },
         {
