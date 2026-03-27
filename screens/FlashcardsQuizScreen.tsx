@@ -12,7 +12,6 @@ import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 
-// ✅ NEW IMPORTS (THIS IS THE FIX)
 import { getFlashcardsForLesson } from "@/data/flashcards";
 import { getQuizForLesson } from "@/data/quizzes";
 
@@ -32,7 +31,6 @@ export default function FlashcardsQuizScreen() {
 
   const [activeTab, setActiveTab] = useState<Tab>("flashcards");
 
-  // ✅ USE CENTRALIZED DATA
   const flashcards = getFlashcardsForLesson(day);
   const quizQuestions = getQuizForLesson(day);
 

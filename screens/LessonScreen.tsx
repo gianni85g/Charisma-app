@@ -7,7 +7,7 @@ import { Button } from "@/components/Button";
 import { StepCard } from "@/components/StepCard";
 import { StepModal } from "@/components/StepModal";
 import { CompletionModal } from "@/components/CompletionModal";
-import { VideoButton } from "@/components/VideoButton"; // ✅ FIX 1
+import { VideoButton } from "@/components/VideoButton";
 
 import { useApp } from "@/context/AppContext";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
