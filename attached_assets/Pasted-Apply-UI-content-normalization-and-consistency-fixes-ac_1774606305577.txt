@@ -1,0 +1,93 @@
+Apply UI, content normalization, and consistency fixes across lessons (Days 1–30).
+
+Context:
+Phase 3 (architecture) is already completed.
+Flashcards, quiz, and habits are loaded from dedicated files and should NOT be modified.
+Focus only on UI consistency and content normalization.
+
+--------------------------------------------------
+PHASE 1 — Add "example" callout variant
+--------------------------------------------------
+
+1. Update ContentBlock type:
+   - Add "example" to allowed variants
+
+2. Update Callout component:
+   - Add support for variant: "example"
+   - Use:
+     icon: "message-square"
+     color: #6366F1 (indigo)
+     light background tint
+
+3. Do NOT change existing variants ("check", "win", etc.)
+
+Goal:
+Clearly distinguish between:
+- Insight (concept)
+- Example (illustration)
+
+--------------------------------------------------
+PHASE 2 — Normalize content (targeted, NOT destructive)
+--------------------------------------------------
+
+1. Convert example blocks:
+   - Find callouts with:
+     variant: "insight"
+     AND title: "Example", "Examples", or "Real Example"
+
+   - Change to:
+     variant: "example"
+     title: "Example"
+
+2. Fix introBlocks titles across ALL lessons:
+
+   Standardize to:
+   - "Start Here"
+   - "Why This Matters"
+   - "The Insight"
+
+   Replace variants like:
+   - "Start"
+   - "Start Warm, End Strong"
+   - "1. Why This Matters"
+   - "The Shift"
+   etc.
+
+3. Normalize paragraph titles for step explanations:
+
+   Replace:
+   - "The Key Idea"
+   - "Make It Real"
+   - "Create Orientation"
+
+   With:
+   - "Insight"
+
+4. DO NOT:
+   - Change any text content
+   - Modify numbered blocks ("Practice")
+   - Modify callouts ("Check", "Small Win")
+   - Rewrite lesson meaning or structure
+
+--------------------------------------------------
+PHASE 4 — Fix missing callout titles
+--------------------------------------------------
+
+1. Ensure ALL callouts have a title field
+
+2. Apply standard:
+   - variant: "check" → title: "Check"
+   - variant: "win" → title: "Small Win"
+   - variant: "tip" → title: "Tip"
+   - variant: "example" → title: "Example"
+
+3. Fix known missing titles (Days 5 and 8)
+
+--------------------------------------------------
+GOAL
+--------------------------------------------------
+
+- Consistent UI across all 30 lessons
+- Clear distinction between Insight and Example
+- Clean, predictable content structure
+- No changes to architecture or data sources
