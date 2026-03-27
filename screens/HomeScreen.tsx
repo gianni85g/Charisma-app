@@ -346,6 +346,12 @@ export default function HomeScreen() {
                       displayLesson.day >= stage.startDay &&
                       displayLesson.day <= stage.endDay;
                     const isPast = displayLesson.day > stage.endDay;
+                    const progress = getModuleProgress(stage.startDay, completedDays);
+                    const nameColor = isActive
+                      ? theme.primary
+                      : isPast
+                      ? theme.textSecondary
+                      : getColorWithAlpha(theme.textSecondary, 0.35);
                     return (
                       <View
                         key={stage.id}
@@ -359,17 +365,19 @@ export default function HomeScreen() {
                         <ThemedText
                           style={[
                             styles.modulePillText,
-                            {
-                              color: isActive
-                                ? theme.primary
-                                : isPast
-                                ? theme.textSecondary
-                                : getColorWithAlpha(theme.textSecondary, 0.4),
-                              fontWeight: isActive ? "700" : "500",
-                            },
+                            { color: nameColor, fontWeight: isActive ? "700" : "500" },
                           ]}
+                          numberOfLines={1}
                         >
                           {stage.name}
+                        </ThemedText>
+                        <ThemedText
+                          style={[
+                            styles.modulePillProgress,
+                            { color: isActive ? getColorWithAlpha(theme.primary, 0.65) : getColorWithAlpha(theme.textSecondary, 0.35) },
+                          ]}
+                        >
+                          {progress.completed}/{progress.total}
                         </ThemedText>
                       </View>
                     );
@@ -603,17 +611,25 @@ const styles = StyleSheet.create({
   },
   moduleRow: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 6,
+    gap: 4,
   },
   modulePill: {
-    paddingHorizontal: 12,
+    flex: 1,
+    alignItems: "center",
     paddingVertical: 6,
+    paddingHorizontal: 4,
     borderRadius: 8,
     borderWidth: 1,
   },
   modulePillText: {
-    fontSize: 12,
+    fontSize: 11,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+  modulePillProgress: {
+    fontSize: 10,
+    fontWeight: "500",
+    marginTop: 1,
   },
   practiceSection: {
     marginTop: Spacing.lg,
