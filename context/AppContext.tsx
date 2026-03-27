@@ -286,16 +286,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const addNewHabit = async (habitId: string, durationDays: number) => {
     const active = await loadActiveHabits();
-    const old = active.find((h) => h.id === habitId);
-    if (!old) return;
+    const exists = active.some((h) => h.id === habitId);
+    if (!exists) return;
 
-    await restartHabitInstance(
-      habitId,
-      old.title,
-      old.description,
-      durationDays
-    );
-
+    await restartHabitInstance(habitId, durationDays);
     await reloadHabits();
   };
 

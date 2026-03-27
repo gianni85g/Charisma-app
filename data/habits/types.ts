@@ -9,28 +9,36 @@ export interface HabitDefinition {
 }
 
 /**
- * Stored in AsyncStorage — this is what TodayTasksScreen uses.
+ * What is persisted in AsyncStorage for lesson-backed habits.
+ * Content fields (title, description, durationDays) are intentionally
+ * omitted — they are always sourced from the current static definition
+ * at load time, so updates to content files are reflected automatically.
+ *
+ * Manual habits (id starts with "manual_") are stored as full objects
+ * since they have no static definition to merge against.
+ */
+export interface StoredHabitState {
+  id: string;
+  day: number;
+  startDate: string;
+  completedDays: string[];
+  lastRewardedDate?: string | null;
+}
+
+/**
+ * Runtime type used everywhere in the app (screens, context).
+ * Produced by merging StoredHabitState with the current HabitDefinition.
  */
 export interface ActiveHabit {
   id: string;
   title: string;
   description: string;
-
-  // The day this habit originates from (Lesson day)
   day: number;
-
-  // Number of days user will practice this habit
   durationDays: number;
-
-  // Date habit started
   startDate: string;
-
-  // Dates the user completed the habit (YYYY-MM-DD strings)
   completedDays: string[];
+  lastRewardedDate?: string | null;
 
-  // ✅ NEW — prevents double reward farming
-  lastRewardedDate?: string;
-
-  // Derived in UI — NOT stored, but convenient for screens
+  // Derived in UI — NOT stored
   completedToday?: boolean;
 }

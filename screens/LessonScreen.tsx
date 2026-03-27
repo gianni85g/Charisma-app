@@ -1,7 +1,7 @@
+import { getFlashcardsForLesson } from "@/data/flashcards";
+import { getQuizForLesson } from "@/data/quizzes";
 import { View, StyleSheet, Pressable, Alert } from "react-native";
 import { useState, useEffect, useCallback } from "react";
-import { Feather } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -10,6 +10,23 @@ import { StepCard } from "@/components/StepCard";
 import { StepModal } from "@/components/StepModal";
 import { CompletionModal } from "@/components/CompletionModal";
 import { VideoButton } from "@/components/VideoButton";
+
+import { useApp } from "@/context/AppContext";
+import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+
+
+type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
+
+import { Feather } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getColorWithAlpha } from "@/utils/color";
+import { Step, ContentBlock } from "@/data/lessons/types";
+import { useTheme } from "@/hooks/useTheme";
+import { Spacing, BorderRadius } from "@/constants/theme";
+import { isLessonLocked } from "@/utils/lessonLock";
+import { AUTHOR_MODE } from "@/constants/devConfig";
 import {
   ContentSection,
   Paragraph,
@@ -20,21 +37,6 @@ import {
 } from "@/components/ContentSection";
 import { WhyThisWorks } from "@/components/WhyThisWorks";
 
-import { useApp } from "@/context/AppContext";
-import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
-
-import { getColorWithAlpha } from "@/utils/color";
-import { Step, ContentBlock } from "@/data/lessons/types";
-import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius } from "@/constants/theme";
-import { isLessonLocked } from "@/utils/lessonLock";
-import { AUTHOR_MODE } from "@/constants/devConfig";
-import { getFlashcardsForLesson } from "@/data/flashcards";
-import { getQuizForLesson } from "@/data/quizzes";
-
-type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
 
 const getStorageKey = (day: number) => `day${day}-steps`;
@@ -51,8 +53,9 @@ export default function LessonScreen() {
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedStep, setSelectedStep] = useState<Step | null>(null);
   const [stepModalVisible, setStepModalVisible] = useState(false);
-  const [showCompletionModal, setShowCompletionModal] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [showCompletedState, setShowCompletedState] = useState(false);
+  
 
   const isLessonCompleted = userProgress.completedDays.includes(currentDay);
 
@@ -124,7 +127,6 @@ export default function LessonScreen() {
   const handleComplete = async () => {
     if (isProcessing || isLessonCompleted) return;
 
-    // In author mode, skip completion to avoid affecting user progress
     if (AUTHOR_MODE) {
       Alert.alert(
         "Author Mode",
@@ -137,25 +139,26 @@ export default function LessonScreen() {
 
     try {
       await completeDay(currentDay, "");
-      await new Promise((resolve) => setTimeout(resolve, 50));
-      setShowCompletionModal(true);
+
+      // ✅ ONLY set state here
+      setShowCompletedState(true);
+
     } catch (e) {
       console.error("Error completing lesson:", e);
-      setShowCompletionModal(true);
     } finally {
       setIsProcessing(false);
     }
   };
+  useEffect(() => {
+    if (showCompletedState) {
+      const timer = setTimeout(() => {
+        navigation.navigate("Home");
+      }, 1200);
 
-  const handleViewPractices = () => {
-    setShowCompletionModal(false);
-    navigation.navigate("TodayTasks");
-  };
-
-  const handleContinue = () => {
-    setShowCompletionModal(false);
-    navigation.navigate("Home");
-  };
+      return () => clearTimeout(timer);
+    }
+  }, [showCompletedState]);
+  
 
   const openStep = (step: Step) => {
     setSelectedStep(step);
@@ -163,6 +166,9 @@ export default function LessonScreen() {
   };
 
   const handleStepModalCloseComplete = () => {
+    if (selectedStep && !completedSteps.includes(selectedStep.id)) {
+      toggleStep(selectedStep.id);
+    }
     setSelectedStep(null);
   };
 
@@ -182,8 +188,8 @@ export default function LessonScreen() {
   const completedCount = completedSteps.length;
   const allStepsCompleted = completedCount === totalSteps;
 
-  const flashcards = getFlashcardsForLesson(currentDay);
-  const quiz = getQuizForLesson(currentDay);
+  const flashcards = getFlashcardsForLesson(currentDay) ?? [];
+  const quiz = getQuizForLesson(currentDay) ?? [];
 
   const hasFlashcards = flashcards.length > 0;
   const hasQuiz = quiz.length > 0;
@@ -457,7 +463,7 @@ export default function LessonScreen() {
           ) : null}
 
           {/* COMPLETE */}
-          {isLessonCompleted ? (
+          {showCompletedState || isLessonCompleted ? (
             <View
               style={[
                 styles.completedBanner,
@@ -468,9 +474,7 @@ export default function LessonScreen() {
               ]}
             >
               <Feather name="check-circle" size={20} color={theme.success} />
-              <ThemedText
-                style={[styles.completedText, { color: theme.success }]}
-              >
+              <ThemedText style={[styles.completedText, { color: theme.success }]}>
                 Lesson completed — practices added to Daily Practice
               </ThemedText>
             </View>
@@ -487,6 +491,7 @@ export default function LessonScreen() {
               onPress={handleComplete}
             />
           )}
+          
         </View>
       </ScreenScrollView>
 
@@ -501,14 +506,6 @@ export default function LessonScreen() {
         onCloseComplete={handleStepModalCloseComplete}
       />
 
-      <CompletionModal
-        visible={showCompletionModal}
-        day={lesson.day}
-        streak={userProgress.streakCount}
-        skillName={lesson.skillName}
-        onContinue={handleContinue}
-        onViewPractices={handleViewPractices}
-      />
     </>
   );
 }

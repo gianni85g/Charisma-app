@@ -70,3 +70,11 @@ export const HABITS_BY_DAY: Record<number, HabitDefinition[]> = {
 export function getHabitsForLesson(day: number): HabitDefinition[] {
   return HABITS_BY_DAY[day] || [];
 }
+
+// Flat lookup by habit id — used by storage to merge user state with fresh content
+export const HABIT_DEFINITIONS_BY_ID: Record<string, HabitDefinition> = Object.values(
+  HABITS_BY_DAY
+).flat().reduce((acc, h) => {
+  acc[h.id] = h;
+  return acc;
+}, {} as Record<string, HabitDefinition>);

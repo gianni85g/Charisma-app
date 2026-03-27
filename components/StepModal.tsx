@@ -7,7 +7,6 @@ import {
   Animated,
   ScrollView,
   BackHandler,
-  Platform,
 } from "react-native";
 
 import { ThemedText } from "@/components/ThemedText";
@@ -52,11 +51,10 @@ export function StepModal({
 
   const [render, setRender] = useState(false);
 
-  // Animation values
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(300)).current;
 
-  // Open / Close modal
+  // Open / Close animation
   useEffect(() => {
     if (visible) {
       setRender(true);
@@ -136,7 +134,9 @@ export function StepModal({
       case "illustration":
         return (
           <ContentSection key={i} title={block.title}>
-            {block.image && <Illustration source={block.image} caption={block.caption} />}
+            {block.image && (
+              <Illustration source={block.image} caption={block.caption} />
+            )}
             {block.text && <Paragraph>{block.text}</Paragraph>}
           </ContentSection>
         );
@@ -158,9 +158,7 @@ export function StepModal({
     <Modal visible transparent animationType="none" statusBarTranslucent>
       <View style={styles.root}>
         {/* BACKDROP */}
-        <Animated.View
-          style={[styles.backdrop, { opacity }]}
-        >
+        <Animated.View style={[styles.backdrop, { opacity }]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         </Animated.View>
 
@@ -178,14 +176,19 @@ export function StepModal({
           {/* HEADER */}
           <View style={[styles.header, { borderBottomColor: theme.border }]}>
             <View style={{ flex: 1 }}>
-              <ThemedText style={[styles.stepLabel, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.stepLabel, { color: theme.textSecondary }]}
+              >
                 Step {stepNumber}
               </ThemedText>
               <ThemedText style={styles.title}>{title}</ThemedText>
             </View>
 
             <Pressable
-              style={[styles.closeButton, { backgroundColor: theme.backgroundSecondary }]}
+              style={[
+                styles.closeButton,
+                { backgroundColor: theme.backgroundSecondary },
+              ]}
               onPress={onClose}
             >
               <Feather name="x" size={22} color={theme.text} />
@@ -203,7 +206,9 @@ export function StepModal({
 
             {videos?.length ? (
               <View style={styles.videoSection}>
-                <ThemedText style={[styles.videoLabel, { color: theme.textSecondary }]}>
+                <ThemedText
+                  style={[styles.videoLabel, { color: theme.textSecondary }]}
+                >
                   Video Resources
                 </ThemedText>
                 {videos.map((v, i) => (
@@ -213,6 +218,7 @@ export function StepModal({
             ) : null}
           </ScrollView>
 
+          {/* FOOTER BUTTON */}
           <View style={styles.footer}>
             <Pressable
               style={({ pressed }) => [
@@ -224,10 +230,15 @@ export function StepModal({
                   borderColor: getColorWithAlpha(theme.primary, 0.25),
                 },
               ]}
-              onPress={onClose}
+              onPress={() => {
+                onClose();
+                onCloseComplete();
+              }}
             >
-              <ThemedText style={[styles.gotItText, { color: theme.primary }]}>
-                Got It
+              <ThemedText
+                style={[styles.gotItText, { color: theme.primary }]}
+              >
+                Mark as Complete
               </ThemedText>
             </Pressable>
           </View>
