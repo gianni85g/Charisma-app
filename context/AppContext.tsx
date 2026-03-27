@@ -255,6 +255,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const reloadHabits = async () => {
     const active = await loadActiveHabits();
+
+    // Most recently activated first (startDate is YYYY-MM-DD, so string sort works)
+    active.sort((a, b) => b.startDate.localeCompare(a.startDate));
+
     const todayStr = getTodayString();
 
     const today: any[] = [];
