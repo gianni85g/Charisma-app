@@ -60,11 +60,12 @@ export const day16: Lesson = {
             "Keep it under 45 seconds."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"Context: The project is running behind schedule.\nProblem: We are missing key updates from the team.\nRecommendation: Let's set a short daily check-in to stay aligned.\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"Context: The project is running behind schedule.\nProblem: We are missing key updates from the team.\nRecommendation: Let's set a short daily check-in to stay aligned.\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -96,11 +97,12 @@ export const day16: Lesson = {
             "Say only that."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of: \"So I was thinking that maybe we could kind of change how we do this because it's been a bit slow lately...\"\nSay: \"We're moving slower than expected. Let's simplify the process to speed it up.\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Instead of: \"So I was thinking that maybe we could kind of change how we do this because it's been a bit slow lately...\"\nSay: \"We're moving slower than expected. Let's simplify the process to speed it up.\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -133,11 +135,12 @@ export const day16: Lesson = {
             "Then add details below if needed."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"Context: The report is due tomorrow.\nProblem: We are still missing the final data.\nRecommendation: Please send the data by 3 PM so we can complete it on time.\"\n\nUse this once today in a real message."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"Context: The report is due tomorrow.\nProblem: We are still missing the final data.\nRecommendation: Please send the data by 3 PM so we can complete it on time.\"\n\nUse this once today in a real message.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

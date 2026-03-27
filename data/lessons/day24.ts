@@ -54,11 +54,12 @@ export const day24: Lesson = {
             "Name the sensation without judgment."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Before speaking, you notice tightness in your chest and jaw → you label it: \"tension.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Before speaking, you notice tightness in your chest and jaw → you label it: \"tension.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -88,11 +89,12 @@ export const day24: Lesson = {
             "Choose the calmer interpretation."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"They ignored my message\" →\n\"They might just be busy right now.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"They ignored my message\" →\n\"They might just be busy right now.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -151,11 +153,12 @@ export const day24: Lesson = {
             "Ask: \"Did I get that right?\""
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"It sounds like you're concerned about the timing—did I get that right?\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"It sounds like you're concerned about the timing—did I get that right?\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

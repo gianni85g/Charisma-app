@@ -133,11 +133,12 @@ export const day15: Lesson = {
             "End with the result."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"I was pretty stressed about my exams last week, so I made a simple study plan and stuck to it. It actually helped me feel more in control.\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"I was pretty stressed about my exams last week, so I made a simple study plan and stuck to it. It actually helped me feel more in control.\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -173,11 +174,12 @@ export const day15: Lesson = {
             "Keep the moment clean and appropriate."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "You feel the urge to say: \"I've been really overwhelmed with everything lately...\"\nPause and ask why.\nIf it's just to release emotion, hold it.\nIf it helps the conversation, say a lighter version:\n\"It's been a busy week, I'm trying to manage it better.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "You feel the urge to say: \"I've been really overwhelmed with everything lately...\"\nPause and ask why.\nIf it's just to release emotion, hold it.\nIf it helps the conversation, say a lighter version:\n\"It's been a busy week, I'm trying to manage it better.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

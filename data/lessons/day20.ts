@@ -85,11 +85,12 @@ export const day20: Lesson = {
             "Use both in a low-stakes conversation today."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Strong: clear structure\nWeak: pausing\n\nYou explain a point clearly and add one pause before your key message."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Strong: clear structure\nWeak: pausing\n\nYou explain a point clearly and add one pause before your key message.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -120,11 +121,12 @@ export const day20: Lesson = {
             "Return to your point clearly."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"I see your concern about timing. That makes sense. We still need to move forward, so let's keep the current plan and adjust if needed.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"I see your concern about timing. That makes sense. We still need to move forward, so let's keep the current plan and adjust if needed.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -154,11 +156,12 @@ export const day20: Lesson = {
             "Let the other skills run lightly in the background."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"If I start speaking too fast, then I will pause and slow down before my next sentence.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"If I start speaking too fast, then I will pause and slow down before my next sentence.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

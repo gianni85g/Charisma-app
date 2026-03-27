@@ -93,11 +93,12 @@ export const day18: Lesson = {
             "Offer one next step."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"The new process reduced delays last week (evidence).\nThere's still a risk of confusion during the transition (risk).\nLet's test it with one team before scaling (next step).\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"The new process reduced delays last week (evidence).\nThere's still a risk of confusion during the transition (risk).\nLet's test it with one team before scaling (next step).\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -127,11 +128,12 @@ export const day18: Lesson = {
             "Stay factual."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of: \"This is a problem because the team didn't deliver on time.\"\nSay: \"There's a timing constraint here, and a trade-off between speed and quality.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Instead of: \"This is a problem because the team didn't deliver on time.\"\nSay: \"There's a timing constraint here, and a trade-off between speed and quality.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

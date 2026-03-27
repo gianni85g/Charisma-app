@@ -145,11 +145,12 @@ export const day13: Lesson = {
             "Relax your shoulders."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "While someone is speaking, bring your hands into a light steeple and hold eye contact without moving your hands.\n\nUse it while listening or pausing."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "While someone is speaking, bring your hands into a light steeple and hold eye contact without moving your hands.\n\nUse it while listening or pausing.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

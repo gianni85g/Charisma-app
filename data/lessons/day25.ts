@@ -54,11 +54,12 @@ export const day25: Lesson = {
             "Pause after the first idea."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "(breath)\n\"I've been thinking about this...\" (pause)\n\"I believe we should simplify the plan.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "(breath)\n\"I've been thinking about this...\" (pause)\n\"I believe we should simplify the plan.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -88,11 +89,12 @@ export const day25: Lesson = {
             "Then speak simply."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of: \"We all think this is confusing\"\nSay: \"I find this confusing, and I'd like to simplify it.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Instead of: \"We all think this is confusing\"\nSay: \"I find this confusing, and I'd like to simplify it.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -122,11 +124,12 @@ export const day25: Lesson = {
             "State your actual experience clearly."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Instead of: \"We all think this is confusing\"\nSay: \"I find this confusing, and I'd like to simplify it.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Instead of: \"We all think this is confusing\"\nSay: \"I find this confusing, and I'd like to simplify it.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -156,11 +159,12 @@ export const day25: Lesson = {
             "Stop."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"I think we're overcomplicating this. Last time we kept it simple, it worked better.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"I think we're overcomplicating this. Last time we kept it simple, it worked better.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

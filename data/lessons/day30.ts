@@ -97,11 +97,12 @@ export const day30: Lesson = {
             "Complete this sentence: \"My natural charisma style is...\""
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"My natural charisma style is calm, clear, and grounded.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"My natural charisma style is calm, clear, and grounded.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -138,11 +139,12 @@ export const day30: Lesson = {
             "Continue for 3 minutes."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Inhale → \"calm and clear\"\nExhale → relax shoulders and slow breath"
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Inhale → \"calm and clear\"\nExhale → relax shoulders and slow breath",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -172,11 +174,12 @@ export const day30: Lesson = {
             "Choose a future date to review your progress."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Focus: pausing\nTrigger: before every important sentence\nReview: in 2 weeks"
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Focus: pausing\nTrigger: before every important sentence\nReview: in 2 weeks",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

@@ -59,11 +59,12 @@ export const day19: Lesson = {
             "Say it near the beginning."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"The goal today is to decide on the final timeline.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"The goal today is to decide on the final timeline.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -98,11 +99,12 @@ export const day19: Lesson = {
             "Move through them clearly."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"First, we'll review the current status. Then we'll discuss the issues. Finally, we'll decide next steps.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"First, we'll review the current status. Then we'll discuss the issues. Finally, we'll decide next steps.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -180,11 +182,12 @@ export const day19: Lesson = {
             "Keep it short."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"So we agreed on the timeline, and I'll send the final version by tomorrow.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"So we agreed on the timeline, and I'll send the final version by tomorrow.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

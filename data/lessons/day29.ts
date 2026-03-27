@@ -60,11 +60,12 @@ export const day29: Lesson = {
             "Keep your ideas short."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"What's your view on this before I share mine?\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"What's your view on this before I share mine?\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -100,11 +101,12 @@ export const day29: Lesson = {
             "Resist the urge to answer too fast."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"What do you think is the simplest way to move this forward?\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"What do you think is the simplest way to move this forward?\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -139,11 +141,12 @@ export const day29: Lesson = {
             "Then invite feedback."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"One option could be to test this with a small group first—what do you think?\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"One option could be to test this with a small group first—what do you think?\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -179,11 +182,12 @@ export const day29: Lesson = {
             "Ask for their perspective."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"In yesterday's meeting (situation), you interrupted a few times (behavior), and it made it harder for others to share (impact). How did you see it?\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"In yesterday's meeting (situation), you interrupted a few times (behavior), and it made it harder for others to share (impact). How did you see it?\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

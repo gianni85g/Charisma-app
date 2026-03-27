@@ -61,11 +61,12 @@ export const day17: Lesson = {
             "Success: what changed?"
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"Last week I had a presentation (Situation).\nI felt really unprepared and nervous (Struggle).\nSo I practiced the key points the night before (Solution).\nIt went much better than I expected (Success).\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"Last week I had a presentation (Situation).\nI felt really unprepared and nervous (Struggle).\nSo I practiced the key points the night before (Solution).\nIt went much better than I expected (Success).\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -101,11 +102,12 @@ export const day17: Lesson = {
             "Then continue."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"I almost canceled at the last minute...\" (pause)\n\"...but it turned out to be the best decision I made.\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"I almost canceled at the last minute...\" (pause)\n\"...but it turned out to be the best decision I made.\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -169,11 +171,12 @@ export const day17: Lesson = {
             "Let conflict and response drive the story."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "Flat: \"I started the project, and then I had some issues, and then I fixed them.\"\n\nWith movement: \"I started the project, but I ran into issues, so I simplified the approach.\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "Flat: \"I started the project, and then I had some issues, and then I fixed them.\"\n\nWith movement: \"I started the project, but I ran into issues, so I simplified the approach.\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

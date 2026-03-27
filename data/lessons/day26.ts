@@ -63,11 +63,12 @@ export const day26: Lesson = {
             "Calm breath"
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "You greet someone with a smile (warmth), then speak slowly and clearly when making your point (authority)."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "You greet someone with a smile (warmth), then speak slowly and clearly when making your point (authority).",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -98,11 +99,12 @@ export const day26: Lesson = {
             "End with a slower, firmer final sentence."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"I understand your concern—that makes sense. We'll move forward with this plan and review it next week.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"I understand your concern—that makes sense. We'll move forward with this plan and review it next week.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -132,11 +134,12 @@ export const day26: Lesson = {
             "Keep your tone steady."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"I appreciate the input. Right now I need us to stay focused on this decision.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"I appreciate the input. Right now I need us to stay focused on this decision.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -167,11 +170,12 @@ export const day26: Lesson = {
             "Deliver your point from there."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "You step slightly forward, place your hands on the table, and say:\n\"Let's align on the next step.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "You step slightly forward, place your hands on the table, and say:\n\"Let's align on the next step.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

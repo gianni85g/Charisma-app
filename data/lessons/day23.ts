@@ -85,11 +85,12 @@ export const day23: Lesson = {
             "Keep it natural."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "They speak slowly and calmly → you slow your pace and soften your tone."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "They speak slowly and calmly → you slow your pace and soften your tone.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -120,11 +121,12 @@ export const day23: Lesson = {
             "Soften your pace and tone."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "They speak quickly and with tension → you match briefly, then slow your speech and relax your tone."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "They speak quickly and with tension → you match briefly, then slow your speech and relax your tone.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

@@ -90,11 +90,12 @@ export const day27: Lesson = {
             "Lower the hand once done."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "(interruption starts → you raise a calm open palm)\n\"Just a moment—let me finish this.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "(interruption starts → you raise a calm open palm)\n\"Just a moment—let me finish this.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -125,11 +126,12 @@ export const day27: Lesson = {
             "Invite them back in clearly."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"Let me finish this, and then Alex, I'd like your view.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"Let me finish this, and then Alex, I'd like your view.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -159,11 +161,12 @@ export const day27: Lesson = {
             "Apply it evenly to everyone."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"Let's make sure everyone can finish—then we'll open it up.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"Let's make sure everyone can finish—then we'll open it up.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

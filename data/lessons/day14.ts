@@ -56,11 +56,12 @@ export const day14: Lesson = {
             "Ask one light question about it."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "They say: \"I went hiking this weekend, but it started raining.\"\nThreads: hiking / weekend / rain\n\nYou: \"Hiking in the rain actually sounds kind of fun. Where did you go?\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "They say: \"I went hiking this weekend, but it started raining.\"\nThreads: hiking / weekend / rain\n\nYou: \"Hiking in the rain actually sounds kind of fun. Where did you go?\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -125,11 +126,12 @@ export const day14: Lesson = {
             "Then ask about them again."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "They say: \"I've been going to the gym more lately.\"\nYou: \"Nice, I tried getting back into it last month too—it took a bit to stay consistent. What kind of workouts are you doing?\"\n\nUse this once today in a real conversation."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "They say: \"I've been going to the gym more lately.\"\nYou: \"Nice, I tried getting back into it last month too—it took a bit to stay consistent. What kind of workouts are you doing?\"\n\nUse this once today in a real conversation.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

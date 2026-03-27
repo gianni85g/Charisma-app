@@ -54,11 +54,12 @@ export const day21: Lesson = {
             "Ask yourself: what might they be feeling?"
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "They say: \"It's been a long week...\" (slow tone, sigh)\nYou think: maybe tired or overwhelmed."
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "They say: \"It's been a long week...\" (slow tone, sigh)\nYou think: maybe tired or overwhelmed.",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",

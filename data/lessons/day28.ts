@@ -59,11 +59,12 @@ export const day28: Lesson = {
             "Say that part out loud before disagreeing."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"I see why this approach could save time.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"I see why this approach could save time.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -99,11 +100,12 @@ export const day28: Lesson = {
             "Then add your concern."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"So your idea is to speed things up by simplifying the process—is that right? I agree that speed matters. My concern is we might lose quality if we move too fast.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"So your idea is to speed things up by simplifying the process—is that right? I agree that speed matters. My concern is we might lose quality if we move too fast.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -138,11 +140,12 @@ export const day28: Lesson = {
             "Set one time frame."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"Let's try this approach for one week and track how much time we save.\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"Let's try this approach for one week and track how much time we save.\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
@@ -178,11 +181,12 @@ export const day28: Lesson = {
             "Confirm the shared plan."
           ]
         },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "\"What would you adjust in this test to make it work better?\""
-        },
+                  {
+            type: "callout",
+            title: "Example",
+            text: "\"What would you adjust in this test to make it work better?\"",
+            variant: "example"
+          },
         {
           type: "callout",
           title: "Check",
