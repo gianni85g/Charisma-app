@@ -70,7 +70,7 @@ export const day22: Lesson = {
       videos: [
         {
           label: "How to Read Anyone Instantly",
-          url: "https://www.youtube.com/watch?v=eXR7p56acDM"
+          url: "https://www.youtube.com/watch?v=eXR7p56acDM&t=7s"
         }
       ]
     },

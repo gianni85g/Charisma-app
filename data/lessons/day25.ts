@@ -116,7 +116,7 @@ export const day25: Lesson = {
       ],
       videos: [
         {
-          label: "Communication Skills - Deep Conversations",
+          label: "Communicaton Skills - Deep Conversations",
           url: "https://www.youtube.com/watch?v=sHeFWHpmHSM"
         }
       ]
