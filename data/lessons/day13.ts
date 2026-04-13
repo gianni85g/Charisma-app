@@ -67,6 +67,12 @@ export const day13: Lesson = {
           text: "You are reducing visual noise.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Simple Rule for Using Hand Gestures",
+          url: "https://www.youtube.com/watch?v=TTCxDsByxZk"
+        }
       ]
     },
     {
@@ -97,6 +103,12 @@ export const day13: Lesson = {
           text: "You are signaling honesty.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Powerful Hand Gestures for Public Speaking",
+          url: "https://www.youtube.com/watch?v=aX8xuXTK5p4"
+        }
       ]
     },
     {
@@ -126,6 +138,12 @@ export const day13: Lesson = {
           title: "Small Win",
           text: "You are making ideas easier to see.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Body Language & Public Speaking: Hand Gestures",
+          url: "https://www.youtube.com/watch?v=4ffl4T5FYcY"
         }
       ]
     },
@@ -162,6 +180,12 @@ export const day13: Lesson = {
           title: "Small Win",
           text: "You are building quiet authority.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "7 Powerful Hand Gestures You Should Be Using",
+          url: "https://www.youtube.com/watch?v=zn2iRG7bI2I"
         }
       ]
     }

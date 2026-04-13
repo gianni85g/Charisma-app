@@ -67,6 +67,12 @@ export const day23: Lesson = {
           text: "You are creating comfort without words.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Mirroring",
+          url: "https://www.youtube.com/shorts/DErSg-bNJko"
+        }
       ]
     },
     {
@@ -103,6 +109,12 @@ export const day23: Lesson = {
           text: "You are reducing social friction.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "The Mirroring Technique: The Secret to Building Instant Connection",
+          url: "https://www.youtube.com/watch?v=hs7il71k4e8"
+        }
       ]
     },
     {
@@ -138,6 +150,12 @@ export const day23: Lesson = {
           title: "Small Win",
           text: "You are learning quiet influence.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Instantly Click with Others – Mirroring Technique",
+          url: "https://www.youtube.com/watch?v=GZ---hhNPX4"
         }
       ]
     },

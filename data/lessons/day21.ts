@@ -72,6 +72,32 @@ export const day21: Lesson = {
           text: "You are building emotional awareness.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Active Empathy",
+          url: "https://www.youtube.com/watch?v=1Evwgu369Jw"
+        },
+        {
+          label: "Empathetic Listening Skills",
+          url: "https://www.youtube.com/watch?v=lO1gpzakbik"
+        },
+        {
+          label: "The Listening Trick that Makes People Open Up",
+          url: "https://www.youtube.com/watch?v=UVN96JhDOmg"
+        },
+        {
+          label: "6 Reflective Listening Skills Combined",
+          url: "https://www.youtube.com/watch?v=wQwP4j0AqmU"
+        },
+        {
+          label: "Reflective Listening: How to Be a Good Listener",
+          url: "https://www.youtube.com/watch?v=eUtZk960Q_A"
+        },
+        {
+          label: "Empathetic Listening Skills 3 Tips",
+          url: "https://www.youtube.com/watch?v=dPhbEP_BRXw"
+        }
       ]
     },
     {
@@ -107,6 +133,28 @@ export const day21: Lesson = {
           text: "You are making people feel understood.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Empathetic Listening Skills",
+          url: "https://www.youtube.com/watch?v=lO1gpzakbik"
+        },
+        {
+          label: "The Listening Trick that Makes People Open Up",
+          url: "https://www.youtube.com/watch?v=UVN96JhDOmg"
+        },
+        {
+          label: "6 Reflective Listening Skills Combined",
+          url: "https://www.youtube.com/watch?v=wQwP4j0AqmU"
+        },
+        {
+          label: "Reflective Listening: How to Be a Good Listener",
+          url: "https://www.youtube.com/watch?v=eUtZk960Q_A"
+        },
+        {
+          label: "Empathetic Listening Skills 3 Tips",
+          url: "https://www.youtube.com/watch?v=dPhbEP_BRXw"
+        }
       ]
     },
     {
@@ -137,6 +185,12 @@ export const day21: Lesson = {
           text: "You are listening with your whole presence.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Presenting Body Language - Listening Tips",
+          url: "https://www.youtube.com/watch?v=wAeA17zCQNQ"
+        }
       ]
     },
     {
@@ -166,6 +220,12 @@ export const day21: Lesson = {
           title: "Small Win",
           text: "You are showing patience and care.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "6 Reflective Listening Skills Combined",
+          url: "https://www.youtube.com/watch?v=wQwP4j0AqmU"
         }
       ]
     }

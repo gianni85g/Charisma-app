@@ -72,6 +72,12 @@ export const day24: Lesson = {
           text: "You are catching the pattern earlier.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How Do Emotions Influence our Body?",
+          url: "https://www.youtube.com/watch?v=Cy2_pKIQPLA"
+        }
       ]
     },
     {
@@ -107,6 +113,12 @@ export const day24: Lesson = {
           text: "You are creating mental flexibility.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How Healthy People Regulate Their Emotions",
+          url: "https://www.youtube.com/watch?v=1DmphC3Wozo"
+        }
       ]
     },
     {
@@ -135,6 +147,12 @@ export const day24: Lesson = {
           title: "Small Win",
           text: "You are detaching without disconnecting.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Resilience vs. Reactivity: How to Take Control of Your Emotions",
+          url: "https://www.youtube.com/watch?v=Mx2JtZZJFHA"
         }
       ]
     },
@@ -170,6 +188,12 @@ export const day24: Lesson = {
           title: "Small Win",
           text: "You are replacing guesswork with clarity.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "The Power of One Assumption [TEDx]",
+          url: "https://www.youtube.com/watch?v=ALlQ19yKfDo"
         }
       ]
     }

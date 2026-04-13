@@ -106,13 +106,16 @@ export const day04: Lesson = {
             "You remove visible tension. Your presence becomes calmer."
         }
       ],
-       videos: [
-         {
-           label: "How to Show Confidence",
-           url: "https://www.youtube.com/watch?v=VRJzvJ5XPQI"
-         },
+      videos: [
+        {
+          label: "How to Show Confidence",
+          url: "https://www.youtube.com/watch?v=VRJzvJ5XPQI"
+        },
+        {
+          label: "6 Body Language Gestures that Make You Appear Nervous",
+          url: "https://www.youtube.com/watch?v=vGnfCwuk7zs"
+        }
       ]
-      
     },
 
     {
@@ -165,6 +168,10 @@ export const day04: Lesson = {
           label: "The Secret to Using Hand Gestures",
           url: "https://www.youtube.com/watch?v=TTCxDsByxZk"
         },
+        {
+          label: "Avoid Fidgeting with your Hands",
+          url: "https://www.youtube.com/shorts/OZiHL3M-eb0"
+        }
       ],
     },
 
@@ -217,6 +224,10 @@ export const day04: Lesson = {
         {
           label: "Body language trick",
           url: "https://www.youtube.com/watch?v=BW1o4Es6Wmc"
+        },
+        {
+          label: "6 Body Language Gestures that Make You Appear Nervous",
+          url: "https://www.youtube.com/watch?v=vGnfCwuk7zs"
         }
       ],
     },
@@ -263,6 +274,12 @@ export const day04: Lesson = {
           variant: "win",
           text:
             "You are training controlled authority."
+        }
+      ],
+      videos: [
+        {
+          label: "6 Body Language Gestures that Make You Appear Nervous",
+          url: "https://www.youtube.com/watch?v=vGnfCwuk7zs"
         }
       ]
     }

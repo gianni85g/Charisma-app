@@ -77,6 +77,12 @@ export const day19: Lesson = {
           text: "You gave the group a clear center.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Lead a Meeting Effectively",
+          url: "https://www.youtube.com/watch?v=8hY-90MZolQ"
+        }
       ]
     },
     {
@@ -116,6 +122,12 @@ export const day19: Lesson = {
           title: "Small Win",
           text: "You made the conversation easier to track.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How and Why to Write Meeting Agendas like a Pro",
+          url: "https://www.youtube.com/watch?v=twvM7IJQ5PQ"
         }
       ]
     },
@@ -160,6 +172,12 @@ export const day19: Lesson = {
           text: "You protected the group's attention.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Run an Effective Meeting 5 Tips",
+          url: "https://www.youtube.com/watch?v=iQsw3cdJbbM"
+        }
       ]
     },
     {
@@ -199,6 +217,12 @@ export const day19: Lesson = {
           title: "Small Win",
           text: "You helped the group finish with direction.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Speak Clearly and Confidently by Backing Up What You Say",
+          url: "https://www.youtube.com/watch?v=Q88-FUNQWi0"
         }
       ]
     }

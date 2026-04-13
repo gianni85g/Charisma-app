@@ -66,6 +66,12 @@ export const day22: Lesson = {
           text: "You are noticing more than most people.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Read Anyone Instantly",
+          url: "https://www.youtube.com/watch?v=eXR7p56acDM"
+        }
       ]
     },
     {
@@ -95,6 +101,12 @@ export const day22: Lesson = {
           text: "You are reading context, not just content.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Social Cues: Definition and Examples",
+          url: "https://www.youtube.com/watch?v=v1p2waysAcA"
+        }
       ]
     },
     {
@@ -123,6 +135,12 @@ export const day22: Lesson = {
           title: "Small Win",
           text: "You are seeing hidden hesitation.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Read People: Decode 7 Body Language Cues",
+          url: "https://www.youtube.com/watch?v=eOoCe3An4VE"
         }
       ]
     },
@@ -158,6 +176,12 @@ export const day22: Lesson = {
           title: "Small Win",
           text: "You are building trust through subtle awareness.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Reflective Listening Skills",
+          url: "https://www.youtube.com/watch?v=Loh8nYQdOCQ"
         }
       ]
     }

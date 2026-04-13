@@ -78,6 +78,12 @@ export const day29: Lesson = {
           text: "You are reducing resistance.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Develop Influence as a Leader",
+          url: "https://www.youtube.com/watch?v=Jvu8-7pm9wc"
+        }
       ]
     },
     {
@@ -119,6 +125,12 @@ export const day29: Lesson = {
           text: "You are building autonomy, not dependence.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Unlocking the Power of Great Questions",
+          url: "https://www.youtube.com/watch?v=2K-Ue5yFynE"
+        }
       ]
     },
     {
@@ -158,6 +170,12 @@ export const day29: Lesson = {
           title: "Small Win",
           text: "You are making collaboration easier.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Influence People as a Leader",
+          url: "https://www.youtube.com/watch?v=4p_GIBJO22E"
         }
       ]
     },
@@ -199,6 +217,12 @@ export const day29: Lesson = {
           title: "Small Win",
           text: "You are correcting behavior without blame.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Give Feedback with Situation-Behavior-Impact (SBI)",
+          url: "https://www.youtube.com/watch?v=-oRKr5xA9N0"
         }
       ]
     }

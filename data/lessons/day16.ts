@@ -78,6 +78,28 @@ export const day16: Lesson = {
           text: "You are building decision-ready communication.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Use SCR Communication Framework",
+          url: "https://www.youtube.com/watch?v=TBGF33plj8Q"
+        },
+        {
+          label: "How to Get to the Point and Stop Rambling",
+          url: "https://www.youtube.com/watch?v=spPmSdUZB40"
+        },
+        {
+          label: "How to Write Email with Military Precision",
+          url: "https://www.youtube.com/watch?v=LBNF6l2n3YM"
+        },
+        {
+          label: "The 3-2-1 Speaking Trick that Forces You to Stop Rambling",
+          url: "https://www.youtube.com/watch?v=5m-C5mwpmxU"
+        },
+        {
+          label: "Concise Communication",
+          url: "https://www.youtube.com/watch?v=9DLWN97VcZ4"
+        }
       ]
     },
     {
@@ -114,6 +136,12 @@ export const day16: Lesson = {
           title: "Small Win",
           text: "You are thinking with more discipline.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "The 3-2-1 Speaking Trick that Forces You to Stop Rambling",
+          url: "https://www.youtube.com/watch?v=5m-C5mwpmxU"
         }
       ]
     },
@@ -153,6 +181,12 @@ export const day16: Lesson = {
           text: "You are making written communication sharper.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Write Email with Military Precision",
+          url: "https://www.youtube.com/watch?v=LBNF6l2n3YM"
+        }
       ]
     },
     {
@@ -181,6 +215,12 @@ export const day16: Lesson = {
           title: "Small Win",
           text: "You are training real-time clarity.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Concise Communication",
+          url: "https://www.youtube.com/watch?v=9DLWN97VcZ4"
         }
       ]
     }

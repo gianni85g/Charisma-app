@@ -81,6 +81,12 @@ export const day26: Lesson = {
           text: "You are learning both channels.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "The Magic Combination of Warmth and Competence",
+          url: "https://www.youtube.com/watch?v=doEi4hnO1S8"
+        }
       ]
     },
     {
@@ -117,6 +123,12 @@ export const day26: Lesson = {
           text: "You are sequencing charisma well.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Why Good Leaders Make You Feel Safe [TED]",
+          url: "https://www.youtube.com/watch?v=lmyZMtPVodo"
+        }
       ]
     },
     {
@@ -151,6 +163,12 @@ export const day26: Lesson = {
           title: "Small Win",
           text: "You are leading without defensiveness.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "What It Really Means to Set Boundaries",
+          url: "https://www.youtube.com/watch?v=6qd8GV8e59E"
         }
       ]
     },
@@ -187,6 +205,12 @@ export const day26: Lesson = {
           title: "Small Win",
           text: "You are using space to support authority.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Command the Room with Presence",
+          url: "https://www.youtube.com/shorts/F-W-95r2Rvs"
         }
       ]
     }

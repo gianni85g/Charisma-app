@@ -90,6 +90,10 @@ export const day02: Lesson = {
         {
           label: "Practicing Eye Contact",
           url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
+        },
+        {
+          label: "How to Hold Eye Contact",
+          url: "https://www.youtube.com/watch?v=wDS10Qv9y1U"
         }
       ]
     },
@@ -132,6 +136,12 @@ export const day02: Lesson = {
           text: "You are showing calm without words.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Improve your Smile in 7 Ways",
+          url: "https://www.youtube.com/watch?v=OseaZX6-q9A&t=70s"
+        }
       ]
     },
     {
@@ -173,6 +183,12 @@ export const day02: Lesson = {
           text: "You are creating real warmth.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Eye Contact Tips for Showing Confidence",
+          url: "https://www.youtube.com/watch?v=8OGDhlUvSK4"
+        }
       ]
     },
     {
@@ -211,6 +227,12 @@ export const day02: Lesson = {
           title: "Small Win",
           text: "You are becoming more open and warm.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Practicing Warm Eye Contact",
+          url: "https://www.youtube.com/watch?v=5w3cYtJekpw&t=42s"
         }
       ]
     }

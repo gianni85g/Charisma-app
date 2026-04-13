@@ -76,6 +76,12 @@ export const day18: Lesson = {
           text: "You made your words clearer and stronger.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How I learned to Speak with more Clarity",
+          url: "https://www.youtube.com/watch?v=npsJwLk5vjU"
+        }
       ]
     },
     {
@@ -111,6 +117,12 @@ export const day18: Lesson = {
           text: "You are building balanced credibility.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Speak Clearly and Confidently with Logical Main Points",
+          url: "https://www.youtube.com/watch?v=JlQX916AeXY"
+        }
       ]
     },
     {
@@ -145,6 +157,12 @@ export const day18: Lesson = {
           title: "Small Win",
           text: "You are sounding steady under pressure.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Communicate Clearly and Confidently with Plain Language",
+          url: "https://www.youtube.com/watch?v=kUWDTMT8JYg"
         }
       ]
     },
@@ -184,6 +202,12 @@ export const day18: Lesson = {
           title: "Small Win",
           text: "You made action easier.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Communicate Clearly and Confidently Using Concise Sentences",
+          url: "https://www.youtube.com/watch?v=g-SoYFXk0A8"
         }
       ]
     }

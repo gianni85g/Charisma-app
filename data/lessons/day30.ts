@@ -75,6 +75,12 @@ export const day30: Lesson = {
           text: "You are seeing how far you have come.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Become Charismatic",
+          url: "https://www.youtube.com/watch?v=a0LJGycCJak"
+        }
       ]
     },
     {
@@ -114,6 +120,12 @@ export const day30: Lesson = {
           title: "Small Win",
           text: "You are making charisma personal.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Every Type of Charisma Explained",
+          url: "https://www.youtube.com/watch?v=Qtzv-mV7rkI"
         }
       ]
     },
@@ -157,6 +169,12 @@ export const day30: Lesson = {
           text: "You are turning identity into felt experience.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Build Your Personal Charisma",
+          url: "https://www.youtube.com/watch?v=LMu_md_5PQ4"
+        }
       ]
     },
     {
@@ -191,6 +209,12 @@ export const day30: Lesson = {
           title: "Small Win",
           text: "You are building long-term mastery.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Only 7% of Charisma Comes from Your Words",
+          url: "https://www.youtube.com/watch?v=50XmEFHDxyU"
         }
       ]
     }

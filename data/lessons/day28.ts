@@ -77,6 +77,28 @@ export const day28: Lesson = {
           text: "You are lowering defensiveness before critique.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Argue Less and Communicate Better",
+          url: "https://www.youtube.com/watch?v=kO9HEQJ1Cx0"
+        },
+        {
+          label: "How to Disagree Respectfully and Assertively",
+          url: "https://www.youtube.com/watch?v=odcJ1g82jUc"
+        },
+        {
+          label: "The Steel Man Technique: a Smarter Way to Argue",
+          url: "https://www.youtube.com/shorts/Rbz83m4pguY"
+        },
+        {
+          label: "Conscious Communication: How to Steelman Your Opponent",
+          url: "https://www.youtube.com/watch?v=Xl00ytwd91w"
+        },
+        {
+          label: "What is Steel Manning? Philosophy Beyond",
+          url: "https://www.youtube.com/watch?v=GQaieXSKAvU"
+        }
       ]
     },
     {
@@ -118,6 +140,12 @@ export const day28: Lesson = {
           text: "You are disagreeing with integrity.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "The Steel Man Technique: a Smarter Way to Argue",
+          url: "https://www.youtube.com/shorts/Rbz83m4pguY"
+        }
       ]
     },
     {
@@ -157,6 +185,12 @@ export const day28: Lesson = {
           title: "Small Win",
           text: "You are turning conflict into collaboration.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Disagree Respectfully and Assertively",
+          url: "https://www.youtube.com/watch?v=odcJ1g82jUc"
         }
       ]
     },
@@ -198,6 +232,12 @@ export const day28: Lesson = {
           title: "Small Win",
           text: "You are leading disagreement toward agreement.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "What is Steel Manning? Philosophy Beyond",
+          url: "https://www.youtube.com/watch?v=GQaieXSKAvU"
         }
       ]
     }

@@ -72,6 +72,12 @@ export const day15: Lesson = {
           text: "You are making connection safer.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "The Science behind Dramatically Better Conversations [TEDx]",
+          url: "https://www.youtube.com/watch?v=lg48Bi9DA54"
+        }
       ]
     },
     {
@@ -109,6 +115,12 @@ export const day15: Lesson = {
           title: "Small Win",
           text: "You are learning social judgment.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Vulnerable Communication",
+          url: "https://www.youtube.com/watch?v=c4CvGm44HvA"
         }
       ]
     },
@@ -151,6 +163,12 @@ export const day15: Lesson = {
           text: "You are sharing strength through honesty.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Top 5 Ways to Show Professional Vulnerability",
+          url: "https://www.youtube.com/watch?v=TM0wG32hTJs"
+        }
       ]
     },
     {
@@ -191,6 +209,12 @@ export const day15: Lesson = {
           title: "Small Win",
           text: "You are building trust with maturity.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Vulnerability, Not Oversharing",
+          url: "https://www.youtube.com/watch?v=e257BL851Uw"
         }
       ]
     }

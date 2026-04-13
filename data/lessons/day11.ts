@@ -73,6 +73,12 @@ export const day11: Lesson = {
           text: "You are learning controlled emphasis.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Speak so that People Want to Listen [TED]",
+          url: "https://www.youtube.com/watch?v=eIho2S0ZahI"
+        }
       ]
     },
     {
@@ -108,6 +114,12 @@ export const day11: Lesson = {
           title: "Small Win",
           text: "You are making your voice more engaging.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Eliminating a Monotone Voice",
+          url: "https://www.youtube.com/watch?v=oXeve-wD4sA"
         }
       ]
     },
@@ -150,6 +162,12 @@ export const day11: Lesson = {
           text: "You are learning vocal contrast.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Know the Difference: Staccato vs. Legato",
+          url: "https://www.youtube.com/watch?v=dPjikQC4wvo"
+        }
       ]
     },
     {
@@ -191,6 +209,12 @@ export const day11: Lesson = {
           title: "Small Win",
           text: "You are painting with your voice.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Add Tone to Your Voice",
+          url: "https://www.youtube.com/watch?v=OIpb3FSWXK0"
         }
       ]
     }

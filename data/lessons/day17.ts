@@ -79,6 +79,12 @@ export const day17: Lesson = {
           text: "You are learning compact storytelling.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Business Storytelling Made Easy [TED]",
+          url: "https://www.youtube.com/watch?v=WKIZ0bicfFw"
+        }
       ]
     },
     {
@@ -120,6 +126,12 @@ export const day17: Lesson = {
           text: "You are learning to hook attention.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "The Simplest Storytelling Technique to Hook Your Audience",
+          url: "https://www.youtube.com/watch?v=ipdNP8vXXBM"
+        }
       ]
     },
     {
@@ -153,6 +165,12 @@ export const day17: Lesson = {
           title: "Small Win",
           text: "You are blending emotion and evidence.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Tell a Story When Public Speaking",
+          url: "https://www.youtube.com/watch?v=_wt9dWtDywg"
         }
       ]
     },
@@ -188,6 +206,12 @@ export const day17: Lesson = {
           title: "Small Win",
           text: "You are creating narrative momentum.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Improving Storytelling Skills",
+          url: "https://www.youtube.com/watch?v=hNuAv-42jzY"
         }
       ]
     }

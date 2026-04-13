@@ -84,6 +84,12 @@ export const day06: Lesson = {
           text: "You sound grounded and composed.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Breathing Exercises for Confident Public Speaking",
+          url: "https://www.youtube.com/watch?v=dyIoUMwD7Xw"
+        }
       ]
     },
     {
@@ -118,6 +124,12 @@ export const day06: Lesson = {
           title: "Small Win",
           text: "Clarity signals confidence.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "The 2 Biggest Benefits of Pausing",
+          url: "https://www.youtube.com/watch?v=_L4VGA1EiXk"
         }
       ]
     },
@@ -158,6 +170,10 @@ export const day06: Lesson = {
         {
           label: "What is Uptalk",
           url: "https://www.youtube.com/watch?v=HEfMwri22SM"
+        },
+        {
+          label: "Downward Inflection",
+          url: "https://www.youtube.com/watch?v=27X3f8vzM20"
         }
       ]
     },
@@ -199,6 +215,10 @@ export const day06: Lesson = {
         {
           label: "Stop Filler Words: Speak Clearly",
           url: "https://www.youtube.com/shorts/a1kiIw4zJUk"
+        },
+        {
+          label: "Train Your Voice to Sound Deep and Powerful",
+          url: "https://www.youtube.com/watch?v=ixaozqMjJ5w"
         }
       ]
     }

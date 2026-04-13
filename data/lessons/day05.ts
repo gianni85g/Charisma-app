@@ -97,6 +97,10 @@ export const day05: Lesson = {
         {
           label: "60-Second Anxiety Relief",
           url: "https://www.youtube.com/shorts/tZVM8lo9FbU"
+        },
+        {
+          label: "The 5-4-3-2-1 Method",
+          url: "https://www.youtube.com/watch?v=30VMIEmA114"
         }
       ]
     },
@@ -137,6 +141,10 @@ export const day05: Lesson = {
         {
           label: "How to do PMR",
           url: "https://www.youtube.com/watch?v=1nZEdqcGVzo"
+        },
+        {
+          label: "Progressive Muscle Relaxation Training",
+          url: "https://www.youtube.com/watch?v=ihO02wUzgkc"
         }
       ]
     },
@@ -179,6 +187,10 @@ export const day05: Lesson = {
         {
           label: "1-Minute Box Breathing",
           url: "https://www.youtube.com/watch?v=rEZ8FgxVl-Y"
+        },
+        {
+          label: "Emotion Identification",
+          url: "https://www.youtube.com/watch?v=INdkaV_94wM"
         }
       ]
     },
@@ -220,6 +232,10 @@ export const day05: Lesson = {
         {
           label: "The STOP Technique",
           url: "https://www.youtube.com/watch?v=tStXi7f7Vgk"
+        },
+        {
+          label: "The Neuroscience of Breath: How to Use Breathing to Control Emotions",
+          url: "https://www.youtube.com/watch?v=rPXuhXndOZc"
         }
       ]
     }

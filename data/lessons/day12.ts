@@ -73,6 +73,12 @@ export const day12: Lesson = {
           text: "You are making your speech easier to follow.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Group Words & Pause for Natural-Sounding English",
+          url: "https://www.youtube.com/watch?v=cjcYjsvU1e0"
+        }
       ]
     },
     {
@@ -108,6 +114,12 @@ export const day12: Lesson = {
           text: "You are learning emphasis without force.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Power of Pausing",
+          url: "https://www.youtube.com/watch?v=-3PORS6gWF0"
+        }
       ]
     },
     {
@@ -138,6 +150,12 @@ export const day12: Lesson = {
           text: "You are training calm speech.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Instantly Stop Saying Um",
+          url: "https://www.youtube.com/watch?v=k_ruPBuSSL0"
+        }
       ]
     },
     {
@@ -167,6 +185,12 @@ export const day12: Lesson = {
           title: "Small Win",
           text: "You are sounding more precise.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Avoid Filler Words",
+          url: "https://www.youtube.com/watch?v=hUY8DiQgUUg"
         }
       ]
     }

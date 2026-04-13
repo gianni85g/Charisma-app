@@ -106,6 +106,10 @@ export const day03: Lesson = {
         {
           label: "Daily Posture Routine",
           url: "https://www.youtube.com/watch?v=RqcOCBb4arc"
+        },
+        {
+          label: "5 Ways to Look More Confident",
+          url: "https://www.youtube.com/watch?v=YgZMbTm3oxs"
         }
       ],
     },
@@ -162,7 +166,12 @@ export const day03: Lesson = {
           variant: "win"
         }
       ],
-      
+      videos: [
+        {
+          label: "8 Power Poses: Body Language and Confidence",
+          url: "https://www.youtube.com/watch?v=1ezWaJ6z7pU"
+        }
+      ],
     },
     {
       id: 3,
@@ -214,6 +223,10 @@ export const day03: Lesson = {
         {
           label: "30 Seconds on Power Poses/Amy Cuddy",
           url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
+        },
+        {
+          label: "Be as Confident as a Superhero with this Pose",
+          url: "https://www.youtube.com/watch?v=qWuvUifntAc"
         }
       ]
     },
@@ -247,6 +260,12 @@ export const day03: Lesson = {
           title: "Small Win",
           text: "You are making confidence automatic.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Empowering with Body Language [TED]",
+          url: "https://www.youtube.com/watch?v=TdU2l0i2Wh0"
         }
       ]
     },

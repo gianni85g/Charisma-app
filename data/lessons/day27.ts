@@ -72,6 +72,12 @@ export const day27: Lesson = {
           text: "You are keeping clarity without conflict.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Stop People from Interrupting You: Verbal Tips",
+          url: "https://www.youtube.com/watch?v=IcC1aNtPEVw"
+        }
       ]
     },
     {
@@ -107,6 +113,12 @@ export const day27: Lesson = {
           title: "Small Win",
           text: "You are reinforcing your boundary visually.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Get Somebody to Stop Interrupting You with 4 Simple Tips",
+          url: "https://www.youtube.com/watch?v=HuAGd_e-Dso"
         }
       ]
     },
@@ -144,6 +156,12 @@ export const day27: Lesson = {
           text: "You are protecting trust while holding your space.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Deal with People Who Interrupted You",
+          url: "https://www.youtube.com/watch?v=_nZUL4bzlZE"
+        }
       ]
     },
     {
@@ -178,6 +196,12 @@ export const day27: Lesson = {
           title: "Small Win",
           text: "You are leading the interaction, not just reacting to it.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Deal with People Who Interrupted You",
+          url: "https://www.youtube.com/watch?v=_nZUL4bzlZE"
         }
       ]
     }

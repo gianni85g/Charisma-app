@@ -74,6 +74,12 @@ export const day14: Lesson = {
           text: "You are learning organic flow.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Conversational Threading",
+          url: "https://www.youtube.com/shorts/UefHuE41N4w"
+        }
       ]
     },
     {
@@ -109,6 +115,12 @@ export const day14: Lesson = {
           text: "You are inviting depth without pressure.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Master Labels, Mirrors & Questions to Win Any Conversation",
+          url: "https://www.youtube.com/watch?v=XuMsG-PoIPE"
+        }
       ]
     },
     {
@@ -143,6 +155,12 @@ export const day14: Lesson = {
           title: "Small Win",
           text: "You are building trust through reciprocity.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Conversation Flow",
+          url: "https://www.youtube.com/watch?v=pmXwCU4sSkA"
         }
       ]
     },
@@ -183,6 +201,12 @@ export const day14: Lesson = {
           title: "Small Win",
           text: "You are learning to stay relaxed in real-time conversation.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "If You Run Out of Things to Say, Play This Simple Game",
+          url: "https://www.youtube.com/watch?v=QXiAPiw7vfc"
         }
       ]
     }

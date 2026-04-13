@@ -72,6 +72,12 @@ export const day25: Lesson = {
           text: "You are giving your words more weight.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Speak with Meaning [TED-Ed]",
+          url: "https://www.youtube.com/watch?v=PJKeLD-vMvo"
+        }
       ]
     },
     {
@@ -106,6 +112,12 @@ export const day25: Lesson = {
           title: "Small Win",
           text: "You are opening emotional space.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Communication Skills - Deep Conversations",
+          url: "https://www.youtube.com/watch?v=sHeFWHpmHSM"
         }
       ]
     },
@@ -142,6 +154,12 @@ export const day25: Lesson = {
           text: "You are building authenticity and courage.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Positive Communication with I Statement",
+          url: "https://www.youtube.com/watch?v=gG25Kq_3gmg"
+        }
       ]
     },
     {
@@ -176,6 +194,12 @@ export const day25: Lesson = {
           title: "Small Win",
           text: "You are learning concise depth.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Speak with Conviction",
+          url: "https://www.youtube.com/watch?v=BzPxrBQ4wUU"
         }
       ]
     }

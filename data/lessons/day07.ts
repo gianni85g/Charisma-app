@@ -71,6 +71,12 @@ export const day07: Lesson = {
           text: "You reduce pressure instantly.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "7 Tips to Attract the Right People",
+          url: "https://www.youtube.com/watch?v=ggibBdWkGro"
+        }
       ]
     },
     {
@@ -106,6 +112,12 @@ export const day07: Lesson = {
           text: "You signal openness without speaking.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "Nonverbal Code: Proxemics",
+          url: "https://www.youtube.com/watch?v=a-mZ7EDO_38"
+        }
       ]
     },
     {
@@ -139,6 +151,12 @@ export const day07: Lesson = {
           title: "Small Win",
           text: "Your attention becomes visible.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Proxemics in Nonverbal Communication",
+          url: "https://www.youtube.com/watch?v=z1Ak18pM3u0"
         }
       ]
     },
@@ -174,6 +192,12 @@ export const day07: Lesson = {
           title: "Small Win",
           text: "You create physical comfort.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "Proxemics in Nonverbal Communication",
+          url: "https://www.youtube.com/watch?v=z1Ak18pM3u0"
         }
       ]
     }

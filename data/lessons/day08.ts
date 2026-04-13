@@ -100,6 +100,10 @@ export const day08: Lesson = {
           label: "Active Listening Skills",
           url: "https://www.youtube.com/watch?v=7wUCyjiyXdg",
         },
+        {
+          label: "Barriers to Effective Listening Skills Top 6",
+          url: "https://www.youtube.com/watch?v=sSKAKD8H_7E"
+        }
       ],
     },
 
@@ -137,6 +141,12 @@ export const day08: Lesson = {
           text: "Your calm body increases trust."
         }
       ],
+      videos: [
+        {
+          label: "Active Listening Skills",
+          url: "https://www.youtube.com/watch?v=7wUCyjiyXdg"
+        }
+      ]
     },
 
     {
@@ -178,6 +188,10 @@ export const day08: Lesson = {
           label: "Labeling Emotions Will CHANGE Their Perception Of YOU | Chris Voss",
           url: "https://www.youtube.com/watch?v=ThQ8xPGg-QQ",
         },
+        {
+          label: "5 Ways to Listen Better [TED]",
+          url: "https://www.youtube.com/watch?v=cSohjlYQI2A"
+        }
       ],
     },
 
@@ -227,6 +241,10 @@ export const day08: Lesson = {
           label: "Become a Better Listener | Robert Greene",
           url: "https://www.youtube.com/watch?v=A48dPik3d3U",
         },
+        {
+          label: "The Art of Listening",
+          url: "https://www.youtube.com/watch?v=qpnNsSyDw-g"
+        }
       ],
     },
   ],

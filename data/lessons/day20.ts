@@ -139,6 +139,12 @@ export const day20: Lesson = {
           text: "You are building resilient confidence.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "How to Stop People from Cutting You Off in Conversation",
+          url: "https://www.youtube.com/watch?v=9e7rpz5mEXA"
+        }
       ]
     },
     {
