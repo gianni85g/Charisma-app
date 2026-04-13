@@ -139,8 +139,8 @@ export const day02: Lesson = {
       ],
       videos: [
         {
-          label: "Improve your Smile in 7 Ways",
-          url: "https://www.youtube.com/watch?v=OseaZX6-q9A&t=70s"
+          label: "Eye Contact Tips for Showing Confidence",
+          url: "https://www.youtube.com/watch?v=8OGDhlUvSK4"
         }
       ]
     },
@@ -186,8 +186,8 @@ export const day02: Lesson = {
       ],
       videos: [
         {
-          label: "Eye Contact Tips for Showing Confidence",
-          url: "https://www.youtube.com/watch?v=8OGDhlUvSK4"
+          label: "Improve your Smile in 7 Ways",
+          url: "https://www.youtube.com/watch?v=OseaZX6-q9A&t=70s"
         }
       ]
     },
