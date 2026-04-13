@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day02: Lesson = {
   id: 2,
   day: 2,
-  title: "Eye Contact & Warm Expression",
-  description: "Use your eyes and face to show trust and make people feel safe.",
+  title: "Warm Eye Contact",
+  description: "Use your eyes and face to make people feel safe.",
   estimatedDurationMinutes: 15,
 
   skillName: "Warm Eye Contact",
-  identityFrame: "A person whose face makes others feel safe, seen, and welcome.",
+  identityFrame: "A person whose face feels calm, open, and friendly.",
 
   content: "",
 
@@ -16,26 +16,27 @@ export const day02: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Visible warmth creates connection.\n\nYesterday you trained internal calm.\n\nToday you make it visible.\n\nPeople read your face before they hear your words.\n\nTense face → distance.\nWarm eyes → connection.\n\nToday you train visible presence."
+      text: "People see your face before they hear your words.\n\nYesterday you trained calm inside.\n\nToday you show it outside.\n\nA tense face creates distance.\nA warm face creates connection.\n\nToday you train visible calm."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Your face may not show what you feel.\n\nMost people don’t know what their face shows.\n\nThey feel friendly.\nBut their expression looks tense or blank.\n\nPeople trust what they see.\nIf face and intention don’t match, connection weakens."
-      },
+      text: "Your face may not show what you feel.\n\nYou may feel friendly.\nBut your face can look tense or blank.\n\nPeople trust what they see.\nIf your face does not match how you feel, connection becomes weak."
+    },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Warmth is a skill you can train.\n\nWarmth is not personality.\nIt is trainable signals.\n\nSoft eyes.\nRelaxed jaw.\nReal smile.\n\nCalm presence + visible warmth = trust."
+      text: "Warmth is a skill.\n\nYou can train it.\n\nSoft eyes.\nRelaxed jaw.\nReal smile.\n\nCalm inside + warm face = trust."
     }
   ],
 
-  identityShift: "You are becoming someone who shows calm and warmth.\nYou are not trying to \"look friendly.\"\nYou are becoming someone who:\n• Holds calm eye contact\n• Smiles with sincerity\n• Makes others feel safe\nTrust starts here.",
+  identityShift:
+    "You are someone people feel comfortable with.\n\nYour face is calm.\nYour eyes are soft.\n\nYou do not try to look friendly.\nYou are naturally warm.",
 
   reflectionPrompts: [
-    "In which conversation tomorrow will you focus on your eyes?",
+    "In which talk will you focus on your eyes?",
     "When did your face feel tense today?",
-    "Tomorrow I will focus on: eye contact, soft face, or real smile."
+    "Tomorrow I will focus on: eyes, face, or smile."
   ],
 
   videos: [
@@ -48,36 +49,40 @@ export const day02: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Calm Eye Contact",
-      description: "Train comfortable, natural eye contact.",
+      title: "Use Calm Eye Contact",
+      description: "Look at people in a natural way.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Why This Matters",
-          text: "Eye contact is the strongest trust signal you have.\n\nToo little eye contact feels evasive.\nToo much feels intense.\n\nThe key is a natural rhythm."
+          title: "What You Might Feel",
+          text: "Eye contact may feel intense at first.\n\nThat is normal.\n\nYou are learning something new."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Look for a few seconds.\nLook away.\nThen look back."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice (3 min)",
           items: [
-            "Look at someone's eyes for 2 to 5 seconds.",
-            "Glance away briefly (to the side, not down).",
-            "Return to their eyes.",
-            "While listening: about 70% eye contact.",
-            "While speaking: about 50% eye contact."
+            "Look at someone for 2 to 4 seconds.",
+            "Look to the side.",
+            "Look back again.",
+            "Keep your face relaxed."
           ]
         },
         {
           type: "callout",
           title: "Check",
-          text: "Does holding eye contact for 3 seconds feel comfortable or tense?",
+          text: "Did your eye contact feel calm or tense?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building the foundation of visible trust.\nMost people avoid this practice entirely.",
+          text: "You are building trust with your eyes.",
           variant: "win"
         }
       ],
@@ -86,270 +91,223 @@ export const day02: Lesson = {
           label: "Practicing Eye Contact",
           url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
         }
-      ],
+      ]
     },
     {
       id: 2,
-      title: "Real Smile & Soft Neutral Face",
-      description: "Train your face to show natural warmth.",
+      title: "Relax Your Face",
+      description: "Keep your face calm and open.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "The Problem",
-          text: "A fake smile uses only the mouth.\nPeople feel it is not real."
+          text: "A tense face feels closed.\nPeople feel it."
         },
         {
           type: "paragraph",
-          title: "Insight",
-          text: "A real smile uses your eyes, cheeks, and relaxed face.\nThis makes you look warm and sincere."
+          title: "Simple Check",
+          text: "Relax your jaw.\nSoften your eyes.\nKeep your face calm."
         },
         {
           type: "numbered",
-          title: "Practice (3 minutes)",
+          title: "Practice (3 min)",
           items: [
-            "Make a fake smile (mouth only).",
-            "Now think of a happy memory.",
-            "Let your eyes smile too.",
-            "Feel the difference.",
-            "Hold the real smile for 5 to 10 seconds.",
-            "Return to a soft neutral face.",
-            "Repeat 2 to 3 times."
+            "Relax your jaw.",
+            "Soften your eyes.",
+            "Let your face feel calm.",
+            "Hold for a few seconds.",
+            "Repeat 3 times."
           ]
-        },
-        {
-          type: "bullets",
-          title: "Soft Neutral Face",
-          items: [
-            "Jaw relaxed",
-            "Lips slightly up",
-            "Eyes soft",
-            "Not serious. Not smiling. Just calm and open."
-          ]
-        },
-        {
-          type: "callout",
-          title: "Reset if Tense",
-          text: "Look away. Slow breath. Relax eyes. Return to soft neutral.",
-          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Does your normal face look tense?\nOr does it look friendly?",
+          text: "Does your face feel more relaxed?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You unlocked natural warmth.",
+          text: "You are showing calm without words.",
           variant: "win"
         }
       ]
     },
     {
       id: 3,
-      title: "Match Your Face and Your Words",
-      description: "Train alignment between expression and message.",
+      title: "Use a Real Smile",
+      description: "Make your smile feel natural.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "The Problem",
-          text: "If your face and voice do not match your words, people feel confused.\n\nExample: \"I'm excited\" (but no smile).\nThis feels strange."
+          text: "A fake smile uses only the mouth.\nIt feels forced."
         },
         {
           type: "paragraph",
-          title: "Insight",
-          text: "When face, voice, and words match, people trust you more."
+          title: "The Insight",
+          text: "A real smile uses your eyes.\nIt feels warm and natural."
         },
         {
           type: "numbered",
-          title: "Practice (3 minutes)",
+          title: "Practice (3 min)",
           items: [
-            "Say: \"I'm excited about this.\"",
-            "First time: no expression.",
-            "Second time: with a natural smile.",
-            "Notice the difference.",
-            "Now practice 2 real sentences you will say today.",
-            "Smile on the important words.",
-            "Then return to soft neutral."
+            "Make a fake smile.",
+            "Think of something nice.",
+            "Let your eyes smile too.",
+            "Feel the difference.",
+            "Hold for 5 seconds."
           ]
         },
         {
           type: "callout",
           title: "Check",
-          text: "Does your face support your message?\nOr does it make it weaker?",
+          text: "Did the smile feel real?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You trained clear and honest communication.",
+          text: "You are creating real warmth.",
           variant: "win"
         }
       ]
     },
     {
       id: 4,
-      title: "Real-Life Warmth Challenge",
-      description: "Use warm eye contact and real expressions in 3 conversations.",
+      title: "Use It in Real Life",
+      description: "Show warmth in conversations.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Today's Mission",
-          text: "Use warm eye contact and real expressions in 3 conversations:"
+          text: "In 3 talks today:"
         },
         {
           type: "bullets",
           items: [
-            "A shop worker",
-            "A colleague",
-            "A friend"
-          ]
-        },
-        {
-          type: "bullets",
-          title: "While Listening",
-          items: [
-            "About 70% eye contact",
-            "2 to 5 second eye contact",
-            "Soft neutral face"
-          ]
-        },
-        {
-          type: "bullets",
-          title: "While Speaking",
-          items: [
-            "About 50% eye contact",
-            "Smile on important words",
-            "Return to soft neutral"
+            "Keep eye contact",
+            "Keep your face soft",
+            "Add a small smile"
           ]
         },
         {
           type: "callout",
-          title: "If It Feels Uncomfortable",
-          text: "Look away. Slow breath. Relax eyes. Continue.",
+          title: "If It Feels Hard",
+          text: "Keep it small.\nYou do not need to be perfect.",
           variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "What felt easier today:\nListening warmly? Or speaking warmly?",
+          text: "What felt easiest: eyes, face, or smile?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are becoming more approachable and confident.",
+          text: "You are becoming more open and warm.",
           variant: "win"
         }
       ]
-    },
-    
+    }
   ],
 
   flashcards: [
     {
       id: 1,
-      question: "What does facial warmth mean in this lesson?",
-      answer: "Facial warmth means having a relaxed, open expression that makes others feel safe and welcomed."
+      question: "What is facial warmth?",
+      answer: "A relaxed and open face that makes others feel safe."
     },
     {
       id: 2,
-      question: "What is a soft neutral face?",
-      answer: "A soft neutral face is a relaxed jaw, lips slightly up, and soft eyes. Not serious, not smiling, just calm and open."
+      question: "What is a soft face?",
+      answer: "Relaxed jaw, soft eyes, and a calm expression."
     },
     {
       id: 3,
-      question: "What is the natural eye contact rhythm?",
-      answer: "Look for 2 to 5 seconds, briefly glance away to the side, then return. About 70% while listening, 50% while speaking."
+      question: "How should eye contact feel?",
+      answer: "Calm and natural, not intense."
     },
     {
       id: 4,
-      question: "Why is matching face and words important?",
-      answer: "When your face, voice, and words align, people trust you more. Mismatched signals create confusion."
+      question: "Why is a real smile important?",
+      answer: "It makes you look warm and honest."
     },
     {
       id: 5,
-      question: "What makes a smile look real?",
-      answer: "A real smile involves the eyes and cheeks, not just the mouth. It comes from thinking of something genuinely warm."
+      question: "What makes a smile real?",
+      answer: "It includes the eyes, not just the mouth."
     }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "Which facial expression best signals warmth?",
+      question: "Which face feels warm?",
       options: [
-        "A tight smile with clenched jaw",
-        "A blank, emotionless face",
-        "A relaxed face with soft eyes",
-        "Avoiding facial expression"
+        "Tight and serious",
+        "Blank and still",
+        "Relaxed with soft eyes",
+        "No expression"
       ],
       correctAnswer: 2
     },
     {
       id: 2,
-      question: "The main purpose of the soft neutral face is to:",
+      question: "What is good eye contact?",
       options: [
-        "Look attractive",
-        "Practice acting confident",
-        "Appear calm and approachable between expressions",
-        "Control emotions"
+        "Never looking",
+        "Looking all the time",
+        "Looking, then looking away naturally",
+        "Looking only when speaking"
       ],
       correctAnswer: 2
     },
     {
       id: 3,
-      question: "A natural eye contact rhythm means you should:",
+      question: "What makes a smile real?",
       options: [
-        "Maintain constant eye contact",
-        "Avoid eye contact while speaking",
-        "Look for 2-5 seconds, briefly break, then return",
-        "Only look when listening"
+        "Only the mouth",
+        "Only the voice",
+        "Eyes and face together",
+        "No movement"
       ],
       correctAnswer: 2
     },
     {
       id: 4,
-      question: "If eye contact feels intense, what should you do?",
+      question: "If eye contact feels strong, what should you do?",
       options: [
-        "Smile more",
-        "Speak faster",
-        "Look away briefly, breathe, relax eyes, then return",
-        "Avoid eye contact completely"
+        "Stop looking",
+        "Look away, then back",
+        "Talk faster",
+        "Smile more"
       ],
-      correctAnswer: 2
+      correctAnswer: 1
     },
     {
       id: 5,
-      question: "Why practice warmth in low-stakes interactions?",
+      question: "Why train warmth?",
       options: [
-        "To impress strangers",
-        "To make warmth feel automatic and natural",
-        "To control conversations",
-        "To test people's reactions"
+        "To impress people",
+        "To control others",
+        "To create natural connection",
+        "To speak more"
       ],
-      correctAnswer: 1
+      correctAnswer: 2
     }
   ],
 
   habits: [
     {
-      id: "day2_warm_face",
-      title: "Practice the Warm Face",
-      description: "Spend 3 minutes practicing soft neutral face, real smile, and relaxed eyes.",
-      reflectivePrompt: "How did my face feel after practicing warmth?",
-      durationDays: 5,
-      day: 2
-    },
-    {
-      id: "day2_warm_interaction",
-      title: "Create one warm interaction",
-      description: "In one interaction today, use a soft neutral face, natural eye contact, and a genuine smile.",
-      reflectivePrompt: "Did the other person respond differently when I showed warmth?",
+      id: "day2_warm_presence",
+      title: "Warm Eye Contact",
+      description: "In 3 talks, keep eye contact and a soft smile.",
+      reflectivePrompt: "Did you feel calm and natural?",
       durationDays: 5,
       day: 2
     }

@@ -4,11 +4,11 @@ export const day01: Lesson = {
   id: 1,
   day: 1,
   title: "Build Calm Presence",
-  description: "Calm is the foundation of charisma.",
+  description: "Calm is the base of strong communication.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Mindful Presence",
-  identityFrame: "A person who enters every conversation calm and fully there.",
+  skillName: "Calm Presence",
+  identityFrame: "A person who stays calm and fully focused in every conversation.",
 
   content: "",
 
@@ -16,26 +16,30 @@ export const day01: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Charisma begins with calm.\n\nMost people think charisma is about talking well.\nIt isn’t.\n\nBefore people hear your words, they feel your state.\nIf your mind is distracted, they feel it.\nIf your body is tense, they see it.\n\nToday you train calm control."
+      text: "Charisma begins with calm.\n\nMost people think charisma is about speaking well.\nIt is not.\n\nBefore people hear your words, they feel how you are.\nIf you are distracted, they feel it.\nIf your body is tense, they see it.\n\nToday you train calm presence."
+    },
+    {
+      type: "paragraph",
+      title: "What Presence Means",
+      text: "Presence means you are fully here.\n\nYou listen.\nYou are calm.\nYou are not thinking about something else."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "When your attention splits, connection becomes weak.\n\nPause for a moment.\nThink about your last conversation.\n\nWere you fully listening?\nOr preparing your reply?\n\nWhen attention splits, connection weakens.\nPresence becomes rare.\n\nThat is why it feels powerful."
+      text: "When your attention is not in one place, connection becomes weak.\n\nThink about your last conversation.\n\nWere you fully listening?\nOr thinking about what to say next?\n\nWhen your focus breaks, connection breaks.\n\nThat is why real presence feels rare."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Calm breath creates strong presence.\n\nPresence is not personality.\nIt is breathing + attention.\n\nSlow breath → relaxed body.\nRelaxed body → steady voice.\nSteady voice → clear mind.\n\nCalm breath creates calm presence."
+      text: "Slow breathing creates calm presence.\n\nIt is not personality.\nIt is a skill.\n\nSlow breath → relaxed body.\nRelaxed body → steady voice.\nSteady voice → clear mind.\n\nCalm breath creates calm presence."
     }
   ],
 
-
-
-  identityShift: "You are becoming someone who stays calm.\nYou are not trying to be charismatic.\nYou are becoming someone who:\n• Controls their breath.\n• Stays steady.\n• Listens fully.\nThat is real presence.",
+  identityShift:
+    "You are becoming someone who stays calm.\n\nYou do not rush.\nYou do not react fast.\n\nYou are someone who:\n• Controls your breath\n• Stays steady\n• Listens fully\n\nPeople feel calm when they talk to you.",
 
   reflectionPrompts: [
-    "When will you use one slow breath tomorrow?",
+    "When will you take one slow breath tomorrow?",
     "What will remind you to pause?",
     "From 1 to 5, how calm did you feel today?"
   ],
@@ -46,22 +50,27 @@ export const day01: Lesson = {
       url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
     },
     {
-      url: "https://www.youtube.com/watch?v=vErS61fumLc",
-      label: "Do this to calm down instantly"
+      label: "Do this to calm down instantly",
+      url: "https://www.youtube.com/watch?v=vErS61fumLc"
     }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Morning Calm",
-      description: "Train calm focus before your day begins.",
+      title: "Start Your Day Calm",
+      description: "Build calm presence in the morning.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Train Calm Focus",
-          text: "Start your day with intentional calm. This short exercise builds the foundation for everything else."
+          title: "What You Might Feel",
+          text: "Your mind may wander.\n\nThat is normal.\n\nJust return to your breath.\n\nThat is the training."
+        },
+        {
+          type: "paragraph",
+          title: "Practice (5 minutes)",
+          text: "Start your day in a calm way.\n\nThis helps you stay calm all day."
         },
         {
           type: "numbered",
@@ -69,22 +78,22 @@ export const day01: Lesson = {
           items: [
             "Sit upright.",
             "Set a 5-minute timer.",
-            "Inhale 4 seconds.",
-            "Exhale 6 seconds.",
+            "Breathe in for 4 seconds.",
+            "Breathe out for 6 seconds.",
             "Relax your shoulders.",
-            "If your mind wanders, gently return to the breath."
+            "If your mind wanders, return to your breath."
           ]
         },
         {
           type: "callout",
           title: "Check",
-          text: "After a few breaths, does your body feel softer?",
+          text: "After a few breaths, does your body feel more relaxed?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are training emotional control.\nThis is the base of confidence.",
+          text: "You are building calm control.\nThis is the base of confidence.",
           variant: "win"
         }
       ],
@@ -97,91 +106,102 @@ export const day01: Lesson = {
     },
     {
       id: 2,
-      title: "Before a Conversation",
-      description: "Enter with intention.",
+      title: "Reset Before You Speak",
+      description: "Start conversations with calm presence.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Enter With Intention",
-          text: "Before your next conversation:"
+          title: "Before You Start",
+          text: "Before your next conversation, pause for a moment."
         },
         {
           type: "numbered",
           title: "Quick Reset",
           items: [
             "Take 3 slow breaths.",
-            "Say silently: \"I am fully present.\"",
-            "Then begin speaking."
+            "Relax your shoulders.",
+            "Say in your mind: \"I am here.\"",
+            "Then start speaking."
           ]
         },
         {
+          type: "paragraph",
+          title: "Body Check",
+          text: "Keep your breath slow.\nKeep your body relaxed.\nThen speak."
+        },
+        {
           type: "callout",
-          title: "Imagine",
-          text: "You meet someone new.\nHow would you speak if you were fully calm?",
-          variant: "insight"
+          title: "Check",
+          text: "Did you feel calmer before speaking?",
+          variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are choosing your state on purpose.\nMost people do not.",
+          text: "You are choosing how you feel on purpose.",
           variant: "win"
         }
       ]
     },
     {
       id: 3,
-      title: "During a Conversation",
-      description: "Use the Power Pause when tension rises.",
+      title: "Use the Power Pause",
+      description: "Stay calm when tension rises.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Use the Power Pause",
-          text: "When you feel tension:"
+          title: "What Is the Power Pause",
+          text: "The Power Pause is one slow breath before you speak.\n\nIt helps you stay calm and think clearly."
+        },
+        {
+          type: "paragraph",
+          title: "When to Use It",
+          text: "Use it when you feel:"
         },
         {
           type: "bullets",
           items: [
             "Tight chest",
-            "Fast thinking",
-            "Urge to interrupt"
+            "Fast thoughts",
+            "The urge to interrupt"
           ]
         },
         {
           type: "numbered",
           title: "Do This",
           items: [
-            "Inhale 4 seconds.",
-            "Exhale 6 seconds.",
-            "Finish the exhale.",
+            "Breathe in for 4 seconds.",
+            "Breathe out for 6 seconds.",
+            "Finish the breath.",
             "Then speak."
           ]
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did your voice feel more stable?",
+          text: "Did your voice feel more steady?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "Calm under pressure builds respect.",
+          text: "Staying calm under pressure builds respect.",
           variant: "win"
         }
       ],
       videos: [
         {
-          url: "https://www.youtube.com/watch?v=vErS61fumLc",
-          label: "Do this to calm down instantly"
+          label: "Do this to calm down instantly",
+          url: "https://www.youtube.com/watch?v=vErS61fumLc"
         }
       ]
     },
     {
       id: 4,
-      title: "Build the Habit",
-      description: "Make presence automatic throughout your day.",
+      title: "Make Calm a Daily Habit",
+      description: "Train calm presence throughout your day.",
       content: "",
       structuredContent: [
         {
@@ -206,12 +226,12 @@ export const day01: Lesson = {
         },
         {
           type: "paragraph",
-          text: "This makes presence automatic."
+          text: "This helps calm presence become automatic."
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are training awareness all day.",
+          text: "You are training calm all day.",
           variant: "win"
         }
       ]
@@ -222,37 +242,37 @@ export const day01: Lesson = {
     {
       id: 1,
       question: "What does presence mean in this lesson?",
-      answer: "Presence means being fully attentive to the person in front of you, without rushing or distraction."
+      answer: "Presence means you are fully focused on the other person and not distracted."
     },
     {
       id: 2,
       question: "What is a calm base?",
-      answer: "A calm base is a steady internal state that helps you stay grounded instead of reactive."
+      answer: "A calm base means you feel steady and not stressed."
     },
     {
       id: 3,
       question: "How does breathing affect presence?",
-      answer: "Slow breathing relaxes your body, slows your voice, and clears your mind, creating calm presence."
+      answer: "Slow breathing relaxes your body, slows your voice, and helps you think clearly."
     },
     {
       id: 4,
       question: "What is the Power Pause?",
-      answer: "The Power Pause is a short breath pause (inhale 4s, exhale 6s) that helps you respond calmly under pressure."
+      answer: "The Power Pause is one slow breath before you speak to stay calm."
     },
     {
       id: 5,
       question: "What is a physical anchor?",
-      answer: "A physical anchor is an everyday action (like opening a door) that reminds you to return to presence."
+      answer: "A physical anchor is a daily action that reminds you to take a breath and return to calm."
     }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "Which behavior best shows presence?",
+      question: "Which behavior shows presence?",
       options: [
         "Planning your reply while someone speaks",
-        "Trying to appear confident",
+        "Trying to look confident",
         "Giving full attention to the person speaking",
         "Avoiding eye contact"
       ],
@@ -260,44 +280,44 @@ export const day01: Lesson = {
     },
     {
       id: 2,
-      question: "The main purpose of Morning Calm is to:",
+      question: "Why do you practice calm in the morning?",
       options: [
-        "Increase productivity",
-        "Create a calm base for the day",
-        "Improve breathing technique",
-        "Wake up faster"
+        "To wake up faster",
+        "To stay calm during the day",
+        "To improve breathing",
+        "To save time"
       ],
       correctAnswer: 1
     },
     {
       id: 3,
-      question: "What does the Power Pause help you shift from?",
+      question: "What does the Power Pause help you do?",
       options: [
-        "Stress to relaxation",
-        "Confidence to calmness",
-        "Reactive to intentional",
-        "Silence to speaking"
+        "Speak faster",
+        "Stay calm and respond clearly",
+        "Avoid speaking",
+        "Think more"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 4,
+      question: "When should you use the Power Pause?",
+      options: [
+        "When you feel calm",
+        "When you want to speak faster",
+        "When you feel tension or want to interrupt",
+        "When you are bored"
       ],
       correctAnswer: 2
     },
     {
-      id: 4,
-      question: "The Power Pause is most useful when you:",
-      options: [
-        "Feel the urge to interrupt or rush",
-        "Are already calm",
-        "Want to speak faster",
-        "Feel disengaged"
-      ],
-      correctAnswer: 0
-    },
-    {
       id: 5,
-      question: "Why are daily habit anchors effective?",
+      question: "Why are daily anchors useful?",
       options: [
         "They improve memory",
-        "They remove the need for awareness",
-        "They connect presence to daily actions",
+        "They remove thinking",
+        "They connect calm to daily actions",
         "They make you look confident"
       ],
       correctAnswer: 2
@@ -306,26 +326,26 @@ export const day01: Lesson = {
 
   habits: [
     {
-      id: "day1_morning_grounding",
-      title: "Morning grounding",
+      id: "day1_morning_calm",
+      title: "Morning calm",
       description: "Practice the 5-minute breathing exercise each morning.",
-      reflectivePrompt: "How did my body and mind feel after grounding today?",
+      reflectivePrompt: "How did I feel after this exercise?",
       durationDays: 5,
       day: 1
     },
     {
-      id: "day1_doorway_reset",
-      title: "Doorway reset",
-      description: "Pause and reset before at least one interaction each day.",
-      reflectivePrompt: "What changed when I entered an interaction more present?",
+      id: "day1_pre_conversation_reset",
+      title: "Pause before speaking",
+      description: "Take one breath before at least one conversation each day.",
+      reflectivePrompt: "Did I feel calmer when I started speaking?",
       durationDays: 5,
       day: 1
     },
     {
-      id: "day1_physical_anchors",
-      title: "Physical anchors",
-      description: "Use door handles or phone screens as reminders to return to presence.",
-      reflectivePrompt: "What physical cue helped me notice my presence today?",
+      id: "day1_daily_anchor",
+      title: "Daily calm anchor",
+      description: "Use simple actions like doors or your phone as reminders to take a breath.",
+      reflectivePrompt: "What helped me remember to pause today?",
       durationDays: 5,
       day: 1
     }
