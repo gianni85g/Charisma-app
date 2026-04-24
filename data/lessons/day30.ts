@@ -3,7 +3,7 @@ import { Lesson } from "./types";
 export const day30: Lesson = {
   id: 30,
   day: 30,
-  title: "Make It Part of You",
+  title: "Complete Module 3: Connection",
   description: "Finish the course by choosing your style, seeing your progress, and keeping one skill in daily life.",
   estimatedDurationMinutes: 15,
 

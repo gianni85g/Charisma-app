@@ -214,7 +214,7 @@ export default function ProfileScreen() {
             icon="star"
             iconColor="#F59E0B"
             iconBgColor="#FEF3C7"
-            title="Rate Charisma30"
+            title="Rate Charisma APP"
             subtitle="It helps the app grow"
             onPress={handleRateApp}
           />
