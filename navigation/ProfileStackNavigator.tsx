@@ -5,6 +5,7 @@ import ProfileScreen from "@/screens/ProfileScreen";
 import AboutScreen from "@/screens/AboutScreen";
 import TermsOfServiceScreen from "@/screens/TermsOfServiceScreen";
 import PrivacyPolicyScreen from "@/screens/PrivacyPolicyScreen";
+import RemindersScreen from "@/screens/RemindersScreen";
 
 import { useTheme } from "@/hooks/useTheme";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
@@ -14,6 +15,7 @@ export type ProfileStackParamList = {
   About: undefined;
   Terms: undefined;
   Privacy: undefined;
+  Reminders: undefined;
 };
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
@@ -29,6 +31,13 @@ export default function ProfileStackNavigator() {
         name="Profile"
         component={ProfileScreen}
         options={{ title: "Profile" }}
+      />
+
+      {/* Reminders */}
+      <Stack.Screen
+        name="Reminders"
+        component={RemindersScreen}
+        options={{ title: "Reminders" }}
       />
 
       {/* About Page */}

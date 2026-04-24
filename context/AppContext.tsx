@@ -4,6 +4,7 @@ import React, {
   useState,
   ReactNode,
   useEffect,
+  useRef,
 } from "react";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -41,6 +42,18 @@ import {
   isLessonLocked,
   clearLessonCompletionDate,
 } from "@/utils/lessonLock";
+
+// Reminders
+import {
+  loadReminderSettings,
+  saveReminderSettings,
+  applyReminderSchedules,
+  cancelAllReminders,
+  DEFAULT_REMINDER_SETTINGS,
+  type ReminderSettings,
+  type ReminderKind,
+  type ReminderConfig,
+} from "@/logic/reminders/reminderService";
 
 // ------------------------------------------------------
 // TYPES
@@ -93,6 +106,14 @@ interface AppContextType {
   hasCompletedOnboarding: boolean;
 
   resetProgress: () => void;
+
+  reminderSettings: ReminderSettings;
+  reminderPermissionDenied: boolean;
+  updateReminder: (
+    kind: ReminderKind,
+    partial: Partial<ReminderConfig>
+  ) => Promise<{ ok: boolean; permissionDenied?: boolean }>;
+  refreshReminderSchedules: () => Promise<void>;
 }
 
 // ------------------------------------------------------
@@ -131,6 +152,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [habitsMore, setHabitsMore] = useState<any[]>([]);
   const [habitsLoaded, setHabitsLoaded] = useState(false);
 
+  const [reminderSettings, setReminderSettings] = useState<ReminderSettings>(
+    DEFAULT_REMINDER_SETTINGS
+  );
+  const [reminderPermissionDenied, setReminderPermissionDenied] =
+    useState(false);
+  const [remindersLoaded, setRemindersLoaded] = useState(false);
+
+  // Always-current snapshot of settings to avoid stale-closure races when
+  // multiple updateReminder calls overlap.
+  const reminderSettingsRef = useRef<ReminderSettings>(
+    DEFAULT_REMINDER_SETTINGS
+  );
+  // Serialize updateReminder calls so concurrent toggles can't clobber each
+  // other.
+  const reminderUpdateChainRef = useRef<Promise<unknown>>(Promise.resolve());
+
   // ------------------------------------------------------
   // LOAD USER PROGRESS & DAILY EVALUATION
   // ------------------------------------------------------
@@ -141,7 +178,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     reloadHabits().then(() => {
       runDailyEvaluation();
     });
+    bootstrapReminders();
   }, []);
+
+  const bootstrapReminders = async () => {
+    const settings = await loadReminderSettings();
+    reminderSettingsRef.current = settings;
+    setReminderSettings(settings);
+    setRemindersLoaded(true);
+    // Note: schedules are applied by the dependency-tracking effect below
+    // once user progress and habits are loaded, so we have accurate
+    // skip-if-done context.
+  };
 
   const runDailyEvaluation = async () => {
     const todayStr = getTodayString();
@@ -399,7 +447,110 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     setHabitsToday([]);
     setHabitsMore([]);
+
+    // Drain any queued reminder work, then wipe state and storage atomically.
+    await reminderUpdateChainRef.current.catch(() => undefined);
+    reminderSettingsRef.current = DEFAULT_REMINDER_SETTINGS;
+    setReminderSettings(DEFAULT_REMINDER_SETTINGS);
+    setReminderPermissionDenied(false);
+    await saveReminderSettings(DEFAULT_REMINDER_SETTINGS);
+    await cancelAllReminders();
   };
+
+  // ------------------------------------------------------
+  // REMINDERS
+  // ------------------------------------------------------
+
+  const buildScheduleContext = () => {
+    const todayStr = getTodayString();
+    const lessonDoneToday = userProgress.lastCompletedDate === todayStr;
+    const practiceDoneToday =
+      habitsToday.length > 0 && habitsToday.every((h) => h.completedToday);
+    return { lessonDoneToday, practiceDoneToday };
+  };
+
+  // Single global queue for ALL reminder schedule writes (effect-driven
+  // refresh, manual refresh, and updateReminder). This guarantees cancel +
+  // schedule operations never interleave and produce duplicate notifications.
+  const enqueueReminderTask = <T,>(task: () => Promise<T>): Promise<T> => {
+    const queued = reminderUpdateChainRef.current.then(task, task);
+    reminderUpdateChainRef.current = queued.catch(() => undefined);
+    return queued;
+  };
+
+  const refreshReminderSchedules = async () => {
+    await enqueueReminderTask(async () => {
+      try {
+        await applyReminderSchedules(
+          reminderSettingsRef.current,
+          buildScheduleContext()
+        );
+      } catch {
+        // ignore on unsupported platforms
+      }
+    });
+  };
+
+  const updateReminder = (
+    kind: ReminderKind,
+    partial: Partial<ReminderConfig>
+  ): Promise<{ ok: boolean; permissionDenied?: boolean }> => {
+    const run = async (): Promise<{
+      ok: boolean;
+      permissionDenied?: boolean;
+    }> => {
+      const current = reminderSettingsRef.current;
+      const next: ReminderSettings = {
+        ...current,
+        [kind]: { ...current[kind], ...partial },
+      };
+
+      // If turning ON, ensure permission first.
+      if (partial.enabled === true) {
+        const { requestNotificationPermission, isNotificationsSupported } =
+          await import("@/logic/reminders/reminderService");
+        if (!isNotificationsSupported()) {
+          // Web preview: store the preference but warn caller.
+          reminderSettingsRef.current = next;
+          setReminderSettings(next);
+          await saveReminderSettings(next);
+          return { ok: true };
+        }
+        const granted = await requestNotificationPermission();
+        if (!granted) {
+          setReminderPermissionDenied(true);
+          return { ok: false, permissionDenied: true };
+        }
+        setReminderPermissionDenied(false);
+      }
+
+      reminderSettingsRef.current = next;
+      setReminderSettings(next);
+      await saveReminderSettings(next);
+      try {
+        await applyReminderSchedules(next, buildScheduleContext());
+      } catch {
+        // ignore
+      }
+      return { ok: true };
+    };
+
+    return enqueueReminderTask(run);
+  };
+
+  // Re-apply reminders whenever lesson/habit completion changes (or once
+  // settings/habits finish loading on launch) — keeps skip-if-done accurate.
+  useEffect(() => {
+    if (isLoading || !remindersLoaded || !habitsLoaded) return;
+    refreshReminderSchedules();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    isLoading,
+    remindersLoaded,
+    habitsLoaded,
+    userProgress.lastCompletedDate,
+    habitsToday.map((h) => `${h.id}:${h.completedToday}`).join("|"),
+  ]);
 
   return (
     <AppContext.Provider
@@ -419,6 +570,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         completeOnboarding,
         hasCompletedOnboarding,
         resetProgress,
+        reminderSettings,
+        reminderPermissionDenied,
+        updateReminder,
+        refreshReminderSchedules,
       }}
     >
       {children}

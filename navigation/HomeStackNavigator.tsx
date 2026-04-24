@@ -1,6 +1,7 @@
 import React from "react";
 import { Platform } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useNavigation } from "@react-navigation/native";
 
 import HomeScreen from "@/screens/HomeScreen";
 import LessonScreen from "@/screens/LessonScreen";
@@ -14,8 +15,20 @@ import DevLessonBrowserScreen from "@/screens/DevLessonBrowserScreen";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 
 import { HeaderTitle } from "@/components/HeaderTitle";
+import { RemindersBell } from "@/components/RemindersBell";
 import { useTheme } from "@/hooks/useTheme";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
+
+function HomeHeaderRight() {
+  const navigation = useNavigation<any>();
+  return (
+    <RemindersBell
+      onPress={() =>
+        navigation.navigate("ProfileTab", { screen: "Reminders" })
+      }
+    />
+  );
+}
 
 export type HomeStackParamList = {
   Home: undefined;
@@ -59,6 +72,7 @@ export default function HomeStackNavigator() {
           headerTitle: () => (
             <HeaderTitle title="Charisma" subtitle="30-Day Challenge" />
           ),
+          headerRight: () => <HomeHeaderRight />,
         }}
       />
 

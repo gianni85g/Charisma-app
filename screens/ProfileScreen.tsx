@@ -19,6 +19,7 @@ import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
+import { summarizeReminders } from "@/logic/reminders/reminderService";
 
 const AVATARS = [
   require("@/assets/images/avatars/user_avatar_preset_1.png"),
@@ -94,7 +95,13 @@ function ProfileCardItem({
 }
 
 export default function ProfileScreen() {
-  const { userProgress, resetProgress, setUserName, setSelectedAvatar } = useApp();
+  const {
+    userProgress,
+    resetProgress,
+    setUserName,
+    setSelectedAvatar,
+    reminderSettings,
+  } = useApp();
   const { theme } = useTheme();
   const navigation = useNavigation();
 
@@ -174,6 +181,19 @@ export default function ProfileScreen() {
           <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
             {progressText}
           </ThemedText>
+        </View>
+
+        {/* REMINDERS */}
+        <View style={styles.section}>
+          <SectionLabel text="Reminders" />
+          <ProfileCardItem
+            icon="bell"
+            iconColor={theme.primary}
+            iconBgColor={theme.primary + "15"}
+            title="Daily reminders"
+            subtitle={summarizeReminders(reminderSettings)}
+            onPress={() => navigation.navigate("Reminders" as never)}
+          />
         </View>
 
         {/* INFO */}
