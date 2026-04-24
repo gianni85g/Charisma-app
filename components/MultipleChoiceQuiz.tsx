@@ -11,7 +11,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
-import type { QuizQuestion } from "@/data/quiz_day1";
+import type { QuizQuestion } from "@/data/quizzes/quiz_day1";
 
 interface MultipleChoiceQuizProps {
   questions: QuizQuestion[];
@@ -24,7 +24,7 @@ type AnswerState = "default" | "correct" | "incorrect" | "disabled";
 // SHUFFLE OPTIONS PER QUESTION
 // --------------------------------------------------
 function shuffleOptions(question: QuizQuestion) {
-  const arr = question.options.map((text, index) => ({
+  const arr = question.options.map((text: string, index: number) => ({
     text,
     index,
     isCorrect: index === question.correctAnswer,
@@ -239,7 +239,7 @@ export function MultipleChoiceQuiz({
 
         {/* Options */}
         <View style={styles.optionsContainer}>
-          {shuffledOptions.map((opt, index) => {
+          {shuffledOptions.map((opt: { text: string; index: number; isCorrect: boolean }, index: number) => {
             const state = getAnswerState(index);
             const style = getAnswerStyle(state);
             const textColor = getAnswerTextColor(state);

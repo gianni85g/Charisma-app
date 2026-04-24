@@ -21,8 +21,6 @@ interface StepCardProps {
   index?: number;
 }
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
 export function StepCard({
   stepNumber,
   title,

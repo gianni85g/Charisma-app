@@ -12,7 +12,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
-import type { Flashcard } from "@/data/flashcards_day1";
+import type { Flashcard } from "@/data/flashcards/flashcards_day1";
 
 interface FlashcardViewerProps {
   flashcards: Flashcard[];

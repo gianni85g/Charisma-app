@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { View, StyleSheet, Pressable, Platform } from "react-native";
-import { useRoute, useNavigation } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
 import type { RouteProp } from "@react-navigation/native";
 import Animated, { FadeIn } from "react-native-reanimated";
 
-import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { FlashcardViewer } from "@/components/FlashcardViewer";
 import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
@@ -25,7 +24,6 @@ type Tab = "flashcards" | "quiz";
 
 export default function FlashcardsQuizScreen() {
   const { theme } = useTheme();
-  const navigation = useNavigation();
   const route = useRoute<RouteProp<RouteParams, "FlashcardsQuiz">>();
   const { day } = route.params;
 
@@ -42,8 +40,8 @@ export default function FlashcardsQuizScreen() {
     if (hasQuiz) setActiveTab("quiz");
   };
 
-  const handleQuizComplete = (score: number, total: number) => {
-    console.log(`Quiz completed: ${score}/${total}`);
+  const handleQuizComplete = (_score: number, _total: number) => {
+    // Quiz completion is handled inside MultipleChoiceQuiz (results screen + retry).
   };
 
   return (
