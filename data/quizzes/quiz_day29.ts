@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day29: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the core principle of the Soft Power Mindset?",
+    question: "What usually creates more resistance?",
     options: [
-      "Speak confidently and don't show weakness",
-      "Listen only when you agree with the other person",
-      "Lead through respect and curiosity—listen first, ask for their view early",
-      "Assert your idea before anyone else does"
+      "Curiosity",
+      "Respect",
+      "Pressure",
+      "Questions"
     ],
     correctAnswer: 2
   },
   {
     id: 2,
-    question: "Why do questions influence more than statements?",
+    question: "What is the goal of a good guiding question?",
     options: [
-      "Questions sound less threatening",
-      "People trust their own conclusions more than yours—questions lead them there",
-      "Statements create confusion in complex topics",
-      "Questions are easier to understand"
+      "To make the other person feel wrong",
+      "To help the other person think clearly",
+      "To end the conversation quickly",
+      "To prove your idea is better"
     ],
     correctAnswer: 1
   },
   {
     id: 3,
-    question: "What is a non-attached suggestion?",
+    question: "How should you present a suggestion?",
     options: [
-      "An idea presented as optional, using phrases like 'One option could be...'",
-      "A suggestion made without any evidence",
-      "An idea that does not relate to the current problem",
-      "Advice given without caring about the outcome"
+      "As a command",
+      "As the only answer",
+      "As an option",
+      "As a criticism"
     ],
-    correctAnswer: 0
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "What is the SBI feedback structure?",
+    question: "What is the first part of SBI feedback?",
     options: [
-      "Subject, Background, Intention",
-      "Situation, Behavior, Impact",
-      "Summary, Behavior, Instruction",
-      "Start, Build, Improve"
+      "Impact",
+      "Situation",
+      "Intention",
+      "Solution"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "What is soft power influence?",
+    question: "Respectful influence means:",
     options: [
-      "Being passive and letting others decide",
-      "Guiding with questions, offering ideas lightly, and giving feedback clearly and fairly",
-      "Using emotional appeals to get what you want",
-      "Avoiding confrontation at all costs"
+      "Guiding without force",
+      "Avoiding feedback",
+      "Talking the most",
+      "Controlling people"
     ],
-    correctAnswer: 1
+    correctAnswer: 0
   }
 ];

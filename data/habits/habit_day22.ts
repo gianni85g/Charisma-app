@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day22: HabitDefinition[] = [
   {
-    id: "day22_read_social_temp",
-    title: "Read the Social Temperature Before Entering",
-    description: "Before joining any group or conversation today, pause for 3 seconds. Ask: is this room warm, neutral, or tense? Adjust your energy accordingly.",
+    id: "day22_notice_mismatch",
+    title: "Notice One Mismatch",
+    description: "In 1 conversation, notice one mismatch between words, tone, or body before you respond.",
     durationDays: 5,
     day: 22,
-    reflectivePrompt: "What social temperature did you sense today? How did your calibration change the outcome?"
+    reflectivePrompt: "What did I notice beyond the words?"
   }
 ];

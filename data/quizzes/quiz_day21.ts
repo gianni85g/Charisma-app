@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day21: QuizQuestion[] = [
   {
     id: 1,
-    question: "What signals should you watch to notice someone's emotion?",
+    question: "What can help you notice emotion?",
     options: [
-      "The words they choose and their vocabulary level",
-      "Tone, pace, facial tension, sighs, and pauses",
-      "Their eye color and posture height",
-      "How long their sentences are"
+      "Only listening to facts",
+      "Watching tone and pace",
+      "Talking faster",
+      "Giving advice quickly"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What is the correct sequence of the Empathy Loop?",
+    question: "What should you do after reflecting?",
     options: [
-      "Ask a question, then reflect, then share",
-      "Share your experience, then ask, then listen",
-      "Let them finish, reflect their feeling, ask one open question",
-      "Listen, summarize everything they said, then advise"
+      "Change the subject",
+      "Ask one open question",
+      "Give advice",
+      "Tell your story"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "What nonverbal cues support empathic listening?",
+    question: "Which body signal can support listening?",
     options: [
-      "Crossed arms, steady gaze, upright posture",
-      "Looking away occasionally to avoid pressure",
-      "Softened face, slight lean forward, slow nod",
-      "Taking notes while they speak"
+      "Crossed arms",
+      "Looking away often",
+      "A soft face and slight lean",
+      "Fast gestures"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "What is the benefit of the 2-second pause before replying?",
+    question: "Why use the 2-second pause?",
     options: [
-      "It gives you time to think of a clever response",
-      "It signals patience and care, preventing premature responses",
-      "It makes the other person feel they need to say more",
-      "It shows that you are thinking seriously"
+      "To sound formal",
+      "To deepen the conversation",
+      "To end the talk",
+      "To prepare advice"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "What is empathic presence?",
+    question: "Empathic listening helps people feel:",
     options: [
-      "Agreeing with everything the other person says",
-      "Listening for emotional truth—noticing feelings, reflecting with care, inviting deeper sharing",
-      "Fixing problems as quickly as possible",
-      "Staying silent throughout the conversation"
+      "Rushed",
+      "Corrected",
+      "Heard and safe",
+      "Pressed"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   }
 ];

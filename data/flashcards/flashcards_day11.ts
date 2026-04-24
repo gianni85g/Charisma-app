@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day11: Flashcard[] = [
   {
     id: 1,
-    question: "What is the effect of lowering your volume for important points?",
-    answer: "A slight drop in volume makes people lean in and pay closer attention, creating more impact than getting louder."
+    question: "Why speak softer on important words?",
+    answer: "It can make people listen more closely."
   },
   {
     id: 2,
-    question: "Why does a monotone voice hurt charisma?",
-    answer: "A monotone voice feels robotic and loses people's attention. Small pitch changes make speech feel human and engaging."
+    question: "Why change your tone on key words?",
+    answer: "It helps your voice sound less flat and more natural."
   },
   {
     id: 3,
-    question: "What is the difference between sharp rhythm and smooth rhythm?",
-    answer: "Sharp rhythm uses short, crisp beats—ideal for facts. Smooth rhythm lets words flow together—ideal for stories. Good speakers use both."
+    question: "What is short and smooth rhythm?",
+    answer: "Short rhythm sounds clear and strong. Smooth rhythm sounds easy and natural."
   },
   {
     id: 4,
-    question: "How do you highlight one word for emphasis?",
-    answer: "Pick the most emotional or descriptive word, pause slightly before it, say it with a little more energy, then finish normally."
+    question: "What does it mean to stress one word?",
+    answer: "It means making one important word stand out."
   },
   {
     id: 5,
-    question: "What is expressive vocal control?",
-    answer: "Using intentional changes in volume, pitch, and rhythm to make your voice hold attention and convey energy and confidence."
+    question: "Why use vocal variety?",
+    answer: "It makes your voice sound more clear and interesting."
   }
 ];

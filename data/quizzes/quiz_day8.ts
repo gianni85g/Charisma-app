@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day8: QuizQuestion[] = [
   {
     id: 1,
-    question: "Breath-paced delivery helps you avoid sounding:",
+    question: "What comes first in the listening loop?",
     options: [
-      "Confident",
-      "Clear",
-      "Rushed",
-      "Calm",
+      "Give advice",
+      "Reflect what you heard",
+      "Ask many questions",
+      "Share your story"
     ],
-    correctAnswer: 2,
+    correctAnswer: 1
   },
   {
     id: 2,
-    question: "The 80% rule improves:",
+    question: "What does the short pause help you avoid?",
     options: [
-      "Volume",
-      "Clarity",
-      "Vocabulary",
-      "Pitch",
+      "Silence",
+      "Listening",
+      "Interrupting",
+      "Eye contact"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "Downward inflection makes you sound:",
+    question: "Why should you name emotions?",
     options: [
-      "Unsure",
-      "Questioning",
-      "Certain",
-      "Faster",
+      "To sound smart",
+      "To end the conversation",
+      "To help the person feel understood",
+      "To give advice"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "Fillers weaken your message because they:",
+    question: "What should you avoid unless asked?",
     options: [
-      "Add clarity",
-      "Increase energy",
-      "Create vocal clutter",
-      "Raise authority",
+      "Listening",
+      "Summarizing",
+      "Giving advice",
+      "Asking questions"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "Silence can signal:",
+    question: "Which question supports active listening?",
     options: [
-      "Confusion",
-      "Confidence",
-      "Nervousness",
-      "Weakness",
+      "Why didn't you fix it?",
+      "Are you sure?",
+      "What feels hardest right now?",
+      "Did you do it wrong?"
     ],
-    correctAnswer: 1,
-  },
+    correctAnswer: 2
+  }
 ];

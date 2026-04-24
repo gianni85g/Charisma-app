@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day17: HabitDefinition[] = [
   {
-    id: "day17_daily_story",
-    title: "Tell One 4S Story Daily",
-    description: "Once today, use the 4S Story structure to explain an experience or idea: Situation, Struggle, Solution, Success. Keep it under 60 seconds.",
+    id: "day17_short_story",
+    title: "4-Part Story",
+    description: "In 1 conversation, tell one short story using: what happened, the struggle, what you did, and the result.",
+    reflectivePrompt: "Did I use all 4 parts and keep it short?",
     durationDays: 5,
-    day: 17,
-    reflectivePrompt: "Did the story stay under 60 seconds? Was the point clear when you finished?"
+    day: 17
   }
 ];

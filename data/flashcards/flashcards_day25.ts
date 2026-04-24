@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day25: Flashcard[] = [
   {
     id: 1,
-    question: "How do you prepare your body before speaking something important?",
-    answer: "Take one slow breath, lower your pace slightly, and pause after the first idea. This gives your words more weight and makes the room more attentive."
+    question: "Why slow down before saying something important?",
+    answer: "Because a calm start makes your words easier to notice and take seriously."
   },
   {
     id: 2,
-    question: "What is sincere framing?",
-    answer: "Starting with phrases like 'What I realized is...' or 'Something important to me is...' to signal personal truth before speaking simply."
+    question: "What does sincere framing do?",
+    answer: "It helps you start from what is true for you instead of sounding vague."
   },
   {
     id: 3,
-    question: "Why do 'I' statements convey more depth?",
-    answer: "They own your actual perspective directly. Saying 'I find this confusing' is more honest and authentic than generalizing with 'we all think.'"
+    question: "Why use an \"I\" statement?",
+    answer: "It makes your message sound more honest, direct, and personal."
   },
   {
     id: 4,
-    question: "Why is brevity a sign of depth?",
-    answer: "Saying one meaningful thing in under 20 seconds, with one example and then stopping, gives the idea more room to land than over-explaining."
+    question: "What makes a short insight strong?",
+    answer: "One clear idea, one simple example, and then stopping."
   },
   {
     id: 5,
-    question: "What is sincere conviction?",
-    answer: "Speaking from truth, using 'I' with confidence, and keeping insight simple—so your words feel thoughtful, sincere, and memorable."
+    question: "What gives words more meaning?",
+    answer: "Honesty, clarity, and calm delivery."
   }
 ];

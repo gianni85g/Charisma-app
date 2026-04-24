@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day24: HabitDefinition[] = [
   {
-    id: "day24_body_scan_emotion",
-    title: "Body Scan Before Reacting",
-    description: "Before reacting in any tense or stressful moment today, take 3 seconds to scan your body. Name the sensation. Then choose your response.",
+    id: "day24_catch_and_name",
+    title: "Catch and Name",
+    description: "In 1 conversation, when you feel tension, pause and silently name the emotion before you speak.",
+    reflectivePrompt: "Did naming the emotion change your reaction?",
     durationDays: 5,
-    day: 24,
-    reflectivePrompt: "Where did you feel the emotion in your body? Did naming it give you more space to respond?"
+    day: 24
   }
 ];

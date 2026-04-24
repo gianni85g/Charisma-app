@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day17: Lesson = {
   id: 17,
   day: 17,
-  title: "Concise Storytelling",
-  description: "Use short stories to make ideas memorable.",
+  title: "Tell Short, Clear Stories",
+  description: "Use short stories to make your point easier to remember.",
   estimatedDurationMinutes: 15,
 
-  skillName: "4S Storytelling",
-  identityFrame: "A person who explains ideas through simple, memorable stories.",
+  skillName: "Short Storytelling",
+  identityFrame: "A person who explains ideas through short, clear stories.",
 
   content: "",
 
@@ -16,40 +16,65 @@ export const day17: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Facts inform.\nStories stay.\n\nToday you learn how to tell a short story that people remember.\nKeep it simple.\nKeep it focused."
+      text: "Facts inform.\nStories stay.\nToday you learn how to tell a short story that people remember.\nKeep it simple.\nKeep it focused."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Many stories are too long.\nThey wander.\nThe point gets lost.\n\nPeople stop listening before the message lands."
+      text: "Many stories are too long.\nThey wander.\nThe point gets lost.\nPeople stop listening before the message lands."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "A short structure creates impact.\n\nSituation.\nStruggle.\nSolution.\nSuccess.\n\nThat is enough."
+      text: "A short structure creates impact.\nSituation.\nStruggle.\nSolution.\nSuccess.\nThat is enough."
     }
   ],
 
-  identityShift: "You are becoming someone whose stories are clear and useful.\nYou are not trying to entertain for attention.\nYou are becoming someone who:\n\u2022 Hooks attention quickly\n\u2022 Makes the lesson memorable\n\u2022 Ends with a clear result\nThat is persuasive storytelling.",
+  identityShift:
+    "You are becoming someone whose stories are clear and useful.\nYou are not trying to impress.\nYou are becoming someone who:\n• Starts quickly\n• Keeps the point clear\n• Ends with a result\nThat is clear storytelling.",
 
   reflectionPrompts: [
     "Which short story landed best today?",
     "Did I keep the point clear?",
     "Did I stay under 60 seconds?",
-    "Tomorrow I will focus on: hook, struggle, solution, or metric."
+    "Tomorrow I will focus on: hook, struggle, solution, or result."
+  ],
+
+  videos: [
+    {
+      label: "Business Storytelling Made Easy [TED]",
+      url: "https://www.youtube.com/watch?v=WKIZ0bicfFw"
+    },
+    {
+      label: "The Simplest Storytelling Technique to Hook Your Audience",
+      url: "https://www.youtube.com/watch?v=ipdNP8vXXBM"
+    },
+    {
+      label: "How to Tell a Story When Public Speaking",
+      url: "https://www.youtube.com/watch?v=_wt9dWtDywg"
+    },
+    {
+      label: "Improving Storytelling Skills",
+      url: "https://www.youtube.com/watch?v=hNuAv-42jzY"
+    }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Use the 4S Story",
-      description: "Tell the story in four simple beats.",
+      title: "Use 4 Simple Parts",
+      description: "Tell the story in four short beats.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Structure makes stories easier to follow.\nEach part has a role.\nKeep it short and clear."
+          title: "What You Might Feel",
+          text: "At first, this may feel structured.\nThat is normal.\nThe structure helps you stay short and clear."
+        },
+        {
+          type: "paragraph",
+          title: "The Insight",
+          text: "Structure makes stories easier to follow.\nEach part has a job.\nKeep each part short."
         },
         {
           type: "bullets",
@@ -61,12 +86,12 @@ export const day17: Lesson = {
             "Success: what changed?"
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "\"Last week I had a presentation (Situation).\nI felt really unprepared and nervous (Struggle).\nSo I practiced the key points the night before (Solution).\nIt went much better than I expected (Success).\"\n\nUse this once today in a real conversation.",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "Situation:\n\"Last week I had a presentation.\"\n\nStruggle:\n\"I felt nervous and unprepared.\"\n\nSolution:\n\"So I practiced the key points the night before.\"\n\nSuccess:\n\"It went much better than I expected.\"\n\nFour short parts make the story easy to follow.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
@@ -89,35 +114,35 @@ export const day17: Lesson = {
     },
     {
       id: 2,
-      title: "Start with Curiosity",
-      description: "Open with a line that makes people want the next line.",
+      title: "Start Where It Gets Interesting",
+      description: "Open with the part that makes people want the next line.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
+          title: "The Insight",
           text: "The first line sets attention.\nIf it creates curiosity, people stay with you.\nStart where it gets interesting."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
-            "Pick the most interesting part.",
+            "Pick the most interesting moment.",
             "Start there.",
-            "Pause one second.",
-            "Then continue."
+            "Pause for a moment.",
+            "Then explain what happened."
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "\"I almost canceled at the last minute...\" (pause)\n\"...but it turned out to be the best decision I made.\"\n\nUse this once today in a real conversation.",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "Flat start:\n\"Last week I was deciding whether to go...\"\n\nCuriosity hook:\n\"I almost canceled at the last minute...\"\n(pause)\n\"...but it turned out to be the best decision I made that week.\"\n\nStart with the interesting moment, then explain.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
-          text: "Did people lean in more?",
+          text: "Did people want the next line?",
           variant: "check"
         },
         {
@@ -136,34 +161,41 @@ export const day17: Lesson = {
     },
     {
       id: 3,
-      title: "Use One Metric",
-      description: "Anchor the result with one number.",
+      title: "Use One Clear Result",
+      description: "Anchor the ending with one number or one clear outcome.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "The Insight",
+          text: "A result makes the story feel real.\nIt can be one number or one clear change.\nYou only need one."
+        },
+        {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
-            "Pick one useful metric.",
+            "Pick one useful result.",
             "Put it in the success line.",
-            "Avoid too many numbers."
+            "Use one number or one clear change.",
+            "Avoid adding too many details."
           ]
         },
         {
-          type: "paragraph",
-          title: "Examples",
-          text: "\"It went much better—I finished 30% faster than before.\"\nOr: \"We reduced the process from 5 steps to 3.\"\n\nUse this once today in a real conversation."
+          type: "callout",
+          title: "Example",
+          text: "Without a clear result:\n\"It went better than before.\"\n\nWith one clear result:\n\"It went better — I finished 30% faster than before.\"\n\nOr:\n\"We reduced the process from 5 steps to 3.\"\n\nOne clear result makes the story more believable.",
+          variant: "example"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did the number make the story more credible?",
+          text: "Did the result make the story more believable?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are blending emotion and evidence.",
+          text: "You are making the story feel more real.",
           variant: "win"
         }
       ],
@@ -181,20 +213,25 @@ export const day17: Lesson = {
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "The Insight",
+          text: "\"But\" adds tension.\n\"So\" shows response.\nTogether they make the story move."
+        },
+        {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
-            "Replace \"and then\" with \"but.\"",
-            "Replace \"and then\" with \"so.\"",
+            "Replace \"and then\" with \"but\" when the problem starts.",
+            "Replace \"and then\" with \"so\" when the response starts.",
             "Let conflict and response drive the story."
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "Flat: \"I started the project, and then I had some issues, and then I fixed them.\"\n\nWith movement: \"I started the project, but I ran into issues, so I simplified the approach.\"\n\nUse this once today in a real conversation.",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "Flat:\n\"I started the project, and then I had issues, and then I fixed them.\"\n\nWith movement:\n\"I started the project, but I ran into issues, so I simplified the approach.\"\n\n\"But\" adds tension.\n\"So\" shows what you did next.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
@@ -204,7 +241,7 @@ export const day17: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are creating narrative momentum.",
+          text: "You are making the story move.",
           variant: "win"
         }
       ],
@@ -214,6 +251,103 @@ export const day17: Lesson = {
           url: "https://www.youtube.com/watch?v=hNuAv-42jzY"
         }
       ]
+    }
+  ],
+
+  flashcards: [
+    {
+      id: 1,
+      question: "What are the 4 parts of the story?",
+      answer: "Situation, struggle, solution, success."
+    },
+    {
+      id: 2,
+      question: "Why start where it gets interesting?",
+      answer: "It helps people want to hear the next line."
+    },
+    {
+      id: 3,
+      question: "Why use one clear result?",
+      answer: "It makes the story feel more real and believable."
+    },
+    {
+      id: 4,
+      question: "Why use \"but\" and \"so\"?",
+      answer: "They make the story move."
+    },
+    {
+      id: 5,
+      question: "Why keep stories short?",
+      answer: "It helps people follow the point."
+    }
+  ],
+
+  quiz: [
+    {
+      id: 1,
+      question: "What helps a story stay easy to follow?",
+      options: [
+        "More background",
+        "A short clear structure",
+        "More side details",
+        "Talking longer"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 2,
+      question: "What should come after the struggle?",
+      options: [
+        "A longer introduction",
+        "The solution",
+        "A second problem",
+        "More detail"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 3,
+      question: "Why start with curiosity?",
+      options: [
+        "To confuse people",
+        "To make them want the next line",
+        "To sound dramatic",
+        "To avoid the point"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 4,
+      question: "What does one clear result do?",
+      options: [
+        "Makes the story longer",
+        "Makes the story more believable",
+        "Removes the point",
+        "Adds confusion"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 5,
+      question: "What do \"but\" and \"so\" add?",
+      options: [
+        "Extra detail",
+        "Movement",
+        "Confusion",
+        "Formal tone"
+      ],
+      correctAnswer: 1
+    }
+  ],
+
+  habits: [
+    {
+      id: "day17_short_story",
+      title: "4-Part Story",
+      description: "In 1 conversation, tell one short story using: what happened, the struggle, what you did, and the result.",
+      reflectivePrompt: "Did I use all 4 parts and keep it short?",
+      durationDays: 5,
+      day: 17
     }
   ]
 };

@@ -41,6 +41,18 @@ export const day02: Lesson = {
 
   videos: [
     {
+      label: "How to Hold Eye Contact",
+      url: "https://www.youtube.com/watch?v=wDS10Qv9y1U"
+    },
+    {
+      label: "Eye Contact Tips for Showing Confidence",
+      url: "https://www.youtube.com/watch?v=8OGDhlUvSK4"
+    },
+    {
+      label: "Improve your Smile in 7 Ways",
+      url: "https://www.youtube.com/watch?v=OseaZX6-q9A&t=70s"
+    },
+    {
       label: "Practicing Eye Contact",
       url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
     }
@@ -87,10 +99,6 @@ export const day02: Lesson = {
         }
       ],
       videos: [
-        {
-          label: "Practicing Eye Contact",
-          url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
-        },
         {
           label: "How to Hold Eye Contact",
           url: "https://www.youtube.com/watch?v=wDS10Qv9y1U"
@@ -231,9 +239,9 @@ export const day02: Lesson = {
       ],
       videos: [
         {
-          label: "Practicing Warm Eye Contact",
-          url: "https://www.youtube.com/watch?v=5w3cYtJekpw&t=42s"
-        }
+          label: "Practicing Eye Contact",
+          url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
+        },
       ]
     }
   ],

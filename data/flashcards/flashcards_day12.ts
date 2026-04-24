@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day12: Flashcard[] = [
   {
     id: 1,
-    question: "What is a micro-pause and when do you use it?",
-    answer: "A micro-pause is a brief pause where a comma would be. It slows your pace, making speech clearer and easier to follow."
+    question: "What does a micro-pause do?",
+    answer: "It makes your speech slower and easier to follow."
   },
   {
     id: 2,
-    question: "What is an impact pause?",
-    answer: "An impact pause is a 1-2 second silence before your most important phrase. It creates attention and makes the message stronger."
+    question: "What does an impact pause do?",
+    answer: "It makes the next words feel more important."
   },
   {
     id: 3,
-    question: "How do you replace a filler word?",
-    answer: "Catch the urge to say a filler, close your mouth, take one silent breath, and speak when ready."
+    question: "What can replace a filler word?",
+    answer: "A short silent breath."
   },
   {
     id: 4,
-    question: "Why do short sentences help clean speech?",
-    answer: "Short sentences force you to say one thought, stop, and start fresh—reducing fillers and making speech more precise."
+    question: "Why use short sentences?",
+    answer: "They make ideas easier to say clearly."
   },
   {
     id: 5,
-    question: "What is verbal composure?",
-    answer: "Speaking without clutter by pausing on purpose, replacing fillers with breath, and finishing sentences cleanly."
+    question: "Why can silence help your speech?",
+    answer: "It gives you and the listener more time."
   }
 ];

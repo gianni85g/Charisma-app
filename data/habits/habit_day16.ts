@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day16: HabitDefinition[] = [
   {
-    id: "day16_cpr_structure",
-    title: "Use CPR Once Per Day",
-    description: "In at least one real conversation or message today, use the CPR structure: state the Context, name the Problem, give your Recommendation.",
+    id: "day16_cpr_in_action",
+    title: "3-Line Clarity",
+    description: "In 2 talks, say your point in 3 lines: situation, issue, next step.",
+    reflectivePrompt: "Did I say the point clearly in 3 lines?",
     durationDays: 5,
-    day: 16,
-    reflectivePrompt: "Did CPR help you get to the point faster? When did you still ramble?"
+    day: 16
   }
 ];

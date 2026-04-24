@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day30: Flashcard[] = [
   {
     id: 1,
-    question: "Why should you define your personal charisma style?",
-    answer: "Naming your style—calm, thoughtful, warm—creates clarity and consistency. When you name it, you reinforce it and it becomes more natural."
+    question: "Why review your progress at the end of the course?",
+    answer: "Because seeing your growth helps you notice what already feels more natural."
   },
   {
     id: 2,
-    question: "How does a body anchor meditation reinforce identity?",
-    answer: "Sitting upright, inhaling slowly, repeating your identity statement, and exhaling while relaxing physically links the words to a felt experience."
+    question: "Why define your communication style?",
+    answer: "Because naming your style makes it easier to use it on purpose."
   },
   {
     id: 3,
-    question: "What happens to skills that stay disconnected from identity?",
-    answer: "Skills fade when they feel like a checklist. When charisma becomes part of your identity rather than a technique, it becomes automatic."
+    question: "Why use breath and posture with your style words?",
+    answer: "Because the body learns through repetition and starts to match the identity."
   },
   {
     id: 4,
-    question: "How do you choose a long-term focus after Day 30?",
-    answer: "Pick one skill still needing practice, keep one daily trigger from the course, and choose a future review date—building deliberate long-term growth."
+    question: "Why choose one long-term focus?",
+    answer: "Because one clear focus is easier to keep practicing in daily life."
   },
   {
     id: 5,
-    question: "What is integrated charisma?",
-    answer: "No longer performing charisma—living it. Showing calm presence, speaking with clarity, connecting with depth, and leading with warmth and strength."
+    question: "What helps practice become part of you?",
+    answer: "Repeating the skills that fit you until they feel natural."
   }
 ];

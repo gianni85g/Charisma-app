@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day08: Lesson = {
   id: 8,
   day: 8,
-  title: "Active Listening",
-  description: "Listen deeply. Reflect clearly. Ask with purpose.",
+  title: "Listen to Understand",
+  description: "Listen fully, reflect simply, and ask one open question.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Active Listening",
-  identityFrame: "A person who listens so well that others feel truly understood.",
+  skillName: "Deep Listening",
+  identityFrame: "A person who listens so well that others feel understood.",
 
   content: "",
 
@@ -16,123 +16,130 @@ export const day08: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Listening is where presence becomes connection.\n\nYou’ve learned to control your body, your reactions, your voice, and your positioning.\n\nNow you use all of it to truly listen.\n\nMost people think charisma comes from speaking well.\nIt actually starts with listening well."
+      text: "Listening turns presence into connection.\nYou have learned to calm your body, reactions, voice, and position.\nNow you use all of it to really listen.\nMany people think charisma starts with speaking well.\nIt often starts with listening well."
     },
     {
       type: "paragraph",
       title: "Why This Matters",
-      text: "Feeling heard builds trust.\n\nWhen people feel heard, they relax.\n\nWhen they relax, they trust you more.\n\nTrust makes your presence stronger and more charismatic.\n\nToday you learn a simple loop:\nReflect, then ask one open question."
+      text: "When people feel heard, they relax.\nWhen they relax, they trust you more.\nTrust makes your presence stronger.\nToday you learn one simple loop.\nReflect once.\nThen ask one open question."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Most people listen while preparing what to say next.\n\nThat breaks connection.\n\nReal listening means staying with the speaker, not your reply.\n\nPause, reflect, then ask.\n\nToday, you practice powerful listening."
+      text: "Most people listen while preparing what to say next.\nThat breaks connection.\nReal listening means staying with the speaker, not your reply.\nPause.\nReflect.\nThen ask.\nToday, you practice real listening."
     }
   ],
 
-  identityShift: "You are becoming someone who makes others feel understood.\n\nYou do not rush to reply.\nYou stay with the speaker.\n\nCalm + Warm = Charismatic Connection.",
+  identityShift:
+    "You are becoming someone who makes others feel understood.\nYou do not rush to reply.\nYou stay with the speaker.\nCalm and warmth create connection.",
 
   reflectionPrompts: [
     "When did someone relax because I listened fully?",
     "When did I want to interrupt?",
     "Which open question created deeper talk?",
-    "Tomorrow, where will I use Reflect then Open?"
+    "Tomorrow, where will I use reflect, then ask?"
   ],
 
   videos: [
     {
+      label: "Barriers to Effective Listening Skills Top 6",
+      url: "https://www.youtube.com/watch?v=sSKAKD8H_7E"
+    },
+    {
       label: "Active Listening Skills",
-      url: "https://www.youtube.com/watch?v=7wUCyjiyXdg",
+      url: "https://www.youtube.com/watch?v=7wUCyjiyXdg"
     },
     {
-      label: "Labeling Emotions Will CHANGE Their Perception Of YOU | Chris Voss",
-      url: "https://www.youtube.com/watch?v=ThQ8xPGg-QQ",
+      label: "5 Ways to Listen Better [TED]",
+      url: "https://www.youtube.com/watch?v=cSohjlYQI2A"
     },
     {
-      label: "Become a Better Listener | Robert Greene",
-      url: "https://www.youtube.com/watch?v=A48dPik3d3U",
-    },
+      label: "The Art of Listening",
+      url: "https://www.youtube.com/watch?v=qpnNsSyDw-g"
+    }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Reflect, Then Open",
-      description: "Let them finish. Reflect once. Ask one open question.",
+      title: "Reflect, Then Ask",
+      description: "Let them finish, reflect once, then ask one open question.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Think of your last talk.\n\nDid you reply before fully understanding?\n\nThat breaks connection."
+          title: "What You Might Feel",
+          text: "At first, you may want to interrupt or give advice.\nThat is normal.\nThe goal is to notice it and stay with the speaker."
+        },
+        {
+          type: "paragraph",
+          title: "The Insight",
+          text: "If your mind is full of your own reply, you miss what the other person means.\nA clear mind helps you hear better."
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Simple Loop",
           variant: "insight",
-          text: "Let them finish.\nReflect once.\nAsk one open question.\n\nThis is your default listening loop."
+          text: "Let them finish.\nReflect once.\nAsk one open question."
         },
         {
           type: "numbered",
-          title: "Practice (5-10 minutes)",
+          title: "Practice (5 min)",
           items: [
             "Let them finish speaking.",
-            "Wait calmly: count 1-2 in your head.",
-            "Reflect in one sentence: Sounds like... or So you are saying...",
-            "Ask one open question: What was hardest? or How do you feel about it?"
+            "Wait calmly for 1 to 2 seconds.",
+            "Reflect in one sentence.",
+            "Ask one open question."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Use It",
           variant: "insight",
-          text: "Friend says: Work has been stressful. You say: Sounds like the pace increased a lot. Then: What part feels most difficult?"
+          text: "A friend says: Work has been stressful.\nYou say: Sounds like things got heavy fast.\nThen ask: What part feels hardest right now?"
         },
         {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You show calm attention. People feel understood."
+          text: "You show calm attention.\nPeople feel understood."
         }
       ],
       videos: [
         {
-          label: "Active Listening Skills",
-          url: "https://www.youtube.com/watch?v=7wUCyjiyXdg",
-        },
-        {
           label: "Barriers to Effective Listening Skills Top 6",
           url: "https://www.youtube.com/watch?v=sSKAKD8H_7E"
         }
-      ],
+      ]
     },
 
     {
       id: 2,
       title: "Show Listening with Your Body",
-      description: "Use posture, eye contact, and small signals.",
+      description: "Use your body to show calm attention.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Your body shows your attention before your words do.\n\nStillness, posture, and eye contact make your listening visible."
+          title: "The Insight",
+          text: "Your body shows attention before your words do.\nStillness, posture, and eye contact make your listening visible."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Practice (3 min)",
           items: [
-            "Face the person, shoulders relaxed.",
-            "Hold eye contact 3-4 seconds, then look away briefly.",
-            "Nod once or say I see or mm-hmm.",
-            "Pause one breath before replying."
+            "Face the person with relaxed shoulders.",
+            "Keep eye contact for 3 to 4 seconds.",
+            "Look away briefly, then return.",
+            "Nod once or say: I see.",
+            "Pause for one breath before replying."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Use It",
           variant: "insight",
-          text: "You stay still, nod once, then reflect calmly. Your words feel more sincere."
+          text: "You stay still, nod once, then reflect calmly.\nYour words feel more sincere."
         },
         {
           type: "callout",
@@ -151,83 +158,79 @@ export const day08: Lesson = {
 
     {
       id: 3,
-      title: "Capture Facts and Feelings",
-      description: "Paraphrase facts. Name the feeling.",
+      title: "Reflect Facts and Feelings",
+      description: "Show that you understand both the situation and the emotion.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Facts show you understand the situation.\nFeelings show you understand the person.\n\nPeople want both."
+          title: "The Insight",
+          text: "Facts show you understand what happened.\nFeelings show you understand the person.\nPeople often need both."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Practice (3 min)",
           items: [
-            "Restate the situation: So the deadline moved earlier.",
-            "Name the emotion: That sounds frustrating.",
-            "Check accuracy: Did I get that right?",
+            "Restate one fact.",
+            "Name one feeling.",
+            "Check if you understood well.",
             "Ask one open question."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Use It",
           variant: "insight",
-          text: "Teammate says: The client added new tasks. You say: So scope increased last minute. That sounds stressful. Did I get that right? How will you approach it?"
+          text: "Your teammate says: The client added new tasks.\nYou say: So the work increased late.\nThat sounds stressful.\nDid I get that right?\nWhat will you do next?"
         },
         {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You feel present and emotionally intelligent."
+          text: "You show real understanding."
         }
       ],
       videos: [
         {
-          label: "Labeling Emotions Will CHANGE Their Perception Of YOU | Chris Voss",
-          url: "https://www.youtube.com/watch?v=ThQ8xPGg-QQ",
-        },
-        {
           label: "5 Ways to Listen Better [TED]",
           url: "https://www.youtube.com/watch?v=cSohjlYQI2A"
         }
-      ],
+      ]
     },
 
     {
       id: 4,
-      title: "Listen Without Fixing",
-      description: "Stay with their story, not yours.",
+      title: "Do Not Fix Too Fast",
+      description: "Stay with their story before giving advice.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Interrupting, advising, or shifting the focus to yourself breaks connection."
+          title: "The Insight",
+          text: "Interrupting, advising too early, or shifting to your own story can break connection.\nSometimes people need understanding before solutions."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Practice (3 min)",
           items: [
             "Reflect once.",
             "Ask one open question.",
-            "Do NOT give advice unless asked.",
-            "Do NOT interrupt.",
-            "Do NOT shift the focus to your own story."
+            "Do not give advice unless they ask.",
+            "Do not interrupt.",
+            "Do not shift the talk to your own story."
           ]
         },
         {
           type: "callout",
-          title: "Check",
+          title: "Boundary Check",
           variant: "check",
-          text: "Close by summarizing in one line."
+          text: "You can listen deeply without taking responsibility for fixing everything."
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Use It",
           variant: "insight",
-          text: "Colleague vents. You reflect, ask, then summarize their next step. They feel supported, not corrected."
+          text: "A colleague vents.\nYou reflect, ask one question, and summarize the main point.\nThey feel supported, not corrected."
         },
         {
           type: "callout",
@@ -238,88 +241,107 @@ export const day08: Lesson = {
       ],
       videos: [
         {
-          label: "Become a Better Listener | Robert Greene",
-          url: "https://www.youtube.com/watch?v=A48dPik3d3U",
-        },
-        {
           label: "The Art of Listening",
           url: "https://www.youtube.com/watch?v=qpnNsSyDw-g"
         }
-      ],
-    },
+      ]
+    }
   ],
 
   flashcards: [
     {
       id: 1,
-      question: "What is the Reflect and Invite loop?",
+      question: "What is the reflect, then ask loop?",
       answer: "Reflect what you heard, then ask one open question."
     },
     {
       id: 2,
-      question: "Why is the 2-beat pause useful?",
-      answer: "It shows you are thinking and not interrupting."
+      question: "Why is a short pause useful?",
+      answer: "It helps you avoid interrupting and shows calm attention."
     },
     {
       id: 3,
-      question: "What does labeling a feeling do?",
+      question: "Why name a feeling?",
       answer: "It helps the other person feel understood."
     },
     {
       id: 4,
-      question: "What is the Anti-Fix rule?",
-      answer: "Do not give advice unless the person asks."
+      question: "What should you avoid unless asked?",
+      answer: "Giving advice too early."
     },
     {
       id: 5,
-      question: "Why are 'What' and 'How' questions important?",
-      answer: "They keep the conversation focused on the other person."
-    },
+      question: "Why are open questions important?",
+      answer: "They keep the focus on the other person."
+    }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "What comes first in the Reflect and Invite loop?",
-      options: ["Give advice", "Reflect what you heard", "Ask many questions", "Share your story"],
-      correctAnswer: 1,
+      question: "What comes first in the listening loop?",
+      options: [
+        "Give advice",
+        "Reflect what you heard",
+        "Ask many questions",
+        "Share your story"
+      ],
+      correctAnswer: 1
     },
     {
       id: 2,
-      question: "What does the 2-beat pause help you avoid?",
-      options: ["Silence", "Listening", "Interrupting", "Eye contact"],
-      correctAnswer: 2,
+      question: "What does the short pause help you avoid?",
+      options: [
+        "Silence",
+        "Listening",
+        "Interrupting",
+        "Eye contact"
+      ],
+      correctAnswer: 2
     },
     {
       id: 3,
-      question: "Why should you label emotions?",
-      options: ["To sound smart", "To end the conversation", "To build emotional safety", "To give advice"],
-      correctAnswer: 2,
+      question: "Why should you name emotions?",
+      options: [
+        "To sound smart",
+        "To end the conversation",
+        "To help the person feel understood",
+        "To give advice"
+      ],
+      correctAnswer: 2
     },
     {
       id: 4,
       question: "What should you avoid unless asked?",
-      options: ["Listening", "Summarizing", "Giving advice", "Asking questions"],
-      correctAnswer: 2,
+      options: [
+        "Listening",
+        "Summarizing",
+        "Giving advice",
+        "Asking questions"
+      ],
+      correctAnswer: 2
     },
     {
       id: 5,
       question: "Which question supports active listening?",
-      options: ["Why didn't you fix it?", "Are you sure?", "What feels hardest right now?", "Did you do it wrong?"],
-      correctAnswer: 2,
-    },
+      options: [
+        "Why didn't you fix it?",
+        "Are you sure?",
+        "What feels hardest right now?",
+        "Did you do it wrong?"
+      ],
+      correctAnswer: 2
+    }
   ],
 
   habits: [
     {
-      id: "day8_whathow",
-      title: "The What / How Habit",
-      description:
-        "In each conversation, ask at least one question that starts with 'What' or 'How' before sharing your opinion.",
-      reflectivePrompt:
-        "Did I stay curious before giving my own view?",
+      id: "day8_make_them_feel_heard",
+      title: "Make Them Feel Heard",
+      description: "In 2 talks, reflect one sentence before sharing your view.",
+      reflectivePrompt: "Did the other person feel understood?",
       durationDays: 7,
-      day: 8,
-    },
-  ],
+      day: 8
+    }
+  ]
 };

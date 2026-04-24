@@ -50,8 +50,16 @@ export const day01: Lesson = {
       url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
     },
     {
+      label: "Mindful Presence in 5 Minutes [TEDx]",
+      url: "https://www.youtube.com/watch?v=Qy-5hJr-6vU"
+    },
+    {
       label: "Do this to calm down instantly",
       url: "https://www.youtube.com/watch?v=vErS61fumLc"
+    },
+    {
+      label: "Being Present | Simon Sinek",
+      url: "https://www.youtube.com/shorts/KStbD4dRmAc"
     }
   ],
 
@@ -102,10 +110,6 @@ export const day01: Lesson = {
           label: "5 Min Mindful Breathing",
           url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
         },
-        {
-          label: "How to Be Present: A Simple Mindfulness Practice",
-          url: "https://www.youtube.com/watch?v=K6Pyw4ODmrc"
-        }
       ]
     },
     {

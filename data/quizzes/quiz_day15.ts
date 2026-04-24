@@ -8,56 +8,56 @@ export interface QuizQuestion {
 export const quiz_day15: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is measured vulnerability?",
+    question: "What kind of honesty fits this lesson best?",
     options: [
-      "Sharing all your personal struggles openly",
-      "Avoiding any personal disclosure to appear strong",
-      "Sharing small, honest truths calmly and briefly, matched to the relationship",
-      "Asking others to share their problems first"
+      "Heavy oversharing",
+      "Calm, simple honesty",
+      "Saying nothing personal",
+      "Trying to impress"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 2,
-    question: "According to the Safety Ladder, what should you share with acquaintances?",
+    question: "Why should you match the level of sharing?",
     options: [
-      "Deep personal struggles and fears",
-      "Light habits or preferences",
-      "Strong opinions about controversial topics",
-      "Detailed life history"
+      "To control people",
+      "Because trust builds in steps",
+      "To sound deep",
+      "To avoid honesty"
     ],
     correctAnswer: 1
   },
   {
     id: 3,
-    question: "What does the Resolution Arc add to a vulnerable share?",
+    question: "What makes a personal story feel balanced?",
     options: [
-      "A dramatic ending that surprises the listener",
-      "Movement—not just what was hard, but what you did about it",
-      "More emotional intensity to create connection",
-      "A request for advice from the listener"
+      "Only talking about the problem",
+      "Talking about the problem and what you did",
+      "Making it dramatic",
+      "Making it very long"
     ],
     correctAnswer: 1
   },
   {
     id: 4,
-    question: "When should you hold back a personal share?",
+    question: "What should you do before sharing something personal?",
     options: [
-      "When you are speaking to a close friend",
-      "When the share would help the conversation",
-      "When the motivation is to release emotion or gain attention rather than connect",
-      "Always—personal shares are never appropriate"
+      "Talk faster",
+      "Pause and check why",
+      "Say everything",
+      "Change the topic"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "Why does appearing too polished create distance?",
+    question: "Small honesty can help people feel:",
     options: [
-      "People feel inferior and stop sharing",
-      "It is difficult to understand",
-      "People may admire you but won't fully relax around you—small honesty creates safety",
-      "It leads to misunderstandings"
+      "Pressed",
+      "Judged",
+      "Safer and more connected",
+      "Confused"
     ],
     correctAnswer: 2
   }

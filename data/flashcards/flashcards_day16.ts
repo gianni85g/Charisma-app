@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day16: Flashcard[] = [
   {
     id: 1,
-    question: "What does CPR stand for in communication?",
-    answer: "Context, Problem, Recommendation. A three-part structure to make your point clear and fast."
+    question: "Why does clear structure help?",
+    answer: "It makes your message easier to follow."
   },
   {
     id: 2,
-    question: "What does the Context part of CPR include?",
-    answer: "Context is the background—what is currently happening. It sets the stage so the listener understands why the issue matters."
+    question: "What comes after context?",
+    answer: "The problem."
   },
   {
     id: 3,
-    question: "Why should you front-load emails with CPR?",
-    answer: "Putting Context, Problem, and Recommendation at the top makes the message easier to scan and ensures the key point lands first."
+    question: "What should come after the problem?",
+    answer: "The next step or recommendation."
   },
   {
     id: 4,
-    question: "What is the goal of cutting the clutter?",
-    answer: "To mentally edit before speaking—removing over-explanation and saying only the context, problem, and recommendation."
+    question: "Why cut clutter?",
+    answer: "It helps you get to the point faster."
   },
   {
     id: 5,
-    question: "What is clear framing?",
-    answer: "Speaking with a clean, simple structure so listeners can follow quickly without working hard to understand the message."
+    question: "Why put the main point first in writing?",
+    answer: "It makes the message easier to scan and understand."
   }
 ];

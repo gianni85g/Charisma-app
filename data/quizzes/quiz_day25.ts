@@ -8,12 +8,12 @@ export interface QuizQuestion {
 export const quiz_day25: QuizQuestion[] = [
   {
     id: 1,
-    question: "What physical step prepares you to speak with conviction?",
+    question: "What should you do before saying something important?",
     options: [
-      "Standing up and raising your volume",
-      "Taking one slow breath, lowering your pace, and pausing after the first idea",
-      "Maintaining intense eye contact",
-      "Memorizing your key points word for word"
+      "Talk faster",
+      "Take one slow breath",
+      "Add more detail",
+      "Raise your voice"
     ],
     correctAnswer: 1
   },
@@ -21,43 +21,43 @@ export const quiz_day25: QuizQuestion[] = [
     id: 2,
     question: "What is sincere framing?",
     options: [
-      "Agreeing with others before sharing your view",
-      "Using phrases like 'What I realized is...' to signal personal truth",
-      "Framing your idea as a question first",
-      "Complimenting the other person before disagreeing"
-    ],
-    correctAnswer: 1
-  },
-  {
-    id: 3,
-    question: "Why should you use 'I' instead of 'we all' in conversation?",
-    options: [
-      "Because 'we' sounds too formal",
-      "To avoid including others in your mistake",
-      "To own your perspective directly and build authenticity",
-      "Because it makes sentences shorter"
+      "Using big words",
+      "Speaking for everyone",
+      "Starting from your real view",
+      "Explaining everything"
     ],
     correctAnswer: 2
   },
   {
-    id: 4,
-    question: "How long should a brief insight last?",
+    id: 3,
+    question: "What is better than saying \"we all think\"?",
     options: [
-      "As long as needed to explain fully",
-      "At least 2 minutes to sound credible",
-      "Under 20 seconds—one idea, one example, then stop",
-      "Exactly 3 sentences"
+      "\"People say\"",
+      "\"I think\"",
+      "\"Everyone knows\"",
+      "\"It is obvious\""
+    ],
+    correctAnswer: 1
+  },
+  {
+    id: 4,
+    question: "What makes a message stronger?",
+    options: [
+      "Adding more points",
+      "Talking longer",
+      "Keeping one clear idea",
+      "Using complex words"
     ],
     correctAnswer: 2
   },
   {
     id: 5,
-    question: "What is sincere conviction?",
+    question: "Speaking with calm conviction means:",
     options: [
-      "Speaking confidently regardless of what you believe",
-      "Using 'I' with confidence, speaking from truth, keeping insight simple",
-      "Never changing your position even when presented with new information",
-      "Rehearsing your speech until it is perfect"
+      "Trying to sound impressive",
+      "Speaking with honesty, clarity, and steadiness",
+      "Controlling the whole conversation",
+      "Talking without pauses"
     ],
     correctAnswer: 1
   }

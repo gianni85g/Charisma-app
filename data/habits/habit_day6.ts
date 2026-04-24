@@ -2,14 +2,12 @@ import { HabitDefinition } from "./types";
 
 export const habit_day6: HabitDefinition[] = [
   {
-    id: "day6_pacematch",
-    title: "The Pace Match Habit",
-    description:
-      "For the first minute, match the other person's speaking pace.",
-    reflectivePrompt:
-      "Did I match their pace naturally today?",
-    durationDays: 3,
-    day: 6,
-  },
+    id: "day6_slow_clear_voice",
+    title: "Slow, Clear Voice",
+    description: "In 2 talks, slow down and finish your last word clearly.",
+    reflectivePrompt: "Did I sound more calm and clear?",
+    durationDays: 5,
+    day: 6
+  }
 
 ];

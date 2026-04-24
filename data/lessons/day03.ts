@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day03: Lesson = {
   id: 3,
   day: 3,
-  title: "Posture Mastery",
-  description: "Use posture and movement to signal calm, grounded authority.",
+  title: "Calm Posture",
+  description: "Use your posture to look calm and steady.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Confident Posture",
-  identityFrame: "A person who carries calm confidence in how they stand, sit, and move.",
+  skillName: "Calm Posture",
+  identityFrame: "A person who stands, sits, and moves in a calm way.",
 
   content: "",
 
@@ -16,114 +16,114 @@ export const day03: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Posture shows your confidence.\n\nOn Day 2 you made calm visible through your face and eyes.\n\nToday you extend it to your whole body.\n\nMost people try to look confident by forcing it.\nReal confidence starts with how you stand and sit.\n\nSmall posture shifts change how you feel — and how others respond."
-      },
+      text: "Your posture shows how you feel.\n\nOn Day 2 you showed calm with your face and eyes.\nToday you use your whole body.\nMany people try to look confident by forcing it.\nReal confidence looks calm, not forced.\nSmall changes in posture change how you feel.\nThey also change how others see you."
+    },
     {
       type: "paragraph",
       title: "Why This Matters",
-      text: "Your posture affects how you feel and how others see you.\n\nPosture shapes two things instantly:\n\nHow others read you.\nHow your nervous system settles.\n\nStand tall and open:\nYour breath deepens.\nYour voice steadies.\nYou appear calm and in control."
-      },
+      text: "Your posture affects how you feel and how others see you.\n\nClosed posture can make you look tense.\nOpen posture can make you look calm.\nWhen you stand tall and relaxed, your breath gets deeper.\nYour voice gets steadier.\nYou look more in control."
+    },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Steady posture creates calm presence.\n\nCharismatic people do not look tense.\nThey look relaxed and grounded.\n\nPosture is not about looking bigger.\nIt is about looking steady.\n\nToday, you train steadiness."
+      text: "Calm posture creates calm presence.\nCalm people do not look tight.\nThey look relaxed and steady.\nPosture is not about looking bigger.\nIt is about looking steady.\nToday, you train steadiness."
     }
   ],
 
-  identityShift: "You are becoming someone who carries calm confidence.\nYou no longer collapse under pressure.\nYou hold space calmly.\nPeople can feel it.",
+  identityShift:
+    "You are becoming someone who carries calm in the body.\nYou do not collapse under pressure.\nYou stay steady.\nYou take up space in a calm way.\nPeople can feel it.",
 
   reflectionPrompts: [
     "When did open posture change how I felt today?",
-    "When did I notice myself closed? How fast did I reset?",
-    "Tomorrow I will focus on one cue: chin level, hands visible, or slow first step."
+    "When did I notice closed posture today?",
+    "Tomorrow I will focus on: chin level, hands visible, or a slow first step."
   ],
 
   videos: [
     {
-      label: "Daily Posture Routine",
-      url: "https://www.youtube.com/watch?v=RqcOCBb4arc"
+      label: "5 Ways to Look More Confident",
+      url: "https://www.youtube.com/watch?v=YgZMbTm3oxs"
     },
     {
-      label: "30 Seconds on Power Poses/Amy Cuddy",
-      url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
+      label: "8 Power Poses: Body Language and Confidence",
+      url: "https://www.youtube.com/watch?v=1ezWaJ6z7pU"
+    },
+    {
+      label: "Be as Confident as a Superhero with this Pose",
+      url: "https://www.youtube.com/watch?v=qWuvUifntAc"
+    },
+    {
+      label: "Empowering with Body Language [TED]",
+      url: "https://www.youtube.com/watch?v=TdU2l0i2Wh0"
     }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Stand Open & Tall",
-      description: "Train calm authority without effort.",
+      title: "Stand Tall and Relaxed",
+      description: "Use your posture to look calm and steady.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Quick Awareness Check",
-          text: "Think of your last conversation.\nWere your shoulders tight? Was your chest closed?\n\nIf yes, this step will change that."
+          title: "What You Might Feel",
+          text: "At first, this may feel strange or forced.\nThat is normal.\nYou are changing old habits."
+        },
+        {
+          type: "paragraph",
+          title: "The Problem",
+          text: "Closed posture can make you look unsure.\nTight shoulders.\nChest down.\nHead low.\nThis makes your body look less calm."
         },
         {
           type: "numbered",
-          title: "Set Your Base",
+          title: "Practice (3 min)",
           items: [
-            "Feet hip-width apart.",
-            "Weight balanced.",
-            "Imagine a light string lifting the top of your head."
-          ]
-        },
-        {
-          type: "bullets",
-          title: "Open Your Frame",
-          items: [
-            "Chest open",
-            "Shoulders relaxed",
-            "Chin level",
-            "Arms uncrossed"
-          ]
-        },
-        {
-          type: "numbered",
-          title: "30-Second Scan",
-          items: [
-            "Feet, hips, spine, chest, shoulders, chin.",
-            "Take one slow breath.",
-            "Walk 5 to 6 steps. Stay tall and relaxed."
+            "Stand with your feet hip-width apart.",
+            "Balance your weight.",
+            "Lift the top of your head gently.",
+            "Open your chest.",
+            "Relax your shoulders.",
+            "Keep your chin level.",
+            "Take one slow breath."
           ]
         },
         {
           type: "callout",
           title: "Reset if Tense",
-          text: "Plant feet. Grow tall. Open chest. Drop shoulders. Chin level. Slow breath.",
+          text: "Plant your feet. Stand tall. Open your chest. Relax your shoulders. Chin level. Slow breath.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Check",
+          text: "Does your body feel more open or more tight?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "You are training physical presence.\nThis is how leaders stand.",
+          text: "You are learning to look calm and steady.",
           variant: "win"
         }
       ],
       videos: [
         {
-          label: "Daily Posture Routine",
-          url: "https://www.youtube.com/watch?v=RqcOCBb4arc"
-        },
-        {
           label: "5 Ways to Look More Confident",
           url: "https://www.youtube.com/watch?v=YgZMbTm3oxs"
         }
-      ],
+      ]
     },
     {
       id: 2,
-      title: "Sit Like an Executive",
-      description: "Train focused, confident presence while seated.",
+      title: "Sit in a Calm Way",
+      description: "Sit with calm and focus.",
       content: "",
       structuredContent: [
         {
-          type: "callout",
-          title: "Quick Test",
-          text: "When you sit in meetings, do you cross your arms, lean back too much, or collapse your chest?\nThat reduces authority.",
-          variant: "check"
+          type: "paragraph",
+          title: "The Problem",
+          text: "When you collapse in your chair, you look less calm.\nCrossed arms, hidden hands, and a closed chest can make you look tense."
         },
         {
           type: "bullets",
@@ -133,36 +133,41 @@ export const day03: Lesson = {
             "Spine tall",
             "Chest open",
             "Shoulders relaxed",
-            "Hands visible",
-            "Knees uncrossed"
-          ]
-        },
-        {
-          type: "bullets",
-          title: "Listening Mode",
-          items: [
-            "Lean slightly forward (5 to 10 degrees)",
             "Hands visible"
           ]
         },
         {
           type: "bullets",
-          title: "Speaking Mode",
+          title: "While Listening",
           items: [
-            "Stack tall",
-            "Use open hand gestures at waist or rib height"
+            "Lean a little forward",
+            "Keep your hands visible"
+          ]
+        },
+        {
+          type: "bullets",
+          title: "While Speaking",
+          items: [
+            "Sit tall",
+            "Use open hand gestures"
           ]
         },
         {
           type: "callout",
           title: "Quick Reset",
-          text: "Plant feet. Sit tall. Open chest. Relax shoulders.",
+          text: "Plant your feet. Sit tall. Open your chest. Relax your shoulders.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Check",
+          text: "Do you look open or closed when you sit?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "Your voice becomes steadier.\nPeople see you as engaged and confident.",
+          text: "You look more calm and ready.",
           variant: "win"
         }
       ],
@@ -171,59 +176,61 @@ export const day03: Lesson = {
           label: "8 Power Poses: Body Language and Confidence",
           url: "https://www.youtube.com/watch?v=1ezWaJ6z7pU"
         }
-      ],
+      ]
     },
     {
       id: 3,
-      title: "Walk & Enter With Control",
-      description: "Train composed, grounded movement.",
+      title: "Walk In Calmly",
+      description: "Move in a steady way.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Why This Matters",
-          text: "Confident people do not rush.\nThey move with intention."
+          text: "Calm people do not rush.\n\nThey move in a steady way."
         },
         {
           type: "bullets",
-          title: "Walking Alignment",
+          title: "Walking Cues",
           items: [
             "Eyes forward",
             "Shoulders relaxed",
-            "Natural arm swing",
-            "Tall spine"
+            "Tall spine",
+            "Natural arm swing"
           ]
         },
         {
           type: "numbered",
-          title: "The First 10 Seconds of Entry",
+          title: "Practice (3 min)",
           items: [
-            "Pause outside.",
-            "Take one breath.",
-            "Chin level. Shoulders soft.",
-            "Enter at 85 to 90% of your normal speed.",
-            "Brief eye contact.",
-            "Small nod."
+            "Pause before you enter.",
+            "Take one slow breath.",
+            "Keep your chin level.",
+            "Relax your shoulders.",
+            "Walk in a little slower than usual.",
+            "Make brief eye contact."
           ]
         },
         {
           type: "callout",
-          title: "Private Confidence Primer",
-          text: "Before an important moment: stand tall for 30 to 60 seconds, feet shoulder-width, chest open, breathe slowly. Then release tension and walk in.",
+          title: "Private Reset",
+          text: "Before an important moment, stand tall for 30 to 60 seconds and breathe slowly. Then walk in.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Check",
+          text: "Did you enter the room in a calm way or a rushed way?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "You are controlling first impressions.\nThis is magnetic composure.",
+          text: "You are making a calm first impression.",
           variant: "win"
         }
       ],
       videos: [
-        {
-          label: "30 Seconds on Power Poses/Amy Cuddy",
-          url: "https://www.youtube.com/watch?v=C4ACeoqEjeA"
-        },
         {
           label: "Be as Confident as a Superhero with this Pose",
           url: "https://www.youtube.com/watch?v=qWuvUifntAc"
@@ -232,33 +239,40 @@ export const day03: Lesson = {
     },
     {
       id: 4,
-      title: "Daily Posture Checkpoints",
-      description: "Build automatic confidence signals.",
+      title: "Practice Calm Posture",
+      description: "Use posture resets during the day.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          text: "Today, run a 10-second posture scan in three moments:"
+          title: "Today's Mission",
+          text: "Do a 10-second posture reset in 3 moments today:"
         },
         {
           type: "numbered",
-          title: "Your 3 Checkpoints",
+          title: "Your 3 Moments",
           items: [
-            "Before a meeting.",
-            "During a conversation.",
-            "When entering a room."
+            "Before a meeting",
+            "During a conversation",
+            "When entering a room"
           ]
         },
         {
           type: "callout",
           title: "10-Second Reset",
-          text: "Plant feet. Grow tall. Open chest. Relax shoulders. Chin level. Slow breath.\n\nUse it in at least 3 real interactions today.",
+          text: "Plant your feet. Stand tall. Open your chest. Relax your shoulders. Chin level. Slow breath.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Check",
+          text: "Which reset felt easiest today?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "You are making confidence automatic.",
+          text: "You are making calm posture a habit.",
           variant: "win"
         }
       ],
@@ -268,42 +282,41 @@ export const day03: Lesson = {
           url: "https://www.youtube.com/watch?v=TdU2l0i2Wh0"
         }
       ]
-    },
-  
+    }
   ],
 
   flashcards: [
     {
       id: 1,
-      question: "What does aligned posture signal?",
-      answer: "Aligned posture signals calm authority, readiness, and ease in the body."
+      question: "What does calm posture look like?",
+      answer: "Feet steady, chest open, shoulders relaxed, and chin level."
     },
     {
       id: 2,
-      question: "What is the 30-Second Scan?",
-      answer: "A quick body check: feet, hips, spine, chest, shoulders, chin, followed by one slow breath."
+      question: "What is the 10-second reset?",
+      answer: "A quick reset: feet steady, stand tall, open chest, relax shoulders, chin level, and slow breath."
     },
     {
       id: 3,
-      question: "What does the Executive Seat communicate?",
-      answer: "Attention, engagement, and calm authority while seated. Feet flat, spine tall, hands visible."
+      question: "How should you sit in a calm way?",
+      answer: "Feet flat, spine tall, chest open, and hands visible."
     },
     {
       id: 4,
-      question: "What is the Private Confidence Primer?",
-      answer: "Standing tall for 30 to 60 seconds in private before an important moment to shift your internal state."
+      question: "What is a private reset?",
+      answer: "Standing tall and breathing slowly before an important moment."
     },
     {
       id: 5,
       question: "Why does posture affect confidence?",
-      answer: "Posture affects breathing and body tension, which changes how steady and confident you feel."
+      answer: "Posture changes your breath and body tension, which changes how steady you feel."
     }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "Which posture best signals calm authority?",
+      question: "Which posture looks calm and steady?",
       options: [
         "Slouched shoulders with head down",
         "Tall posture with relaxed shoulders and open chest",
@@ -316,19 +329,19 @@ export const day03: Lesson = {
       id: 2,
       question: "When entering a room, you should:",
       options: [
-        "Walk in quickly to show energy",
-        "Look at your phone to appear busy",
-        "Pause, breathe, enter at a calm pace with eye contact",
-        "Cross your arms to look serious"
+        "Walk in quickly",
+        "Look at your phone",
+        "Pause, breathe, and walk in calmly",
+        "Cross your arms"
       ],
       correctAnswer: 2
     },
     {
       id: 3,
-      question: "A slight forward lean while seated signals:",
+      question: "A small forward lean while seated shows:",
       options: [
         "Nervousness",
-        "Interest and engagement",
+        "Interest and attention",
         "Discomfort",
         "Impatience"
       ],
@@ -336,21 +349,21 @@ export const day03: Lesson = {
     },
     {
       id: 4,
-      question: "Why are visible hands important while seated?",
+      question: "Why are visible hands useful while seated?",
       options: [
         "They make you look busy",
-        "They signal openness and ease",
+        "They show openness and ease",
         "They reduce movement",
-        "They increase dominance"
+        "They make you look stronger"
       ],
       correctAnswer: 1
     },
     {
       id: 5,
-      question: "The 10-Second Reset should be used:",
+      question: "When should you use the 10-second reset?",
       options: [
         "Only in the morning",
-        "Before a meeting, during conversation, and when entering a room",
+        "Before a meeting, during a talk, and when entering a room",
         "Only when nervous",
         "After a meeting ends"
       ],
@@ -360,18 +373,18 @@ export const day03: Lesson = {
 
   habits: [
     {
-      id: "day3_aligned_posture",
-      title: "Hold an aligned posture",
-      description: "Run a 10-second posture scan at least 3 times today.",
-      reflectivePrompt: "When did I notice myself slouching? How fast did I reset?",
+      id: "day3_posture_reset",
+      title: "10-Sec Posture Reset",
+      description: "3 times today, stand tall and relax your shoulders.",
+      reflectivePrompt: "Did your body feel more steady?",
       durationDays: 5,
       day: 3
     },
     {
-      id: "day3_power_primer",
-      title: "Use the Confidence Primer",
-      description: "Before one challenging moment today, stand tall for 30 to 60 seconds in private.",
-      reflectivePrompt: "How did my body feel after the primer?",
+      id: "day3_calm_entry",
+      title: "Calm Room Entry",
+      description: "Before one talk, pause, breathe, and walk in slowly.",
+      reflectivePrompt: "Did you feel calmer when you entered?",
       durationDays: 5,
       day: 3
     }

@@ -8,56 +8,56 @@ export interface QuizQuestion {
 export const quiz_day24: QuizQuestion[] = [
   {
     id: 1,
-    question: "Where do emotions first appear before the mind reacts?",
+    question: "Where do emotions often show up first?",
     options: [
-      "In conscious thoughts and mental images",
-      "In the body—chest, jaw, stomach, shoulders",
-      "In your words and tone of voice",
-      "In external behavior only"
+      "Only in thoughts",
+      "In the body",
+      "In your voice only",
+      "In other people"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What is cognitive reappraisal?",
+    question: "What can help reduce an emotional spike?",
     options: [
-      "Suppressing emotions until they go away",
-      "Talking to someone about your feelings",
-      "Changing the meaning you give a trigger to a more neutral interpretation",
-      "Repeating a calming phrase out loud"
+      "A more dramatic story",
+      "A calmer explanation",
+      "Talking faster",
+      "Ignoring the feeling"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "How does psychological distancing work?",
+    question: "Why take one step back from the emotion?",
     options: [
-      "Physically leaving the situation that triggers you",
-      "Avoiding emotional topics entirely",
-      "Using your name in third person to observe instead of merge with the emotion",
-      "Counting to 10 before responding"
+      "To disconnect",
+      "To create space",
+      "To avoid people",
+      "To suppress feeling"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 4,
-    question: "What is the purpose of saying 'It sounds like... Did I get that right?'",
+    question: "What should you do before assuming meaning?",
     options: [
-      "To show that you are smarter than the other person",
-      "To verify meaning and replace defensive assumptions with clarity",
-      "To summarize the entire conversation",
-      "To stall while thinking of a response"
+      "React quickly",
+      "Check it",
+      "Stay silent forever",
+      "Change the topic"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "What is emotional authority?",
+    question: "Good emotional control means:",
     options: [
-      "Hiding your emotions to appear strong",
-      "Being in charge of other people's emotional reactions",
-      "Noticing signals early, reframing stories, and responding with choice rather than reaction",
-      "Never showing emotion in professional settings"
+      "Suppressing emotion",
+      "Ignoring emotion",
+      "Noticing and responding with choice",
+      "Avoiding stress"
     ],
     correctAnswer: 2
   }

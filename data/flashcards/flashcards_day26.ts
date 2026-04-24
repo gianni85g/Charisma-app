@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day26: Flashcard[] = [
   {
     id: 1,
-    question: "What are the physical cues of warmth?",
-    answer: "Soft eyes, a small smile, and open posture. These signals make people feel relaxed and safe around you."
+    question: "What does warmth help people feel?",
+    answer: "Warmth helps people feel relaxed and safe."
   },
   {
     id: 2,
-    question: "What are the physical cues of authority?",
-    answer: "Stillness, a slower pace, and calm breath. These signals make people trust that you are in control and reliable."
+    question: "What does clarity help people feel?",
+    answer: "Clarity helps people trust your direction."
   },
   {
     id: 3,
-    question: "What does 'Start Warm, End Strong' mean?",
-    answer: "Open with warmth and full listening, then state your point clearly and close with a slower, firmer final sentence."
+    question: "What is the best sequence in a tense moment?",
+    answer: "Acknowledge first, then guide clearly."
   },
   {
     id: 4,
-    question: "How do boundary statements balance warmth and authority?",
-    answer: "Start with 'I appreciate...' (warmth) then say 'Right now I need...' (authority) in a steady tone. It sets limits without sounding harsh."
+    question: "What makes a boundary effective?",
+    answer: "It is calm, respectful, and direct."
   },
   {
     id: 5,
-    question: "What is balanced charisma?",
-    answer: "Combining kindness with calm authority—opening warmly, leading with clarity, and setting direction without harshness. People both like and respect you."
+    question: "What can a visual anchor do?",
+    answer: "It helps the room focus and makes your words feel more grounded."
   }
 ];

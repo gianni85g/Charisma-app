@@ -8,56 +8,56 @@ export interface QuizQuestion {
 export const quiz_day18: QuizQuestion[] = [
   {
     id: 1,
-    question: "What should you replace vague words with?",
+    question: "What makes a message easier to trust?",
     options: [
-      "More adjectives and descriptions",
-      "Technical jargon",
-      "Specific nouns, numbers, or dates that people can picture",
-      "Longer sentences with more context"
+      "Vague language",
+      "Specific language",
+      "Long explanations",
+      "Big claims"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 2,
-    question: "What does the Evidence, Risk, Next structure provide?",
+    question: "What should come after proof?",
     options: [
-      "A way to argue without emotion",
-      "Balance between optimism and realism, sounding objective and credible",
-      "A method for avoiding difficult conversations",
-      "A structure for complaining professionally"
+      "A long story",
+      "The risk",
+      "A joke",
+      "Extra detail"
     ],
     correctAnswer: 1
   },
   {
     id: 3,
-    question: "What is neutral risk language?",
+    question: "Why should you name risk calmly?",
     options: [
-      "Avoiding any mention of risks",
-      "Using dramatic language to highlight dangers",
-      "Using words like 'constraint' or 'trade-off' instead of blame",
-      "Blaming others while staying polite"
+      "To create drama",
+      "To blame people",
+      "To keep the conversation steady",
+      "To sound formal"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "What three elements should you include when making the next move clear?",
+    question: "What makes a next step clear?",
     options: [
-      "The problem, the cause, and the delay",
-      "The action, who will do it, and when",
-      "The context, the solution, and the risks",
-      "The goal, the path, and the budget"
+      "Say the action, who, and when",
+      "Say it vaguely",
+      "Leave it open",
+      "Only mention the problem"
     ],
-    correctAnswer: 1
+    correctAnswer: 0
   },
   {
     id: 5,
-    question: "What is credible communication?",
+    question: "Clear and credible speaking feels:",
     options: [
-      "Speaking with authority and volume",
-      "Using many examples and stories",
-      "Language that is clear, grounded, specific, fair, and points toward a next step",
-      "Avoiding any expression of uncertainty"
+      "Abstract",
+      "Dramatic",
+      "Grounded and believable",
+      "Confusing"
     ],
     correctAnswer: 2
   }

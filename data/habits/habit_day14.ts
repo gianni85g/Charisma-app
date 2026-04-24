@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day14: HabitDefinition[] = [
   {
-    id: "day14_conversational_thread",
-    title: "Thread Every Conversation",
-    description: "In each conversation today, listen for 2-3 possible threads. Pick one and continue from there instead of asking a new unrelated question.",
+    id: "day14_follow_one_thread",
+    title: "Follow One Thread",
+    description: "In 2 talks, pick one word, topic, or detail they mention and continue from there.",
+    reflectivePrompt: "Did the conversation feel more easy and natural?",
     durationDays: 5,
-    day: 14,
-    reflectivePrompt: "Which thread led to the most natural conversation? When did you feel the urge to over-question?"
+    day: 14
   }
 ];

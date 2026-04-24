@@ -8,26 +8,26 @@ export const flashcards_day4: Flashcard[] = [
   {
     id: 1,
     question: "What do nervous movements do?",
-    answer: "They steal attention and reduce authority."
+    answer: "They distract people and make your message weaker."
   },
   {
     id: 2,
-    question: "What is a parking position?",
-    answer: "A neutral body position that replaces your main fidget."
+    question: "What is a rest position?",
+    answer: "A calm body position that replaces your main fidget."
   },
   {
     id: 3,
-    question: "Why use anchors?",
-    answer: "They create stability before unconscious movement begins."
+    question: "Why use steady points?",
+    answer: "They help your body stay calm before fidgeting starts."
   },
   {
     id: 4,
-    question: "What is gesture with purpose?",
-    answer: "Using one meaningful gesture per key point, then returning to stillness."
+    question: "What are clear gestures?",
+    answer: "One clear gesture for one key point, then your hands rest again."
   },
   {
     id: 5,
-    question: "Why use move → pause → speak?",
-    answer: "It increases clarity and prevents attention splitting."
+    question: "Why use move, pause, speak?",
+    answer: "It helps people focus on your words."
   }
 ];

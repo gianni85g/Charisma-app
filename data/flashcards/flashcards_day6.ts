@@ -7,32 +7,27 @@ export interface Flashcard {
 export const flashcards_day6: Flashcard[] = [
   {
     id: 1,
-    question: "What is the 3-second rule?",
-    answer:
-      "Wait about 3 seconds before adjusting your posture.",
+    question: "What does it mean to speak on the breath?",
+    answer: "It means speaking one short phrase on each exhale."
   },
   {
     id: 2,
-    question: "Why is vocal mirroring important?",
-    answer:
-      "It reduces friction and builds rapport.",
+    question: "Why should you slow down a little?",
+    answer: "It makes your voice sound more clear and calm."
   },
   {
     id: 3,
-    question: "What should you mirror first?",
-    answer:
-      "One small cue, not everything.",
+    question: "What does it mean to finish the last word?",
+    answer: "It means ending the sentence clearly with a lower tone."
   },
   {
     id: 4,
-    question: "What should you do if mirroring feels fake?",
-    answer:
-      "Stop and return to your natural style.",
+    question: "What should replace filler words?",
+    answer: "A short pause."
   },
   {
     id: 5,
-    question: "What is the fastest way to build rapport?",
-    answer:
-      "Matching vocal pace at the start of a conversation.",
+    question: "Why does slowing down help?",
+    answer: "It makes your voice sound more clear and calm."
   },
 ];

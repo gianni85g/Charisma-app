@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day5: QuizQuestion[] = [
   {
     id: 1,
-    question: "What comes first in the Reflect and Invite loop?",
+    question: "What does the 5-4-3-2-1 reset focus on?",
     options: [
-      "Give advice",
-      "Reflect what you heard",
-      "Ask many questions",
-      "Share your story",
+      "Memories",
+      "Future plans",
+      "Your senses",
+      "Problem solving"
     ],
-    correctAnswer: 1,
+    correctAnswer: 2
   },
   {
     id: 2,
-    question: "What does the 2-beat pause help you avoid?",
+    question: "What is the purpose of muscle release?",
     options: [
-      "Silence",
-      "Listening",
-      "Interrupting",
-      "Eye contact",
+      "To increase energy",
+      "To help the body relax",
+      "To speak louder",
+      "To think faster"
     ],
-    correctAnswer: 2,
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "Why should you label emotions?",
+    question: "Why does naming a feeling help?",
     options: [
-      "To sound smart",
-      "To end the conversation",
-      "To build emotional safety",
-      "To give advice",
+      "It makes the feeling stronger",
+      "It helps you react faster",
+      "It makes the feeling clearer",
+      "It hides the feeling"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "What should you avoid unless asked?",
+    question: "What does STOP stand for?",
     options: [
-      "Listening",
-      "Summarizing",
-      "Giving advice",
-      "Asking questions",
+      "Sit, Think, Observe, Perform",
+      "Stop, Take a breath, Observe, Proceed",
+      "Slow, Talk, Organize, Pause",
+      "Stand, Turn, Open, Present"
     ],
-    correctAnswer: 2,
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "Which question supports active listening?",
+    question: "Why does calm presence build trust?",
     options: [
-      "Why didn’t you fix it?",
-      "Are you sure?",
-      "What feels hardest right now?",
-      "Did you do it wrong?",
+      "It shows control and stability",
+      "It increases speed",
+      "It avoids silence",
+      "It impresses people"
     ],
-    correctAnswer: 2,
+    correctAnswer: 0
   },
 ];

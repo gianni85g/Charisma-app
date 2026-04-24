@@ -3,8 +3,8 @@ import { Lesson } from "./types";
 export const day20: Lesson = {
   id: 20,
   day: 20,
-  title: "Expression Integration",
-  description: "Assess your speaking tools and combine them under pressure.",
+  title: "Complete Module 2: Expression",
+  description: "Review your speaking tools and combine them in real situations.",
   estimatedDurationMinutes: 15,
 
   skillName: "Expression Integration",
@@ -16,7 +16,7 @@ export const day20: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "A skill becomes real when you can use it under pressure.\n\nNot in theory.\nIn a real moment.\n\nToday you stop practicing in pieces.\nToday you blend your tools.\n\nKeep it simple.\nUse what you can, not everything at once."
+      text: "A skill becomes real when you can use it under pressure.\n\nNot in theory.\nIn a real moment.\n\nToday you stop practicing in pieces.\nYou start using your tools together.\n\nKeep it simple.\nUse what you can, not everything at once."
     },
     {
       type: "paragraph",
@@ -26,25 +26,54 @@ export const day20: Lesson = {
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Real presence is integration.\n\nPause.\nVoice.\nGesture.\nClarity.\n\nAll working together in one moment.\nToday you train that shift."
+      text: "Real communication is integration.\n\nPause.\nVoice.\nGesture.\nClarity.\n\nWorking together in one moment.\nThat is what you train today."
     }
   ],
 
-  identityShift: "You are becoming someone who communicates with fluid confidence.\nYou are not trying to remember every tool.\nYou are becoming someone who:\n\u2022 Uses strengths naturally\n\u2022 Improves weak spots intentionally\n\u2022 Stays composed under challenge\nThat is integrated expression.",
+  identityShift:
+    "You are becoming someone who communicates with calm control.\nYou are not trying to use everything.\nYou are becoming someone who:\n• Uses strengths naturally\n• Improves weak spots step by step\n• Stays composed under pressure\nThat is integrated expression.",
 
   reflectionPrompts: [
     "Which skill helped me most today?",
     "Which skill disappeared under pressure?",
-    "Tomorrow I will focus on one tool that I want to keep stronger."
+    "Tomorrow I will focus on one tool I want to keep stronger."
+  ],
+  videos: [
+    {
+      label: "9 Habits for Clearer Speaking",
+      url: "https://www.youtube.com/watch?v=PiNN-HmHu7A"
+    },
+    {
+      label: "The 110 Techniques of Communication and Public Speaking | TEDx",
+      url: "https://www.youtube.com/watch?v=K0pxo-dS9Hc"
+    },
+    {
+      label: "How to Speak with Confidence 6 Tips",
+      url: "https://www.youtube.com/watch?v=tt6kECewfIU"
+    },
+    {
+      label: "5 Speaking Traps that Make Smart People Look Insecure",
+      url: "https://www.youtube.com/watch?v=9Uzvqk4Q4LM"
+    }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Assess Your Phase 2 Skills",
-      description: "Score your current communication tools.",
+      title: "Review Your Expression Skills",
+      description: "See what is strong and what fades under pressure.",
       content: "",
       structuredContent: [
+        {
+          type: "paragraph",
+          title: "What You Might Feel",
+          text: "Some skills may feel natural now.\nOthers may disappear when you speak.\nThat is normal.\nThis step helps you see clearly."
+        },
+        {
+          type: "paragraph",
+          title: "The Insight",
+          text: "You improve faster when you know what is strong and what needs work."
+        },
         {
           type: "bullets",
           title: "Rate yourself from 1 to 5 on:",
@@ -52,24 +81,31 @@ export const day20: Lesson = {
             "Expressive voice",
             "Pausing",
             "Gestures",
-            "Group attention",
+            "Clarity",
             "Storytelling"
           ]
         },
         {
           type: "callout",
           title: "Check",
-          text: "Which skill is strongest? Which needs work?",
+          text: "Which skill is strongest? Which disappears under pressure?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are measuring real progress.",
+          text: "You are seeing your real level clearly.",
           variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "9 Habits for Clearer Speaking",
+          url: "https://www.youtube.com/watch?v=PiNN-HmHu7A"
         }
       ]
     },
+
     {
       id: 2,
       title: "Combine One Strength + One Weakness",
@@ -78,109 +114,220 @@ export const day20: Lesson = {
       structuredContent: [
         {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
             "Pick one strong skill.",
-            "Pick one weak skill.",
-            "Use both in a low-stakes conversation today."
+            "Pick one weaker skill.",
+            "Use both in one low-pressure conversation."
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "Strong: clear structure\nWeak: pausing\n\nYou explain a point clearly and add one pause before your key message.",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "Strong skill:\nClear structure\n\nWeaker skill:\nPausing\n\nYou explain your point clearly and add one short pause before your key sentence.\n\nOne strong skill helps support one weaker skill.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
-          text: "Did the strong skill support the weaker one?",
+          text: "Did the strong skill make the weaker one easier to use?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are moving from practice to integration.",
-          variant: "win"
-        }
-      ]
-    },
-    {
-      id: 3,
-      title: "Use the Pushback Pivot",
-      description: "Stay warm and structured when challenged.",
-      content: "",
-      structuredContent: [
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Pause one second.",
-            "Keep open body language.",
-            "Validate the concern.",
-            "Return to your point clearly."
-          ]
-        },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "\"I see your concern about timing. That makes sense. We still need to move forward, so let's keep the current plan and adjust if needed.\"",
-            variant: "example"
-          },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you stay calmer during disagreement?",
-          variant: "check"
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are building resilient confidence.",
+          text: "You are starting to combine your tools.",
           variant: "win"
         }
       ],
       videos: [
         {
-          label: "How to Stop People from Cutting You Off in Conversation",
-          url: "https://www.youtube.com/watch?v=9e7rpz5mEXA"
+          label: "The 110 Techniques of Communication and Public Speaking | TEDx",
+          url: "https://www.youtube.com/watch?v=K0pxo-dS9Hc"
         }
       ]
     },
+
     {
-      id: 4,
-      title: "Choose One Focus for Next Week",
-      description: "Go deeper on one communication skill.",
+      id: 3,
+      title: "Stay Clear Under Pushback",
+      description: "Stay calm and structured when challenged.",
       content: "",
       structuredContent: [
         {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
-            "Choose your lowest-scoring skill.",
-            "Write one if-then plan for tomorrow.",
-            "Let the other skills run lightly in the background."
+            "Pause one second.",
+            "Keep open body language.",
+            "Acknowledge the concern.",
+            "Return to your point clearly."
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "\"If I start speaking too fast, then I will pause and slow down before my next sentence.\"",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "Someone says:\n\"I don't think this timing works.\"\n\nYou pause and say:\n\"I see the concern about timing. That makes sense. I still think we should move forward and adjust if needed.\"\n\nYou stay calm, but you stay clear.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
-          text: "Does this reduce overwhelm?",
+          text: "Did you stay calm and clear at the same time?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are choosing depth over perfection.",
+          text: "You are handling pressure with control.",
           variant: "win"
         }
+      ],
+      videos: [
+        {
+          label: "5 Speaking Traps that Make Smart People Look Insecure",
+          url: "https://www.youtube.com/watch?v=9Uzvqk4Q4LM"
+        }
       ]
+    },
+
+    {
+      id: 4,
+      title: "Pick One Skill for Next Week",
+      description: "Focus on one skill to improve faster.",
+      content: "",
+      structuredContent: [
+        {
+          type: "numbered",
+          title: "Your Practice",
+          items: [
+            "Choose your lowest-scoring skill.",
+            "Write one simple if-then plan.",
+            "Keep the focus small."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Example",
+          text: "If-then plan:\n\"If I start speaking too fast, then I will pause before my next sentence.\"\n\nOne clear focus helps you improve faster.",
+          variant: "example"
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Is your focus simple and realistic?",
+          variant: "check"
+        },
+        {
+          type: "callout",
+          title: "Small Win",
+          text: "You are improving one thing at a time.",
+          variant: "win"
+        }
+      ],
+      videos: [
+        {
+          label: "How to Speak with Confidence 6 Tips",
+          url: "https://www.youtube.com/watch?v=tt6kECewfIU"
+        }
+      ]
+    }
+  ],
+
+  flashcards: [
+    {
+      id: 1,
+      question: "Why review your skills?",
+      answer: "To see what is strong and what needs work."
+    },
+    {
+      id: 2,
+      question: "Why combine one strength with one weakness?",
+      answer: "A strong skill helps support a weaker one."
+    },
+    {
+      id: 3,
+      question: "What should you do first under pushback?",
+      answer: "Pause."
+    },
+    {
+      id: 4,
+      question: "Why choose one focus skill?",
+      answer: "To improve faster without overload."
+    },
+    {
+      id: 5,
+      question: "What is integration?",
+      answer: "Using multiple skills together in real situations."
+    }
+  ],
+
+  quiz: [
+    {
+      id: 1,
+      question: "What helps you improve faster?",
+      options: [
+        "Using everything at once",
+        "Knowing your strengths and weaknesses",
+        "Ignoring weak points",
+        "Only practicing theory"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 2,
+      question: "What is a good integration strategy?",
+      options: [
+        "Use only weak skills",
+        "Use one strong and one weak skill",
+        "Avoid conversations",
+        "Use all skills at once"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 3,
+      question: "What should you do under pushback first?",
+      options: [
+        "Interrupt",
+        "Talk faster",
+        "Pause",
+        "Change topic"
+      ],
+      correctAnswer: 2
+    },
+    {
+      id: 4,
+      question: "Why pick one focus skill?",
+      options: [
+        "To avoid effort",
+        "To improve one thing clearly",
+        "To sound better instantly",
+        "To simplify thinking"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 5,
+      question: "Integrated expression means:",
+      options: [
+        "Using one skill well",
+        "Using multiple skills together",
+        "Speaking louder",
+        "Talking longer"
+      ],
+      correctAnswer: 1
+    }
+  ],
+
+  habits: [
+    {
+      id: "day20_combine_skills",
+      title: "One Strength + One Weakness",
+      description: "In 1 conversation, use one strong skill and add one weaker skill (pause, gesture, or clear structure).",
+      durationDays: 5,
+      day: 20,
+      reflectivePrompt: "Did I add one weaker skill while staying clear and natural?"
     }
   ]
 };

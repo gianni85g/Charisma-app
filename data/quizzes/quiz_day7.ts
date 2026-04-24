@@ -8,57 +8,32 @@ export interface QuizQuestion {
 export const quiz_day7: QuizQuestion[] = [
   {
     id: 1,
-    question: "What does the 5-4-3-2-1 technique focus on?",
-    options: [
-      "Memories",
-      "Future planning",
-      "Physical senses",
-      "Problem solving",
-    ],
-    correctAnswer: 2,
+    question: "Facing someone directly can feel:",
+    options: ["Relaxing", "Collaborative", "Confrontational", "Neutral"],
+    correctAnswer: 2
   },
   {
     id: 2,
-    question: "What is the purpose of muscle release?",
-    options: [
-      "Increase energy",
-      "Remove stiffness",
-      "Speak louder",
-      "Think faster",
-    ],
-    correctAnswer: 1,
+    question: "What creates subtle distance?",
+    options: ["Eye contact", "Open posture", "Objects in front of your body", "Smiling"],
+    correctAnswer: 2
   },
   {
     id: 3,
-    question: "Box breathing helps regulate the:",
-    options: [
-      "Vocabulary",
-      "Nervous system",
-      "Memory",
-      "Posture only",
-    ],
-    correctAnswer: 1,
+    question: "A slight lean-in shows:",
+    options: ["Discomfort", "Confidence", "Attention", "Distance"],
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "What does STOP stand for?",
-    options: [
-      "Sit, Think, Observe, Perform",
-      "Stop, Take a breath, Observe, Proceed",
-      "Slow, Talk, Organize, Pause",
-      "Stand, Turn, Open, Present",
-    ],
-    correctAnswer: 1,
+    question: "If someone leans back, you should:",
+    options: ["Lean closer", "Stay the same", "Give more space", "Look away"],
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "Why does calm presence build trust?",
-    options: [
-      "It shows control and stability",
-      "It increases speed",
-      "It avoids silence",
-      "It impresses others",
-    ],
-    correctAnswer: 0,
-  },
+    question: "Good use of space feels:",
+    options: ["Dominant", "Invasive", "Open and comfortable", "Strict"],
+    correctAnswer: 2
+  }
 ];

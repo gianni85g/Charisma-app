@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day25: HabitDefinition[] = [
   {
-    id: "day25_one_i_statement",
-    title: "Use One 'I' Statement Daily",
-    description: "Once per day, replace a 'we all' or general statement with a direct 'I' statement. Own your perspective clearly and briefly.",
-    durationDays: 5,
-    day: 25,
-    reflectivePrompt: "Which 'I' statement felt most honest today? Did people respond differently to it?"
+    id: "day25_say_one_true_thing",
+    title: "One True Sentence",
+    description: "In 1 conversation, state your view in 1 short I sentence.",
+    reflectivePrompt: "Was it clear and direct?",
+    durationDays: 6,
+    day: 25
   }
 ];

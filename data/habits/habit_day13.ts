@@ -2,11 +2,13 @@ import { HabitDefinition } from "./types";
 
 export const habit_day13: HabitDefinition[] = [
   {
-    id: "day13_intentional_gesture",
-    title: "One Intentional Gesture Per Conversation",
-    description: "In each conversation today, use at least one deliberate gesture—open palms, counting on fingers, or the steeple—then return to neutral.",
+    id: "day13_visual_clarity",
+    title: "Clear Gesture Loop",
+    description:
+      "In 2 conversations, use one count, open, or detail gesture for one idea, then return to stillness.",
+    reflectivePrompt:
+      "Did my gesture match the meaning? Did I stop moving after the point?",
     durationDays: 5,
-    day: 13,
-    reflectivePrompt: "Which gesture felt most natural? Did your body language support or distract from your message?"
+    day: 13
   }
 ];

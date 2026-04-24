@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day11: QuizQuestion[] = [
   {
     id: 1,
-    question: "What happens when you lower your volume for an important point?",
+    question: "Speaking softer on an important point can:",
     options: [
-      "People get confused and lose attention",
-      "People lean in and pay closer attention",
-      "The message becomes less credible",
-      "It signals low confidence"
+      "Make the message weaker",
+      "Make people listen more closely",
+      "Make you sound faster",
+      "Remove emotion"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What does a monotone voice create in listeners?",
+    question: "If your voice does not change, it can sound:",
     options: [
-      "A sense of calm authority",
-      "Clearer understanding of the message",
-      "A robotic feeling that loses engagement",
-      "More trust in the speaker"
+      "Warm",
+      "Calm",
+      "Flat",
+      "Clear"
     ],
     correctAnswer: 2
   },
   {
     id: 3,
-    question: "When is sharp rhythm most effective?",
+    question: "Short rhythm often sounds:",
     options: [
-      "When telling personal stories",
-      "When speaking about emotions",
-      "When stating facts or lists",
-      "When slowing down for reflection"
+      "Clear and strong",
+      "Soft and quiet",
+      "Long and slow",
+      "Flat and weak"
     ],
-    correctAnswer: 2
+    correctAnswer: 0
   },
   {
     id: 4,
-    question: "What is the correct way to highlight one word?",
+    question: "What should you do with one important word?",
     options: [
-      "Say every word with equal emphasis",
-      "Pause before it, say it with more energy, then finish normally",
-      "Say the whole sentence louder",
-      "Use a different language to emphasize it"
+      "Ignore it",
+      "Say it faster",
+      "Make it stand out",
+      "Remove it"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "What does expressive vocal control rely on?",
+    question: "Vocal variety helps your voice sound:",
     options: [
-      "Speaking as loudly as possible",
-      "Repeating the key message three times",
-      "Intentional changes in volume, pitch, and rhythm",
-      "Talking faster to hold attention"
+      "More clear and alive",
+      "More confusing",
+      "More quiet",
+      "More rushed"
     ],
-    correctAnswer: 2
+    correctAnswer: 0
   }
 ];

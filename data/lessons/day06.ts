@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day06: Lesson = {
   id: 6,
   day: 6,
-  title: "Voice, Pace & Clear Endings",
-  description: "Speak with calm authority. Land every sentence.",
+  title: "Calm, Clear Voice",
+  description: "Slow down, speak clearly, and finish your sentences well.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Vocal Authority",
-  identityFrame: "A person whose voice sounds calm, clear, and confident.",
+  skillName: "Calm Voice",
+  identityFrame: "A person whose voice sounds calm, clear, and steady.",
 
   content: "",
 
@@ -16,55 +16,64 @@ export const day06: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "You’ve learned to control your body and your reactions.\n\nNow, how do you sound?\n\nYour voice must reflect your calm.\n\nToday, you train vocal delivery.\n\nYour voice becomes steady, clear, and controlled."
+      text: "You have learned to calm your body and your reactions.\nNow listen to your voice.\nYour voice should match your calm.\nToday, you train how you sound.\nYour voice becomes more steady, clear, and controlled."
     },
     {
       type: "paragraph",
       title: "Why This Matters",
-      text: "Your voice signals confidence.\n\nPeople judge confidence by how you sound, not just what you say.\n\nRushed speech, rising pitch, and filler words weaken your message.\n\nControlled pacing and clear endings build authority."
+      text: "People hear confidence in your voice, not only in your words.\nRushed speech, rising endings, and filler words weaken your message.\nSlow pace and clear endings make you sound more sure."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Slow down and land your words.\n\nConfident speakers do not talk louder.\n\nThey slow down.\nThey pause.\nThey finish clearly.\n\nToday, you practice vocal control."
+      text: "Slow down and finish your words clearly.\nCalm speakers do not need to talk louder.\nThey slow down.\nThey pause.\nThey finish clearly.\nToday, you practice vocal control."
     }
   ],
 
-  identityShift: "You are becoming someone who speaks with calm authority.\n\nYou speak on the breath.\nYou slow down.\nYou finish clearly.\n\nYour voice now reflects control.",
+  identityShift:
+    "You are becoming someone who speaks in a calm and clear way.\nYou speak on the breath.\nYou slow down.\nYou finish clearly.\nYour voice now shows control.",
 
   reflectionPrompts: [
-    "When did slower speech improve my message?",
-    "Did I land the last word clearly?",
+    "When did slower speech make my message clearer?",
+    "Did I finish the last word clearly?",
     "When did I notice filler words?",
-    "Which vocal habit will I train tomorrow?"
+    "Which voice habit will I train tomorrow?"
   ],
 
   videos: [
     {
-      label: "What is Uptalk",
-      url: "https://www.youtube.com/watch?v=HEfMwri22SM"
+      label: "Breathing Exercises for Confident Public Speaking",
+      url: "https://www.youtube.com/watch?v=dyIoUMwD7Xw"
     },
     {
-      label: "Stop Filler Words: Speak Clearly",
-      url: "https://www.youtube.com/shorts/a1kiIw4zJUk"
+      label: "The 2 Biggest Benefits of Pausing",
+      url: "https://www.youtube.com/watch?v=_L4VGA1EiXk"
+    },
+    {
+      label: "Downward Inflection",
+      url: "https://www.youtube.com/watch?v=27X3f8vzM20"
+    },
+    {
+      label: "Train Your Voice to Sound Deep and Powerful",
+      url: "https://www.youtube.com/watch?v=ixaozqMjJ5w"
     }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Breath-Paced Delivery",
-      description: "Speak one phrase per exhale.",
+      title: "Speak on the Breath",
+      description: "Speak one short phrase on each exhale.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "When speech is tied to breath, it sounds grounded and calm."
+          title: "The Insight",
+          text: "When you speak with the breath, your voice sounds calmer.\nIt also helps you avoid rushing."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Practice (3 min)",
           items: [
             "Relax your jaw.",
             "Take a quiet inhale.",
@@ -74,14 +83,14 @@ export const day06: Lesson = {
         },
         {
           type: "callout",
-          title: "Insight",
-          text: "You say: My name is... on the exhale. Pause. I work in... on the next exhale. The pace feels steady.",
+          title: "Use It",
+          text: "Say one short sentence on one breath. Pause. Then say the next sentence on the next breath.",
           variant: "insight"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You sound grounded and composed.",
+          text: "You sound calm and steady.",
           variant: "win"
         }
       ],
@@ -94,35 +103,40 @@ export const day06: Lesson = {
     },
     {
       id: 2,
-      title: "The 80% Speed Rule",
-      description: "Slow your speech to increase clarity.",
+      title: "Slow Down a Little",
+      description: "Speak a little slower to sound more clear.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "When you slow down slightly, people listen more carefully and interrupt less."
+          title: "What You Might Feel",
+          text: "At first, slower speech may feel strange.\nIt may feel too slow.\nThat is normal.\nTo other people, it usually sounds clear and calm."
+        },
+        {
+          type: "paragraph",
+          title: "The Insight",
+          text: "When you slow down a little, people listen more carefully.\nYour words also sound more clear."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Practice (3 min)",
           items: [
-            "Record yourself saying a short introduction.",
+            "Record a short introduction.",
             "Play it back.",
-            "Repeat at 80% speed.",
-            "Add a small pause after commas."
+            "Say it again a little slower than normal.",
+            "Add a small pause after each main idea."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
-          text: "Normal speed: Hi-I'm-Alex-and-I-work-in-marketing. 80% speed: Hi. I am Alex. I work in marketing. Much clearer.",
+          title: "Use It",
+          text: "First version: Hi I'm Alex and I work in marketing.\nSecond version: Hi. I'm Alex. I work in marketing.\nThe slower version sounds clearer.",
           variant: "insight"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "Clarity signals confidence.",
+          text: "Clear speech sounds more confident.",
           variant: "win"
         }
       ],
@@ -135,42 +149,40 @@ export const day06: Lesson = {
     },
     {
       id: 3,
-      title: "Land the Last Word",
-      description: "Use downward inflection to sound certain.",
+      title: "Finish the Last Word",
+      description: "End your sentence with a lower tone.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Rising pitch sounds uncertain. A clear ending sounds decisive."
+          title: "The Insight",
+          text: "Rising endings can sound unsure.\nA lower ending sounds more clear and sure."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Practice (3 min)",
           items: [
-            "Say: This is my plan. Lower pitch on plan.",
-            "Say: I will handle it. Lower pitch on it.",
-            "Finish the last syllable fully before breathing."
+            "Say: This is my plan.",
+            "Lower your tone on plan.",
+            "Say: I will handle it.",
+            "Lower your tone on it.",
+            "Finish the last word fully before you breathe again."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
-          text: "Compare: I think this could work? vs I think this could work. The second sounds certain.",
+          title: "Use It",
+          text: "Compare these two endings.\nThis could work?\nThis could work.\nThe second sounds more sure.",
           variant: "insight"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You sound decisive.",
+          text: "You sound more sure.",
           variant: "win"
         }
       ],
       videos: [
-        {
-          label: "What is Uptalk",
-          url: "https://www.youtube.com/watch?v=HEfMwri22SM"
-        },
         {
           label: "Downward Inflection",
           url: "https://www.youtube.com/watch?v=27X3f8vzM20"
@@ -179,43 +191,39 @@ export const day06: Lesson = {
     },
     {
       id: 4,
-      title: "Replace Fillers with Silence",
-      description: "Remove filler words. Use silence instead.",
+      title: "Pause Instead of Fillers",
+      description: "Use a short pause instead of filler words.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Filler words reduce authority. Silence increases it."
+          title: "The Insight",
+          text: "Filler words weaken your message.\nA short pause makes it stronger."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Practice (3 min)",
           items: [
-            "Notice your most common filler.",
+            "Notice your most common filler word.",
             "When you feel it coming, close your lips.",
-            "Pause one second.",
+            "Pause for one second.",
             "Continue with a clear sentence."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
-          text: "Instead of: So um I think... you say: [pause] I think... The pause adds weight.",
+          title: "Use It",
+          text: "Instead of saying: um, I think...\nyou pause and say: I think...\nThe pause sounds stronger.",
           variant: "insight"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "Silence becomes your authority tool.",
+          text: "Silence makes your words stronger.",
           variant: "win"
         }
       ],
       videos: [
-        {
-          label: "Stop Filler Words: Speak Clearly",
-          url: "https://www.youtube.com/shorts/a1kiIw4zJUk"
-        },
         {
           label: "Train Your Voice to Sound Deep and Powerful",
           url: "https://www.youtube.com/watch?v=ixaozqMjJ5w"
@@ -227,41 +235,41 @@ export const day06: Lesson = {
   flashcards: [
     {
       id: 1,
-      question: "What is breath-paced delivery?",
-      answer: "Speaking one phrase per exhale."
+      question: "What does it mean to speak on the breath?",
+      answer: "It means speaking one short phrase on each exhale."
     },
     {
       id: 2,
-      question: "What is the 80% speed rule?",
-      answer: "Speak slightly slower than your natural speed."
+      question: "Why should you slow down a little?",
+      answer: "It makes your voice sound more clear and calm."
     },
     {
       id: 3,
-      question: "What does landing the last word mean?",
-      answer: "Finishing your sentence clearly with a downward tone."
+      question: "What does it mean to finish the last word?",
+      answer: "It means ending the sentence clearly with a lower tone."
     },
     {
       id: 4,
       question: "What should replace filler words?",
-      answer: "Silence."
+      answer: "A short pause."
     },
     {
       id: 5,
-      question: "Why does slowing down increase authority?",
-      answer: "Clarity signals confidence and control."
+      question: "Why does slowing down help?",
+      answer: "It makes your voice sound more clear and calm."
     }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "Breath-paced delivery helps you avoid sounding:",
+      question: "Speaking on the breath helps you avoid sounding:",
       options: ["Confident", "Clear", "Rushed", "Calm"],
       correctAnswer: 2
     },
     {
       id: 2,
-      question: "The 80% rule improves:",
+      question: "Slowing down a little improves:",
       options: ["Volume", "Clarity", "Vocabulary", "Pitch"],
       correctAnswer: 1
     },
@@ -273,13 +281,13 @@ export const day06: Lesson = {
     },
     {
       id: 4,
-      question: "Fillers weaken your message because they:",
-      options: ["Add clarity", "Increase energy", "Create vocal clutter", "Raise authority"],
+      question: "Filler words weaken your message because they:",
+      options: ["Add clarity", "Increase energy", "Create extra noise", "Raise authority"],
       correctAnswer: 2
     },
     {
       id: 5,
-      question: "Silence can signal:",
+      question: "A short pause can signal:",
       options: ["Confusion", "Confidence", "Nervousness", "Weakness"],
       correctAnswer: 1
     }
@@ -287,10 +295,10 @@ export const day06: Lesson = {
 
   habits: [
     {
-      id: "day6_vocal_control",
-      title: "One Phrase per Breath",
-      description: "Speak one phrase per exhale.",
-      reflectivePrompt: "Did I control my pace and avoid rushing?",
+      id: "day6_slow_clear_voice",
+      title: "Slow, Clear Voice",
+      description: "In 2 talks, slow down and finish your last word clearly.",
+      reflectivePrompt: "Did I sound more calm and clear?",
       durationDays: 5,
       day: 6
     }

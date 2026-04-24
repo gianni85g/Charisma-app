@@ -2,14 +2,12 @@ import { HabitDefinition } from "./types";
 
 export const habit_day8: HabitDefinition[] = [
   {
-    id: "day8_vocal_control",
-    title: "One Phrase per Breath",
-    description:
-      "Say one phrase, then exhale.",
-    reflectivePrompt:
-      "Did I control my breath and avoid rushing?",
-    durationDays: 5,
-    day: 8,
+    id: "day8_make_them_feel_heard",
+    title: "Make Them Feel Heard",
+    description: "In 2 talks, reflect one sentence before sharing your view.",
+    reflectivePrompt: "Did the other person feel understood?",
+    durationDays: 7,
+    day: 8
   },
 
 ];

@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day28: Flashcard[] = [
   {
     id: 1,
-    question: "Why should you find the merit before disagreeing?",
-    answer: "Acknowledging what is valid in their idea makes people feel understood, which lowers defensiveness and makes them more open to your concern."
+    question: "Why find the merit first?",
+    answer: "Because naming what is valid helps the other person feel understood."
   },
   {
     id: 2,
-    question: "What is the Steelman Framework?",
-    answer: "Summarize their view fairly, confirm you understood it, state one thing you agree with, then add your concern—representing their idea at its best."
+    question: "What is the steelman framework?",
+    answer: "It means restating the other person’s view fairly before adding your concern."
   },
   {
     id: 3,
-    question: "How does defining a small test resolve disagreement?",
-    answer: "A low-risk, time-bound test with one metric shifts the conversation from opinion to evidence, turning conflict into collaborative problem-solving."
+    question: "Why define a small test?",
+    answer: "Because a test moves the conversation from opinion to evidence."
   },
   {
     id: 4,
-    question: "How does inviting their response support commitment?",
-    answer: "Asking what they would change and adjusting together creates shared ownership. People support plans they helped create."
+    question: "Why invite response?",
+    answer: "Because people support plans more when they help shape them."
   },
   {
     id: 5,
-    question: "What is the Steelman Approach?",
-    answer: "A way of disagreeing that finds merit first, presents the other person's best case fairly, and then challenges ideas rather than attacking people."
+    question: "What makes disagreement respectful?",
+    answer: "Staying calm, fair, clear, and focused on the idea instead of attacking the person."
   }
 ];

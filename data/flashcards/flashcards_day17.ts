@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day17: Flashcard[] = [
   {
     id: 1,
-    question: "What are the four parts of the 4S Story?",
-    answer: "Situation (what was happening), Struggle (what went wrong), Solution (what you did), Success (what changed)."
+    question: "What are the 4 parts of the story?",
+    answer: "Situation, struggle, solution, success."
   },
   {
     id: 2,
-    question: "Why should you start a story with curiosity?",
-    answer: "Starting at the most interesting moment creates immediate attention. People stay with you if the first line makes them want the next one."
+    question: "Why start where it gets interesting?",
+    answer: "It helps people want to hear the next line."
   },
   {
     id: 3,
-    question: "How does using one metric improve a story?",
-    answer: "A single number anchors the result and makes the story more credible by blending emotion with evidence."
+    question: "Why use one clear result?",
+    answer: "It makes the story feel more real and believable."
   },
   {
     id: 4,
-    question: "How do 'but' and 'so' improve storytelling?",
-    answer: "They create movement and conflict instead of listing events. 'But' introduces the struggle, 'so' shows the response and result."
+    question: "Why use \"but\" and \"so\"?",
+    answer: "They make the story move."
   },
   {
     id: 5,
-    question: "What is the target length for a 4S story?",
-    answer: "Under 60 seconds. Concise storytelling keeps the point clear and holds attention without losing the listener."
+    question: "Why keep stories short?",
+    answer: "It helps people follow the point."
   }
 ];

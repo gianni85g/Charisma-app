@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day14: Flashcard[] = [
   {
     id: 1,
-    question: "What is conversational threading?",
-    answer: "Picking one part of what the other person said and continuing from there with a comment and a light question."
+    question: "What is a conversation thread?",
+    answer: "One part of what the other person said that you can continue."
   },
   {
     id: 2,
-    question: "How does the conversational echo work?",
-    answer: "Repeat 1 to 3 of their last important words back with an upward tone, then stay silent. This invites them to say more naturally."
+    question: "What does echoing do?",
+    answer: "It helps the other person say more."
   },
   {
     id: 3,
-    question: "What is the rule for sharing briefly?",
-    answer: "Match their topic with a short memory or opinion under 20 seconds, then return the focus to them with a question."
+    question: "Why should you share briefly?",
+    answer: "It keeps the conversation balanced without making it about you."
   },
   {
     id: 4,
-    question: "How do you recover the flow after silence?",
-    answer: "Accept the silence, notice the environment, make one positive observation, then link it to one light question."
+    question: "What can restart a quiet conversation?",
+    answer: "A simple observation and a light question."
   },
   {
     id: 5,
-    question: "What is social ease?",
-    answer: "The ability to keep conversations moving naturally by listening for threads, sharing briefly, and recovering smoothly from silence."
+    question: "Why does flow matter in conversation?",
+    answer: "It makes the conversation feel easier and more natural."
   }
 ];

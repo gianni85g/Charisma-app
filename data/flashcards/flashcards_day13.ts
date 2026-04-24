@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day13: Flashcard[] = [
   {
     id: 1,
-    question: "What is the gesture box?",
-    answer: "An imaginary zone from waist to chest where gestures should stay. Keeping gestures inside reduces visual noise and looks more controlled."
+    question: "Why keep gestures small?",
+    answer: "Smaller gestures are easier to control and create less visual noise."
   },
   {
     id: 2,
-    question: "What do open palms signal to others?",
-    answer: "Open palms signal openness, honesty, and calm. They make your message feel softer and more trustworthy."
+    question: "What do open palms show?",
+    answer: "They show openness and can make your message feel more trustworthy."
   },
   {
     id: 3,
-    question: "How should gestures relate to what you are saying?",
-    answer: "Each gesture should support one meaning—counting for lists, a pinch for detail, open hands for bigger ideas. Return to neutral after each."
+    question: "Why should a gesture match the message?",
+    answer: "It makes the idea easier to understand."
   },
   {
     id: 4,
-    question: "What is the steeple position used for?",
-    answer: "The steeple (fingertips lightly touching) is a calm rest position used while listening or pausing. It signals quiet authority."
+    question: "What is a calm rest position?",
+    answer: "A natural hand position you return to when you are not gesturing."
   },
   {
     id: 5,
-    question: "What is visual confidence?",
-    answer: "Using purposeful, controlled body language—moving with intention, using open signals—so you look clear and trustworthy."
+    question: "Why does body language matter?",
+    answer: "It helps people trust and understand your message."
   }
 ];

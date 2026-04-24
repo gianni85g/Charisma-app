@@ -7,27 +7,27 @@ export interface Flashcard {
 export const flashcards_day9: Flashcard[] = [
   {
     id: 1,
-    question: "What is the Morning Alignment?",
-    answer: "A 60-second reset using posture, breath, and intention."
+    question: "What is natural mirroring?",
+    answer: "It is gently matching one small cue in the other person."
   },
   {
     id: 2,
-    question: "What are the three parts of the Triple-Threat?",
-    answer: "Open posture, calm breath, clear voice."
+    question: "Why should mirroring stay small?",
+    answer: "Because too much matching feels fake."
   },
   {
     id: 3,
-    question: "What is a Presence Touchpoint?",
-    answer: "A daily cue that reminds you to reset and be present."
+    question: "What can you match in body language?",
+    answer: "Posture, lean, or head angle."
   },
   {
     id: 4,
-    question: "How many touchpoints should you aim for each day?",
-    answer: "6 or more."
+    question: "What can you match in the voice?",
+    answer: "Pace, tone, or energy."
   },
   {
     id: 5,
-    question: "What should you do before speaking in a conversation?",
-    answer: "Take one slow breath and relax your jaw."
-  },
+    question: "When does mirroring work best?",
+    answer: "When it is delayed, small, and natural."
+  }
 ];

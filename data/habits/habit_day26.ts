@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day26: HabitDefinition[] = [
   {
-    id: "day26_start_warm_end_strong",
-    title: "Start Warm, End Strong",
-    description: "In every significant interaction today, open with warmth (a smile, full attention), then close with a clear and calm final statement.",
-    durationDays: 5,
-    day: 26,
-    reflectivePrompt: "Did you successfully start warm and end strong? Which felt more natural—the warmth or the authority?"
+    id: "day26_warm_start_clear_end",
+    title: "Warm Then Clear",
+    description: "In 1 conversation, acknowledge first, then state 1 clear next step.",
+    reflectivePrompt: "Did I sound both kind and clear?",
+    durationDays: 6,
+    day: 26
   }
 ];

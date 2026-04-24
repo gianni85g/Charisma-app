@@ -7,32 +7,27 @@ export interface Flashcard {
 export const flashcards_day10: Flashcard[] = [
   {
     id: 1,
-    question: "What is a ritual?",
-    answer:
-      "A repeatable set of actions that prepares your brain for focus.",
+    question: "Why review your skills?",
+    answer: "To see what is strong and what needs work."
   },
   {
     id: 2,
-    question: "How long should your ritual take?",
-    answer:
-      "About 15 seconds.",
+    question: "What are the 4 parts of the ritual?",
+    answer: "Breath, release, focus, visualize."
   },
   {
     id: 3,
-    question: "What are the three parts of the 15-second ritual?",
-    answer:
-      "Breath, release, and mental intention.",
+    question: "When is a skill real?",
+    answer: "When you use it in real situations."
   },
   {
     id: 4,
-    question: "What is the purpose of cue-triggered confidence?",
-    answer:
-      "To make the ritual automatic.",
+    question: "What does a reset after the talk do?",
+    answer: "It helps you let go of leftover tension."
   },
   {
     id: 5,
-    question: "Why review your first week?",
-    answer:
-      "To choose one focus and avoid overwhelm.",
-  },
+    question: "Why focus on one skill?",
+    answer: "To improve faster without overload."
+  }
 ];

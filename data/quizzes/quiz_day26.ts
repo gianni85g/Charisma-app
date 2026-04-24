@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day26: QuizQuestion[] = [
   {
     id: 1,
-    question: "Which combination of cues signals warmth?",
+    question: "What happens if you are only warm but not clear?",
     options: [
-      "Stillness, slower pace, calm breath",
-      "Soft eyes, small smile, open posture",
-      "Firm handshake, direct eye contact, upright stance",
-      "Raised eyebrows, loud voice, fast speech"
+      "People may like you but feel unsure",
+      "People always trust your direction",
+      "You sound more authoritative",
+      "The situation becomes clearer"
     ],
-    correctAnswer: 1
+    correctAnswer: 0
   },
   {
     id: 2,
-    question: "Which combination of cues signals authority?",
+    question: "What is the best order in a difficult moment?",
     options: [
-      "Soft eyes, nodding frequently, leaning back",
-      "Loud voice, quick movements, wide gestures",
-      "Stillness, slower pace, calm breath",
-      "Smiling constantly, open arms, casual posture"
+      "Correct first, listen later",
+      "Acknowledge first, then guide",
+      "Speak louder, then explain",
+      "Set a limit, then smile"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "What does 'Start Warm, End Strong' mean?",
+    question: "What makes a good boundary statement?",
     options: [
-      "Begin with a warm drink and end the meeting sharply",
-      "Open with warmth and listening, then close with a clear, firmer statement",
-      "Always apologize first and then state your position",
-      "Be friendly at the start and strict throughout"
+      "It is long and detailed",
+      "It is emotional and forceful",
+      "It is calm and direct",
+      "It is vague and polite"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "What is the structure of a boundary statement?",
+    question: "Which is a clarity cue?",
     options: [
-      "Start with 'I need' and end with a request",
-      "Start with 'I appreciate...' then say 'Right now I need...'",
-      "Say your boundary first, then thank them afterward",
-      "Explain why you are setting the limit in full detail"
+      "Small smile",
+      "Soft eyes",
+      "Slower pace",
+      "Nervous movement"
     ],
-    correctAnswer: 1
+    correctAnswer: 2
   },
   {
     id: 5,
-    question: "What is balanced charisma?",
+    question: "Why use a visual anchor?",
     options: [
-      "Being consistently warm in all situations",
-      "Switching between warmth and authority randomly",
-      "Combining kindness with calm authority—people both like and respect you",
-      "Acting formal at work and relaxed at home"
+      "To look bigger than others",
+      "To help the room focus",
+      "To avoid speaking",
+      "To impress people"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   }
 ];

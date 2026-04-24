@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day13: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the gesture box?",
+    question: "Where should most gestures stay?",
     options: [
-      "An area above your head for big ideas",
-      "An imaginary zone from waist to chest where gestures should stay",
-      "The space around your head for head movements",
-      "The area below your waist for grounded gestures"
+      "Above the shoulders",
+      "Inside the space from waist to chest",
+      "Behind the back",
+      "At any height"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What do open palms signal to others?",
+    question: "What can open palms make your message feel like?",
     options: [
-      "Dominance and control",
-      "Nervousness and uncertainty",
-      "Openness, honesty, and calm",
-      "Boredom and disinterest"
+      "Softer and more trustworthy",
+      "Faster and louder",
+      "More secretive",
+      "More aggressive"
+    ],
+    correctAnswer: 0
+  },
+  {
+    id: 3,
+    question: "What gesture fits a list best?",
+    options: [
+      "Pointing hard",
+      "Crossing arms",
+      "Counting on fingers",
+      "Hands behind back"
     ],
     correctAnswer: 2
   },
   {
-    id: 3,
-    question: "How should you use the steeple position?",
-    options: [
-      "While making your strongest argument to appear powerful",
-      "While listening or pausing as a calm rest position",
-      "When walking into a room to establish presence",
-      "Only during formal presentations"
-    ],
-    correctAnswer: 1
-  },
-  {
     id: 4,
-    question: "What should you do after each deliberate gesture?",
+    question: "What should you do after a gesture?",
     options: [
-      "Hold it for several seconds",
-      "Immediately start a new gesture",
-      "Return to a neutral position",
-      "Cross your arms to reset"
+      "Keep moving your hands",
+      "Raise your hands higher",
+      "Return to a calm rest position",
+      "Hide your hands"
     ],
     correctAnswer: 2
   },
   {
     id: 5,
-    question: "Why should gestures match the meaning of what you say?",
+    question: "Good body language helps your message feel:",
     options: [
-      "It makes you look more theatrical",
-      "It distracts listeners from your words",
-      "It reduces trust in your message",
-      "It supports the message and makes ideas easier to see"
+      "Clearer and easier to trust",
+      "More confusing",
+      "More rushed",
+      "Less important"
     ],
-    correctAnswer: 3
+    correctAnswer: 0
   }
 ];

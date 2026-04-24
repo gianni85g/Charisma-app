@@ -8,18 +8,18 @@ export interface QuizQuestion {
 export const quiz_day4: QuizQuestion[] = [
   {
     id: 1,
-    question: "Stillness increases authority because it:",
+    question: "Stillness helps your message because it:",
     options: [
       "Makes you louder",
       "Reduces distraction",
-      "Shows dominance",
-      "Speeds up speech"
+      "Speeds up speech",
+      "Adds more movement"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "A parking position helps you:",
+    question: "A rest position helps you:",
     options: [
       "Gesture more",
       "Replace your main fidget",
@@ -30,29 +30,29 @@ export const quiz_day4: QuizQuestion[] = [
   },
   {
     id: 3,
-    question: "Anchors create:",
+    question: "Steady points help create:",
     options: [
       "Instability",
       "More movement",
-      "Stability before fidgeting",
+      "Calm before fidgeting",
       "Higher energy"
     ],
     correctAnswer: 2
   },
   {
     id: 4,
-    question: "Gesture with purpose means:",
+    question: "Clear gestures mean:",
     options: [
       "One clear gesture per point",
       "Many gestures",
       "No gestures",
-      "Gestures above shoulders"
+      "Fast gestures"
     ],
     correctAnswer: 0
   },
   {
     id: 5,
-    question: "Correct sequence:",
+    question: "Which order is correct?",
     options: [
       "Speak → Move → Pause",
       "Move → Pause → Speak",

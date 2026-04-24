@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day12: HabitDefinition[] = [
   {
-    id: "day12_replace_fillers",
-    title: "Replace Fillers with Silence",
-    description: "Each time you feel the urge to say 'um,' 'like,' or 'so,' pause instead. Breathe once. Then continue.",
+    id: "day12_pause_practice",
+    title: "Pause Practice",
+    description: "In 3 talks, use a micro-pause, an impact pause, or silence instead of a filler.",
+    reflectivePrompt: "Which pause felt most natural today?",
     durationDays: 5,
-    day: 12,
-    reflectivePrompt: "How many times did you catch a filler urge today? Did the silence feel more powerful?"
+    day: 12
   }
 ];

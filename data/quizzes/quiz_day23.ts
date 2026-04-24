@@ -8,56 +8,56 @@ export interface QuizQuestion {
 export const quiz_day23: QuizQuestion[] = [
   {
     id: 1,
-    question: "How long should you wait before mirroring a body cue?",
+    question: "What is the best way to start mirroring?",
     options: [
-      "Immediately—quick mirroring is most effective",
-      "2 to 3 seconds, so it looks natural and not copied",
-      "At least 10 seconds to be subtle",
-      "Only at the end of the conversation"
+      "Copy everything",
+      "Match one small cue",
+      "Change your whole style",
+      "Talk more"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "When mirroring vocal cues, what should you adjust?",
+    question: "Why should mirroring stay subtle?",
     options: [
-      "Your vocabulary and word choice",
-      "Your accent to match theirs",
-      "One element—pace, tone, or energy",
-      "The length of your sentences"
+      "To confuse people",
+      "Because too much copying feels fake",
+      "To avoid connection",
+      "To stay quiet"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "In Pace, Then Lead, what do you do after matching the energy?",
+    question: "What comes first in 'pace, then lead'?",
     options: [
-      "Continue matching indefinitely",
-      "Increase your own energy further",
-      "Slow your breathing, drop shoulders, and soften your pace to guide others",
-      "Abruptly change topic to redirect"
+      "Lead",
+      "Match",
+      "Pause",
+      "Explain"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 4,
-    question: "How do you know if you've over-mirrored?",
+    question: "What should you do if you stop feeling like yourself?",
     options: [
-      "The other person stops talking",
-      "You no longer feel like yourself—you've lost your natural baseline",
-      "The conversation becomes too comfortable",
-      "People start mirroring you back"
+      "Mirror more",
+      "Return closer to your baseline",
+      "Talk faster",
+      "Change the topic"
     ],
     correctAnswer: 1
   },
   {
     id: 5,
-    question: "What is social calibration?",
+    question: "Natural mirroring helps people feel:",
     options: [
-      "Copying someone's behavior exactly to build trust",
-      "Changing who you are to fit in with any group",
-      "Adjusting naturally to others—matching and leading—without losing authenticity",
-      "Speaking formally in all professional settings"
+      "Pressured",
+      "Confused",
+      "More comfortable",
+      "Judged"
     ],
     correctAnswer: 2
   }

@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day10: Lesson = {
   id: 10,
   day: 10,
-  title: "Presence Mastery Complete",
-  description: "Review your progress, build your ritual, and lock in your presence.",
+  title: "Complete Module 1: Presence",
+  description: "Review your progress and build a simple reset ritual.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Somatic Integration",
-  identityFrame: "A person who carries calm presence as a physical habit, not just a concept.",
+  skillName: "Presence Ritual",
+  identityFrame: "A person who can return to calm presence on purpose.",
 
   content: "",
 
@@ -16,28 +16,28 @@ export const day10: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "You built the foundation.\n\nNow you stabilize it.\n\nToday completes Phase 1: Presence.\n\nYou review what works, choose what to deepen, and make presence automatic."
+      text: "You built the foundation.\nNow you make it steady.\nToday completes Phase 1: Presence.\nYou review what works, choose what to keep practicing, and make presence more automatic."
     },
     {
       type: "paragraph",
       title: "Why This Matters",
-      text: "Skills fade when they stay disconnected.\n\nWithout repetition and structure, progress becomes temporary.\n\nYou need a system that makes presence reliable."
+      text: "Skills fade when you do not use them together.\nWithout repetition, progress does not last.\nYou need a simple system that helps you return to calm."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Assessment creates clarity.\n\nRitual creates consistency.\n\nFocus creates progress.\n\nToday, you lock in your presence."
+      text: "Review shows what is working.\nA ritual helps you repeat it.\nA clear focus helps you improve.\nToday, you lock in your presence."
     }
   ],
 
   identityShift:
-    "You are no longer just practicing presence.\n\nYou can activate it on demand.\n\nYou know your strengths.\nYou use a simple reset ritual.\nYou focus on one skill at a time.\n\nPresence Mastery is complete.",
+    "You are no longer only practicing presence.\nYou can return to it on purpose.\nYou know what helps you.\nYou use a simple ritual.\nYou focus on one skill at a time.\nYour presence is becoming reliable.",
 
   reflectionPrompts: [
     "Which skill feels most natural now?",
     "Which one still feels inconsistent?",
     "What one skill will I keep strengthening next?",
-    "Did my ritual change my state before speaking?"
+    "Did my ritual change how I felt before speaking?"
   ],
 
   videos: [
@@ -50,14 +50,19 @@ export const day10: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Assess Your Phase 1 Skills",
-      description: "Measure your current foundation.",
+      title: "Review Your Skills",
+      description: "See what feels strong and what needs work.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
+          title: "What You Might Feel",
+          text: "Some skills may feel strong now.\nSome may still feel uneven.\nThat is normal.\nProgress gets stronger when you keep it simple."
+        },
+        {
+          type: "paragraph",
           title: "Insight",
-          text: "You improve faster when you know what is strong and what needs work."
+          text: "You improve faster when you know what is working and what is not."
         },
         {
           type: "numbered",
@@ -77,27 +82,33 @@ export const day10: Lesson = {
           type: "callout",
           title: "Check",
           variant: "check",
-          text: "Identify one strong skill and one weak skill."
+          text: "Choose one strong skill and one weak skill."
         },
         {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You are measuring real progress."
+          text: "You are seeing your real progress."
         }
-      ]
+      ],
+      videos: [
+        {
+          label: "Your Body Language May Shape Who You Are | Amy Cuddy | TED",
+          url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
+        }
+      ],
     },
 
     {
       id: 2,
       title: "Build Your 15-Second Ritual",
-      description: "Create a repeatable presence activation.",
+      description: "Create a simple way to return to calm.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "A ritual makes confidence repeatable."
+          text: "A simple ritual helps you return to calm again and again."
         },
         {
           type: "numbered",
@@ -106,12 +117,12 @@ export const day10: Lesson = {
             "Breath: One slow inhale and exhale.",
             "Release: Drop shoulders and relax your jaw.",
             "Focus: Say one word (Steady, Warm, or Clear).",
-            "Visualize: Imagine your first sentence landing clean."
+            "Visualize: Picture your first sentence."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Use It",
           variant: "insight",
           text: "Before a conversation, you breathe, relax, think Clear, and picture your first sentence."
         },
@@ -119,34 +130,34 @@ export const day10: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You can activate presence on demand."
+          text: "You can return to calm when you need it."
         }
       ]
     },
 
     {
       id: 3,
-      title: "Test Your Ritual",
-      description: "Use it in real situations at different pressure levels.",
+      title: "Use Your Ritual",
+      description: "Try it in real situations.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "A skill is real when it works under pressure."
+          text: "A skill becomes real when you use it in real moments."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Low stakes: Use it before a casual interaction.",
-            "Medium stakes: Use it before a normal conversation.",
-            "High stakes: Use it before a stressful or important moment."
+            "Low: before a simple interaction.",
+            "Medium: before a normal conversation.",
+            "High: before a stressful moment."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Use It",
           variant: "insight",
           text: "Low: before ordering coffee. Medium: before a call. High: before a meeting."
         },
@@ -154,15 +165,15 @@ export const day10: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "Your presence becomes reliable."
+          text: "Your presence becomes more reliable."
         }
       ]
     },
 
     {
       id: 4,
-      title: "Post-Interaction Reset",
-      description: "Clear tension after interactions.",
+      title: "Reset After the Talk",
+      description: "Let go of tension after interactions.",
       content: "",
       structuredContent: [
         {
@@ -175,21 +186,21 @@ export const day10: Lesson = {
           title: "Practice",
           items: [
             "Pause for 10 seconds.",
-            "Take one firm exhale.",
+            "Take one slow exhale.",
             "Say silently: Complete."
           ]
         },
         {
           type: "callout",
-          title: "Insight",
+          title: "Use It",
           variant: "insight",
-          text: "After a tense moment, you reset and move on cleanly."
+          text: "After a tense moment, you reset and move on."
         },
         {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You protect your baseline state."
+          text: "You let go of leftover tension."
         }
       ]
     },
@@ -197,20 +208,20 @@ export const day10: Lesson = {
     {
       id: 5,
       title: "Choose Your Focus Skill",
-      description: "Go deeper on one priority skill.",
+      description: "Go deeper on one skill.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
           title: "Insight",
-          text: "Depth beats trying to improve everything at once."
+          text: "One skill at a time works better."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
             "Choose your lowest-scoring skill.",
-            "Create one if-then plan.",
+            "Create one simple if-then plan.",
             "Example: If I feel rushed, then I slow my exhale.",
             "Example: If I start speaking, then I check posture."
           ]
@@ -225,7 +236,7 @@ export const day10: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "Presence Mastery complete.\n\nYou can now activate calm, clear presence before any interaction."
+          text: "You are ready to keep improving your presence."
         }
       ]
     }
@@ -234,8 +245,8 @@ export const day10: Lesson = {
   flashcards: [
     {
       id: 1,
-      question: "What is the purpose of assessment?",
-      answer: "To identify strengths and weaknesses clearly."
+      question: "Why review your skills?",
+      answer: "To see what is strong and what needs work."
     },
     {
       id: 2,
@@ -244,26 +255,26 @@ export const day10: Lesson = {
     },
     {
       id: 3,
-      question: "When is a skill truly learned?",
-      answer: "When it works under pressure."
+      question: "When is a skill real?",
+      answer: "When you use it in real situations."
     },
     {
       id: 4,
-      question: "What does post-interaction reset do?",
-      answer: "Clears emotional residue."
+      question: "What does a reset after the talk do?",
+      answer: "It helps you let go of leftover tension."
     },
     {
       id: 5,
       question: "Why focus on one skill?",
-      answer: "To improve faster without overwhelm."
+      answer: "To improve faster without overload."
     }
   ],
 
   quiz: [
     {
       id: 1,
-      question: "What creates consistency?",
-      options: ["Talking more", "Ritual", "Confidence", "Speed"],
+      question: "What helps you stay consistent?",
+      options: ["Talking more", "Ritual", "Speed", "Confidence"],
       correctAnswer: 1
     },
     {
@@ -274,32 +285,30 @@ export const day10: Lesson = {
     },
     {
       id: 3,
-      question: "What proves your ritual works?",
-      options: ["Thinking about it", "Using it under pressure", "Reading it", "Watching videos"],
+      question: "How do you know your ritual works?",
+      options: ["Thinking about it", "Using it in real situations", "Reading it", "Watching videos"],
       correctAnswer: 1
     },
     {
       id: 4,
       question: "What does the reset prevent?",
-      options: ["Confidence", "Carry-over stress", "Talking", "Listening"],
+      options: ["Confidence", "Leftover tension", "Talking", "Listening"],
       correctAnswer: 1
     },
     {
       id: 5,
       question: "Why choose one focus skill?",
-      options: ["To multitask", "To avoid improvement", "To improve faster", "To simplify code"],
+      options: ["To multitask", "To avoid progress", "To improve faster", "To simplify code"],
       correctAnswer: 2
     }
   ],
 
   habits: [
     {
-      id: "day10_ritual",
-      title: "Presence Ritual",
-      description:
-        "Before important interactions: breathe, release, focus, and visualize your first sentence.",
-      reflectivePrompt:
-        "Did I activate my ritual before speaking?",
+      id: "day10_presence_ritual",
+      title: "Use Your Ritual",
+      description: "Before one important talk, breathe, relax, focus, and picture your first sentence.",
+      reflectivePrompt: "Did my ritual help me feel more calm?",
       durationDays: 5,
       day: 10
     }

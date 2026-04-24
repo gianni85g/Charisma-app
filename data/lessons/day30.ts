@@ -3,12 +3,12 @@ import { Lesson } from "./types";
 export const day30: Lesson = {
   id: 30,
   day: 30,
-  title: "Connection Integration",
-  description: "Close the Connection phase by defining your style, assessing your progress, and anchoring your new identity.",
+  title: "Make It Part of You",
+  description: "Finish the course by choosing your style, seeing your progress, and keeping one skill in daily life.",
   estimatedDurationMinutes: 15,
 
   skillName: "Identity Integration",
-  identityFrame: "A person who embodies calm, warmth, clarity, and influence as part of who they are.",
+  identityFrame: "A person who brings calm, warmth, clarity, and influence into daily life.",
 
   content: "",
 
@@ -16,39 +16,59 @@ export const day30: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "This is not the end.\nIt is the integration point.\n\nYou completed the Connection phase.\nYou trained presence, expression, and connection.\n\nNow you make it yours.\nKeep what works.\nLet it become natural."
+      text: "This is the final day of the course.\nIt is also the final day of the Connection phase.\n\nYou trained presence.\nYou trained expression.\nYou trained connection.\n\nNow you bring it together.\nKeep what fits you.\nUse it in your own way."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Skills fade when they stay disconnected.\n\nIf charisma feels like a checklist, it will not last.\nYou cannot think your way through every interaction.\n\nIt must become automatic."
+      text: "Skills fade when they stay separate.\n\nIf you treat communication like a checklist, it will not last.\nYou cannot think through every step forever.\n\nThe goal now is to make these skills feel natural."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "What you repeat becomes who you are.\n\nWhen you define your style and anchor it physically, your progress becomes stable.\nThis is how practice becomes personality."
+      text: "What you keep using becomes part of you.\n\nWhen you name your style, notice your growth, and keep one daily focus, your progress becomes more stable.\nThat is how practice becomes identity."
     }
   ],
 
-  identityShift: "You are becoming someone who no longer performs charisma.\nYou live it.\nYou are someone who:\n\u2022 Shows calm presence\n\u2022 Speaks with clarity\n\u2022 Connects with depth\n\u2022 Leads with warmth and strength\nThat is integrated charisma.",
+  identityShift:
+    "You are becoming someone who does not perform these skills.\nYou live them.\nYou are someone who:\n• Brings calm into conversations\n• Speaks with more clarity\n• Connects with more warmth\n• Guides people with respect\nThat is integrated communication.",
 
   reflectionPrompts: [
-    "Which charisma skill now feels natural?",
-    "What is my personal charisma style?",
-    "Which one skill will I keep training next?"
+    "Which skill now feels most natural to me?",
+    "What kind of communicator am I becoming?",
+    "Which one skill will I keep practicing after today?"
+  ],
+
+  videos: [
+    {
+      label: "How to Become Charismatic",
+      url: "https://www.youtube.com/watch?v=a0LJGycCJak"
+    },
+    {
+      label: "Every Type of Charisma Explained",
+      url: "https://www.youtube.com/watch?v=Qtzv-mV7rkI"
+    },
+    {
+      label: "Build Your Personal Charisma",
+      url: "https://www.youtube.com/watch?v=LMu_md_5PQ4"
+    },
+    {
+      label: "Only 7% of Charisma Comes from Your Words",
+      url: "https://www.youtube.com/watch?v=50XmEFHDxyU"
+    }
   ],
 
   steps: [
     {
       id: 1,
-      title: "Assess Your Phase 3 Skills",
-      description: "Measure your progress in connection and influence.",
+      title: "Phase 3 Skills Assessment",
+      description: "Look back and notice what has improved.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Awareness shows growth.\nYou improve what you measure."
+          title: "The Insight",
+          text: "You stay motivated when you can see your progress.\nLooking back helps you notice what already feels easier now."
         },
         {
           type: "bullets",
@@ -57,22 +77,28 @@ export const day30: Lesson = {
             "Empathic listening",
             "Reading social cues",
             "Mirroring and calibration",
-            "Emotional regulation",
-            "Warmth and authority",
+            "Emotional steadiness",
+            "Warmth and clarity",
             "Respectful disagreement",
-            "Soft power influence"
+            "Guiding without pushing"
           ]
         },
         {
           type: "callout",
+          title: "Example",
+          text: "You think back to a recent conversation.\n\nA few weeks ago, you rushed and spoke over people.\nNow you notice that you pause more and listen longer.\n\nThat is real progress, even if you still have more to improve.",
+          variant: "example"
+        },
+        {
+          type: "callout",
           title: "Check",
-          text: "Which skill feels automatic now?",
+          text: "Which skill feels more natural now than it did before?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are seeing how far you have come.",
+          text: "You are seeing the progress you built.",
           variant: "win"
         }
       ],
@@ -85,40 +111,41 @@ export const day30: Lesson = {
     },
     {
       id: 2,
-      title: "Define Your Charisma Style",
-      description: "Name the natural flavor of your presence.",
+      title: "Identity Integration Exercise",
+      description: "Choose words that describe your natural style.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Clarity creates consistency.\nWhen you name your style, you reinforce it."
+          title: "The Insight",
+          text: "When you can name your style, it becomes easier to use it on purpose.\nYou stop copying others and start trusting what fits you."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
-            "Choose 2 to 3 words that feel true.",
-            "Examples: calm, thoughtful, warm, steady, observant, confident.",
-            "Complete this sentence: \"My natural charisma style is...\""
+            "Choose 2 or 3 words that feel true for you.",
+            "Use simple words like calm, warm, clear, steady, thoughtful, or direct.",
+            "Complete this sentence: \"My style is...\"",
+            "Say it out loud once."
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "\"My natural charisma style is calm, clear, and grounded.\"",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "You choose the words calm, clear, and warm.\n\nYou say, \"My style is calm, clear, and warm.\"\n\nThe sentence feels simple and true.\nIt sounds like you, not a performance.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
-          text: "Does the sentence feel real, not performative?",
+          text: "Do my words feel real and natural to me?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making charisma personal.",
+          text: "You are making your communication style personal.",
           variant: "win"
         }
       ],
@@ -131,42 +158,42 @@ export const day30: Lesson = {
     },
     {
       id: 3,
-      title: "Anchor It with a Short Meditation",
-      description: "Use breath to embody your identity.",
+      title: "Presence Integration Meditation",
+      description: "Use breath and posture to feel your style in the body.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "The body learns through repetition.\nFeeling reinforces identity.\n\nReturn to the app and complete your daily habits, revisit previous lessons.\nBuild your own daily rhythm.\nThis is how the change becomes permanent."
+          title: "The Insight",
+          text: "The body learns through repetition.\nWhen you connect words with breath and posture, the identity starts to feel more real."
         },
         {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
             "Sit upright.",
-            "Inhale slowly.",
-            "Repeat your identity statement silently.",
-            "Exhale and let your body match it.",
-            "Continue for 3 minutes."
+            "Take one slow inhale.",
+            "Repeat your style words silently.",
+            "Exhale and soften your body.",
+            "Stay with that feeling for 1 minute."
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "Inhale → \"calm and clear\"\nExhale → relax shoulders and slow breath",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "You sit upright and inhale slowly.\n\nYou say to yourself, \"Calm. Clear. Warm.\"\n\nAs you exhale, you relax your shoulders and soften your face.\n\nYour body starts to match the words.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
-          text: "Did your body begin to align with the words?",
+          text: "Did my body start to feel more aligned with my style words?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are turning identity into felt experience.",
+          text: "You are turning your style into a felt state.",
           variant: "win"
         }
       ],
@@ -179,35 +206,41 @@ export const day30: Lesson = {
     },
     {
       id: 4,
-      title: "Choose Your Long-Term Focus",
-      description: "Keep one deliberate growth path beyond Day 30.",
+      title: "Your Long-Term Charisma Path",
+      description: "Choose one skill to keep practicing after the course.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "The Insight",
+          text: "You do not need to keep working on everything at once.\nOne clear focus helps the course stay alive in daily life."
+        },
+        {
           type: "numbered",
-          title: "Practice",
+          title: "Your Practice",
           items: [
-            "Pick one skill that still needs practice.",
-            "Keep one daily trigger from the course.",
-            "Choose a future date to review your progress."
+            "Pick one skill that still needs more practice.",
+            "Choose one daily trigger for it.",
+            "Keep the trigger simple and specific.",
+            "Decide when you will review your progress."
           ]
         },
-                  {
-            type: "callout",
-            title: "Example",
-            text: "Focus: pausing\nTrigger: before every important sentence\nReview: in 2 weeks",
-            variant: "example"
-          },
+        {
+          type: "callout",
+          title: "Example",
+          text: "You choose pausing before important sentences.\n\nYour trigger is: before I say something important.\n\nYour review point is: next Sunday.\n\nNow you have one clear way to keep improving after Day 30.",
+          variant: "example"
+        },
         {
           type: "callout",
           title: "Check",
-          text: "Do you have a clear path forward?",
+          text: "Do I have one clear skill and one clear trigger to keep practicing?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building long-term mastery.",
+          text: "You created a simple path forward.",
           variant: "win"
         }
       ],
@@ -217,6 +250,103 @@ export const day30: Lesson = {
           url: "https://www.youtube.com/watch?v=50XmEFHDxyU"
         }
       ]
+    }
+  ],
+
+  flashcards: [
+    {
+      id: 1,
+      question: "Why review your progress at the end of the course?",
+      answer: "Because seeing your growth helps you notice what already feels more natural."
+    },
+    {
+      id: 2,
+      question: "Why define your communication style?",
+      answer: "Because naming your style makes it easier to use it on purpose."
+    },
+    {
+      id: 3,
+      question: "Why use breath and posture with your style words?",
+      answer: "Because the body learns through repetition and starts to match the identity."
+    },
+    {
+      id: 4,
+      question: "Why choose one long-term focus?",
+      answer: "Because one clear focus is easier to keep practicing in daily life."
+    },
+    {
+      id: 5,
+      question: "What helps practice become part of you?",
+      answer: "Repeating the skills that fit you until they feel natural."
+    }
+  ],
+
+  quiz: [
+    {
+      id: 1,
+      question: "What helps you see your growth clearly?",
+      options: [
+        "Ignoring the past",
+        "Reviewing your progress",
+        "Changing all your goals",
+        "Starting over"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 2,
+      question: "What should your style words feel like?",
+      options: [
+        "Impressive",
+        "Complex",
+        "Real and natural",
+        "Different from who you are"
+      ],
+      correctAnswer: 2
+    },
+    {
+      id: 3,
+      question: "What does the presence integration exercise do?",
+      options: [
+        "Makes you speak faster",
+        "Helps your body match your style",
+        "Replaces practice",
+        "Avoids reflection"
+      ],
+      correctAnswer: 1
+    },
+    {
+      id: 4,
+      question: "What is the best way to continue after Day 30?",
+      options: [
+        "Work on everything at once",
+        "Stop practicing",
+        "Choose one skill and one trigger",
+        "Wait until you feel motivated"
+      ],
+      correctAnswer: 2
+    },
+    {
+      id: 5,
+      question: "This final lesson is mainly about:",
+      options: [
+        "Learning a completely new skill",
+        "Turning the course into daily behavior",
+        "Starting the course again",
+        "Comparing yourself to others"
+      ],
+      correctAnswer: 1
+    }
+  ],
+
+  habits: [
+    {
+      id: "day30_one_skill_one_trigger",
+      title: "One Skill, One Moment",
+      description: "Pick 1 skill and 1 moment (before speaking, when interrupted) and use it every time it happens today.",
+      reflectivePrompt: "Did I use my skill each time the moment happened?",
+      durationDays: 7,
+      day: 30
     }
   ]
 };

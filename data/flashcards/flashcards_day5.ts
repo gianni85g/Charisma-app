@@ -7,32 +7,27 @@ export interface Flashcard {
 export const flashcards_day5: Flashcard[] = [
   {
     id: 1,
-    question: "What is the Reflect and Invite loop?",
-    answer:
-      "Reflect what you heard, then ask one open question.",
+    question: "What does the 5-4-3-2-1 reset do?",
+    answer: "It brings your attention back to the present."
   },
   {
     id: 2,
-    question: "Why is the 2-beat pause useful?",
-    answer:
-      "It shows you are thinking and not interrupting.",
+    question: "Why use muscle release?",
+    answer: "It helps your body relax."
   },
   {
     id: 3,
-    question: "What does labeling a feeling do?",
-    answer:
-      "It helps the other person feel understood.",
+    question: "Why name the feeling?",
+    answer: "It helps you understand the feeling and react less."
   },
   {
     id: 4,
-    question: "What is the Anti-Fix rule?",
-    answer:
-      "Do not give advice unless the person asks.",
+    question: "What does STOP help you do?",
+    answer: "It helps you pause before you react."
   },
   {
     id: 5,
-    question: "Why are “What” and “How” questions important?",
-    answer:
-      "They keep the conversation focused on the other person.",
-  },
+    question: "Why is grounding important?",
+    answer: "It helps you stay calm and respond more clearly."
+  }
 ];

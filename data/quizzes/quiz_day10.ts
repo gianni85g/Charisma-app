@@ -8,52 +8,32 @@ export interface QuizQuestion {
 export const quiz_day10: QuizQuestion[] = [
   {
     id: 1,
-    question: "What does a ritual signal to your brain?",
-    options: [
-      "It is time to rush",
-      "It is time to be calm and focused",
-      "It is time to speak louder",
-      "It is time to avoid eye contact",
-    ],
-    correctAnswer: 1,
+    question: "What helps you stay consistent?",
+    options: ["Talking more", "Ritual", "Speed", "Confidence"],
+    correctAnswer: 1
   },
   {
     id: 2,
-    question: "How many seconds should your ritual take?",
-    options: ["5", "15", "30", "60"],
-    correctAnswer: 1,
+    question: "What is the first step of the ritual?",
+    options: ["Focus", "Breath", "Speak", "Pause"],
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "What is the purpose of the 3-Rep Challenge?",
-    options: [
-      "To impress others",
-      "To test the ritual in different pressure levels",
-      "To speak faster",
-      "To avoid conversations",
-    ],
-    correctAnswer: 1,
+    question: "How do you know your ritual works?",
+    options: ["Thinking about it", "Using it in real situations", "Reading it", "Watching videos"],
+    correctAnswer: 1
   },
   {
     id: 4,
-    question: "When should you start your ritual?",
-    options: [
-      "After speaking",
-      "When the cue happens",
-      "At the end of the day",
-      "Only in meetings",
-    ],
-    correctAnswer: 1,
+    question: "What does the reset prevent?",
+    options: ["Confidence", "Leftover tension", "Talking", "Listening"],
+    correctAnswer: 1
   },
   {
     id: 5,
-    question: "Why choose one focus for next week?",
-    options: [
-      "To avoid overwhelm",
-      "To increase volume",
-      "To skip practice",
-      "To multitask",
-    ],
-    correctAnswer: 0,
+    question: "Why choose one focus skill?",
+    options: ["To multitask", "To avoid progress", "To improve faster", "To simplify code"],
+    correctAnswer: 2
   },
 ];

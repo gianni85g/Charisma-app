@@ -8,56 +8,56 @@ export interface QuizQuestion {
 export const quiz_day16: QuizQuestion[] = [
   {
     id: 1,
-    question: "What does CPR stand for in the clear framing framework?",
+    question: "What helps people follow your message faster?",
     options: [
-      "Clarity, Precision, Repetition",
-      "Context, Problem, Recommendation",
-      "Content, Purpose, Result",
-      "Cause, Problem, Resolution"
+      "More background",
+      "Clear structure",
+      "Longer explanations",
+      "More details first"
     ],
     correctAnswer: 1
   },
   {
     id: 2,
-    question: "What is the purpose of the Context in CPR?",
+    question: "What should come first?",
     options: [
-      "To explain everything in full detail",
-      "To tell a story about the background",
-      "To set the stage so the listener understands why the issue matters",
-      "To introduce yourself and your qualifications"
+      "Extra details",
+      "The main point",
+      "A long story",
+      "An apology"
     ],
-    correctAnswer: 2
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "How long should a CPR message ideally take?",
+    question: "Why should you cut clutter?",
     options: [
-      "As long as needed for full context",
-      "Under 45 seconds",
-      "At least 2 minutes for credibility",
-      "Exactly 10 sentences"
+      "To sound formal",
+      "To make your point easier to follow",
+      "To speak longer",
+      "To avoid structure"
     ],
     correctAnswer: 1
   },
   {
     id: 4,
-    question: "Why should emails be front-loaded with CPR?",
+    question: "What can help in a written update?",
     options: [
-      "Because the details are less important",
-      "To make the email shorter overall",
-      "So readers see the key point first and can scan efficiently",
-      "To avoid having to explain the background"
+      "Put the key message first",
+      "Hide the point at the end",
+      "Add more background first",
+      "Use longer sentences"
     ],
-    correctAnswer: 2
+    correctAnswer: 0
   },
   {
     id: 5,
-    question: "What is the result of cutting the clutter in communication?",
+    question: "Good clear speaking feels:",
     options: [
-      "Messages become shorter but less clear",
-      "People respond more slowly since there's less detail",
-      "Your point lands faster and you sound more confident",
-      "Others feel you are withholding information"
+      "Confusing",
+      "Indirect",
+      "Easy to follow",
+      "Very technical"
     ],
     correctAnswer: 2
   }

@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day18: HabitDefinition[] = [
   {
-    id: "day18_replace_vague",
-    title: "Replace One Vague Word Per Day",
-    description: "Each day, catch one vague phrase (like 'soon' or 'improve') and replace it with a specific noun, number, or date before speaking or sending.",
+    id: "day18_specific_language",
+    title: "Specific + Next Step",
+    description: "In 2 talks, replace one vague phrase with a specific detail and end with a clear next step.",
+    reflectivePrompt: "Did I replace something vague and make the next action clear?",
     durationDays: 5,
-    day: 18,
-    reflectivePrompt: "Which vague word did you replace today? Did the specific version land better?"
+    day: 18
   }
 ];

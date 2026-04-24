@@ -8,57 +8,57 @@ export interface QuizQuestion {
 export const quiz_day9: QuizQuestion[] = [
   {
     id: 1,
-    question: "What is the purpose of the Morning Alignment?",
+    question: "What makes mirroring feel natural?",
     options: [
-      "To increase energy quickly",
-      "To start the day centered and physically open",
-      "To speak more confidently",
-      "To improve eye contact",
+      "Copying everything right away",
+      "Matching one small cue after a short delay",
+      "Using bigger gestures",
+      "Talking more"
     ],
-    correctAnswer: 1,
+    correctAnswer: 1
   },
   {
     id: 2,
-    question: "In the \"Triple-Threat\" interaction, when should you take a breath?",
+    question: "What should you match first?",
     options: [
-      "After speaking",
-      "Before speaking",
-      "Only during long conversations",
-      "When you feel nervous",
+      "Everything at once",
+      "One small body or voice cue",
+      "Only facial expression",
+      "Only hand gestures"
     ],
-    correctAnswer: 1,
+    correctAnswer: 1
   },
   {
     id: 3,
-    question: "What is one example of a Mindful Transition?",
+    question: "If mirroring feels fake, you should:",
     options: [
-      "Speaking louder",
-      "Planning your reply quickly",
-      "Feeling each step while walking",
-      "Checking your phone faster",
+      "Match faster",
+      "Use more cues",
+      "Keep it smaller",
+      "Lean closer"
     ],
-    correctAnswer: 2,
+    correctAnswer: 2
   },
   {
     id: 4,
-    question: "What is a Presence Touchpoint?",
+    question: "What can matching voice style include?",
     options: [
-      "A long meditation session",
-      "A daily trigger that reminds you to reset",
-      "A public speaking technique",
-      "A way to impress others",
+      "Pace or tone",
+      "Only volume",
+      "Only silence",
+      "Only speed"
     ],
-    correctAnswer: 1,
+    correctAnswer: 0
   },
   {
     id: 5,
-    question: "What is the daily target for touchpoints?",
+    question: "Natural mirroring helps people feel:",
     options: [
-      "2",
-      "4",
-      "6 or more",
-      "10",
+      "Pressed",
+      "Judged",
+      "More comfortable",
+      "Confused"
     ],
-    correctAnswer: 2,
-  },
+    correctAnswer: 2
+  }
 ];

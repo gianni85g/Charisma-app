@@ -2,11 +2,11 @@ import { HabitDefinition } from "./types";
 
 export const habit_day30: HabitDefinition[] = [
   {
-    id: "day30_identity_anchor",
-    title: "Daily Identity Anchor",
-    description: "Each morning, take 3 minutes: sit upright, breathe slowly, and repeat your personal charisma style silently on the inhale. Let your body match it on the exhale.",
-    durationDays: 5,
-    day: 30,
-    reflectivePrompt: "Does your identity statement feel real? Which charisma quality felt most natural to embody today?"
+    id: "day30_one_skill_one_trigger",
+    title: "One Skill, One Moment",
+    description: "Pick 1 skill and 1 moment (before speaking, when interrupted) and use it every time it happens today.",
+    reflectivePrompt: "Did I use my skill each time the moment happened?",
+    durationDays: 7,
+    day: 30
   }
 ];
