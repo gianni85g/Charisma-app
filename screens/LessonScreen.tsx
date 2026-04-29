@@ -166,17 +166,6 @@ export default function LessonScreen() {
     navigation.navigate("TodayTasks");
   }, [navigation]);
 
-  useEffect(() => {
-    if (showCompletedState) {
-      const timer = setTimeout(() => {
-        goHome();
-      }, 2500);
-
-      return () => clearTimeout(timer);
-    }
-  }, [showCompletedState, goHome]);
-  
-
   const openStep = (step: Step) => {
     setSelectedStep(step);
     setStepModalVisible(true);
