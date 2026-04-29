@@ -19,6 +19,7 @@ import { useHeaderHeight } from "@react-navigation/elements";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { LinearGradient } from "expo-linear-gradient";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 
 import { useApp } from "@/context/AppContext";
 
@@ -173,7 +174,7 @@ export default function TodayTasksScreen() {
 
                           <Pressable onPress={() => openAddHabit(habit)}>
                             <LinearGradient
-                              colors={["#7C3AED", "#4F46E5"]}
+                              colors={getModuleVisual(habit.day).gradient}
                               start={{ x: 0, y: 0 }}
                               end={{ x: 1, y: 0 }}
                               style={styles.addButton}
