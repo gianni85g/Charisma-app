@@ -31,6 +31,7 @@ import { toggleHabitAndClaimReward } from "@/logic/habits/habitStorage";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleProgress } from "@/utils/moduleUtils";
 import { trainingStages } from "@/data/trainingStages";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -290,9 +291,25 @@ export default function HomeScreen() {
             <View style={[styles.journeyTint, { pointerEvents: "none" }]} />
 
             <View style={styles.journeyTopRow}>
-              <ThemedText style={styles.journeyLevelCombined}>
-                Lv.{charismaLevel} · {charismaTitle}
-              </ThemedText>
+              <View style={styles.journeyLevelGroup}>
+                {displayLesson ? (
+                  <View
+                    style={[
+                      styles.journeyLevelIcon,
+                      { backgroundColor: getColorWithAlpha(getModuleVisual(displayLesson.day).accent, 0.15) },
+                    ]}
+                  >
+                    <Feather
+                      name="feather"
+                      size={12}
+                      color={getModuleVisual(displayLesson.day).accent}
+                    />
+                  </View>
+                ) : null}
+                <ThemedText style={styles.journeyLevelCombined}>
+                  Lv.{charismaLevel} · {charismaTitle}
+                </ThemedText>
+              </View>
               {displayLesson ? (
                 <ThemedText style={[styles.journeyDay, { color: theme.textSecondary }]}>
                   Day {displayLesson.day}/30
@@ -517,6 +534,18 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 16,
+  },
+  journeyLevelGroup: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  journeyLevelIcon: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
   },
   journeyLevelCombined: {
     fontSize: 13,

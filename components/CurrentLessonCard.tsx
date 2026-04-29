@@ -10,6 +10,9 @@ import {
   getTeaserSentence,
 } from "@/utils/lessonPreview";
 import { getColorWithAlpha } from "@/utils/color";
+import { getModuleVisual } from "@/utils/moduleVisuals";
+import { ModuleDecoration } from "@/components/ModuleDecoration";
+import { POINTS_PER_LESSON } from "@/logic/charismaPoints";
 
 interface CurrentLessonCardProps {
   lesson: Lesson;
@@ -87,6 +90,7 @@ function ActiveCard({
   theme: any;
 }) {
   const identityText = lesson.identityFrame || getReinforcingSentence(lesson);
+  const mod = getModuleVisual(lesson.day);
 
   return (
     <Pressable
@@ -94,12 +98,26 @@ function ActiveCard({
       style={styles.activeCardContainer}
     >
       <LinearGradient
-        colors={["rgba(124, 58, 237, 0.68)", "rgba(79, 70, 229, 0.68)"]}
+        colors={mod.gradient}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.activeCard}
       >
-        <ThemedText style={styles.cardLabel}>DAY {lesson.day}</ThemedText>
+        <View style={styles.decorationLayer} pointerEvents="none">
+          <ModuleDecoration kind={mod.decoration} width={150} height={130} />
+        </View>
+
+        <View style={styles.activeTopRow}>
+          <View style={styles.moduleBadge}>
+            <ThemedText style={styles.moduleBadgeText}>
+              {mod.name.toUpperCase()} · DAY {lesson.day} OF 30
+            </ThemedText>
+          </View>
+          <View style={styles.pointsPill}>
+            <Feather name="zap" size={10} color="#fff" />
+            <ThemedText style={styles.pointsPillText}>+{POINTS_PER_LESSON} pts</ThemedText>
+          </View>
+        </View>
 
         <ThemedText style={styles.activeTitle}>{lesson.title}</ThemedText>
 
@@ -126,7 +144,7 @@ function ActiveCard({
 
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
-            <ThemedText style={styles.buttonText}>
+            <ThemedText style={[styles.buttonText, { color: mod.accent }]}>
               Start Day {lesson.day}
             </ThemedText>
           </View>
@@ -155,14 +173,25 @@ function CompletedCard({
   const showNextPreview = !!nextLesson && isNextUnlocked;
   const showLockedTeaser = !!nextLesson && !isNextUnlocked;
   const nextTeaser = showNextPreview ? getTeaserSentence(nextLesson!) : "";
+  const mod = getModuleVisual(lesson.day);
 
   return (
     <View
       style={[
         styles.completedCard,
-        { backgroundColor: getColorWithAlpha(theme.primary, 0.06) },
+        { backgroundColor: mod.tint },
       ]}
     >
+      <View style={styles.completedDecoration} pointerEvents="none">
+        <ModuleDecoration
+          kind={mod.decoration}
+          width={110}
+          height={90}
+          color={mod.accent}
+          opacity={0.18}
+        />
+      </View>
+
       <View style={styles.completedHeader}>
         <Feather name="check-circle" size={18} color={theme.success} />
         <ThemedText style={[styles.completedHeaderText, { color: theme.text }]}>
@@ -178,16 +207,16 @@ function CompletedCard({
 
       <Pressable
         onPress={() => onReviewLesson(lesson.day)}
-        style={[styles.reviewButton, { borderColor: getColorWithAlpha(theme.textSecondary, 0.3) }]}
+        style={[styles.reviewButton, { borderColor: getColorWithAlpha(mod.accent, 0.35) }]}
       >
-        <ThemedText style={[styles.reviewButtonText, { color: theme.textSecondary }]}>
+        <ThemedText style={[styles.reviewButtonText, { color: mod.accent }]}>
           Review Day {lesson.day}
         </ThemedText>
       </Pressable>
 
       {showNextPreview ? (
         <>
-          <View style={[styles.completedDivider, { backgroundColor: theme.border }]} />
+          <View style={[styles.completedDivider, { backgroundColor: getColorWithAlpha(mod.accent, 0.18) }]} />
           <View style={styles.upNextSection}>
             <ThemedText style={[styles.upNextLabel, { color: theme.textSecondary }]}>
               UP NEXT
@@ -214,7 +243,7 @@ function CompletedCard({
           </View>
           <Pressable
             onPress={() => onStartNextLesson(nextLesson!.day)}
-            style={[styles.completedButton, { backgroundColor: theme.primary }]}
+            style={[styles.completedButton, { backgroundColor: mod.accent }]}
           >
             <ThemedText style={styles.completedButtonText}>
               Start Day {nextLesson!.day}
@@ -225,7 +254,7 @@ function CompletedCard({
 
       {showLockedTeaser ? (
         <>
-          <View style={[styles.completedDivider, { backgroundColor: theme.border }]} />
+          <View style={[styles.completedDivider, { backgroundColor: getColorWithAlpha(mod.accent, 0.18) }]} />
           <View style={styles.lockedTeaserSection}>
             <View style={styles.lockedTeaserHeader}>
               <Feather name="lock" size={13} color={getColorWithAlpha(theme.textSecondary, 0.6)} />
@@ -267,13 +296,44 @@ const styles = StyleSheet.create({
     padding: Spacing.sm + 4,
     paddingBottom: Spacing.sm + 4,
     borderRadius: BorderRadius.large,
+    overflow: "hidden",
   },
-  cardLabel: {
+  decorationLayer: {
+    position: "absolute",
+    right: -16,
+    top: -10,
+  },
+  activeTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 6,
+  },
+  moduleBadge: {
+    backgroundColor: "rgba(255,255,255,0.18)",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  moduleBadgeText: {
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 0.8,
+    color: "#fff",
+  },
+  pointsPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+    backgroundColor: "rgba(255,255,255,0.22)",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  pointsPillText: {
     fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 1,
-    color: "rgba(255,255,255,0.7)",
-    marginBottom: 4,
+    fontWeight: "700",
+    color: "#fff",
   },
   activeTitle: {
     fontSize: 20,
@@ -330,13 +390,18 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#1F2937",
   },
 
   completedCard: {
     paddingVertical: Spacing.sm + 4,
     paddingHorizontal: Spacing.md,
     borderRadius: BorderRadius.large,
+    overflow: "hidden",
+  },
+  completedDecoration: {
+    position: "absolute",
+    right: -8,
+    top: -6,
   },
   completedHeader: {
     flexDirection: "row",
