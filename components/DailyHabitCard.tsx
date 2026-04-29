@@ -73,6 +73,7 @@ export interface DailyHabitCardHabit {
 
 interface Props {
   habit: DailyHabitCardHabit;
+  points?: number;
   lessonTitle: string;
   onToggle: () => void;
   onLessonPress: () => void;
@@ -80,6 +81,7 @@ interface Props {
 
 export function DailyHabitCard({
   habit,
+  points = 5,
   lessonTitle,
   onToggle,
   onLessonPress,
@@ -164,7 +166,7 @@ export function DailyHabitCard({
         ]}
       >
         <ThemedText style={[styles.pointsText, { color: theme.primary }]}>
-          +5 pts
+          +{points} pts
         </ThemedText>
       </View>
     </Pressable>
@@ -220,14 +222,14 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   pointsPill: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
     borderRadius: 999,
     alignSelf: "flex-start",
     marginTop: 2,
   },
   pointsText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "700",
   },
 });

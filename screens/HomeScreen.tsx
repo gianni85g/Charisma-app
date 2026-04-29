@@ -17,6 +17,7 @@ import {
   getTotalCharismaScore,
   calculateCharismaLevel,
   getCharismaTitle,
+  addCharismaPoints,
 } from "@/logic/charismaPoints";
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
@@ -26,7 +27,7 @@ import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
-import { updateHabitCompletion } from "@/logic/habits/habitStorage";
+import { toggleHabitAndClaimReward } from "@/logic/habits/habitStorage";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleProgress } from "@/utils/moduleUtils";
 import { trainingStages } from "@/data/trainingStages";
@@ -141,7 +142,16 @@ export default function HomeScreen() {
 
   const handleToggleHabit = async (habit: any) => {
     const newCompleted = !habit.completedToday;
-    await updateHabitCompletion(habit.id, newCompleted);
+
+    // Atomic toggle + first-claim gate in a single queued storage write.
+    // Eliminates double-award race on rapid double-taps because completion
+    // flip and lastRewardedDate flip happen in one load→save pass.
+    const { awarded } = await toggleHabitAndClaimReward(habit.id, newCompleted);
+    if (awarded) {
+      const perHabitPoints = typeof habit.points === "number" ? habit.points : 5;
+      await addCharismaPoints(perHabitPoints);
+      loadCharismaData();
+    }
 
     if (newCompleted) {
       const alreadyCompleted = habitsToday.filter(
@@ -425,6 +435,7 @@ export default function HomeScreen() {
                     <DailyHabitCard
                       key={habit.id}
                       habit={habit}
+                      points={habit.points}
                       lessonTitle={lessonTitle}
                       onToggle={() => handleToggleHabit(habit)}
                       onLessonPress={() =>

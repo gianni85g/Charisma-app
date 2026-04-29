@@ -1,0 +1,65 @@
+Before making any changes, verify the current daily habit points logic.
+
+Goal:
+I want each daily habit card to award the number of points shown on that habit/card when the user completes that habit.
+
+Important:
+- Do NOT assume all habits are always +5.
+- First verify where the habit point value comes from or whether it is currently hardcoded.
+- If the card currently shows a hardcoded "+5 pts", identify that clearly.
+
+Step 1 — Analysis only first
+Do NOT modify code yet.
+
+Please inspect and explain:
+1. Where habit/task completion is handled
+2. Where habit/task points are awarded
+3. Whether each habit currently has its own point value
+4. Whether the displayed points pill is hardcoded or data-driven
+5. How anti-farming is currently handled:
+   - If user unchecks and rechecks, can they get points again?
+   - Is there a stored rewarded state per habit per day?
+6. Which files/functions are involved
+
+Step 2 — Proposed new rule
+After analysis, propose the minimal implementation for this rule:
+
+New rule:
+- When a user completes a habit for the first time today, award the point value assigned to that habit/card.
+- If no per-habit value exists yet, propose where to define it safely.
+- If the user unchecks and rechecks the same habit, do NOT award points again.
+- If all daily habits are completed, keep any existing all-completed bonus only if it already exists.
+- Do not duplicate points.
+- Lesson points remain separate and unchanged.
+- Level calculation remains based only on lesson points.
+
+Step 3 — UI adjustment
+Also reduce the visual size of the points pill on the daily habit card so it does not impact the description text.
+
+Requirements:
+- Make the points pill smaller/narrower.
+- Reduce padding/font size if needed.
+- Ensure long descriptions still have enough space.
+- Do not hide the description.
+- Do not change the card logic or layout more than necessary.
+
+Step 4 — Implementation plan
+Before editing, list:
+- Files to edit
+- Functions to change
+- Storage keys to add or reuse
+- How point farming will be prevented
+- How the points pill will become data-driven or remain safely aligned with logic
+
+Step 5 — Implement only after plan
+Make the smallest possible code changes.
+
+Do NOT change:
+- lesson completion points
+- level thresholds
+- lesson locking
+- navigation
+- lesson content
+- unrelated HomeScreen sections
+
+After implementation, run TypeScript check and explain the final reward flow.

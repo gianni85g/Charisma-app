@@ -6,6 +6,7 @@ export interface HabitDefinition {
   durationDays: number;
   day: number;
   reflectivePrompt?: string;
+  points?: number;
 }
 
 /**
@@ -38,6 +39,7 @@ export interface ActiveHabit {
   startDate: string;
   completedDays: string[];
   lastRewardedDate?: string | null;
+  points?: number;
 
   // Derived in UI — NOT stored
   completedToday?: boolean;

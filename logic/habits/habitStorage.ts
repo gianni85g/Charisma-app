@@ -87,6 +87,7 @@ function mergeStoredHabit(stored: any): ActiveHabit | null {
       startDate: stored.startDate,
       completedDays,
       lastRewardedDate,
+      points: typeof stored.points === "number" ? stored.points : 5,
       completedToday: completedDays.includes(today),
     };
   }
@@ -102,6 +103,7 @@ function mergeStoredHabit(stored: any): ActiveHabit | null {
       startDate: stored.startDate,
       completedDays,
       lastRewardedDate,
+      points: typeof def.points === "number" ? def.points : 5,
       completedToday: completedDays.includes(today),
     };
   }
@@ -117,6 +119,7 @@ function mergeStoredHabit(stored: any): ActiveHabit | null {
       startDate: stored.startDate,
       completedDays,
       lastRewardedDate,
+      points: typeof stored.points === "number" ? stored.points : 5,
       completedToday: completedDays.includes(today),
     };
   }
@@ -211,6 +214,82 @@ export async function markHabitRewardedToday(habitId: string) {
   habit.lastRewardedDate = getTodayString();
 
   await saveActiveHabits(list);
+}
+
+/**
+ * Atomic, idempotent reward gate: returns true only if this call
+ * actually flipped lastRewardedDate from "not today" to today.
+ *
+ * All claim calls are serialized through a single module-level promise
+ * queue so that concurrent callers (e.g. rapid taps producing
+ * interleaved load/save async windows on AsyncStorage) cannot both
+ * read pre-claim state and both award. At most one returns `true`.
+ */
+let claimQueue: Promise<unknown> = Promise.resolve();
+
+export function claimHabitRewardForToday(habitId: string): Promise<boolean> {
+  const next = claimQueue.then(async () => {
+    const list = await loadActiveHabits();
+    const habit = list.find((h) => h.id === habitId);
+    if (!habit) return false;
+
+    const today = getTodayString();
+    if (habit.lastRewardedDate === today) return false;
+
+    habit.lastRewardedDate = today;
+    await saveActiveHabits(list);
+    return true;
+  });
+
+  // Keep the queue alive even if a claim throws, but don't propagate.
+  claimQueue = next.catch(() => undefined);
+  return next;
+}
+
+/**
+ * Atomic toggle + reward claim for the daily-practice card.
+ *
+ * Performs the completion flip AND the first-claim-today gate in ONE
+ * queued storage transaction (single load → mutate → save). This makes
+ * the entire toggle path race-free even under rapid double-taps that
+ * would otherwise interleave separate updateHabitCompletion / claim calls.
+ *
+ * Returns `{ awarded }` — `awarded` is true only on the first completion
+ * today for this habit. Uncheck never awards. Uncheck does NOT clear
+ * lastRewardedDate, so a later re-check on the same day returns false.
+ */
+export function toggleHabitAndClaimReward(
+  habitId: string,
+  completed: boolean
+): Promise<{ awarded: boolean }> {
+  const next = claimQueue.then(async () => {
+    const list = await loadActiveHabits();
+    const habit = list.find((h) => h.id === habitId);
+    if (!habit) return { awarded: false };
+
+    const today = getTodayString();
+
+    if (completed) {
+      if (!habit.completedDays.includes(today)) {
+        habit.completedDays.push(today);
+      }
+    } else {
+      habit.completedDays = habit.completedDays.filter((d) => d !== today);
+    }
+    habit.completedToday = completed;
+
+    let awarded = false;
+    if (completed && habit.lastRewardedDate !== today) {
+      habit.lastRewardedDate = today;
+      awarded = true;
+    }
+
+    await saveActiveHabits(list);
+    return { awarded };
+  });
+
+  claimQueue = next.catch(() => undefined);
+  return next;
 }
 
 /* -------------------------------------------------------

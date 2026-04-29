@@ -81,6 +81,8 @@ interface AppContextType {
     description: string;
     completedToday: boolean;
     day: number;
+    points: number;
+    lastRewardedDate: string | null;
   }[];
 
   habitsMore: {
@@ -320,6 +322,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           description: h.description,
           completedToday: h.completedDays.includes(todayStr),
           day: h.day,
+          points: typeof h.points === "number" ? h.points : 5,
+          lastRewardedDate: h.lastRewardedDate ?? null,
         });
       } else {
         more.push({
