@@ -1,0 +1,108 @@
+Use the attached image as visual reference ONLY.
+
+Goal:
+Redesign the top HomeScreen area so the current Progress card + current Lesson status card feel closer to the reference image:
+- more visual
+- more premium
+- module-based colors
+- lesson illustration/graphic
+- gradient card treatment
+- cleaner hierarchy
+
+Important:
+Do NOT immediately implement. First analyze the current design and logic.
+
+STEP 1 — Analyze current HomeScreen logic
+Before editing, explain:
+1. Which files render:
+   - the current progress/level card
+   - the current lesson card / completed lesson card
+2. What data is used:
+   - current day
+   - completed days
+   - current lesson title
+   - lesson completed state
+   - level
+   - points
+   - streak
+   - module progress
+3. How the lesson card changes when:
+   - lesson is not completed
+   - lesson is completed
+   - next lesson is locked/unlocked
+4. Where navigation happens:
+   - Start/Review lesson
+   - Next lesson
+5. Which logic must be preserved.
+
+STEP 2 — Propose visual redesign
+Propose a design plan before coding.
+
+Desired design:
+1. Keep the same logic and data.
+2. Do not change points, streak, level, lesson locking, or completion logic.
+3. Make the top area look closer to the attached reference.
+
+Design requirements:
+- Use one premium “Today” lesson card with:
+  - module badge: Presence / Expression / Connection
+  - day number: Day X of 30
+  - lesson title
+  - lesson description or identity line
+  - CTA button: Start Day X / Review Day X
+  - points badge, e.g. +10 pts for lesson completion
+  - illustration/graphic area on the right side
+- Use gradients and colors based on module:
+  - Days 1–10: Presence → purple/violet
+  - Days 11–20: Expression → blue/indigo
+  - Days 21–30: Connection → green/teal
+- Use level info in a separate compact card below or integrated cleanly:
+  - Level name
+  - points
+  - streak
+  - progress bar
+  - module progress blocks
+- If lesson is completed:
+  - show “Day X Complete”
+  - show Review Day X button
+  - show tomorrow/next lesson locked if applicable
+  - keep the existing current behavior/logic
+- If lesson is not completed:
+  - show Start Day X button
+  - show +10 pts badge
+- Keep the current Daily Practice section unchanged.
+
+Graphic requirements:
+- Use existing assets if available.
+- If no lesson/module illustration exists, propose a safe reusable graphic approach:
+  - simple decorative gradient shape
+  - module icon
+  - mountain/sun style illustration if already in assets
+  - do NOT require new external assets unless clearly stated
+- Do not hardcode only Day 1. It must work for all 30 lessons.
+
+STEP 3 — Implementation plan
+Before coding, list:
+- files to edit
+- components to create/extract if needed
+- how module color is derived from day
+- how completed vs not completed card states will be handled
+- how existing navigation will be preserved
+
+STEP 4 — Implement only after plan approval
+Make the smallest possible change.
+Do NOT rewrite the whole HomeScreen.
+Do NOT touch:
+- AppContext
+- lesson data
+- points logic
+- habit logic
+- lesson locking
+- navigation structure
+- Daily Practice section
+- Profile/Progress screens
+
+After implementation:
+- run TypeScript check
+- confirm web bundle builds
+- summarize what changed
