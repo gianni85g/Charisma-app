@@ -23,6 +23,7 @@ import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
 import { CurrentLessonCard } from "@/components/CurrentLessonCard";
+import { DailyHabitCard } from "@/components/DailyHabitCard";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { updateHabitCompletion } from "@/logic/habits/habitStorage";
@@ -421,61 +422,15 @@ export default function HomeScreen() {
                   const habitLesson = lessons?.find((l) => l.day === habit.day);
                   const lessonTitle = habitLesson?.title ?? "";
                   return (
-                    <Pressable
+                    <DailyHabitCard
                       key={habit.id}
-                      onPress={() => handleToggleHabit(habit)}
-                      style={[
-                        styles.habitItem,
-                        { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
-                      ]}
-                    >
-                      <View style={styles.habitIndicator}>
-                        <View
-                          style={[
-                            styles.habitCircleOuter,
-                            {
-                              borderColor: habit.completedToday ? theme.primary : theme.border,
-                            },
-                          ]}
-                        >
-                          {habit.completedToday ? (
-                            <View
-                              style={[
-                                styles.habitCircleInner,
-                                { backgroundColor: theme.primary },
-                              ]}
-                            />
-                          ) : null}
-                        </View>
-                      </View>
-
-                      <View style={styles.habitContent}>
-                        <ThemedText
-                          style={[
-                            styles.habitTitle,
-                            { color: habit.completedToday ? theme.primary : theme.text },
-                          ]}
-                        >
-                          {habit.title}
-                        </ThemedText>
-
-                        <ThemedText
-                          style={[styles.habitDescription, { color: theme.textSecondary }]}
-                        >
-                          {habit.description}
-                        </ThemedText>
-
-                        <Pressable
-                          onPress={() => navigation.navigate("Lesson", { day: habit.day })}
-                          style={styles.habitLessonLink}
-                        >
-                          <ThemedText style={[styles.habitLessonText, { color: theme.primary }]}>
-                            {"↑ "}Day {habit.day}
-                            {lessonTitle ? ` · ${lessonTitle}` : ""}
-                          </ThemedText>
-                        </Pressable>
-                      </View>
-                    </Pressable>
+                      habit={habit}
+                      lessonTitle={lessonTitle}
+                      onToggle={() => handleToggleHabit(habit)}
+                      onLessonPress={() =>
+                        navigation.navigate("Lesson", { day: habit.day })
+                      }
+                    />
                   );
                 })}
               </View>

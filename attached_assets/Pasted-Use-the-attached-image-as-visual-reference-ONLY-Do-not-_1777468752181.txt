@@ -1,0 +1,62 @@
+Use the attached image as visual reference ONLY. Do not replace the Home screen. Do not change habit logic.
+
+Goal:
+Redesign only the “Daily Practice / Today’s Actions” section on HomeScreen to look closer to the reference image, while keeping the current app logic.
+
+Current logic to preserve:
+- Show only today’s active/unlocked habits.
+- Keep completion toggle behavior unchanged.
+- Keep habit reward logic unchanged.
+- Keep completed count logic unchanged, e.g. 0/2 completed.
+- Keep “View Previous Practices” navigation unchanged.
+- Do not change lesson locking, points logic, streak logic, or habit storage.
+
+Design changes:
+1. Rename/keep section as “DAILY PRACTICE”.
+2. Keep right-side counter: “X/Y completed”.
+3. Each daily habit should become a clean rounded card row similar to the reference:
+   - left circular checkbox
+   - small colored rounded-square icon
+   - habit title
+   - habit description
+   - source line: “↗ Day X · Lesson title”
+   - right-side pill: “+5 pts”
+4. Use minimalist styling:
+   - white/off-white card background
+   - light border
+   - large border radius
+   - generous padding
+   - subtle spacing between rows
+   - purple accent for source line and points pill
+5. Add simple icons based on habit type if possible:
+   - breath/mindfulness → wind icon
+   - conversation/listening → message icon
+   - eye contact → eye icon
+   - posture/body language → user/activity icon
+   - reflection → edit/book icon
+   - fallback → check-circle icon
+   Use existing icon library already used in the app, preferably Feather.
+6. For completed habits:
+   - checkbox appears checked
+   - row can have slightly muted opacity or subtle completed style
+   - do not remove the row
+7. Keep the section scalable:
+   - there are around 35 habits total in the app
+   - but Home should only render today’s relevant daily habits
+   - do not hardcode Day 1 habits only
+   - map over existing daily habit data
+
+Implementation requirements:
+- First inspect the current HomeScreen daily practice code and identify the component/function that renders habits.
+- Make the smallest possible change by extracting/reusing a `DailyHabitCard` component if helpful.
+- Do not rewrite the entire HomeScreen.
+- Do not alter unrelated sections such as progress card, lesson card, profile, navigation, or notification bell.
+- Keep TypeScript clean.
+- Preserve all existing data fields and handlers.
+
+Before editing, report:
+1. Which file(s) you will edit
+2. Where the current daily habits are rendered
+3. Which existing functions/handlers must be preserved
+
+Then implement only the Daily Practice visual redesign.
