@@ -1,7 +1,7 @@
 import { getFlashcardsForLesson } from "@/data/flashcards";
 import { getQuizForLesson } from "@/data/quizzes";
 import { View, StyleSheet, Pressable, Alert } from "react-native";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -141,6 +141,7 @@ export default function LessonScreen() {
       await completeDay(currentDay, "");
 
       // ✅ ONLY set state here
+      hasNavigatedRef.current = false;
       setShowCompletedState(true);
 
     } catch (e) {
@@ -149,15 +150,31 @@ export default function LessonScreen() {
       setIsProcessing(false);
     }
   };
+  const hasNavigatedRef = useRef(false);
+
+  const goHome = useCallback(() => {
+    if (hasNavigatedRef.current) return;
+    hasNavigatedRef.current = true;
+    setShowCompletedState(false);
+    navigation.navigate("Home");
+  }, [navigation]);
+
+  const goToPractices = useCallback(() => {
+    if (hasNavigatedRef.current) return;
+    hasNavigatedRef.current = true;
+    setShowCompletedState(false);
+    navigation.navigate("TodayTasks");
+  }, [navigation]);
+
   useEffect(() => {
     if (showCompletedState) {
       const timer = setTimeout(() => {
-        navigation.navigate("Home");
-      }, 1200);
+        goHome();
+      }, 2500);
 
       return () => clearTimeout(timer);
     }
-  }, [showCompletedState]);
+  }, [showCompletedState, goHome]);
   
 
   const openStep = (step: Step) => {
@@ -504,6 +521,15 @@ export default function LessonScreen() {
         videos={selectedStep?.videos}
         onClose={handleCloseStepModal}
         onCloseComplete={handleStepModalCloseComplete}
+      />
+
+      <CompletionModal
+        visible={showCompletedState}
+        day={lesson.day}
+        streak={userProgress.streakCount}
+        skillName={lesson.skillName}
+        onContinue={goHome}
+        onViewPractices={goToPractices}
       />
 
     </>
