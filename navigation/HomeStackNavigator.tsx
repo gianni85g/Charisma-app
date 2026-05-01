@@ -57,7 +57,11 @@ export default function HomeStackNavigator() {
         component={HomeScreen}
         options={{
           headerTitle: () => (
-            <HeaderTitle title="Charisma" subtitle="" />
+            <HeaderTitle
+              logoSource={require("@/assets/images/header-logo.png")}
+              logoHeight={40}
+              logoAspectRatio={767 / 710}
+            />
           ),
         }}
       />
