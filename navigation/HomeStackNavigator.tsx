@@ -57,7 +57,7 @@ export default function HomeStackNavigator() {
         component={HomeScreen}
         options={{
           headerTitle: () => (
-            <HeaderTitle title="Charisma APP" subtitle="" />
+            <HeaderTitle title="Charisma" subtitle="" />
           ),
         }}
       />
