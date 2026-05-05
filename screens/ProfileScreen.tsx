@@ -228,7 +228,7 @@ export default function ProfileScreen() {
             iconColor="#E45735"
             iconBgColor="#FEE2E2"
             title="Buy me a coffee"
-            subtitle="Optional support — no extra features unlocked"
+            subtitle="Support the project and keep Charisma growing"
             trailingIcon="external-link"
             onPress={handleSupport}
           />
