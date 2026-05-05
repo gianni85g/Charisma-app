@@ -505,6 +505,7 @@ export default function LessonScreen() {
         visible={stepModalVisible && !!selectedStep}
         stepNumber={selectedStep?.id ?? 0}
         title={selectedStep?.title ?? ""}
+        description={selectedStep?.description}
         content={selectedStep?.content ?? ""}
         structuredContent={selectedStep?.structuredContent}
         videos={selectedStep?.videos}

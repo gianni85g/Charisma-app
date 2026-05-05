@@ -29,6 +29,7 @@ interface StepModalProps {
   visible: boolean;
   stepNumber: number;
   title: string;
+  description?: string;
   content: string;
   structuredContent?: any[];
   videos?: any[];
@@ -40,6 +41,7 @@ export function StepModal({
   visible,
   stepNumber,
   title,
+  description,
   content,
   structuredContent,
   videos,
@@ -186,6 +188,13 @@ export function StepModal({
                 Step {stepNumber}
               </ThemedText>
               <ThemedText style={styles.title}>{title}</ThemedText>
+              {description ? (
+                <ThemedText
+                  style={[styles.description, { color: theme.textSecondary }]}
+                >
+                  {description}
+                </ThemedText>
+              ) : null}
             </View>
 
             <Pressable
@@ -285,6 +294,11 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     marginTop: 3,
     lineHeight: 28,
+  },
+  description: {
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 6,
   },
   closeButton: {
     width: 40,
