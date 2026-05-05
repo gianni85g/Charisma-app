@@ -20,6 +20,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { LinearGradient } from "expo-linear-gradient";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { pickPracticeIcon } from "@/utils/practiceIcons";
 
 import { useApp } from "@/context/AppContext";
 
@@ -142,6 +143,11 @@ export default function TodayTasksScreen() {
                   <View style={styles.cardList}>
                     {habits.map((habit) => {
                       const lessonTitle = getLessonTitle(habit.day);
+                      const icon = pickPracticeIcon(habit.title, habit.description, {
+                        primary: theme.primary,
+                        success: theme.success,
+                        warning: theme.warning,
+                      });
                       return (
                         <View
                           key={habit.id}
@@ -151,7 +157,9 @@ export default function TodayTasksScreen() {
                           ]}
                         >
                           <View style={styles.cardRow}>
-                            <View style={[styles.circle, { borderColor: theme.border }]} />
+                            <View style={[styles.iconBox, { backgroundColor: icon.background }]}>
+                              <Feather name={icon.name} size={18} color={icon.color} />
+                            </View>
                             <View style={styles.cardContent}>
                               <ThemedText style={[styles.taskTitle, { color: theme.text }]}>
                                 {habit.title}
@@ -315,11 +323,12 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     gap: 12,
   },
-  circle: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    borderWidth: 2,
+  iconBox: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
     marginTop: 2,
   },
   cardContent: {

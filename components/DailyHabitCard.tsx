@@ -5,63 +5,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
-
-type FeatherIconName = React.ComponentProps<typeof Feather>["name"];
-
-interface IconBundle {
-  name: FeatherIconName;
-  color: string;
-  background: string;
-}
-
-function pickIcon(
-  title: string,
-  description: string,
-  palette: { primary: string; success: string; warning: string }
-): IconBundle {
-  const text = `${title} ${description}`.toLowerCase();
-
-  if (/breath|mindful|calm|presence|ground|meditat/.test(text)) {
-    return {
-      name: "wind",
-      color: palette.primary,
-      background: getColorWithAlpha(palette.primary, 0.12),
-    };
-  }
-  if (/conversation|listen|talk|speak|word|chat|reply/.test(text)) {
-    return {
-      name: "message-square",
-      color: palette.success,
-      background: getColorWithAlpha(palette.success, 0.12),
-    };
-  }
-  if (/eye|gaze|look|contact|stare/.test(text)) {
-    return {
-      name: "eye",
-      color: palette.warning,
-      background: getColorWithAlpha(palette.warning, 0.12),
-    };
-  }
-  if (/posture|body|stand|walk|move|stretch|shoulder/.test(text)) {
-    return {
-      name: "user",
-      color: palette.primary,
-      background: getColorWithAlpha(palette.primary, 0.12),
-    };
-  }
-  if (/reflect|journal|note|write|think|review/.test(text)) {
-    return {
-      name: "edit-3",
-      color: palette.success,
-      background: getColorWithAlpha(palette.success, 0.12),
-    };
-  }
-  return {
-    name: "check-circle",
-    color: palette.primary,
-    background: getColorWithAlpha(palette.primary, 0.12),
-  };
-}
+import { pickPracticeIcon } from "@/utils/practiceIcons";
 
 export interface DailyHabitCardHabit {
   id: string;
@@ -89,7 +33,7 @@ export function DailyHabitCard({
   const { theme } = useTheme();
   const completed = habit.completedToday;
 
-  const icon = pickIcon(habit.title, habit.description, {
+  const icon = pickPracticeIcon(habit.title, habit.description, {
     primary: theme.primary,
     success: theme.success,
     warning: theme.warning,
