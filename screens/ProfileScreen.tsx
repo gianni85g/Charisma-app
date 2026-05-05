@@ -27,7 +27,7 @@ const AVATARS = [
   require("@/assets/images/avatars/user_avatar_preset_3.png"),
 ];
 
-const BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/charisma30";
+const BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/charismaapp";
 
 interface ProfileCardItemProps {
   icon: keyof typeof Feather.glyphMap;

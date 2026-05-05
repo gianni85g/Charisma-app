@@ -470,13 +470,13 @@ export default function HomeScreen() {
               </View>
             ) : null}
 
-            {/* VIEW PREVIOUS PRACTICES LINK */}
+            {/* BROWSE PRACTICE LIBRARY LINK */}
             <Pressable
               onPress={() => navigation.navigate("TodayTasks")}
               style={styles.viewPracticesLink}
             >
               <ThemedText style={[styles.viewPracticesText, { color: theme.primary }]}>
-                View Previous Practices
+                Browse Practice Library
               </ThemedText>
               <Feather name="chevron-right" size={16} color={theme.primary} />
             </Pressable>
