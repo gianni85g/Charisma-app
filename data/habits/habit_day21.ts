@@ -7,6 +7,7 @@ export const habit_day21: HabitDefinition[] = [
     description: "In 1 conversation, notice one emotion and say it in your head before replying.",
     durationDays: 5,
     day: 21,
-    reflectivePrompt: "Did noticing the feeling change how I responded?"
+    reflectivePrompt: "Did noticing the feeling change how I responded?",
+    category: "Listening"
   }
 ];

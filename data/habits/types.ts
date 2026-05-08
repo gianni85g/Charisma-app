@@ -1,4 +1,13 @@
 
+export type PracticeCategory =
+  | "Calm"
+  | "Body"
+  | "Voice"
+  | "Listening"
+  | "Clarity"
+  | "Connection"
+  | "Practice";
+
 export interface HabitDefinition {
   id: string;
   title: string;
@@ -7,6 +16,7 @@ export interface HabitDefinition {
   day: number;
   reflectivePrompt?: string;
   points?: number;
+  category?: PracticeCategory;
 }
 
 /**
@@ -40,6 +50,7 @@ export interface ActiveHabit {
   completedDays: string[];
   lastRewardedDate?: string | null;
   points?: number;
+  category?: PracticeCategory;
 
   // Derived in UI — NOT stored
   completedToday?: boolean;

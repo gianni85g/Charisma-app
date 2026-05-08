@@ -7,6 +7,7 @@ export const habit_day16: HabitDefinition[] = [
     description: "In 2 talks, say your point in 3 lines: situation, issue, next step.",
     reflectivePrompt: "Did I say the point clearly in 3 lines?",
     durationDays: 5,
-    day: 16
+    day: 16,
+    category: "Clarity"
   }
 ];

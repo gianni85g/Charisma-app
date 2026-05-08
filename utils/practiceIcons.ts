@@ -1,6 +1,7 @@
 import React from "react";
 import { Feather } from "@expo/vector-icons";
 import { getColorWithAlpha } from "@/utils/color";
+import type { PracticeCategory } from "@/data/habits/types";
 
 export type FeatherIconName = React.ComponentProps<typeof Feather>["name"];
 
@@ -14,6 +15,72 @@ export interface PracticeIconPalette {
   primary: string;
   success: string;
   warning: string;
+}
+
+export const PRACTICE_CATEGORIES: PracticeCategory[] = [
+  "Calm",
+  "Body",
+  "Voice",
+  "Listening",
+  "Clarity",
+  "Connection",
+  "Practice",
+];
+
+export function pickIconForCategory(
+  category: PracticeCategory | undefined,
+  palette: PracticeIconPalette
+): PracticeIconBundle {
+  switch (category) {
+    case "Calm":
+      return {
+        name: "wind",
+        color: palette.primary,
+        background: getColorWithAlpha(palette.primary, 0.12),
+      };
+    case "Body":
+      return {
+        name: "user",
+        color: palette.primary,
+        background: getColorWithAlpha(palette.primary, 0.12),
+      };
+    case "Voice":
+      return {
+        name: "mic",
+        color: palette.warning,
+        background: getColorWithAlpha(palette.warning, 0.12),
+      };
+    case "Listening":
+      return {
+        name: "headphones",
+        color: palette.success,
+        background: getColorWithAlpha(palette.success, 0.12),
+      };
+    case "Clarity":
+      return {
+        name: "edit-3",
+        color: palette.success,
+        background: getColorWithAlpha(palette.success, 0.12),
+      };
+    case "Connection":
+      return {
+        name: "users",
+        color: palette.warning,
+        background: getColorWithAlpha(palette.warning, 0.12),
+      };
+    case "Practice":
+      return {
+        name: "target",
+        color: palette.primary,
+        background: getColorWithAlpha(palette.primary, 0.12),
+      };
+    default:
+      return {
+        name: "check-circle",
+        color: palette.primary,
+        background: getColorWithAlpha(palette.primary, 0.12),
+      };
+  }
 }
 
 export function pickPracticeIcon(

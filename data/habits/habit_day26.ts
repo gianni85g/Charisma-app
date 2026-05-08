@@ -7,6 +7,7 @@ export const habit_day26: HabitDefinition[] = [
     description: "In 1 conversation, acknowledge first, then state 1 clear next step.",
     reflectivePrompt: "Did I sound both kind and clear?",
     durationDays: 6,
-    day: 26
+    day: 26,
+    category: "Connection"
   }
 ];

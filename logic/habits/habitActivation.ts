@@ -87,6 +87,7 @@ export async function activateLessonHabits(day: number) {
         day: h.day,
         startDate: getTodayString(),   // <-- FIXED FOR FAST MODE
         completedDays: [],
+        category: h.category,
       });
     }
   }

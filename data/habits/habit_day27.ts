@@ -7,6 +7,7 @@ export const habit_day27: HabitDefinition[] = [
     description: "In 1 conversation, if interrupted, say let me finish and calmly finish your point, then give the floor back.",
     reflectivePrompt: "Did I hold my place without sounding tense?",
     durationDays: 6,
-    day: 27
+    day: 27,
+    category: "Connection"
   }
 ];

@@ -90,6 +90,7 @@ interface AppContextType {
     title: string;
     description: string;
     day: number;
+    category?: import("@/data/habits/types").PracticeCategory;
   }[];
 
   habitsLoaded: boolean;
@@ -331,6 +332,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           title: h.title,
           description: h.description,
           day: h.day,
+          category: h.category,
         });
       }
     }

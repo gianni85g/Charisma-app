@@ -7,6 +7,7 @@ export const habit_day25: HabitDefinition[] = [
     description: "In 1 conversation, state your view in 1 short I sentence.",
     reflectivePrompt: "Was it clear and direct?",
     durationDays: 6,
-    day: 25
+    day: 25,
+    category: "Clarity"
   }
 ];

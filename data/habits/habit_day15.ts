@@ -9,6 +9,7 @@ export const habit_day15: HabitDefinition[] = [
     reflectivePrompt:
       "Did I keep it brief and return focus to the other person?",
     durationDays: 5,
-    day: 15
+    day: 15,
+    category: "Connection"
   }
 ];

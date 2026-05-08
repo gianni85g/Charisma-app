@@ -7,7 +7,8 @@ export const habit_day3: HabitDefinition[] = [
     description: "3 times today, stand tall and relax your shoulders.",
     reflectivePrompt: "Did your body feel more steady?",
     durationDays: 5,
-    day: 3
+    day: 3,
+    category: "Body"
   },
 
 ];

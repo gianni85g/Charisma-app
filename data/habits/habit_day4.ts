@@ -7,7 +7,8 @@ export const habit_day4: HabitDefinition[] = [
     description: "2 times today, keep hands still and pause before speaking.",
     reflectivePrompt: "Did the pause make you feel more calm?",
     durationDays: 5,
-    day: 4
+    day: 4,
+    category: "Body"
   }
   
 ];

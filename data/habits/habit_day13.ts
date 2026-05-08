@@ -9,6 +9,7 @@ export const habit_day13: HabitDefinition[] = [
     reflectivePrompt:
       "Did my gesture match the meaning? Did I stop moving after the point?",
     durationDays: 5,
-    day: 13
+    day: 13,
+    category: "Body"
   }
 ];

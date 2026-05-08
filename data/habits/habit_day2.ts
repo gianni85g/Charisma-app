@@ -7,6 +7,7 @@ export const habit_day2: HabitDefinition[] = [
     description: "In 3 talks, keep eye contact and a small smile.",
     reflectivePrompt: "Did you feel calm and natural?",
     durationDays: 5,
-    day: 2
+    day: 2,
+    category: "Body"
   }
 ];

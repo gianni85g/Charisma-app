@@ -3,12 +3,10 @@ import {
   StyleSheet,
   Pressable,
   Modal,
-  LayoutAnimation,
-  Platform,
-  UIManager,
+  ScrollView,
 } from "react-native";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -20,7 +18,13 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { LinearGradient } from "expo-linear-gradient";
 import { getModuleVisual } from "@/utils/moduleVisuals";
-import { pickPracticeIcon } from "@/utils/practiceIcons";
+import {
+  pickIconForCategory,
+  pickPracticeIcon,
+  PRACTICE_CATEGORIES,
+} from "@/utils/practiceIcons";
+import { getColorWithAlpha } from "@/utils/color";
+import type { PracticeCategory } from "@/data/habits/types";
 
 import { useApp } from "@/context/AppContext";
 
@@ -31,10 +35,74 @@ interface HabitItem {
   title: string;
   description: string;
   day: number;
+  category?: PracticeCategory;
 }
 
-if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
+type ModuleFilter = "All" | "Presence" | "Expression" | "Connection";
+type CategoryFilter = "All" | PracticeCategory;
+
+const MODULE_FILTERS: ModuleFilter[] = [
+  "All",
+  "Presence",
+  "Expression",
+  "Connection",
+];
+
+function moduleNameForDay(day: number): "Presence" | "Expression" | "Connection" {
+  if (day <= 10) return "Presence";
+  if (day <= 20) return "Expression";
+  return "Connection";
+}
+
+interface FilterChipRowProps<T extends string> {
+  options: T[];
+  selected: T;
+  onSelect: (v: T) => void;
+}
+
+function FilterChipRow<T extends string>({
+  options,
+  selected,
+  onSelect,
+}: FilterChipRowProps<T>) {
+  const { theme } = useTheme();
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.chipRow}
+    >
+      {options.map((opt) => {
+        const active = opt === selected;
+        return (
+          <Pressable
+            key={opt}
+            onPress={() => onSelect(opt)}
+            style={[
+              styles.chip,
+              {
+                backgroundColor: active
+                  ? theme.primary
+                  : getColorWithAlpha(theme.primary, 0.08),
+                borderColor: active
+                  ? theme.primary
+                  : getColorWithAlpha(theme.primary, 0.18),
+              },
+            ]}
+          >
+            <ThemedText
+              style={[
+                styles.chipText,
+                { color: active ? "#FFFFFF" : theme.primary },
+              ]}
+            >
+              {opt}
+            </ThemedText>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
+  );
 }
 
 export default function TodayTasksScreen() {
@@ -47,34 +115,34 @@ export default function TodayTasksScreen() {
   const [habitToAdd, setHabitToAdd] = useState<HabitItem | null>(null);
   const [selectedDuration, setSelectedDuration] = useState(3);
 
-  const [openStages, setOpenStages] = useState<Record<number, boolean>>({
-    1: true,
-    2: false,
-    3: false,
-  });
+  const [moduleFilter, setModuleFilter] = useState<ModuleFilter>("All");
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("All");
 
-  const stages = [
-    { id: 1, name: "Presence", start: 1, end: 10 },
-    { id: 2, name: "Expression", start: 11, end: 20 },
-    { id: 3, name: "Connection", start: 21, end: 30 },
-  ];
-
-  const toggleStage = (stageId: number) => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setOpenStages((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
-  };
-
-  const groupedHabits = (() => {
-    const map: Record<number, HabitItem[]> = {};
-    stages.forEach((s) => (map[s.id] = []));
-    habitsMore.forEach((habit) => {
-      const stage = stages.find(
-        (s) => habit.day >= s.start && habit.day <= s.end
-      );
-      if (stage) map[stage.id].push(habit);
+  const categoryOptions = useMemo<CategoryFilter[]>(() => {
+    const present = new Set<PracticeCategory>();
+    habitsMore.forEach((h) => {
+      if (h.category) present.add(h.category);
     });
-    return map;
-  })();
+    const ordered = PRACTICE_CATEGORIES.filter((c) => present.has(c));
+    return ["All", ...ordered];
+  }, [habitsMore]);
+
+  const filtered = useMemo(() => {
+    return habitsMore.filter((h) => {
+      if (moduleFilter !== "All" && moduleNameForDay(h.day) !== moduleFilter)
+        return false;
+      if (categoryFilter !== "All" && h.category !== categoryFilter)
+        return false;
+      return true;
+    });
+  }, [habitsMore, moduleFilter, categoryFilter]);
+
+  const filtersActive = moduleFilter !== "All" || categoryFilter !== "All";
+
+  const clearFilters = () => {
+    setModuleFilter("All");
+    setCategoryFilter("All");
+  };
 
   const openAddHabit = (habit: HabitItem) => {
     setHabitToAdd(habit);
@@ -115,97 +183,143 @@ export default function TodayTasksScreen() {
             </ThemedText>
           </View>
 
-          {stages.map((stage) => {
-            const habits = groupedHabits[stage.id] || [];
+          <View style={styles.filtersBlock}>
+            <ThemedText
+              style={[styles.filterLabel, { color: theme.textSecondary }]}
+            >
+              Module
+            </ThemedText>
+            <FilterChipRow
+              options={MODULE_FILTERS}
+              selected={moduleFilter}
+              onSelect={setModuleFilter}
+            />
+            <ThemedText
+              style={[
+                styles.filterLabel,
+                { color: theme.textSecondary, marginTop: 10 },
+              ]}
+            >
+              Category
+            </ThemedText>
+            <FilterChipRow
+              options={categoryOptions}
+              selected={categoryFilter}
+              onSelect={setCategoryFilter}
+            />
+          </View>
 
-            return (
-              <View key={stage.id} style={styles.stageBlock}>
-                <Pressable
-                  onPress={() => toggleStage(stage.id)}
-                  style={styles.stageHeader}
-                >
-                  <View>
-                    <ThemedText style={[styles.stageTitle, { color: theme.text }]}>
-                      {stage.name}
-                    </ThemedText>
-                    <ThemedText style={[styles.stageSubtitle, { color: theme.textSecondary }]}>
-                      Days {stage.start}–{stage.end}
-                    </ThemedText>
-                  </View>
-                  <Feather
-                    name={openStages[stage.id] ? "chevron-up" : "chevron-down"}
-                    size={18}
-                    color={theme.textSecondary}
-                  />
+          {filtered.length === 0 ? (
+            <View style={styles.emptyBlock}>
+              <ThemedText style={[styles.emptyTitle, { color: theme.text }]}>
+                No practices match these filters
+              </ThemedText>
+              <ThemedText
+                style={[styles.emptyHint, { color: theme.textSecondary }]}
+              >
+                {habitsMore.length === 0
+                  ? "Complete a lesson to unlock your first practice."
+                  : "Try a different module or category."}
+              </ThemedText>
+              {filtersActive && habitsMore.length > 0 ? (
+                <Pressable onPress={clearFilters} style={styles.clearButton}>
+                  <ThemedText
+                    style={[styles.clearButtonText, { color: theme.primary }]}
+                  >
+                    Clear filters
+                  </ThemedText>
                 </Pressable>
-
-                {openStages[stage.id] && (
-                  <View style={styles.cardList}>
-                    {habits.map((habit) => {
-                      const lessonTitle = getLessonTitle(habit.day);
-                      const icon = pickPracticeIcon(habit.title, habit.description, {
-                        primary: theme.primary,
-                        success: theme.success,
-                        warning: theme.warning,
-                      });
-                      return (
-                        <View
-                          key={habit.id}
+              ) : null}
+            </View>
+          ) : (
+            <View style={styles.cardList}>
+              {filtered.map((habit) => {
+                const lessonTitle = getLessonTitle(habit.day);
+                const palette = {
+                  primary: theme.primary,
+                  success: theme.success,
+                  warning: theme.warning,
+                };
+                const icon = habit.category
+                  ? pickIconForCategory(habit.category, palette)
+                  : pickPracticeIcon(habit.title, habit.description, palette);
+                return (
+                  <View
+                    key={habit.id}
+                    style={[
+                      styles.habitCard,
+                      {
+                        backgroundColor: theme.backgroundDefault,
+                        borderColor: theme.border,
+                      },
+                    ]}
+                  >
+                    <View style={styles.cardRow}>
+                      <View
+                        style={[
+                          styles.iconBox,
+                          { backgroundColor: icon.background },
+                        ]}
+                      >
+                        <Feather name={icon.name} size={18} color={icon.color} />
+                      </View>
+                      <View style={styles.cardContent}>
+                        <ThemedText
+                          style={[styles.taskTitle, { color: theme.text }]}
+                        >
+                          {habit.title}
+                        </ThemedText>
+                        <ThemedText
                           style={[
-                            styles.habitCard,
-                            { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                            styles.taskDescription,
+                            { color: theme.textSecondary },
                           ]}
                         >
-                          <View style={styles.cardRow}>
-                            <View style={[styles.iconBox, { backgroundColor: icon.background }]}>
-                              <Feather name={icon.name} size={18} color={icon.color} />
-                            </View>
-                            <View style={styles.cardContent}>
-                              <ThemedText style={[styles.taskTitle, { color: theme.text }]}>
-                                {habit.title}
-                              </ThemedText>
-                              <ThemedText style={[styles.taskDescription, { color: theme.textSecondary }]}>
-                                {habit.description}
-                              </ThemedText>
-                              <Pressable
-                                onPress={() => navigation.navigate("Lesson", { day: habit.day })}
-                              >
-                                <ThemedText style={[styles.sourceLabel, { color: theme.textSecondary }]}>
-                                  {"↑ "}Day {habit.day}
-                                  {lessonTitle ? ` · ${lessonTitle}` : ""}
-                                </ThemedText>
-                              </Pressable>
-                            </View>
-                          </View>
+                          {habit.description}
+                        </ThemedText>
+                        <Pressable
+                          onPress={() =>
+                            navigation.navigate("Lesson", { day: habit.day })
+                          }
+                          hitSlop={6}
+                        >
+                          <ThemedText
+                            style={[
+                              styles.sourceLabel,
+                              { color: theme.textSecondary },
+                            ]}
+                          >
+                            {"↑ "}Day {habit.day}
+                            {lessonTitle ? ` · ${lessonTitle}` : ""}
+                          </ThemedText>
+                        </Pressable>
+                      </View>
+                    </View>
 
-                          <View style={[styles.divider, { backgroundColor: theme.border }]} />
+                    <View
+                      style={[
+                        styles.divider,
+                        { backgroundColor: theme.border },
+                      ]}
+                    />
 
-                          <Pressable onPress={() => openAddHabit(habit)}>
-                            <LinearGradient
-                              colors={getModuleVisual(habit.day).gradient}
-                              start={{ x: 0, y: 0 }}
-                              end={{ x: 1, y: 0 }}
-                              style={styles.addButton}
-                            >
-                              <ThemedText style={styles.addButtonText}>
-                                Add to Routine
-                              </ThemedText>
-                            </LinearGradient>
-                          </Pressable>
-                        </View>
-                      );
-                    })}
-
-                    {habits.length === 0 && (
-                      <ThemedText style={[styles.emptyText, { color: theme.textSecondary }]}>
-                        No practices unlocked in this stage yet.
-                      </ThemedText>
-                    )}
+                    <Pressable onPress={() => openAddHabit(habit)}>
+                      <LinearGradient
+                        colors={getModuleVisual(habit.day).gradient}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 0 }}
+                        style={styles.addButton}
+                      >
+                        <ThemedText style={styles.addButtonText}>
+                          Add to Routine
+                        </ThemedText>
+                      </LinearGradient>
+                    </Pressable>
                   </View>
-                )}
-              </View>
-            );
-          })}
+                );
+              })}
+            </View>
+          )}
         </View>
       </ScreenScrollView>
 
@@ -292,25 +406,32 @@ const styles = StyleSheet.create({
     marginTop: 6,
     lineHeight: 20,
   },
-  stageBlock: {
+  filtersBlock: {
     marginTop: Spacing.lg,
   },
-  stageHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingBottom: 6,
+  filterLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1.2,
+    marginBottom: 6,
+    textTransform: "uppercase",
   },
-  stageTitle: {
-    fontSize: 17,
-    fontWeight: "700",
+  chipRow: {
+    gap: 8,
+    paddingRight: Spacing.md,
   },
-  stageSubtitle: {
+  chip: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  chipText: {
     fontSize: 12,
-    marginTop: 1,
+    fontWeight: "600",
   },
   cardList: {
-    marginTop: 10,
+    marginTop: Spacing.lg,
     gap: 12,
   },
   habitCard: {
@@ -363,11 +484,30 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     fontSize: 14,
   },
-  emptyText: {
+  emptyBlock: {
+    marginTop: Spacing.xl,
+    alignItems: "center",
+    paddingHorizontal: Spacing.md,
+  },
+  emptyTitle: {
+    fontSize: 15,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+  emptyHint: {
     fontSize: 13,
-    opacity: 0.5,
+    textAlign: "center",
+    marginTop: 6,
+    lineHeight: 19,
+  },
+  clearButton: {
+    marginTop: 14,
+    paddingHorizontal: 14,
     paddingVertical: 8,
-    paddingLeft: 2,
+  },
+  clearButtonText: {
+    fontSize: 13,
+    fontWeight: "700",
   },
   modalBackdrop: {
     flex: 1,

@@ -7,6 +7,7 @@ export const habit_day9: HabitDefinition[] = [
     description: "In 2 talks, practice natural mirroring with one small cue.",
     reflectivePrompt: "Did the conversation feel more easy and natural?",
     durationDays: 5,
-    day: 9
+    day: 9,
+    category: "Listening"
   }
 ];

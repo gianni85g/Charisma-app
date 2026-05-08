@@ -7,6 +7,7 @@ export const habit_day17: HabitDefinition[] = [
     description: "In 1 conversation, tell one short story using: what happened, the struggle, what you did, and the result.",
     reflectivePrompt: "Did I use all 4 parts and keep it short?",
     durationDays: 5,
-    day: 17
+    day: 17,
+    category: "Clarity"
   }
 ];

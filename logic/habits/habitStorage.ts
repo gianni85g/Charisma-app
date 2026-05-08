@@ -104,6 +104,7 @@ function mergeStoredHabit(stored: any): ActiveHabit | null {
       completedDays,
       lastRewardedDate,
       points: typeof def.points === "number" ? def.points : 5,
+      category: def.category,
       completedToday: completedDays.includes(today),
     };
   }

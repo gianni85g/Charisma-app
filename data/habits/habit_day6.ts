@@ -7,7 +7,8 @@ export const habit_day6: HabitDefinition[] = [
     description: "In 2 talks, slow down and finish your last word clearly.",
     reflectivePrompt: "Did I sound more calm and clear?",
     durationDays: 5,
-    day: 6
+    day: 6,
+    category: "Voice"
   }
 
 ];

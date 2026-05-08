@@ -7,6 +7,7 @@ export const habit_day30: HabitDefinition[] = [
     description: "Pick 1 skill and 1 moment (before speaking, when interrupted) and use it every time it happens today.",
     reflectivePrompt: "Did I use my skill each time the moment happened?",
     durationDays: 7,
-    day: 30
+    day: 30,
+    category: "Practice"
   }
 ];

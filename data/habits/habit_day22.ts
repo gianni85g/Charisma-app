@@ -7,6 +7,7 @@ export const habit_day22: HabitDefinition[] = [
     description: "In 1 conversation, notice one mismatch between words, tone, or body before you respond.",
     durationDays: 5,
     day: 22,
-    reflectivePrompt: "What did I notice beyond the words?"
+    reflectivePrompt: "What did I notice beyond the words?",
+    category: "Listening"
   }
 ];

@@ -7,6 +7,7 @@ export const habit_day12: HabitDefinition[] = [
     description: "In 3 talks, use a micro-pause, an impact pause, or silence instead of a filler.",
     reflectivePrompt: "Which pause felt most natural today?",
     durationDays: 5,
-    day: 12
+    day: 12,
+    category: "Voice"
   }
 ];
