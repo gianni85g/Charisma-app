@@ -136,6 +136,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   rightCol: {
+    width: 52,
     alignItems: "center",
     gap: 6,
     marginTop: 2,
@@ -170,9 +171,11 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   pointsPill: {
+    alignSelf: "stretch",
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 999,
+    alignItems: "center",
   },
   pointsText: {
     fontSize: 11,
