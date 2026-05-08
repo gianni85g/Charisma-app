@@ -64,11 +64,6 @@ export function DailyHabitCard({
         {completed ? <Feather name="check" size={14} color="#FFFFFF" /> : null}
       </View>
 
-      {/* ICON */}
-      <View style={[styles.iconBox, { backgroundColor: icon.background }]}>
-        <Feather name={icon.name} size={18} color={icon.color} />
-      </View>
-
       {/* CONTENT */}
       <View style={styles.content}>
         <ThemedText
@@ -102,16 +97,21 @@ export function DailyHabitCard({
         </Pressable>
       </View>
 
-      {/* POINTS PILL */}
-      <View
-        style={[
-          styles.pointsPill,
-          { backgroundColor: getColorWithAlpha(theme.primary, 0.12) },
-        ]}
-      >
-        <ThemedText style={[styles.pointsText, { color: theme.primary }]}>
-          +{points} pts
-        </ThemedText>
+      {/* RIGHT RAIL: icon over points pill */}
+      <View style={styles.rightCol}>
+        <View style={[styles.iconBox, { backgroundColor: icon.background }]}>
+          <Feather name={icon.name} size={18} color={icon.color} />
+        </View>
+        <View
+          style={[
+            styles.pointsPill,
+            { backgroundColor: getColorWithAlpha(theme.primary, 0.12) },
+          ]}
+        >
+          <ThemedText style={[styles.pointsText, { color: theme.primary }]}>
+            +{points} pts
+          </ThemedText>
+        </View>
       </View>
     </Pressable>
   );
@@ -135,13 +135,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginTop: 4,
   },
+  rightCol: {
+    alignItems: "center",
+    gap: 6,
+    marginTop: 2,
+  },
   iconBox: {
     width: 38,
     height: 38,
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 2,
   },
   content: {
     flex: 1,
@@ -169,8 +173,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 999,
-    alignSelf: "flex-start",
-    marginTop: 2,
   },
   pointsText: {
     fontSize: 11,
