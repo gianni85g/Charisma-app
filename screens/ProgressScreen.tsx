@@ -122,9 +122,17 @@ export default function ProgressScreen() {
       }
 
       if (trimmed) {
-        const titleHit = l.title.toLowerCase().includes(trimmed);
-        const dayHit = String(l.day).includes(trimmed);
-        if (!titleHit && !dayHit) return false;
+        const haystacks = [
+          l.title,
+          String(l.day),
+          (l as any).skillName,
+          (l as any).identityFrame,
+          (l as any).description,
+        ];
+        const hit = haystacks.some(
+          (v) => typeof v === "string" && v.toLowerCase().includes(trimmed)
+        );
+        if (!hit) return false;
       }
       return true;
     });
