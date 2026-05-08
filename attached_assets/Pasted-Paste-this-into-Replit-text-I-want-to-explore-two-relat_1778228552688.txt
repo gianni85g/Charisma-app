@@ -1,0 +1,51 @@
+Paste this into Replit:
+
+```text
+I want to explore two related UX improvements before implementing anything. Please inspect the current code, give me your feedback, and propose a plan. Do not code yet.
+
+Change 1 — Home Daily Habit card layout:
+The current Daily Practice cards use too much horizontal space because the checkbox and representative icon are both on the left, while the points pill is on the right.
+
+I want to consider a cleaner layout:
+- checkbox/completion circle on the far left
+- title, description, and lesson link in the middle
+- representative icon and points pill stacked vertically on the right
+- keep the card compact and readable on small phones
+- preserve completion behavior, reward logic, points logic, and lesson navigation
+
+Please inspect `components/DailyHabitCard.tsx` and tell me if this layout is a good idea, any risks, and what files would need to change.
+
+Change 2 — Practice Library simplification:
+The current Practice Library screen feels too empty/structural because it uses large expandable module sections for Presence, Expression, and Connection.
+
+I want to explore a more minimal practice browser where the user can browse/filter practices by:
+- module: All / Presence / Expression / Connection
+- practice category: the existing icon/category system already created
+- lesson/day source
+
+The Practice Library should remain a catalog screen, not a daily completion screen:
+- keep “Add to Routine”
+- keep the duration modal
+- keep `addNewHabit(habitId, durationDays)`
+- keep unlocked practice logic
+- no checkbox
+- no daily completion toggle
+- no points/reward logic
+
+I also want to make sure the existing practice categories are not random:
+- inspect the current 5 categories
+- explain what each category means
+- show which habits/practices are assigned to each category
+- tell me if any category assignment looks wrong or unclear
+- recommend whether we should use explicit category fields instead of keyword guessing
+
+Please give me:
+1. Your honest feedback on both changes
+2. Whether you agree with the direction or recommend an alternative
+3. The files that would likely change
+4. A high-level implementation plan
+5. Any risks
+6. Whether the two changes should be done together or split into separate tasks
+
+Do not implement yet. I want to review your plan first.
+```
