@@ -1,0 +1,88 @@
+Redesign the Progress screen to make it more minimal, easier to scan, and better for browsing lessons.
+
+Goal:
+Keep the Progress screen useful, but reduce visual heaviness and vertical bulk. The current screen feels too card-heavy and structural. I want a cleaner layout with a compact summary at the top and a flatter, more searchable lesson list below.
+
+Main direction:
+1. Keep the top “Your Journey” summary, but make it more compact.
+2. Keep the Charisma Level section, but simplify it visually.
+3. Redesign the “All Lessons” area into a more minimal lesson browser.
+
+Requested UX changes:
+
+A) Top summary
+- Keep:
+  - “Your Journey”
+  - subtitle
+  - current day progress
+  - streak / best
+  - module progress (Presence / Expression / Connection)
+- Make this section more compact and less bulky if possible.
+
+B) Charisma Level section
+- Keep the Charisma Level information.
+- Make it more compact/minimal.
+- Prefer a simpler progress presentation instead of a large heavy card.
+
+C) Lessons browser
+Replace the current heavy accordion/card feeling with a cleaner browsing section.
+
+Add:
+1. Search bar
+   - placeholder: “Search lessons or day number”
+   - should support searching by lesson title and day number
+
+2. Module filter row
+   - All / Presence / Expression / Connection
+
+3. Status filter row
+   - only:
+     - Completed
+     - Locked
+   - make this second filter row more minimal than the module row
+   - no “All” and no “Current” in this second row
+   - if nothing is selected, show all statuses by default
+   - selecting Completed filters to completed lessons
+   - selecting Locked filters to locked lessons
+   - if both are selected, show both
+   - this filter should feel subtle and minimal
+
+D) Lesson list design
+- Show lessons as a clean flat list, more compact than the current bordered card stack.
+- Each row should show:
+  - status icon on the left:
+    - completed
+    - current/in-progress
+    - locked
+  - day number
+  - lesson title
+  - estimated duration
+  - module label or subtle metadata
+  - chevron on the right
+- The current lesson can have a subtle highlight, but keep it minimal.
+- Reduce excessive borders / bulky card chrome if possible.
+
+Important behavior to preserve:
+- lesson navigation
+- locked lesson behavior
+- current lesson highlighting
+- progress calculations
+- charisma level calculations
+- streak / best logic
+- module progress counts
+- all existing data logic
+
+Do not change:
+- lesson content
+- completion logic
+- points / rewards logic
+- navigation structure
+- storage logic
+- app theme colors unless needed for small UI polish
+
+Please:
+1. Inspect the current Progress screen implementation.
+2. Propose the exact files/components that need to change.
+3. Implement the redesign.
+4. Keep the design minimal and mobile-friendly.
+5. Report what changed and any tradeoffs.
