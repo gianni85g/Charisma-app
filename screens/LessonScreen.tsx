@@ -159,13 +159,6 @@ export default function LessonScreen() {
     navigation.navigate("Home");
   }, [navigation]);
 
-  const goToPractices = useCallback(() => {
-    if (hasNavigatedRef.current) return;
-    hasNavigatedRef.current = true;
-    setShowCompletedState(false);
-    navigation.navigate("TodayTasks");
-  }, [navigation]);
-
   const openStep = (step: Step) => {
     setSelectedStep(step);
     setStepModalVisible(true);
@@ -516,10 +509,8 @@ export default function LessonScreen() {
       <CompletionModal
         visible={showCompletedState}
         day={lesson.day}
-        streak={userProgress.streakCount}
         skillName={lesson.skillName}
         onContinue={goHome}
-        onViewPractices={goToPractices}
       />
 
     </>

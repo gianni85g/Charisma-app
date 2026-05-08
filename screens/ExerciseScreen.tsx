@@ -58,11 +58,6 @@ export default function ExerciseScreen() {
     }
   };
 
-  const handleViewPractices = () => {
-    setShowModal(false);
-    navigation.navigate("TodayTasks");
-  };
-
   const handleContinue = () => {
     setShowModal(false);
     navigation.navigate("Home");
@@ -132,9 +127,7 @@ export default function ExerciseScreen() {
       <CompletionModal
         visible={showModal}
         day={lesson.day}
-        streak={userProgress.streakCount}
         onContinue={handleContinue}
-        onViewPractices={handleViewPractices}
       />
     </>
   );

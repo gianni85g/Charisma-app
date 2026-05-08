@@ -9,10 +9,8 @@ import { Button } from "./Button";
 interface CompletionModalProps {
   visible: boolean;
   day: number;
-  streak: number;
   skillName?: string;
   onContinue: () => void;
-  onViewPractices?: () => void;
 }
 
 const QUOTES = [
@@ -27,10 +25,8 @@ const QUOTES = [
 export function CompletionModal({
   visible,
   day,
-  streak,
   skillName,
   onContinue,
-  onViewPractices,
 }: CompletionModalProps) {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
@@ -65,7 +61,7 @@ export function CompletionModal({
           <ThemedText style={styles.title}>Day {day} Complete!</ThemedText>
 
           <ThemedText style={[styles.streak, { color: theme.textSecondary }]}>
-            {streak > 1 ? `${streak}-day streak!` : "Keep going!"}
+            Daily practices added.
           </ThemedText>
 
           {skillName ? (
@@ -79,19 +75,6 @@ export function CompletionModal({
           </ThemedText>
 
           <View style={styles.buttonContainer}>
-            {onViewPractices && (
-              <Pressable
-                onPress={onViewPractices}
-                style={[
-                  styles.secondaryButton,
-                  { backgroundColor: theme.backgroundSecondary, borderColor: theme.border },
-                ]}
-              >
-                <ThemedText style={[styles.secondaryButtonText, { color: theme.text }]}>
-                  View Daily Practice
-                </ThemedText>
-              </Pressable>
-            )}
             <Button title="Continue" onPress={onContinue} />
           </View>
         </View>
