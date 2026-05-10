@@ -16,36 +16,37 @@ export const day25: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Meaning does not come from big words.\nIt comes from truth.\nFrom calm delivery.\nFrom saying one real thing clearly.\n\nToday you practice speaking in a way that feels sincere and strong."
+      text: "Meaning does not come from big words.\nOn Day 24, you learned to stay steady under pressure. Today, you learn how to say something real with that same steadiness.\nOne honest sentence, said calmly, can feel stronger than a long explanation."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "When people want to sound meaningful, they often say too much.\nThey over-explain.\nThey hide behind vague words.\n\nThe message gets weaker."
+      text: "When people want to sound meaningful, they often say too much.\nThey over-explain, hide behind vague words, or try to sound impressive.\nThe message becomes weaker because the real point gets buried."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "You do not need to sound impressive.\nYou need to sound real.\n\nSlow down.\nOwn your view.\nSay one clear thing.\nLet it land."
+      text: "You do not need to sound deep or dramatic.\nYou need to sound real.\nSlow down, own your view, say one clear thing, and let it land."
     }
   ],
 
   identityShift:
-    "You are becoming someone whose words feel real and steady.\nYou are not trying to sound deep.\nYou are becoming someone who:\n• Slows down before saying something important\n• Speaks from personal truth\n• Keeps meaning simple and clear\nThat is calm conviction.",
+    "You are becoming someone whose words feel real and steady.\nYou are not trying to sound impressive.\nYou slow down before saying something important.\nYou speak from personal truth.\nYou keep meaning simple and clear.\nThat is calm conviction.",
 
   reflectionPrompts: [
     "Which sentence felt most honest today?",
     "Did I say one clear thing or too many things?",
+    "Did I let the sentence land before explaining more?",
     "Tomorrow I will focus on: slowing down, speaking personally, or keeping it short."
   ],
 
   videos: [
     {
-      label: "How to Speak with Meaning [TED-Ex]",
+      label: "How to Speak with Meaning [TED-Ed]",
       url: "https://www.youtube.com/watch?v=PJKeLD-vMvo"
     },
     {
-      label: "Communicaton Skills - Deep Conversations",
+      label: "Communication Skills - Deep Conversations",
       url: "https://www.youtube.com/watch?v=sHeFWHpmHSM"
     },
     {
@@ -61,34 +62,42 @@ export const day25: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Preparing the Moment",
+      title: "Prepare the Moment",
       description: "Slow your body before saying something important.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People listen more closely when your pace changes with intention.\nA calm start makes the next sentence feel more important."
+          title: "Why This Matters",
+          text: "People listen more closely when your pace changes with intention.\nIf you rush into an important sentence, it can sound nervous or unclear.\nA calm start makes the next sentence feel stronger."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Breathe first.\nSlow the first sentence.\nPause after the point."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Before your key point, take one slow breath.",
             "Start your first sentence a little slower than normal.",
-            "After your main point, pause instead of filling the silence."
+            "Say one clear sentence.",
+            "Pause after the sentence.",
+            "Do not rush to explain more."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "The group is speaking fast and jumping between ideas.\n\nYou take one slow breath.\n\n\"I think we are making this harder than it needs to be.\"\n(pause)\n\nPeople slow down and focus on your point.",
-          variant: "example"
+          text:
+            "The group is speaking fast and jumping between ideas.\n\nYou take one slow breath.\n\n\"I think we are making this harder than it needs to be.\"\n\nThen you pause.\nThe slower start helps people notice your point.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I slow down before the important sentence instead of rushing into it?",
+          text: "Did you slow down before the important sentence instead of rushing into it?",
           variant: "check"
         },
         {
@@ -100,41 +109,49 @@ export const day25: Lesson = {
       ],
       videos: [
         {
-          label: "How to Speak with Meaning [TED-Ex]",
+          label: "How to Speak with Meaning [TED-Ed]",
           url: "https://www.youtube.com/watch?v=PJKeLD-vMvo"
         }
       ]
     },
     {
       id: 2,
-      title: "Sincere Framing",
-      description: "Start from what is true for you.",
+      title: "Start From What Is True",
+      description: "Begin from your real view.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Sincere speech starts with ownership.\nWhen you begin from your real view, the message feels more grounded."
+          title: "Why This Matters",
+          text: "Sincere speech starts with ownership.\nWhen you begin from your real view, your words feel more grounded.\nYou do not need to speak for everyone. You only need to speak clearly for yourself."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Start with what you see, feel, think, or value.\nThen say the point in plain language."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Start with a simple frame such as: \"What I see is...\"",
-            "Or: \"What matters to me here is...\"",
-            "Then say your point in plain language."
+            "Choose one real view.",
+            "Start with a simple frame like: What I see is...",
+            "Or: What matters to me here is...",
+            "Say your point in plain language.",
+            "Keep it short."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "A friend asks what you think about a plan.\n\nInstead of:\n\"Yeah, it’s fine.\"\n\nYou say:\n\"What matters to me is keeping this simple. I’d rather not overpack the day.\"\n\nYour answer is clearer and easier to respond to.",
-          variant: "example"
+          text:
+            "A friend asks what you think about a plan.\n\nInstead of:\n\"Yeah, it's fine.\"\n\nYou say:\n\"What matters to me is keeping this simple. I'd rather not overpack the day.\"\n\nYour answer is clearer and easier to respond to.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I begin from my real view instead of sounding vague or neutral?",
+          text: "Did you begin from your real view instead of sounding vague or neutral?",
           variant: "check"
         },
         {
@@ -146,41 +163,49 @@ export const day25: Lesson = {
       ],
       videos: [
         {
-          label: "Communicaton Skills - Deep Conversations",
+          label: "Communication Skills - Deep Conversations",
           url: "https://www.youtube.com/watch?v=sHeFWHpmHSM"
         }
       ]
     },
     {
       id: 3,
-      title: "The Power of the \"I\" Statement",
+      title: "Use an I Statement",
       description: "Own your perspective directly.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "\"I\" statements sound more real than broad claims.\nThey help you speak clearly without blaming or speaking for everyone."
+          title: "Why This Matters",
+          text: "I statements sound more real than broad claims.\nThey help you speak clearly without blaming, exaggerating, or speaking for everyone.\nThey make your view easier to trust."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Say what you think, feel, notice, or need.\nOwn the sentence."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Notice when you are about to say: \"we all,\" \"everyone,\" or \"people.\"",
-            "Replace it with: \"I think,\" \"I feel,\" or \"I noticed.\"",
-            "Say your actual view without trying to represent the group."
+            "Notice when you are about to say: we all, everyone, or people.",
+            "Replace it with: I think, I feel, I noticed, or I need.",
+            "Say your actual view.",
+            "Keep the sentence calm.",
+            "Avoid blaming language."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "You don’t understand the next step in a meeting.\n\nInstead of:\n\"This doesn’t make sense.\"\n\nYou say:\n\"I’m not clear on the next step. I need a bit more detail.\"\n\nThe response is more direct and helpful.",
-          variant: "example"
+          text:
+            "You do not understand the next step in a meeting.\n\nInstead of:\n\"This doesn't make sense.\"\n\nYou say:\n\"I'm not clear on the next step. I need a bit more detail.\"\n\nThe second version is more direct and useful.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I speak from my own experience instead of hiding behind \"we\"?",
+          text: "Did you speak from your own experience instead of hiding behind broad language?",
           variant: "check"
         },
         {
@@ -199,34 +224,42 @@ export const day25: Lesson = {
     },
     {
       id: 4,
-      title: "20-Second Insights",
+      title: "Use a 20-Second Insight",
       description: "Say one meaningful thing in a short and clear way.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A short message often feels stronger than a long one.\nOne clear point with one example is enough."
+          title: "Why This Matters",
+          text: "A short message often feels stronger than a long one.\nWhen you try to say too many things, the listener may miss the main point.\nOne clear idea with one simple example is enough."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "One idea.\nOne short example.\nThen stop."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Choose one idea, not three.",
+            "Say it in one clear sentence.",
             "Add one short example if needed.",
-            "Stop after the point lands."
+            "Pause after the point.",
+            "Stop before you over-explain."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Your class group is overcomplicating a presentation.\n\nYou say, \"I think we should keep this simple. Last time we used fewer points, people understood us faster.\"\nYou stop there.\n\nThe message is short, clear, and easy to act on.",
-          variant: "example"
+          text:
+            "Your group is overcomplicating a presentation.\n\nYou say:\n\"I think we should keep this simple. Last time we used fewer points, people understood us faster.\"\n\nThen you stop.\nThe message is short, clear, and easy to act on.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I keep the message to one clear idea?",
+          text: "Did you keep the message to one clear idea?",
           variant: "check"
         },
         {
@@ -258,7 +291,7 @@ export const day25: Lesson = {
     },
     {
       id: 3,
-      question: "Why use an \"I\" statement?",
+      question: "Why use an I statement?",
       answer: "It makes your message sound more honest, direct, and personal."
     },
     {

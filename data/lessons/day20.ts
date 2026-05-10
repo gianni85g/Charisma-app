@@ -16,28 +16,30 @@ export const day20: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "A skill becomes real when you can use it under pressure.\n\nNot in theory.\nIn a real moment.\n\nToday you stop practicing in pieces.\nYou start using your tools together.\n\nKeep it simple.\nUse what you can, not everything at once."
+      text: "You have trained the core tools of expression.\nVoice variety. Pauses. Clear gestures. Conversation flow. Honest sharing. Structure. Stories. Credible language. Group clarity.\nToday you bring them together in real situations."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "It is easy to remember a skill alone.\nIt is harder to use it in real time.\n\nUnder pressure, old habits return.\nThat is where confidence is built."
+      text: "It is easier to practice one skill alone than to use it during a real conversation.\nUnder pressure, old habits return.\nYou may rush, over-explain, lose structure, or forget to pause."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Real communication is integration.\n\nPause.\nVoice.\nGesture.\nClarity.\n\nWorking together in one moment.\nThat is what you train today."
+      text: "Real expression is integration.\nYou do not need to use every skill at once.\nUse one strength. Add one weaker skill. Stay natural.\nThat is how expression becomes reliable."
     }
   ],
 
   identityShift:
-    "You are becoming someone who communicates with calm control.\nYou are not trying to use everything.\nYou are becoming someone who:\n• Uses strengths naturally\n• Improves weak spots step by step\n• Stays composed under pressure\nThat is integrated expression.",
+    "You are becoming someone who communicates with calm control.\nYou are not trying to use everything at once.\nYou use your strengths naturally.\nYou improve weak spots step by step.\nYou stay composed under pressure.\nThat is integrated expression.",
 
   reflectionPrompts: [
-    "Which skill helped me most today?",
+    "Which expression skill helped me most today?",
     "Which skill disappeared under pressure?",
+    "Did I combine one strength with one weaker skill?",
     "Tomorrow I will focus on one tool I want to keep stronger."
   ],
+
   videos: [
     {
       label: "9 Habits for Clearer Speaking",
@@ -66,35 +68,39 @@ export const day20: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "Some skills may feel natural now.\nOthers may disappear when you speak.\nThat is normal.\nThis step helps you see clearly."
+          title: "Why This Matters",
+          text: "Review helps you see your real level.\nSome skills may feel natural now. Others may disappear when you speak under pressure.\nThat is normal. Clear review shows what to keep strengthening."
         },
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "You improve faster when you know what is strong and what needs work."
+          title: "Simple Rule",
+          text: "Rate each skill honestly.\nChoose one strength and one weaker skill."
         },
         {
           type: "bullets",
-          title: "Rate yourself from 1 to 5 on:",
+          title: "Rate Yourself 1–5",
           items: [
-            "Expressive voice",
-            "Pausing",
-            "Gestures",
-            "Clarity",
-            "Storytelling"
+            "Voice variety",
+            "Pausing and clean speech",
+            "Clear body language",
+            "Conversation flow",
+            "Honest connection",
+            "Clear structure",
+            "Short storytelling",
+            "Credible language",
+            "Group clarity"
           ]
         },
         {
           type: "callout",
           title: "Check",
-          text: "Which skill is strongest? Which disappears under pressure?",
+          text: "Which skill feels strongest? Which one disappears under pressure?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are seeing your real level clearly.",
+          text: "You are seeing your expression skills clearly.",
           variant: "win"
         }
       ],
@@ -108,24 +114,37 @@ export const day20: Lesson = {
 
     {
       id: 2,
-      title: "Combine One Strength + One Weakness",
+      title: "Combine One Strength and One Weakness",
       description: "Use two skills together in one conversation.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Why This Matters",
+          text: "Trying to use every skill at once creates overload.\nA better approach is to use one skill that already feels strong, then add one weaker skill beside it.\nYour strength gives you stability while the weaker skill improves."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Pick one strong skill.\nPick one weaker skill.\nUse both in one low-pressure conversation."
+        },
+        {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Pick one strong skill.",
-            "Pick one weaker skill.",
-            "Use both in one low-pressure conversation."
+            "Choose one expression skill that feels strong.",
+            "Choose one weaker skill you want to improve.",
+            "Use both in one low-pressure conversation.",
+            "Keep the weaker skill small.",
+            "Stay natural."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Strong skill:\nClear structure\n\nWeaker skill:\nPausing\n\nYou explain your point clearly and add one short pause before your key sentence.\n\nOne strong skill helps support one weaker skill.",
-          variant: "example"
+          text:
+            "Strong skill: clear structure.\nWeaker skill: pausing.\n\nYou explain your point clearly and add one short pause before your key sentence.\n\nOne strong skill helps support one weaker skill.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -136,7 +155,7 @@ export const day20: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are starting to combine your tools.",
+          text: "You are starting to combine your tools naturally.",
           variant: "win"
         }
       ],
@@ -155,20 +174,32 @@ export const day20: Lesson = {
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Why This Matters",
+          text: "Expression is tested when someone disagrees, questions you, or pushes back.\nIn that moment, it is easy to rush or become defensive.\nA pause, open body language, and clear structure help you stay composed."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Pause first.\nAcknowledge the concern.\nReturn to your point clearly."
+        },
+        {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Pause one second.",
-            "Keep open body language.",
-            "Acknowledge the concern.",
-            "Return to your point clearly."
+            "Pause for one second.",
+            "Keep your body open.",
+            "Acknowledge the concern briefly.",
+            "Return to your point clearly.",
+            "End with one calm next step."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Someone says:\n\"I don't think this timing works.\"\n\nYou pause and say:\n\"I see the concern about timing. That makes sense. I still think we should move forward and adjust if needed.\"\n\nYou stay calm, but you stay clear.",
-          variant: "example"
+          text:
+            "Someone says:\n\"I don't think this timing works.\"\n\nYou pause and say:\n\"I see the concern about timing. That makes sense. I still think we should move forward and adjust if needed.\"\n\nYou stay calm, but you stay clear.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -193,24 +224,37 @@ export const day20: Lesson = {
 
     {
       id: 4,
-      title: "Pick One Skill for Next Week",
+      title: "Choose One Skill for Next Week",
       description: "Focus on one skill to improve faster.",
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Why This Matters",
+          text: "Trying to improve everything at once creates overload.\nOne focus skill gives your brain a clear target.\nSmall focus creates steady progress."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Choose your lowest-scoring skill.\nCreate one if-then plan.\nUse it tomorrow."
+        },
+        {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Choose your lowest-scoring skill.",
+            "Choose your lowest-scoring expression skill.",
             "Write one simple if-then plan.",
-            "Keep the focus small."
+            "Keep the plan small.",
+            "Use it tomorrow in one real situation.",
+            "Review what happened after."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "If-then plan:\n\"If I start speaking too fast, then I will pause before my next sentence.\"\n\nOne clear focus helps you improve faster.",
-          variant: "example"
+          text:
+            "If-then plan:\n\"If I start speaking too fast, then I will pause before my next sentence.\"\n\nAnother example:\n\"If I explain a point, then I will use context, problem, and next step.\"\n\nOne clear focus helps you improve faster.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -237,13 +281,13 @@ export const day20: Lesson = {
   flashcards: [
     {
       id: 1,
-      question: "Why review your skills?",
-      answer: "To see what is strong and what needs work."
+      question: "Why review your expression skills?",
+      answer: "To see what is strong and what needs more practice."
     },
     {
       id: 2,
       question: "Why combine one strength with one weakness?",
-      answer: "A strong skill helps support a weaker one."
+      answer: "A strong skill gives you stability while the weaker skill improves."
     },
     {
       id: 3,
@@ -279,7 +323,7 @@ export const day20: Lesson = {
       question: "What is a good integration strategy?",
       options: [
         "Use only weak skills",
-        "Use one strong and one weak skill",
+        "Use one strong skill and one weaker skill",
         "Avoid conversations",
         "Use all skills at once"
       ],

@@ -16,27 +16,28 @@ export const day30: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "This is the final day of the course.\nIt is also the final day of the Connection phase.\n\nYou trained presence.\nYou trained expression.\nYou trained connection.\n\nNow you bring it together.\nKeep what fits you.\nUse it in your own way."
+      text: "This is the final day of the course.\nOn Day 29, you practiced guiding without pushing. Today, you bring the whole course together.\nYou trained presence. You trained expression. You trained connection. Now you choose what fits you and carry it into daily life."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Skills fade when they stay separate.\n\nIf you treat communication like a checklist, it will not last.\nYou cannot think through every step forever.\n\nThe goal now is to make these skills feel natural."
+      text: "Skills fade when they stay separate.\nIf communication feels like a checklist, it will not last.\nYou cannot think through every step forever. The goal now is to make the best skills feel natural."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "What you keep using becomes part of you.\n\nWhen you name your style, notice your growth, and keep one daily focus, your progress becomes more stable.\nThat is how practice becomes identity."
+      text: "What you keep using becomes part of you.\nWhen you name your style, notice your growth, and choose one daily focus, your progress becomes more stable.\nThat is how practice becomes identity."
     }
   ],
 
   identityShift:
-    "You are becoming someone who does not perform these skills.\nYou live them.\nYou are someone who:\n• Brings calm into conversations\n• Speaks with more clarity\n• Connects with more warmth\n• Guides people with respect\nThat is integrated communication.",
+    "You are becoming someone who does not perform these skills.\nYou live them.\nYou bring calm into conversations.\nYou speak with more clarity.\nYou connect with more warmth.\nYou guide people with respect.\nThat is integrated communication.",
 
   reflectionPrompts: [
     "Which skill now feels most natural to me?",
     "What kind of communicator am I becoming?",
-    "Which one skill will I keep practicing after today?"
+    "Which one skill will I keep practicing after today?",
+    "What daily moment will remind me to use it?"
   ],
 
   videos: [
@@ -61,24 +62,30 @@ export const day30: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Phase 3 Skills Assessment",
+      title: "Review Your Connection Skills",
       description: "Look back and notice what has improved.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "You stay motivated when you can see your progress.\nLooking back helps you notice what already feels easier now."
+          title: "Why This Matters",
+          text: "You stay motivated when you can see your progress.\nLooking back helps you notice what already feels easier now.\nIt also shows you what still needs practice."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Rate honestly.\nNotice growth.\nChoose one skill to keep building."
         },
         {
           type: "bullets",
-          title: "Rate yourself from 1 to 5 on:",
+          title: "Rate Yourself 1–5",
           items: [
             "Empathic listening",
             "Reading social cues",
             "Mirroring and calibration",
             "Emotional steadiness",
             "Warmth and clarity",
+            "Calm boundaries",
             "Respectful disagreement",
             "Guiding without pushing"
           ]
@@ -86,13 +93,14 @@ export const day30: Lesson = {
         {
           type: "callout",
           title: "Example",
-          text: "You think back to a recent conversation.\n\nA few weeks ago, you rushed and spoke over people.\nNow you notice that you pause more and listen longer.\n\nThat is real progress, even if you still have more to improve.",
-          variant: "example"
+          text:
+            "You think back to a recent conversation.\n\nA few weeks ago, you rushed and spoke over people.\nNow you notice that you pause more, listen longer, and respond with more control.\n\nThat is real progress, even if you still have more to improve.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Which skill feels more natural now than it did before?",
+          text: "Which connection skill feels more natural now than it did before?",
           variant: "check"
         },
         {
@@ -111,35 +119,42 @@ export const day30: Lesson = {
     },
     {
       id: 2,
-      title: "Identity Integration Exercise",
+      title: "Name Your Communication Style",
       description: "Choose words that describe your natural style.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "When you can name your style, it becomes easier to use it on purpose.\nYou stop copying others and start trusting what fits you."
+          title: "Why This Matters",
+          text: "When you can name your style, it becomes easier to use it on purpose.\nYou stop copying others and start trusting what fits you.\nYour style should feel real, not forced."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Choose 2 or 3 words that feel true.\nKeep them simple.\nMake them yours."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Choose 2 or 3 words that feel true for you.",
             "Use simple words like calm, warm, clear, steady, thoughtful, or direct.",
-            "Complete this sentence: \"My style is...\"",
-            "Say it out loud once."
+            "Complete this sentence: My style is...",
+            "Say it out loud once.",
+            "Notice if the words feel natural."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "You choose the words calm, clear, and warm.\n\nYou say, \"My style is calm, clear, and warm.\"\n\nThe sentence feels simple and true.\nIt sounds like you, not a performance.",
-          variant: "example"
+          text:
+            "You choose the words calm, clear, and warm.\n\nYou say:\n\"My style is calm, clear, and warm.\"\n\nThe sentence feels simple and true.\nIt sounds like you, not a performance.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Do my words feel real and natural to me?",
+          text: "Do your style words feel real and natural to you?",
           variant: "check"
         },
         {
@@ -158,18 +173,23 @@ export const day30: Lesson = {
     },
     {
       id: 3,
-      title: "Presence Integration Meditation",
-      description: "Use breath and posture to feel your style in the body.",
+      title: "Feel Your Style in the Body",
+      description: "Use breath and posture to make your style feel real.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "The body learns through repetition.\nWhen you connect words with breath and posture, the identity starts to feel more real."
+          title: "Why This Matters",
+          text: "Your body learns through repetition.\nWhen you connect your style words with breath and posture, the identity starts to feel more natural.\nYou are not only thinking the words. You are practicing the state."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Sit tall.\nBreathe slowly.\nRepeat your style words."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Sit upright.",
             "Take one slow inhale.",
@@ -181,13 +201,14 @@ export const day30: Lesson = {
         {
           type: "callout",
           title: "Example",
-          text: "You sit upright and inhale slowly.\n\nYou say to yourself, \"Calm. Clear. Warm.\"\n\nAs you exhale, you relax your shoulders and soften your face.\n\nYour body starts to match the words.",
-          variant: "example"
+          text:
+            "You sit upright and inhale slowly.\n\nYou say to yourself:\n\"Calm. Clear. Warm.\"\n\nAs you exhale, you relax your shoulders and soften your face.\nYour body starts to match the words.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did my body start to feel more aligned with my style words?",
+          text: "Did your body start to feel more aligned with your style words?",
           variant: "check"
         },
         {
@@ -206,35 +227,42 @@ export const day30: Lesson = {
     },
     {
       id: 4,
-      title: "Your Long-Term Charisma Path",
+      title: "Choose Your Long-Term Path",
       description: "Choose one skill to keep practicing after the course.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "You do not need to keep working on everything at once.\nOne clear focus helps the course stay alive in daily life."
+          title: "Why This Matters",
+          text: "You do not need to keep working on everything at once.\nOne clear focus helps the course stay alive in daily life.\nA simple trigger turns practice into something you can repeat."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Choose one skill.\nChoose one daily trigger.\nReview it once a week."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Pick one skill that still needs more practice.",
             "Choose one daily trigger for it.",
             "Keep the trigger simple and specific.",
-            "Decide when you will review your progress."
+            "Decide when you will review your progress.",
+            "Write your plan in one sentence."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "You choose pausing before important sentences.\n\nYour trigger is: before I say something important.\n\nYour review point is: next Sunday.\n\nNow you have one clear way to keep improving after Day 30.",
-          variant: "example"
+          text:
+            "You choose pausing before important sentences.\n\nYour trigger is:\n\"Before I say something important.\"\n\nYour review point is:\n\"Next Sunday.\"\n\nNow you have one clear way to keep improving after Day 30.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Do I have one clear skill and one clear trigger to keep practicing?",
+          text: "Do you have one clear skill and one clear trigger to keep practicing?",
           variant: "check"
         },
         {
@@ -266,7 +294,7 @@ export const day30: Lesson = {
     },
     {
       id: 3,
-      question: "Why use breath and posture with your style words?",
+      question: "Why connect your style words with breath and posture?",
       answer: "Because the body learns through repetition and starts to match the identity."
     },
     {
@@ -306,7 +334,7 @@ export const day30: Lesson = {
     },
     {
       id: 3,
-      question: "What does the presence integration exercise do?",
+      question: "What does the body integration exercise do?",
       options: [
         "Makes you speak faster",
         "Helps your body match your style",
@@ -343,7 +371,7 @@ export const day30: Lesson = {
     {
       id: "day30_one_skill_one_trigger",
       title: "One Skill, One Moment",
-      description: "Pick 1 skill and 1 moment (before speaking, when interrupted) and use it every time it happens today.",
+      description: "Pick 1 skill and 1 moment, then use it every time that moment happens today.",
       reflectivePrompt: "Did I use my skill each time the moment happened?",
       durationDays: 7,
       day: 30

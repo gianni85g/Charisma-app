@@ -3,8 +3,8 @@ import { Lesson } from "./types";
 export const day11: Lesson = {
   id: 11,
   day: 11,
-  title: "Make Your Voice More Alive",
-  description: "Change your voice to sound more clear and interesting.",
+  title: "Voice Variety",
+  description: "Use small voice changes to sound clearer and more engaging.",
   estimatedDurationMinutes: 15,
 
   skillName: "Expressive Voice",
@@ -16,26 +16,27 @@ export const day11: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Your voice shows how you feel.\nYou already trained calm.\nNow you make your voice more alive.\nMany people have good ideas.\nBut their voice sounds flat.\nToday you learn how to make your voice more interesting."
+      text: "You have built calm presence.\nNow you begin the Expression module.\nExpression is how your ideas come alive.\nToday you train your voice so people can hear more energy, clarity, and meaning."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "A flat voice loses attention.\nWhen your voice stays the same, people stop listening.\nEven strong ideas can sound weak.\nPeople do not only hear your words.\nThey also hear your energy."
+      text: "A flat voice can make strong ideas sound weak.\nWhen your voice stays the same, people may stop listening.\nThey do not only hear your words. They also hear your energy."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Small changes in your voice make people listen.\nA strong voice is not loud.\nIt changes on purpose.\nSmall changes in volume, tone, and rhythm make your voice feel more alive."
+      text: "A strong voice is not loud or dramatic.\nIt changes on purpose.\nSmall changes in volume, tone, rhythm, and emphasis make your voice feel more alive."
     }
   ],
 
   identityShift:
-    "You are becoming someone whose voice has life.\nYou are not trying to sound dramatic.\nYou are becoming someone who speaks with energy, uses contrast well, and sounds clear.\nYour voice now feels more alive.",
+    "You are becoming someone whose voice has life.\nYou are not trying to sound dramatic.\nYou use small changes with control.\nYour voice sounds clearer, warmer, and more engaging.",
 
   reflectionPrompts: [
     "Which part of my voice felt most alive today?",
     "When did my voice sound flat?",
+    "Which voice change felt most natural?",
     "Tomorrow I will focus on: volume, tone, rhythm, or emphasis."
   ],
 
@@ -61,19 +62,19 @@ export const day11: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Speak Softer on Important Words",
-      description: "Lower your voice a little to make a point stronger.",
+      title: "Lower Your Voice Slightly",
+      description: "Use a small drop in volume to make one point stand out.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, this may feel strange or too much.\nThat is normal.\nYou are learning to use your voice with more control."
+          title: "Why This Matters",
+          text: "Most people get louder when something matters.\nSometimes the opposite works better.\nA small drop in volume can make people listen more closely."
         },
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Most people get louder when something matters.\nSometimes the opposite works better.\nA small drop in volume can make people listen more closely."
+          title: "Simple Rule",
+          text: "Do not become quiet.\nJust lower your voice slightly on one important point."
         },
         {
           type: "numbered",
@@ -83,19 +84,25 @@ export const day11: Lesson = {
             "Say it at your normal volume.",
             "Now say it a little softer.",
             "Keep your words clear.",
-            "Hold eye contact."
+            "Pause after the sentence."
           ]
         },
         {
           type: "callout",
+          title: "Example",
+          text: "Normal: This is the part that matters.\nSofter: This is the part that matters.\nThe softer version can make the point feel more focused.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
           title: "Check",
-          text: "Did the softer version feel more focused?",
+          text: "Did the softer version feel more focused without becoming weak?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making important words stand out.",
+          text: "You are learning how volume can create attention.",
           variant: "win"
         }
       ],
@@ -108,14 +115,19 @@ export const day11: Lesson = {
     },
     {
       id: 2,
-      title: "Change Your Tone on Key Words",
+      title: "Change Tone on Key Words",
       description: "Use small tone changes so your voice does not sound flat.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "If your voice does not change, it can sound flat.\nA small rise or drop can make it feel more natural."
+          title: "Why This Matters",
+          text: "If your voice does not change, even good words can sound flat.\nA small rise or drop in tone helps your meaning come through.\nTone tells people what matters."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Choose one important word.\nChange your tone slightly on that word.\nThen return to your normal voice."
         },
         {
           type: "numbered",
@@ -130,14 +142,20 @@ export const day11: Lesson = {
         },
         {
           type: "callout",
+          title: "Example",
+          text: "Sentence: I really want this to work.\nTry changing tone on really.\nThen try changing tone on work.\nNotice how the meaning shifts.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
           title: "Check",
-          text: "Did the sentence sound more natural?",
+          text: "Did the sentence sound more natural and less flat?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your voice more engaging.",
+          text: "You are making your voice more expressive without exaggerating.",
           variant: "win"
         }
       ],
@@ -156,8 +174,13 @@ export const day11: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Your rhythm changes how people hear your message.\nUse short rhythm for key points.\nUse smooth rhythm for explanation or stories.\nGood speakers use both."
+          title: "Why This Matters",
+          text: "Rhythm changes how people hear your message.\nShort rhythm can make a key point feel strong.\nSmooth rhythm can make an explanation easier to follow."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Use short rhythm for important points.\nUse smooth rhythm for stories or explanations."
         },
         {
           type: "numbered",
@@ -166,7 +189,7 @@ export const day11: Lesson = {
             "Say one key point in short beats.",
             "Pause a little between the words.",
             "Then say one explanation in a smoother way.",
-            "Let the words connect more naturally.",
+            "Let the words connect naturally.",
             "Say both one after the other.",
             "Notice how each rhythm changes the feeling."
           ]
@@ -175,8 +198,8 @@ export const day11: Lesson = {
           type: "callout",
           title: "Example",
           text:
-            "Use short rhythm for key points:\n\"Three things matter: clarity. Speed. Focus.\"\n\nUse smooth rhythm for explanation:\n\"Yesterday I tried something different, and it worked better than I expected.\"",
-          variant: "example"
+            "Short rhythm for key points:\nThree things matter: clarity. Speed. Focus.\n\nSmooth rhythm for explanation:\nYesterday I tried something different, and it worked better than I expected.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -201,17 +224,22 @@ export const day11: Lesson = {
     {
       id: 4,
       title: "Stress One Word",
-      description: "Make one word stand out clearly.",
+      description: "Make one important word stand out clearly.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Not every word needs energy.\nOne important word is enough.\nWhen one word stands out, your message feels clearer and stronger."
+          title: "Why This Matters",
+          text: "Not every word needs energy.\nIf every word sounds the same, the listener does not know what matters most.\nOne stressed word can make your message clearer."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Choose one important word.\nPause slightly before it.\nGive that word a little more energy."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Choose one short sentence.",
             "Pick the most important word.",
@@ -225,8 +253,8 @@ export const day11: Lesson = {
           type: "callout",
           title: "Example",
           text:
-            "Pick one important word to stress:\n\"This was a really important moment for me.\"\n\nPause a little before the word, then give it more energy:\n\"This was a really ... important moment for me.\"\n\nAnother example:\n\"That idea made a huge difference.\"",
-          variant: "example"
+            "Sentence: This was a really important moment for me.\nStress important.\n\nAnother example:\nThat idea made a huge difference.\nStress huge or difference.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -237,7 +265,7 @@ export const day11: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your voice more interesting.",
+          text: "You are helping people hear what matters most.",
           variant: "win"
         }
       ],
@@ -257,20 +285,22 @@ export const day11: Lesson = {
         {
           type: "paragraph",
           title: "Today's Mission",
-          text: "In 3 talks today:"
+          text: "In 3 talks today, use one small voice change.\nKeep it natural. You do not need to perform."
         },
         {
           type: "bullets",
+          title: "Choose One",
           items: [
-            "Speak softer on one important point",
-            "Stress one key word",
-            "Use a short or smooth rhythm once"
+            "Lower your voice slightly on one important point.",
+            "Change tone on one key word.",
+            "Use short rhythm for one clear point.",
+            "Stress one important word."
           ]
         },
         {
           type: "callout",
           title: "If It Feels Strange",
-          text: "Keep it small.\nYou do not need to exaggerate.",
+          text: "Keep it smaller.\nExpression should feel natural, not dramatic.",
           variant: "insight"
         },
         {
@@ -292,13 +322,13 @@ export const day11: Lesson = {
   flashcards: [
     {
       id: 1,
-      question: "Why speak softer on important words?",
-      answer: "It can make people listen more closely."
+      question: "What is voice variety?",
+      answer: "Voice variety means using small changes in volume, tone, rhythm, and emphasis so your voice sounds more alive."
     },
     {
       id: 2,
-      question: "Why change your tone on key words?",
-      answer: "It helps your voice sound less flat and more natural."
+      question: "Why lower your voice slightly on an important point?",
+      answer: "It can make people listen more closely without needing to get louder."
     },
     {
       id: 3,
@@ -308,12 +338,12 @@ export const day11: Lesson = {
     {
       id: 4,
       question: "What does it mean to stress one word?",
-      answer: "It means making one important word stand out."
+      answer: "It means making one important word stand out clearly."
     },
     {
       id: 5,
       question: "Why use vocal variety?",
-      answer: "It makes your voice sound more clear and interesting."
+      answer: "It makes your voice sound clearer, more engaging, and easier to listen to."
     }
   ],
 
@@ -325,7 +355,7 @@ export const day11: Lesson = {
         "Make the message weaker",
         "Make people listen more closely",
         "Make you sound faster",
-        "Remove emotion"
+        "Remove meaning"
       ],
       correctAnswer: 1
     },

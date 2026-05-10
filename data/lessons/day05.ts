@@ -16,17 +16,17 @@ export const day05: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "You have learned to calm your body.\nYou can slow down.\nYou can reduce tension.\nBut under stress, calm can disappear.\nToday you train how to stay calm when stress rises."
+      text: "You have learned to calm your body, face, posture, and movement.\nBut calm is harder when pressure rises.\nToday you train how to pause early, reset quickly, and choose your response."
     },
     {
       type: "paragraph",
-      title: "Why This Matters",
-      text: "Calm under pressure builds strong presence.\nIt is not loud confidence.\nIt is calm control when stress rises.\nStress starts with small signs.\nTight chest.\nFast thoughts.\nThe urge to react.\nIf you notice it early, you can reset."
+      title: "The Problem",
+      text: "Stress often starts small.\nTight chest. Fast thoughts. Tense body. The urge to react.\nIf you do not notice it early, your body can take over before your mind chooses."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Calm people do not react right away.\nThey pause.\nThey breathe.\nThey respond calmly.\nUse the right reset for the moment.\nRacing mind → 5-4-3-2-1.\nBody tension → muscle release.\nStrong feelings → name the feeling.\nFast reaction → STOP."
+      text: "Calm people do not react right away.\nThey pause, reset, and respond.\nDifferent moments need different resets: racing mind, body tension, strong feelings, or fast reactions."
     }
   ],
 
@@ -61,41 +61,48 @@ export const day05: Lesson = {
   steps: [
     {
       id: 1,
-      title: "5-4-3-2-1 Reset",
+      title: "Use the 5-4-3-2-1 Reset",
       description: "Bring your mind back to the present.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "When stress rises, you may forget what to do.\nThat is normal.\nThe goal is not to be perfect.\nThe goal is to pause sooner."
+          title: "Why This Matters",
+          text: "When your mind is racing, it is hard to respond clearly.\nThe 5-4-3-2-1 reset brings your attention back to what is happening now."
         },
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "This reset brings your attention back to what is around you.\nIt helps when your mind is racing."
+          title: "When to Use It",
+          text: "Use this when your thoughts feel fast.\nIt works well before a call, meeting, message, or difficult conversation."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Name 5 things you see.",
             "Name 4 things you feel.",
             "Name 3 things you hear.",
             "Name 2 things you smell.",
-            "Name 1 thing you taste."
+            "Name 1 thing you taste.",
+            "Take one slow breath."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
-          text: "Before a call or meeting, do this reset when your mind feels too fast.",
+          title: "If It Feels Hard",
+          text: "If you cannot find a smell or taste, just name one thing you notice in your body or breath.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Check",
+          text: "Did your attention feel more present after the reset?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "You bring your mind back to the present.",
+          text: "You brought your mind back to the present.",
           variant: "win"
         }
       ],
@@ -114,31 +121,43 @@ export const day05: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "When your body relaxes, your mind often relaxes too.\nTension in your body shows up in your face and voice."
+          title: "Why This Matters",
+          text: "Pressure often shows up in the body first.\nTight shoulders, clenched hands, and a tense face can make your voice and presence feel less calm."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Tense gently. Release slowly.\nThe release teaches your body what calm feels like."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Lift your shoulders and hold for 3 seconds.",
             "Release them slowly.",
             "Make a fist and hold for 3 seconds.",
             "Relax your hand.",
-            "Tighten your face for 3 seconds.",
-            "Release it."
+            "Tighten your face gently for 3 seconds.",
+            "Release it.",
+            "Take one slow breath."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
-          text: "Before a social moment, do this quick reset when your body feels tight.",
+          title: "Use It Today",
+          text: "Before one social moment, use this reset if your body feels tight.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Check",
+          text: "Did your shoulders, jaw, or hands feel more relaxed?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "You help your body relax.",
+          text: "You helped your body return to calm.",
           variant: "win"
         }
       ],
@@ -152,35 +171,47 @@ export const day05: Lesson = {
     {
       id: 3,
       title: "Name the Feeling",
-      description: "Notice the feeling so it gets smaller.",
+      description: "Notice the feeling so it gets easier to handle.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Strong feelings get bigger when they stay vague.\nWhen you name the feeling, it becomes easier to handle."
+          title: "Why This Matters",
+          text: "Strong feelings get harder to manage when they stay vague.\nWhen you name the feeling, it becomes clearer and easier to handle."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Name it simply.\nYou do not need a perfect word. One honest word is enough."
         },
         {
           type: "numbered",
-          title: "Practice (2 min)",
+          title: "Practice",
           items: [
             "Pause for one breath.",
             "Ask: What am I feeling right now?",
             "Name it with one simple word.",
             "Say it quietly in your mind.",
-            "Then keep going calmly."
+            "Take another slow breath.",
+            "Then continue calmly."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
-          text: "Before speaking, you notice: I feel nervous.\nNaming it helps you stay clear.",
+          title: "Example",
+          text: "Before speaking, you notice: I feel nervous.\nNaming it helps you stay clear instead of reacting automatically.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Check",
+          text: "Did naming the feeling make it feel clearer or less intense?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "You understand the feeling instead of reacting to it.",
+          text: "You understood the feeling instead of reacting to it.",
           variant: "win"
         }
       ],
@@ -199,8 +230,8 @@ export const day05: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A short pause can stop a fast reaction.\nThis helps you respond in a calm way."
+          title: "Why This Matters",
+          text: "A fast reaction can make a moment worse.\nA short pause gives you space to choose a better response."
         },
         {
           type: "numbered",
@@ -214,14 +245,26 @@ export const day05: Lesson = {
         },
         {
           type: "callout",
-          title: "Use It",
+          title: "Example",
           text: "Someone interrupts you.\nYou stop, breathe, notice the feeling, and answer calmly.",
           variant: "insight"
         },
         {
           type: "callout",
+          title: "Use It Today",
+          text: "Use STOP once today when you feel the urge to react quickly.",
+          variant: "insight"
+        },
+        {
+          type: "callout",
+          title: "Check",
+          text: "Did the pause help you choose your response?",
+          variant: "check"
+        },
+        {
+          type: "callout",
           title: "Small Win",
-          text: "You pause before you react.",
+          text: "You paused before reacting.",
           variant: "win"
         }
       ],

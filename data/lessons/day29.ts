@@ -16,26 +16,27 @@ export const day29: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Pressure creates resistance.\nRespect creates openness.\n\nToday you learn how to guide people without pushing them.\nYou use questions, options, and clear feedback."
+      text: "Pressure creates resistance.\nOn Day 28, you practiced respectful disagreement. Today, you practice respectful influence.\nYou will learn how to guide people with questions, options, and fair feedback instead of force."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "When people feel pushed, they defend themselves.\nWhen they feel respected, they stay more open.\n\nGuidance works better when people still feel choice."
+      text: "When people feel pushed, they defend themselves.\nWhen they feel respected, they stay more open.\nGuidance works better when people still feel choice."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Ask more.\nPush less.\nOffer ideas as options.\nUse facts when giving feedback.\n\nThat helps people listen without feeling cornered."
+      text: "Respectful influence starts with curiosity.\nAsk more. Push less. Offer ideas as options. Use facts when giving feedback.\nThat helps people listen without feeling cornered."
     }
   ],
 
   identityShift:
-    "You are becoming someone who guides without force.\nYou are not trying to control people.\nYou are becoming someone who:\n• Guides with questions\n• Offers ideas lightly\n• Gives feedback clearly and fairly\nThat is respectful influence.",
+    "You are becoming someone who guides without force.\nYou are not trying to control people.\nYou guide with questions.\nYou offer ideas lightly.\nYou give feedback clearly and fairly.\nThat is respectful influence.",
 
   reflectionPrompts: [
     "Which question guided someone best today?",
     "Did my suggestion feel light or pushy?",
+    "Did I give feedback with facts instead of judgment?",
     "Tomorrow I will focus on: questions, options, or clear feedback."
   ],
 
@@ -61,35 +62,42 @@ export const day29: Lesson = {
   steps: [
     {
       id: 1,
-      title: "The Soft Power Mindset",
+      title: "Use the Soft Power Mindset",
       description: "Lead through respect and curiosity.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People resist pressure.\nThey respond better to calm guidance.\nWhen you stay curious, the conversation stays more open."
+          title: "Why This Matters",
+          text: "People often resist pressure, even when the advice is useful.\nThey respond better when they feel respected and heard first.\nCuriosity keeps the conversation open before you guide it."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Listen first.\nAsk before advising.\nKeep your point short."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Keep your voice calm.",
             "Listen before giving your view.",
             "Ask for their perspective early.",
+            "Reflect one part of what they said.",
             "Keep your point short."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "A teammate brings you an idea you are not sure about.\n\nInstead of correcting them right away, you say, \"Walk me through how you see it first.\"\n\nThey explain more.\n\nNow they feel heard, and you have more space to guide the conversation well.",
-          variant: "example"
+          text:
+            "A teammate brings you an idea you are not sure about.\n\nInstead of correcting them right away, you say:\n\"Walk me through how you see it first.\"\n\nThey explain more.\nNow they feel heard, and you have more space to guide the conversation well.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I stay curious before trying to direct the conversation?",
+          text: "Did you stay curious before trying to direct the conversation?",
           variant: "check"
         },
         {
@@ -108,35 +116,42 @@ export const day29: Lesson = {
     },
     {
       id: 2,
-      title: "Influence Through Questions",
+      title: "Guide Through Questions",
       description: "Use open questions to guide thinking.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People trust their own conclusions more than instructions.\nA good question helps them think clearly without feeling pushed."
+          title: "Why This Matters",
+          text: "People trust their own conclusions more than instructions.\nA good question helps them think clearly without feeling pushed.\nThis creates movement while keeping their choice intact."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Ask a question that helps them think.\nDo not answer too quickly for them."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Ask what outcome they want.",
+            "Ask what feels unclear.",
             "Ask what the simplest next step is.",
             "Give them time to think.",
-            "Do not answer too quickly for them."
+            "Avoid answering too quickly for them."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "A friend feels stuck on how to start a project.\n\nInstead of saying, \"Just do this first,\" you ask, \"What is the simplest first step that would make this easier?\"\n\nThey pause and come up with one clear action.\n\nThey move toward the solution themselves.",
-          variant: "example"
+          text:
+            "A friend feels stuck on how to start a project.\n\nInstead of saying:\n\"Just do this first.\"\n\nYou ask:\n\"What is the simplest first step that would make this easier?\"\n\nThey pause and find one clear action themselves.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did my question help the other person think for themselves?",
+          text: "Did your question help the other person think for themselves?",
           variant: "check"
         },
         {
@@ -155,35 +170,41 @@ export const day29: Lesson = {
     },
     {
       id: 3,
-      title: "Non-Attached Suggestions",
-      description: "Present ideas as options, not commands.",
+      title: "Offer Ideas as Options",
+      description: "Present suggestions without pressure.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "An idea feels easier to hear when it sounds like an option.\nOptions invite collaboration instead of pressure."
+          title: "Why This Matters",
+          text: "An idea feels easier to hear when it sounds like an option.\nCommands can create resistance.\nOptions invite collaboration and make people feel respected."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Offer one option.\nKeep it short.\nInvite their reaction."
         },
         {
           type: "bullets",
-          title: "Your Practice",
+          title: "Useful Lines",
           items: [
-            "Say: \"One option could be...\"",
-            "Or: \"Another possibility is...\"",
-            "Keep the idea short.",
-            "Then invite their reaction."
+            "\"One option could be...\"",
+            "\"Another possibility is...\"",
+            "\"We could try...\"",
+            "\"What do you think about that?\""
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Your group is unsure how to test a new idea.\n\nYou say, \"One option could be to try it with a small group first. What do you think?\"\n\nThe idea lands more easily because it does not sound forced.\n\nNow the group starts discussing it together.",
-          variant: "example"
+          text:
+            "Your group is unsure how to test a new idea.\n\nYou say:\n\"One option could be to try it with a small group first. What do you think?\"\n\nThe idea lands more easily because it does not sound forced.\nNow the group starts discussing it together.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did my suggestion sound like an option instead of a command?",
+          text: "Did your suggestion sound like an option instead of a command?",
           variant: "check"
         },
         {
@@ -202,35 +223,42 @@ export const day29: Lesson = {
     },
     {
       id: 4,
-      title: "The SBI Feedback Framework",
-      description: "Give feedback with situation, behavior, and impact.",
+      title: "Give Fair Feedback",
+      description: "Use situation, behavior, and impact.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Specific feedback feels fairer than vague criticism.\nWhen you describe what happened clearly, people are less likely to get defensive."
+          title: "Why This Matters",
+          text: "Specific feedback feels fairer than vague criticism.\nWhen you describe what happened clearly, people are less likely to feel attacked.\nFacts make feedback easier to discuss."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Name the situation.\nDescribe the behavior.\nExplain the impact.\nThen ask for their perspective."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Name the situation.",
-            "Describe the behavior.",
+            "Describe the behavior you noticed.",
             "Explain the impact.",
+            "Keep your tone calm.",
             "Ask for their perspective."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "You need to give feedback after a group discussion.\n\nYou say, \"In yesterday’s meeting, you interrupted a few times, and it made it harder for others to finish their points. How did you see it?\"\n\nThe feedback stays specific.\n\nThe conversation becomes easier to discuss without blame.",
-          variant: "example"
+          text:
+            "You need to give feedback after a group discussion.\n\nYou say:\n\"In yesterday's meeting, you interrupted a few times, and it made it harder for others to finish their points. How did you see it?\"\n\nThe feedback stays specific.\nThe conversation becomes easier to discuss without blame.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I describe the situation clearly instead of judging the person?",
+          text: "Did you describe the situation clearly instead of judging the person?",
           variant: "check"
         },
         {
@@ -273,7 +301,7 @@ export const day29: Lesson = {
     {
       id: 5,
       question: "What makes feedback feel fair?",
-      answer: "Specific facts, clear impact, and no blame."
+      answer: "Specific facts, clear impact, calm tone, and no blame."
     }
   ],
 
@@ -336,7 +364,6 @@ export const day29: Lesson = {
   ],
 
   habits: [
-    
     {
       id: "day29_guide_without_pushing",
       title: "Guide Without Pushing",
@@ -344,7 +371,6 @@ export const day29: Lesson = {
       reflectivePrompt: "Did it feel like guidance, not pressure?",
       durationDays: 6,
       day: 29
-    },
-
+    }
   ]
 };

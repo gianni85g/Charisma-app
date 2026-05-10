@@ -16,22 +16,22 @@ export const day08: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Listening turns presence into connection.\nYou have learned to calm your body, reactions, voice, and position.\nNow you use all of it to really listen.\nMany people think charisma starts with speaking well.\nIt often starts with listening well."
+      text: "Listening turns presence into connection.\nYou have trained calm in your body, face, voice, and space. Now you use that calm to really listen.\nMany people think charisma starts with speaking well. Often, it starts with listening well."
     },
     {
       type: "paragraph",
-      title: "Why This Matters",
-      text: "When people feel heard, they relax.\nWhen they relax, they trust you more.\nTrust makes your presence stronger.\nToday you learn one simple loop.\nReflect once.\nThen ask one open question."
+      title: "The Problem",
+      text: "Most people listen while preparing what to say next.\nThey interrupt, fix too fast, or shift the conversation back to themselves.\nWhen that happens, the other person may hear your words, but they do not feel fully understood."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Most people listen while preparing what to say next.\nThat breaks connection.\nReal listening means staying with the speaker, not your reply.\nPause.\nReflect.\nThen ask.\nToday, you practice real listening."
+      text: "Real listening means staying with the speaker before you reply.\nPause. Reflect what you heard. Then ask one open question.\nWhen people feel heard, they relax. When they relax, they trust you more."
     }
   ],
 
   identityShift:
-    "You are becoming someone who makes others feel understood.\nYou do not rush to reply.\nYou stay with the speaker.\nCalm and warmth create connection.",
+    "You are becoming someone who makes others feel understood.\nYou do not rush to reply.\nYou stay with the speaker.\nCalm attention creates connection.",
 
   reflectionPrompts: [
     "When did someone relax because I listened fully?",
@@ -68,41 +68,42 @@ export const day08: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, you may want to interrupt or give advice.\nThat is normal.\nThe goal is to notice it and stay with the speaker."
+          title: "Why This Matters",
+          text: "If your mind is full of your own reply, you miss what the other person means.\nA short pause helps you stay with them instead of rushing to speak.\nReflection shows that you heard them."
         },
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "If your mind is full of your own reply, you miss what the other person means.\nA clear mind helps you hear better."
-        },
-        {
-          type: "callout",
           title: "Simple Loop",
-          variant: "insight",
           text: "Let them finish.\nReflect once.\nAsk one open question."
         },
         {
           type: "numbered",
-          title: "Practice (5 min)",
+          title: "Practice",
           items: [
             "Let them finish speaking.",
             "Wait calmly for 1 to 2 seconds.",
-            "Reflect in one sentence.",
-            "Ask one open question."
+            "Reflect what you heard in one sentence.",
+            "Ask one open question.",
+            "Keep the focus on them."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
+          title: "Example",
           variant: "insight",
           text: "A friend says: Work has been stressful.\nYou say: Sounds like things got heavy fast.\nThen ask: What part feels hardest right now?"
         },
         {
           type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did you reflect before sharing your own view?"
+        },
+        {
+          type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You show calm attention.\nPeople feel understood."
+          text: "You showed calm attention. People feel understood when you stay with them."
         }
       ],
       videos: [
@@ -121,12 +122,17 @@ export const day08: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Your body shows attention before your words do.\nStillness, posture, and eye contact make your listening visible."
+          title: "Why This Matters",
+          text: "Your body shows attention before your words do.\nStillness, posture, and eye contact make your listening visible.\nWhen your body is calm, your words feel more sincere."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Face them calmly.\nStay relaxed.\nPause before replying."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Face the person with relaxed shoulders.",
             "Keep eye contact for 3 to 4 seconds.",
@@ -137,15 +143,21 @@ export const day08: Lesson = {
         },
         {
           type: "callout",
-          title: "Use It",
+          title: "Example",
           variant: "insight",
-          text: "You stay still, nod once, then reflect calmly.\nYour words feel more sincere."
+          text: "You stay still, nod once, and let them finish.\nThen you reflect calmly.\nYour attention feels easier to trust."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did your body show calm attention while they were speaking?"
         },
         {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "Your calm body increases trust."
+          text: "Your calm body helps the other person feel safe to continue."
         }
       ],
       videos: [
@@ -164,30 +176,41 @@ export const day08: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Facts show you understand what happened.\nFeelings show you understand the person.\nPeople often need both."
+          title: "Why This Matters",
+          text: "Facts show you understand what happened.\nFeelings show you understand the person.\nPeople often feel more understood when you reflect both."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Reflect one fact.\nName one feeling.\nThen check if you understood."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Restate one fact.",
-            "Name one feeling.",
+            "Name one possible feeling.",
             "Check if you understood well.",
             "Ask one open question."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
+          title: "Example",
           variant: "insight",
-          text: "Your teammate says: The client added new tasks.\nYou say: So the work increased late.\nThat sounds stressful.\nDid I get that right?\nWhat will you do next?"
+          text: "Your teammate says: The client added new tasks.\nYou say: So the work increased late. That sounds stressful. Did I get that right?\nThen ask: What feels most difficult now?"
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did you reflect both the situation and the feeling?"
         },
         {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You show real understanding."
+          text: "You showed real understanding, not just polite attention."
         }
       ],
       videos: [
@@ -206,18 +229,23 @@ export const day08: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Interrupting, advising too early, or shifting to your own story can break connection.\nSometimes people need understanding before solutions."
+          title: "Why This Matters",
+          text: "Advice can be useful, but too early it can feel dismissive.\nSometimes people need understanding before solutions.\nListening first helps them feel supported, not corrected."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Reflect first.\nAsk once.\nGive advice only if they ask or clearly need it."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Reflect once.",
             "Ask one open question.",
-            "Do not give advice unless they ask.",
             "Do not interrupt.",
-            "Do not shift the talk to your own story."
+            "Do not shift the talk to your own story.",
+            "Do not give advice unless they ask."
           ]
         },
         {
@@ -228,7 +256,7 @@ export const day08: Lesson = {
         },
         {
           type: "callout",
-          title: "Use It",
+          title: "Example",
           variant: "insight",
           text: "A colleague vents.\nYou reflect, ask one question, and summarize the main point.\nThey feel supported, not corrected."
         },
@@ -236,7 +264,7 @@ export const day08: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You are becoming someone people trust."
+          text: "You are becoming someone people trust with their real thoughts."
         }
       ],
       videos: [

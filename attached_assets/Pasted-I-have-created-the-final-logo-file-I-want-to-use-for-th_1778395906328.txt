@@ -1,0 +1,60 @@
+I have created the final logo file I want to use for the app icon.
+
+Please use assets/images/icon.png as the final master icon source and update the Android launcher icon files correctly.
+
+Important:
+The Android phone launcher should use the same final logo design, but adapted correctly for Android adaptive icons.
+
+Tasks:
+
+1. Check assets/images/icon.png
+   - Confirm it is the latest final logo.
+   - Confirm its dimensions.
+   - If it is not 1024×1024, tell me before changing anything.
+
+2. Regenerate assets/images/android-icon-foreground.png
+   - 1024×1024 PNG
+   - transparent background
+   - use the logo mark from icon.png
+   - center the mark
+   - size the visible logo around 60–66% of the canvas
+   - leave enough padding so Android circle, squircle, rounded-square, and teardrop masks do not crop it
+   - do not include a solid background in this file
+
+3. Regenerate assets/images/android-icon-monochrome.png
+   - 1024×1024 PNG
+   - transparent background
+   - same logo size and position as android-icon-foreground.png
+   - single-color flat silhouette suitable for Android themed icons
+
+4. Keep assets/images/icon.png as the main/fallback icon.
+   - Do not modify the design unless needed for file format/size.
+   - This file should remain the final logo I created.
+
+5. Update app.json so Android icon wiring is explicit:
+
+"android": {
+  "package": "com.charisma30.app",
+  "icon": "./assets/images/icon.png",
+  "adaptiveIcon": {
+    "backgroundColor": "#4F46E5",
+    "foregroundImage": "./assets/images/android-icon-foreground.png",
+    "monochromeImage": "./assets/images/android-icon-monochrome.png"
+  }
+}
+
+6. Do not change:
+   - splash screen
+   - app name
+   - package name
+   - bundle identifier
+   - in-app logo
+   - header logo
+   - favicon
+
+7. After generating the files, show me:
+   - dimensions of icon.png
+   - dimensions of android-icon-foreground.png
+   - dimensions of android-icon-monochrome.png
+   - whether foreground and monochrome have transparent backgrounds
+   - a short explanation of which file Android will actually show on the phone launcher

@@ -4,10 +4,10 @@ export const day12: Lesson = {
   id: 12,
   day: 12,
   title: "Pause and Speak Clearly",
-  description: "Use short pauses to sound more calm and clear.",
+  description: "Use short pauses to sound calm, clear, and in control.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Clean Speech",
+  skillName: "Clear Speech",
   identityFrame: "A person who speaks clearly, pauses calmly, and does not rush.",
 
   content: "",
@@ -16,26 +16,27 @@ export const day12: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Silence is part of strong speech.\nYesterday you trained a more alive voice.\nToday you train more control in your voice.\nMany people fear silence.\nBut silence makes your words stronger."
+      text: "Silence is part of strong speech.\nOn Day 11, you trained voice variety. Today, you train control.\nMany people fear silence, so they rush or fill every gap.\nBut a short pause can make your words stronger."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Rushing weakens your message.\nWhen you fill every gap with words like \"um\" or \"like,\" your speech feels less clear.\nFast speech can sound nervous.\nSilence may feel risky.\nBut it is powerful."
+      text: "Rushing weakens your message.\nWhen you fill every gap with words like \"um\" or \"like,\" your speech can feel less clear.\nFast speech can sound nervous, even when your ideas are good."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Pauses create confidence.\nA small pause gives your brain time.\nIt gives your listener time too.\nStrong speakers do not fear space.\nThey use it."
+      text: "Pauses create confidence.\nA small pause gives your brain time and gives your listener time too.\nStrong speakers do not fear space. They use it."
     }
   ],
 
   identityShift:
-    "You are becoming someone who speaks without clutter.\nYou are not trying to sound perfect.\nYou are becoming someone who:\n• Pauses on purpose\n• Replaces fillers with breath\n• Finishes clearly\nThat is calm, clear speech.",
+    "You are becoming someone who speaks without clutter.\nYou are not trying to sound perfect.\nYou pause on purpose.\nYou replace fillers with breath.\nYou finish your thoughts clearly.",
 
   reflectionPrompts: [
     "When did I pause instead of rushing?",
     "Which filler word appeared most today?",
+    "Which pause felt most natural?",
     "Tomorrow I will focus on: micro-pause, impact pause, or short sentences."
   ],
 
@@ -67,29 +68,30 @@ export const day12: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, a pause may feel awkward.\nThat is normal.\nTo other people, it sounds calm and clear."
-        },
-        {
-          type: "paragraph",
-          title: "The Insight",
+          title: "Why This Matters",
           text: "A micro-pause is a very short pause inside a sentence.\nIt separates one idea from the next.\nThis makes your speech easier to follow."
         },
         {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Pause where the idea changes.\nKeep the pause short and natural."
+        },
+        {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Say one sentence.",
             "Pause briefly where the idea changes.",
-            "Keep eye contact steady.",
-            "Continue calmly."
+            "Keep your body relaxed.",
+            "Continue calmly.",
+            "Repeat with 2 new sentences."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Pause where the idea changes:\n\"I finished the work, ... and sent it this morning.\"\n\nThe pause helps the listener follow your meaning.",
-          variant: "example"
+          text: "Pause where the idea changes:\n\"I finished the work, ... and sent it this morning.\"\nThe pause helps the listener follow your meaning.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -119,24 +121,30 @@ export const day12: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
+          title: "Why This Matters",
           text: "An impact pause comes right before something important.\nIt creates attention.\nPeople naturally focus on what comes next."
         },
         {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Pause before the key message.\nThen say the important phrase clearly."
+        },
+        {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Choose one key idea.",
             "Pause for a moment before saying it.",
             "Stay relaxed.",
-            "Then say it clearly."
+            "Say the key phrase clearly.",
+            "Pause again before moving on."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Pause before the key message:\n\"There is one thing we need to fix ... the deadline.\"\n\nThe pause makes the final words stand out.",
-          variant: "example"
+          text: "Pause before the key message:\n\"There is one thing we need to fix ... the deadline.\"\nThe pause makes the final words stand out.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -166,24 +174,30 @@ export const day12: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A filler often appears when your brain needs a moment.\nInstead of filling that space with sound, use a quiet breath."
+          title: "Why This Matters",
+          text: "A filler often appears when your brain needs a moment.\nInstead of filling that space with sound, use a quiet breath.\nThe pause sounds calmer and more controlled."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "When a filler is coming, close your lips.\nBreathe once.\nThen continue."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Notice when a filler is about to come.",
             "Close your mouth.",
             "Take one silent breath.",
+            "Let the pause happen.",
             "Then continue speaking."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Instead of:\n\"So, um, I think we should start now.\"\n\nTry:\n\"So ... [silent breath] I think we should start now.\"\n\nThe pause feels more calm and controlled.",
-          variant: "example"
+          text: "Instead of:\n\"So, um, I think we should start now.\"\nTry:\n\"So ... I think we should start now.\"\nThe pause feels more calm and controlled.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -194,7 +208,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are training calm speech.",
+          text: "You are training calm, clean speech.",
           variant: "win"
         }
       ],
@@ -213,15 +227,21 @@ export const day12: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Long sentences are harder to control.\nShort sentences are easier to say clearly.\nThey also reduce filler words."
+          title: "Why This Matters",
+          text: "Long sentences are harder to control.\nShort sentences are easier to say clearly.\nThey also reduce filler words because each idea has a clear end."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Say one thought.\nStop.\nStart the next thought fresh."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Say one thought.",
             "Stop.",
+            "Take a small pause.",
             "Start the next thought fresh.",
             "Avoid linking everything with \"and...\""
           ]
@@ -229,8 +249,8 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Example",
-          text: "Long version:\n\"I called the client and then I checked the file and then I sent the update.\"\n\nShort version:\n\"I called the client. Then I checked the file. Then I sent the update.\"\n\nShort sentences sound clearer and more controlled.",
-          variant: "example"
+          text: "Long version:\n\"I called the client and then I checked the file and then I sent the update.\"\nShort version:\n\"I called the client. Then I checked the file. Then I sent the update.\"\nShort sentences sound clearer and more controlled.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -241,7 +261,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are sounding more clear.",
+          text: "You are making your speech clearer and easier to follow.",
           variant: "win"
         }
       ],
@@ -261,20 +281,22 @@ export const day12: Lesson = {
         {
           type: "paragraph",
           title: "Today's Mission",
-          text: "In 3 talks today:"
+          text: "In 3 talks today, use one clean pause.\nKeep it short. Keep it natural."
         },
         {
           type: "bullets",
+          title: "Choose One",
           items: [
-            "Use one micro-pause",
-            "Use one impact pause",
-            "Replace one filler with silence"
+            "Use one micro-pause between ideas.",
+            "Use one impact pause before an important phrase.",
+            "Replace one filler with silence.",
+            "Use short sentences for one explanation."
           ]
         },
         {
           type: "callout",
           title: "If It Feels Strange",
-          text: "Keep the pause short.\nYou do not need to force it.",
+          text: "Keep the pause smaller.\nYou do not need to force silence.",
           variant: "insight"
         },
         {
@@ -286,7 +308,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your speech more calm and clear.",
+          text: "You are making your speech more calm and clear in real conversations.",
           variant: "win"
         }
       ]
@@ -297,7 +319,7 @@ export const day12: Lesson = {
     {
       id: 1,
       question: "What does a micro-pause do?",
-      answer: "It makes your speech slower and easier to follow."
+      answer: "It separates ideas and makes your speech easier to follow."
     },
     {
       id: 2,
@@ -307,12 +329,12 @@ export const day12: Lesson = {
     {
       id: 3,
       question: "What can replace a filler word?",
-      answer: "A short silent breath."
+      answer: "A short pause or silent breath."
     },
     {
       id: 4,
       question: "Why use short sentences?",
-      answer: "They make ideas easier to say clearly."
+      answer: "They make ideas easier to say clearly and reduce filler words."
     },
     {
       id: 5,

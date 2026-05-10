@@ -4,7 +4,7 @@ export const day03: Lesson = {
   id: 3,
   day: 3,
   title: "Calm Posture",
-  description: "Use your posture to look calm and steady.",
+  description: "Use your posture to feel calm and look steady.",
   estimatedDurationMinutes: 15,
 
   skillName: "Calm Posture",
@@ -16,22 +16,22 @@ export const day03: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Your posture shows how you feel.\n\nOn Day 2 you showed calm with your face and eyes.\nToday you use your whole body.\nMany people try to look confident by forcing it.\nReal confidence looks calm, not forced.\nSmall changes in posture change how you feel.\nThey also change how others see you."
+      text: "Your body speaks before your words.\nOn Day 2, you trained calm with your face and eyes. Today, you train calm with your posture.\nReal confidence does not look forced. It looks relaxed, open, and steady."
     },
     {
       type: "paragraph",
-      title: "Why This Matters",
-      text: "Your posture affects how you feel and how others see you.\n\nClosed posture can make you look tense.\nOpen posture can make you look calm.\nWhen you stand tall and relaxed, your breath gets deeper.\nYour voice gets steadier.\nYou look more in control."
+      title: "The Problem",
+      text: "When your posture closes, people can read tension in your body.\nDropped shoulders, hidden hands, and a low head can make you look unsure, even when you feel fine."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Calm posture creates calm presence.\nCalm people do not look tight.\nThey look relaxed and steady.\nPosture is not about looking bigger.\nIt is about looking steady.\nToday, you train steadiness."
+      text: "Calm posture creates calm presence.\nYou do not need to look bigger. You need to look steady.\nTall spine. Open chest. Relaxed shoulders. Calm breath."
     }
   ],
 
   identityShift:
-    "You are becoming someone who carries calm in the body.\nYou do not collapse under pressure.\nYou stay steady.\nYou take up space in a calm way.\nPeople can feel it.",
+    "You are becoming someone who carries calm in the body.\nYou stay steady under pressure.\nYou take up space in a calm way.\nPeople can feel it.",
 
   reflectionPrompts: [
     "When did open posture change how I felt today?",
@@ -67,22 +67,22 @@ export const day03: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, this may feel strange or forced.\nThat is normal.\nYou are changing old habits."
+          title: "Why This Matters",
+          text: "Your posture changes how you feel and how others read you.\nWhen your body looks tight or collapsed, people can sense tension.\nWhen your body is tall, open, and relaxed, you look calmer and more steady."
         },
         {
           type: "paragraph",
-          title: "The Problem",
-          text: "Closed posture can make you look unsure.\nTight shoulders.\nChest down.\nHead low.\nThis makes your body look less calm."
+          title: "Simple Rule",
+          text: "Do not force a powerful pose.\nJust stand tall, open your chest, relax your shoulders, and breathe slowly."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Stand with your feet hip-width apart.",
-            "Balance your weight.",
+            "Balance your weight evenly.",
             "Lift the top of your head gently.",
-            "Open your chest.",
+            "Open your chest without forcing it.",
             "Relax your shoulders.",
             "Keep your chin level.",
             "Take one slow breath."
@@ -122,8 +122,8 @@ export const day03: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Problem",
-          text: "When you collapse in your chair, you look less calm.\nCrossed arms, hidden hands, and a closed chest can make you look tense."
+          title: "Why This Matters",
+          text: "How you sit affects how present you look.\nCollapsed posture can make you seem tired, closed, or tense.\nCalm sitting makes you look more open and ready to listen."
         },
         {
           type: "bullets",
@@ -138,18 +138,12 @@ export const day03: Lesson = {
         },
         {
           type: "bullets",
-          title: "While Listening",
+          title: "Use It in Conversation",
           items: [
-            "Lean a little forward",
-            "Keep your hands visible"
-          ]
-        },
-        {
-          type: "bullets",
-          title: "While Speaking",
-          items: [
-            "Sit tall",
-            "Use open hand gestures"
+            "Lean slightly forward while listening.",
+            "Keep your hands visible.",
+            "Sit tall while speaking.",
+            "Use open hand gestures."
           ]
         },
         {
@@ -187,7 +181,7 @@ export const day03: Lesson = {
         {
           type: "paragraph",
           title: "Why This Matters",
-          text: "Calm people do not rush.\n\nThey move in a steady way."
+          text: "Calm people do not rush.\nThey move in a steady way.\nHow you enter a room can shape the first impression people get from you."
         },
         {
           type: "bullets",
@@ -201,7 +195,7 @@ export const day03: Lesson = {
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Pause before you enter.",
             "Take one slow breath.",
@@ -246,7 +240,7 @@ export const day03: Lesson = {
         {
           type: "paragraph",
           title: "Today's Mission",
-          text: "Do a 10-second posture reset in 3 moments today:"
+          text: "Do a 10-second posture reset in 3 moments today."
         },
         {
           type: "numbered",

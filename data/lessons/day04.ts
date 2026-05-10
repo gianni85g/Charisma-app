@@ -4,7 +4,7 @@ export const day04: Lesson = {
   id: 4,
   day: 4,
   title: "Calm Stillness",
-  description: "Move less so your words feel stronger.",
+  description: "Use stillness so your words feel stronger.",
   estimatedDurationMinutes: 15,
 
   skillName: "Calm Stillness",
@@ -16,17 +16,17 @@ export const day04: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Calm control looks confident.\nOn Day 3 you trained calm posture and steady movement.\nToday you remove the movements that weaken it.\nMany people think confidence means more movement.\nOften it means more control."
+      text: "Calm control looks confident.\nOn Day 3, you trained calm posture and steady movement. Today, you remove the small movements that weaken it.\nConfidence is not always more movement. Often, it is more control."
     },
     {
       type: "paragraph",
-      title: "Why This Matters",
-      text: "Small nervous movements weaken your message.\n\nThey pull attention away from your words.\nStillness does the opposite.\nIt helps you look calm.\nIt makes your words clearer.\nToday you train calm physical control."
+      title: "The Problem",
+      text: "Small nervous movements can pull attention away from your words.\nTouching your face, bouncing your leg, moving your hands too much, or shifting constantly can make you look tense, even when your message is good."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Stillness shows calm control.\n\nCalm speakers do not move from tension.\nThey move with purpose.\nThey pause before they speak.\nThey stop moving when the point is clear.\n\nToday, you practice controlled stillness."
+      text: "Stillness shows calm control.\nCalm speakers do not move from tension. They move with purpose.\nMove when it helps your message. Then return to stillness."
     }
   ],
 
@@ -55,18 +55,18 @@ export const day04: Lesson = {
     {
       id: 1,
       title: "Stop Your Main Fidget",
-      description: "Notice your main fidget and replace it.",
+      description: "Notice your main fidget and replace it with stillness.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, this may feel hard.\nYou may not notice your fidget right away.\nThat is normal.\nThe goal is to notice it and reset."
+          title: "Why This Matters",
+          text: "Most people do not notice their nervous movements.\nA small fidget can repeat again and again until it becomes distracting.\nThe goal is not to become stiff. The goal is to notice the movement and return to calm."
         },
         {
           type: "paragraph",
-          title: "The Problem",
-          text: "Think about your last conversation.\nDid you touch your face?\nMove in your chair?\nClick a pen?\nBounce your leg?\nThat may be your main fidget."
+          title: "Find Your Fidget",
+          text: "Think about your last conversation.\nDid you touch your face, move in your chair, click a pen, bounce your leg, or adjust your clothes?\nPick the one movement you notice most."
         },
         {
           type: "callout",
@@ -76,7 +76,7 @@ export const day04: Lesson = {
         },
         {
           type: "numbered",
-          title: "Practice (5 min)",
+          title: "Practice",
           items: [
             "Place both feet flat on the floor.",
             "Relax your shoulders.",
@@ -93,9 +93,15 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did you notice your main fidget before it took over?"
+        },
+        {
+          type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You are removing visible tension.\nYou look calmer."
+          text: "You are removing visible tension. You look calmer."
         }
       ],
       videos: [
@@ -114,8 +120,8 @@ export const day04: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A steady body helps stop fidgeting before it starts.\nWhen your body feels supported, it moves less."
+          title: "Why This Matters",
+          text: "A steady body helps stop fidgeting before it starts.\nWhen your body feels supported, it moves less.\nThis makes you look calmer and helps you focus on the conversation."
         },
         {
           type: "callout",
@@ -125,13 +131,14 @@ export const day04: Lesson = {
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Rest your forearms lightly on the table.",
             "Or rest your fingertips on your thighs.",
             "Keep one hand steady while the other gestures briefly.",
             "Move your phone and pen out of reach.",
-            "Check your jaw, shoulders, and legs. Breathe out slowly and relax."
+            "Check your jaw, shoulders, and legs.",
+            "Breathe out slowly and relax."
           ]
         },
         {
@@ -142,9 +149,15 @@ export const day04: Lesson = {
         },
         {
           type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did your body feel more supported and less restless?"
+        },
+        {
+          type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "This helps you look calm and steady."
+          text: "You are creating calm before nervous movement begins."
         }
       ],
       videos: [
@@ -163,18 +176,18 @@ export const day04: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Clear gestures help.\nRepeated gestures distract."
+          title: "Why This Matters",
+          text: "Gestures can help your message when they are clear.\nBut repeated or random gestures distract people.\nThe best gestures support the point, then stop."
         },
         {
           type: "callout",
           title: "Simple Rule",
           variant: "insight",
-          text: "Use one gesture for one key point.\nThen let your hands rest."
+          text: "Use one gesture for one key point. Then let your hands rest."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Choose the key point before you speak.",
             "Use one clear gesture.",
@@ -189,6 +202,12 @@ export const day04: Lesson = {
           title: "Example",
           variant: "insight",
           text: "You list 3 priorities. Count them calmly on your fingers. Then let your hands rest."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did your gesture support the point instead of distracting from it?"
         },
         {
           type: "callout",
@@ -207,8 +226,8 @@ export const day04: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "If you move and speak at the same time, people notice both.\nStillness before speech makes your words stronger."
+          title: "Why This Matters",
+          text: "If you move and speak at the same time, people notice both.\nStillness before speech makes your words easier to follow.\nA short pause tells people: this point matters."
         },
         {
           type: "callout",
@@ -218,7 +237,7 @@ export const day04: Lesson = {
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Move first.",
             "Pause for one breath.",
@@ -231,6 +250,12 @@ export const day04: Lesson = {
           title: "Example",
           variant: "insight",
           text: "You step to the board. Pause. Then explain. People focus on your words."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did the pause make your words feel clearer?"
         },
         {
           type: "callout",

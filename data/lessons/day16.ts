@@ -16,26 +16,27 @@ export const day16: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Clarity is attractive.\nWhen you speak clearly, people relax.\nThey do not have to work hard to understand you.\nThey can simply follow you.\nToday you learn how to make your point faster and cleaner."
+      text: "Clarity is attractive.\nWhen you speak clearly, people relax because they do not have to work hard to understand you.\nToday you learn how to make your point faster, cleaner, and easier to follow."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Many people lose impact before they reach the point.\nThey add too much background.\nThey circle the message.\nThe listener starts waiting for the point.\nThat weakens confidence."
+      text: "Many people lose impact before they reach the point.\nThey add too much background, circle the message, or explain before the listener knows what matters.\nWhen the point is hidden, confidence feels weaker."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Simple structure creates strong communication.\nYou do not need more words.\nYou need a clearer order.\nWhat is happening?\nWhat is the issue?\nWhat should happen next?\nThat is enough."
+      text: "Simple structure creates strong communication.\nYou do not need more words. You need a clearer order.\nContext. Problem. Recommendation.\nThat is enough to make most messages easier to understand."
     }
   ],
 
   identityShift:
-    "You are becoming someone who speaks with clear direction.\nYou are not trying to sound formal.\nYou are becoming someone who:\n• Knows the point\n• Says it simply\n• Helps people follow fast\nThat is clear communication.",
+    "You are becoming someone who speaks with clear direction.\nYou are not trying to sound formal.\nYou know the point.\nYou say it simply.\nYou help people follow fast.\nThat is clear communication.",
 
   reflectionPrompts: [
     "Where did clear structure make my message easier to understand?",
     "When did I still ramble?",
+    "Which part was hardest: context, problem, or recommendation?",
     "Tomorrow I will focus on: context, problem, or next step."
   ],
 
@@ -61,14 +62,19 @@ export const day16: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Learn the CPR Formula",
+      title: "Use the CPR Formula",
       description: "Use three lines: Context, Problem, Recommendation.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Clarity comes from order.\nSay what is happening.\nSay what is wrong.\nSay what should happen next."
+          title: "Why This Matters",
+          text: "Clarity comes from order.\nWhen people know the context, the issue, and the next step, they can understand you faster.\nThe CPR formula gives your message a simple path."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Context: what is happening.\nProblem: what needs attention.\nRecommendation: what should happen next."
         },
         {
           type: "numbered",
@@ -77,20 +83,21 @@ export const day16: Lesson = {
             "State what is happening.",
             "Name the issue.",
             "Say what should happen next.",
-            "Keep it short and direct."
+            "Keep each part to one line.",
+            "Stop when the message is clear."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          variant: "example",
+          variant: "insight",
           text:
-            "Before (unclear):\n\"So we've had a few delays recently and I'm not sure but maybe we need to adjust how we communicate...\"\n\nAfter (CPR):\n\"Context: We've had delays this week.\nProblem: Communication between teams is slow.\nRecommendation: Let's add a short daily check-in.\"\n\nSame idea. Clear structure. Faster impact."
+            "Before:\n\"So we've had a few delays recently and I'm not sure but maybe we need to adjust how we communicate...\"\n\nAfter:\n\"Context: We've had delays this week.\nProblem: Communication between teams is slow.\nRecommendation: Let's add a short daily check-in.\"\n\nSame idea. Clear structure. Faster impact."
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did your point land faster?",
+          text: "Did your point land faster with the three-line structure?",
           variant: "check"
         },
         {
@@ -111,13 +118,18 @@ export const day16: Lesson = {
     {
       id: 2,
       title: "Cut the Clutter",
-      description: "Say only what matters.",
+      description: "Remove extra words so the point is easier to hear.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Most people add extra words before the point.\nClear speakers remove what is not needed."
+          title: "Why This Matters",
+          text: "Extra words can hide your real point.\nClear speakers remove what the listener does not need.\nThis makes the message feel sharper and easier to respond to."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Ask: what is the real point?\nSay that first.\nRemove anything that does not help the listener understand."
         },
         {
           type: "numbered",
@@ -126,20 +138,21 @@ export const day16: Lesson = {
             "Notice when you start over-explaining.",
             "Ask: what is the real point?",
             "Say it in one or two lines.",
+            "Remove soft filler words.",
             "Stop when the message is clear."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          variant: "example",
+          variant: "insight",
           text:
-            "Before (rambling):\n\"I was thinking maybe we could kind of change how we handle this because it's been a bit slow lately...\"\n\nAfter (clear):\n\"We're moving slower than expected.\nLet's simplify the process to speed it up.\"\n\nRemove extra words. Keep only what matters."
+            "Before:\n\"I was thinking maybe we could kind of change how we handle this because it's been a bit slow lately...\"\n\nAfter:\n\"We're moving slower than expected.\nLet's simplify the process to speed it up.\"\n\nRemove extra words. Keep only what matters."
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did you remove unnecessary words?",
+          text: "Did you remove words that did not help the message?",
           variant: "check"
         },
         {
@@ -159,31 +172,37 @@ export const day16: Lesson = {
 
     {
       id: 3,
-      title: "Front-Load Emails",
+      title: "Front-Load Written Messages",
       description: "Put the main point at the top.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "People scan messages.\nIf the point is hidden, it gets missed.\nPut the key message first."
+          title: "Why This Matters",
+          text: "People scan messages quickly.\nIf the point is hidden at the end, it may be missed.\nPutting the key message first makes your writing easier to understand."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Start with the point.\nThen add the details.\nDo not make people search for what matters."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Start with context.",
-            "Add the problem.",
-            "State the next step.",
-            "Add details only after."
+            "Write the context in one line.",
+            "Write the problem in one line.",
+            "Write the recommendation or next step in one line.",
+            "Add details only after the main point.",
+            "Remove anything unnecessary."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          variant: "example",
+          variant: "insight",
           text:
-            "Before (buried point):\n\"Hi, just a quick note about the report. I've been reviewing things and noticed we're still missing some data...\"\n\nAfter (front-loaded):\n\"Context: The report is due tomorrow.\nProblem: Final data is missing.\nRecommendation: Please send it by 3 PM so we can complete it.\"\n\nPut the key message first. Details can come after."
+            "Before:\n\"Hi, just a quick note about the report. I've been reviewing things and noticed we're still missing some data...\"\n\nAfter:\n\"Context: The report is due tomorrow.\nProblem: Final data is missing.\nRecommendation: Please send it by 3 PM so we can complete it.\"\n\nPut the key message first. Details can come after."
         },
         {
           type: "callout",
@@ -214,23 +233,29 @@ export const day16: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "Insight",
-          text: "Clarity matters most in real-time.\nA simple structure helps people respond faster."
+          title: "Why This Matters",
+          text: "Clarity matters most when people need to respond quickly.\nA simple structure helps others understand the situation, the issue, and the next step.\nThis makes conversation easier and more useful."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Say the context in one line.\nSay the problem in one line.\nSay the recommendation in one line."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Choose a moment to speak.",
-            "Say context in one line.",
+            "Choose one moment to speak clearly.",
+            "Say the context in one line.",
             "Say the problem in one line.",
-            "Say the next step in one line."
+            "Say the next step in one line.",
+            "Then pause and let the other person respond."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          variant: "example",
+          variant: "insight",
           text:
             "In conversation:\n\"Context: The client asked for changes.\nProblem: We don't have time in the current plan.\nRecommendation: Let's push the deadline by one day.\"\n\nShort. Clear. Easy to respond to."
         },
@@ -259,28 +284,28 @@ export const day16: Lesson = {
   flashcards: [
     {
       id: 1,
-      question: "Why does clear structure help?",
-      answer: "It makes your message easier to follow."
+      question: "What does CPR stand for in this lesson?",
+      answer: "Context, Problem, Recommendation."
     },
     {
       id: 2,
-      question: "What comes after context?",
-      answer: "The problem."
+      question: "Why does clear structure help?",
+      answer: "It makes your message easier to follow and respond to."
     },
     {
       id: 3,
-      question: "What should come after the problem?",
-      answer: "The next step or recommendation."
+      question: "Why should you cut clutter?",
+      answer: "It helps people hear the real point faster."
     },
     {
       id: 4,
-      question: "Why cut clutter?",
-      answer: "It helps you get to the point faster."
+      question: "Why put the main point first in writing?",
+      answer: "It makes the message easier to scan and understand."
     },
     {
       id: 5,
-      question: "Why put the main point first in writing?",
-      answer: "It makes the message easier to scan and understand."
+      question: "What should come after the problem?",
+      answer: "The recommendation or next step."
     }
   ],
 
@@ -298,14 +323,14 @@ export const day16: Lesson = {
     },
     {
       id: 2,
-      question: "What should come first?",
+      question: "In CPR, what comes after context?",
       options: [
-        "Extra details",
-        "The main point",
-        "A long story",
-        "An apology"
+        "Problem",
+        "Random details",
+        "Apology",
+        "Long background"
       ],
-      correctAnswer: 1
+      correctAnswer: 0
     },
     {
       id: 3,
@@ -320,7 +345,7 @@ export const day16: Lesson = {
     },
     {
       id: 4,
-      question: "What can help in a written update?",
+      question: "What helps in a written update?",
       options: [
         "Put the key message first",
         "Hide the point at the end",
@@ -346,7 +371,7 @@ export const day16: Lesson = {
     {
       id: "day16_cpr_in_action",
       title: "3-Line Clarity",
-      description: "In 2 talks, say your point in 3 lines: situation, issue, next step.",
+      description: "In 2 talks, say your point in 3 lines: context, problem, next step.",
       reflectivePrompt: "Did I say the point clearly in 3 lines?",
       durationDays: 5,
       day: 16

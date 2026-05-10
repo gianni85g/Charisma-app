@@ -16,26 +16,27 @@ export const day26: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Warmth helps people relax.\nClarity helps people trust your direction.\n\nStrong presence needs both.\nToday you practice bringing both into the same moment."
+      text: "Warmth helps people relax.\nOn Day 25, you practiced speaking with calm conviction. Today, you practice adding warmth and direction together.\nStrong connection needs both: people should feel respected and know what happens next."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "If you are only warm, people may like you but still feel unsure.\nIf you are only forceful, people may listen but feel tense.\n\nYou need both connection and direction."
+      text: "If you are only warm, people may like you but still feel unsure.\nIf you are only forceful, people may listen but feel tense.\nYou need both connection and direction."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Start by showing people they matter.\nThen make the direction clear.\n\nAcknowledge first.\nGuide second.\nThat feels calm and strong."
+      text: "Warmth opens the moment.\nClarity gives the moment direction.\nAcknowledge first, then guide clearly. That feels calm, kind, and strong."
     }
   ],
 
   identityShift:
-    "You are becoming someone people feel good around and trust to lead.\nYou are not trying to control people.\nYou are becoming someone who:\n• Opens with warmth\n• Speaks with calm clarity\n• Sets direction without harshness\nThat is warm, clear leadership.",
+    "You are becoming someone people feel good around and trust to follow.\nYou are not trying to control people.\nYou open with warmth.\nYou speak with calm clarity.\nYou set direction without harshness.\nThat is warm, clear communication.",
 
   reflectionPrompts: [
     "When did I balance warmth and clarity well today?",
     "Did I lean too soft or too hard?",
+    "Did I acknowledge before guiding?",
     "Tomorrow I will focus on: opening warmly, guiding clearly, or setting a calm boundary."
   ],
 
@@ -61,14 +62,19 @@ export const day26: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Two Dimensions of Charisma",
-      description: "Learn what warmth and clarity look like.",
+      title: "Balance Warmth and Clarity",
+      description: "Learn what warmth and clarity look like together.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People read two things quickly.\nDo I feel safe with this person?\nDo I trust this person to guide the moment?\n\nWarmth answers the first.\nClarity answers the second."
+          title: "Why This Matters",
+          text: "People quickly sense two things: whether they feel safe with you and whether they can trust your direction.\nWarmth helps them feel safe.\nClarity helps them know where the moment is going."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Warmth first.\nClarity second.\nUse both in the same moment."
         },
         {
           type: "bullets",
@@ -76,7 +82,8 @@ export const day26: Lesson = {
           items: [
             "Soft eyes",
             "Small smile",
-            "Open posture"
+            "Open posture",
+            "Calm listening"
           ]
         },
         {
@@ -85,25 +92,27 @@ export const day26: Lesson = {
           items: [
             "Still body",
             "Slower pace",
-            "Calm voice"
+            "Calm voice",
+            "Clear next step"
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "You meet a new teammate.\n\nYou look at them, give a small smile, and say, \"Hey, good to meet you.\"\n\nThen when you explain the plan, you slow down and say, \"Let’s start with this part first.\"\n\nThey feel comfortable with you and clear on what to do.",
-          variant: "example"
+          text:
+            "You meet a new teammate.\n\nYou look at them, give a small smile, and say:\n\"Hey, good to meet you.\"\n\nThen when you explain the plan, you slow down and say:\n\"Let's start with this part first.\"\n\nThey feel comfortable with you and clear on what to do.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Which side feels more natural for me right now: warmth or clarity?",
+          text: "Which side feels more natural for you right now: warmth or clarity?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning both sides of strong presence.",
+          text: "You are learning both sides of strong connection.",
           variant: "win"
         }
       ],
@@ -116,35 +125,42 @@ export const day26: Lesson = {
     },
     {
       id: 2,
-      title: "Start Warm, End Strong",
+      title: "Start Warm, End Clear",
       description: "Open with connection, then make the direction clear.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People respond better when they feel seen first.\nOnce they feel that, a clear direction lands more easily."
+          title: "Why This Matters",
+          text: "People respond better when they feel seen first.\nOnce they feel heard, a clear direction lands more easily.\nThis keeps the moment kind without becoming vague."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Acknowledge first.\nGuide second.\nEnd with one clear next step."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Acknowledge the person or concern first.",
             "Listen without interrupting.",
             "State your point clearly.",
+            "Give one next step.",
             "End with a slower final sentence."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "A teammate is worried about the deadline.\n\nYou say, \"Yeah, I get why that feels stressful.\"\n\nThen you add, \"Let’s keep the plan simple and finish the first part today.\"\n\nThe person feels heard, and the next step is clear.",
-          variant: "example"
+          text:
+            "A teammate is worried about the deadline.\n\nYou say:\n\"I get why that feels stressful.\"\n\nThen you add:\n\"Let's keep the plan simple and finish the first part today.\"\n\nThe person feels heard, and the next step is clear.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I acknowledge first before giving direction?",
+          text: "Did you acknowledge first before giving direction?",
           variant: "check"
         },
         {
@@ -163,35 +179,42 @@ export const day26: Lesson = {
     },
     {
       id: 3,
-      title: "Boundary Statements",
+      title: "Set a Calm Boundary",
       description: "Set a limit without sounding harsh.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A good boundary is calm, respectful, and direct.\nYou do not need to sound cold to be clear."
+          title: "Why This Matters",
+          text: "A boundary does not need to sound cold.\nA good boundary is calm, respectful, and direct.\nIt protects the direction of the conversation without creating unnecessary tension."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Acknowledge briefly.\nState what needs to happen now.\nDo not over-explain."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Acknowledge briefly.",
-            "State what you need now.",
+            "Acknowledge the point briefly.",
+            "State what needs to happen next.",
             "Keep your tone steady.",
-            "Do not over-explain."
+            "Use simple words.",
+            "Avoid defending yourself too much."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "The discussion keeps going off topic.\n\nYou say, \"I hear your point. Let’s finish this decision first.\"\n\nYou stay calm.\n\nThe group comes back to the main topic.",
-          variant: "example"
+          text:
+            "The discussion keeps going off topic.\n\nYou say:\n\"I hear your point. Let's finish this decision first.\"\n\nYou stay calm.\nThe group comes back to the main topic.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I set the limit clearly without sounding sharp or defensive?",
+          text: "Did you set the limit clearly without sounding sharp or defensive?",
           variant: "check"
         },
         {
@@ -210,41 +233,48 @@ export const day26: Lesson = {
     },
     {
       id: 4,
-      title: "The Visual Anchor",
-      description: "Use your position to help the room focus.",
+      title: "Use a Visual Anchor",
+      description: "Use your position to help people focus.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Your body can help signal when it is time to lead.\nA small physical shift can make your words feel more grounded."
+          title: "Why This Matters",
+          text: "Your body can help signal when it is time to focus.\nA small physical shift can make your words feel more grounded.\nYou do not need to dominate the room. You only need to become still and clear."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Move to a clear spot.\nPlant your feet.\nSpeak from stillness."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Notice when the room needs more focus.",
-            "Move to a clear spot.",
-            "Plant your feet and still your body.",
-            "Deliver your point from there."
+            "Move to a clear spot if needed.",
+            "Plant your feet.",
+            "Still your body.",
+            "Deliver one clear point."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "People start talking over each other.\n\nYou step forward, stop moving, and say, \"Let’s focus on the next step.\"\n\nPeople look at you and the room becomes quieter.",
-          variant: "example"
+          text:
+            "People start talking over each other.\n\nYou step slightly forward, stop moving, and say:\n\"Let's focus on the next step.\"\n\nPeople look at you, and the room becomes quieter.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did my physical position help people focus more quickly?",
+          text: "Did your physical position help people focus more quickly?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You used your body to support clear leadership.",
+          text: "You used your body to support calm direction.",
           variant: "win"
         }
       ],
@@ -281,7 +311,7 @@ export const day26: Lesson = {
     {
       id: 5,
       question: "What can a visual anchor do?",
-      answer: "It helps the room focus and makes your words feel more grounded."
+      answer: "It helps people focus and makes your words feel more grounded."
     }
   ],
 
@@ -335,7 +365,7 @@ export const day26: Lesson = {
       question: "Why use a visual anchor?",
       options: [
         "To look bigger than others",
-        "To help the room focus",
+        "To help people focus",
         "To avoid speaking",
         "To impress people"
       ],

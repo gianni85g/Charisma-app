@@ -16,26 +16,27 @@ export const day27: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Strong communicators do not fight for space.\nThey hold it calmly.\n\nToday you learn how to handle interruptions without losing control.\nStay relaxed.\nStay clear.\nStay in the conversation."
+      text: "Strong communicators do not fight for space. They hold it calmly.\nOn Day 26, you practiced being warm and clear. Today, you use that same balance when someone interrupts you.\nYou will protect your point without becoming tense, sharp, or forceful."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "When interrupted, many people either stop talking or become sharp.\nBoth weaken the message.\n\nYou need a calmer response.\nOne that protects your space without creating more tension."
+      text: "When interrupted, many people either stop talking or become defensive.\nIf you stop too quickly, your message disappears. If you react sharply, the conversation becomes tense.\nYou need a calm way to hold your space and stay respectful."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "A respectful boundary protects clarity.\n\nYou do not need to push harder.\nYou need to hold your place calmly,\nfinish your point,\nand bring the other person back in."
+      text: "A respectful boundary protects clarity.\nYou do not need to overpower anyone. You need to pause, hold your place calmly, finish your point, and then return the floor.\nThat keeps both your message and the relationship intact."
     }
   ],
 
   identityShift:
-    "You are becoming someone who protects their voice with calm control.\nYou are not trying to overpower people.\nYou are becoming someone who:\n• Holds the floor calmly\n• Sets limits without tension\n• Returns the floor with respect\nThat is calm boundary strength.",
+    "You are becoming someone who protects their voice with calm control.\nYou are not trying to overpower people.\nYou hold the floor calmly.\nYou set limits without tension.\nYou return the floor with respect.\nThat is calm boundary strength.",
 
   reflectionPrompts: [
     "How did I respond when someone interrupted me today?",
     "Did my tone stay calm and steady?",
+    "Did I finish my point before returning the floor?",
     "Tomorrow I will focus on: verbal hold, nonverbal hold, or returning the floor clearly."
   ],
 
@@ -57,21 +58,27 @@ export const day27: Lesson = {
   steps: [
     {
       id: 1,
-      title: "The Verbal Hold",
+      title: "Use a Verbal Hold",
       description: "Pause the interruption with one calm sentence.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A short calm sentence can protect your speaking space.\nIt works best when you sound steady, not defensive.\n\nYou are not shutting the person down.\nYou are showing that your point is not finished yet."
+          title: "Why This Matters",
+          text: "A short calm sentence can protect your speaking space.\nIt works best when your tone is steady, not defensive.\nYou are not shutting the person down. You are showing that your point is not finished yet."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Hold the floor briefly.\nFinish your point.\nThen return to them."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Pause briefly.",
             "Use one short holding sentence.",
+            "Keep your tone calm.",
             "Finish your point.",
             "Do not speed up or sound sharp."
           ]
@@ -79,13 +86,14 @@ export const day27: Lesson = {
         {
           type: "callout",
           title: "Example",
-          text: "You are explaining your idea.\n\nSomeone interrupts.\n\nYou say, \"One moment—let me finish this.\"\n\nYou continue speaking without stopping.\n\nYour point stays clear.",
-          variant: "example"
+          text:
+            "You are explaining your idea.\n\nSomeone interrupts.\n\nYou say:\n\"One moment — let me finish this.\"\n\nThen you continue without rushing.\nYour point stays clear.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I pause the interruption with a calm sentence instead of reacting fast?",
+          text: "Did you pause the interruption with a calm sentence instead of reacting fast?",
           variant: "check"
         },
         {
@@ -104,21 +112,27 @@ export const day27: Lesson = {
     },
     {
       id: 2,
-      title: "The Nonverbal Hold",
+      title: "Use a Nonverbal Hold",
       description: "Use a simple body cue to support your boundary.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Your body can help hold the floor before you say much.\nA relaxed open palm or still posture can signal, \"I am not done yet.\"\n\nThe key is calm control, not force."
+          title: "Why This Matters",
+          text: "Your body can help hold the floor before you say much.\nA relaxed open palm, steady posture, and calm face can signal that you are not finished.\nThe key is calm control, not force."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Stay still.\nUse one calm hand cue.\nFinish slowly."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Raise one relaxed open palm.",
             "Keep your face calm.",
+            "Keep your shoulders relaxed.",
             "Finish your sentence slowly.",
             "Lower your hand when you are done."
           ]
@@ -126,13 +140,14 @@ export const day27: Lesson = {
         {
           type: "callout",
           title: "Example",
-          text: "You are speaking and someone starts talking over you.\n\nYou lift one open palm, keep your voice steady, and say, \"Just a second.\"\n\nYou finish your sentence.\nThen you lower your hand.\n\nThe other person pauses, and your point stays clear.",
-          variant: "example"
+          text:
+            "You are speaking and someone starts talking over you.\n\nYou lift one relaxed open palm, keep your voice steady, and say:\n\"Just a second.\"\n\nYou finish your sentence.\nThen you lower your hand.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did my body help me hold the floor without looking aggressive?",
+          text: "Did your body help you hold the floor without looking aggressive?",
           variant: "check"
         },
         {
@@ -151,35 +166,42 @@ export const day27: Lesson = {
     },
     {
       id: 3,
-      title: "Repeat the Promise",
+      title: "Promise the Return",
       description: "Show clearly that the other person will be heard.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People interrupt less when they trust they will get a turn.\nIf you clearly promise to come back to them, the boundary feels more respectful."
+          title: "Why This Matters",
+          text: "People interrupt less when they trust they will get a turn.\nIf you clearly promise to come back to them, the boundary feels more respectful.\nYou hold your space while still showing that they matter."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Finish first.\nPromise their turn.\nThen give them the floor."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Say when you will return to them.",
             "Finish your point.",
             "Use their name if helpful.",
+            "Pause when your point is complete.",
             "Invite them back in clearly."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "A classmate jumps in before you are done.\n\nYou say, \"Let me finish this part, then Maya, I want your view.\"\n\nYou complete your thought.\nThen you turn to Maya and say, \"Go ahead.\"\n\nShe feels included, and you still finish your point.",
-          variant: "example"
+          text:
+            "A classmate jumps in before you are done.\n\nYou say:\n\"Let me finish this part, then Maya, I want your view.\"\n\nYou complete your thought.\nThen you turn to Maya and say:\n\"Go ahead.\"\n\nShe feels included, and you still finish your point.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did I make it clear that they would be heard next?",
+          text: "Did you make it clear that they would be heard next?",
           variant: "check"
         },
         {
@@ -199,29 +221,36 @@ export const day27: Lesson = {
     {
       id: 4,
       title: "Set a Group Rule",
-      description: "Protect speaking space for everyone, not only for yourself.",
+      description: "Protect speaking space for everyone, not only yourself.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Sometimes the best boundary is for the whole group.\nIf interruptions keep happening, name a simple rule.\nThat changes the room without attacking anyone."
+          title: "Why This Matters",
+          text: "Sometimes the best boundary is for the whole group.\nIf interruptions keep happening, a simple shared rule can improve the room without blaming one person.\nThis protects everyone's speaking space."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Name the rule calmly.\nApply it to everyone.\nKeep the tone neutral."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Wait for a natural pause.",
             "Name the rule simply.",
             "Keep your tone neutral.",
-            "Apply it evenly to everyone."
+            "Apply the rule evenly to everyone.",
+            "Return to the discussion."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "People keep cutting each other off during the discussion.\n\nYou say, \"Let’s make sure each person can finish, then we’ll respond.\"\n\nThe room settles.\nPeople start waiting more before jumping in.",
-          variant: "example"
+          text:
+            "People keep cutting each other off during the discussion.\n\nYou say:\n\"Let's make sure each person can finish, then we respond.\"\n\nThe room settles.\nPeople start waiting more before jumping in.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -258,13 +287,13 @@ export const day27: Lesson = {
     },
     {
       id: 3,
-      question: "Why repeat the promise?",
+      question: "Why promise the return?",
       answer: "It shows the other person they will be heard, which lowers tension."
     },
     {
       id: 4,
       question: "What makes a calm interruption response effective?",
-      answer: "A steady tone, a clear boundary, and returning the floor with respect."
+      answer: "A steady tone, a clear boundary, finishing your point, and returning the floor with respect."
     },
     {
       id: 5,
@@ -276,12 +305,12 @@ export const day27: Lesson = {
   quiz: [
     {
       id: 1,
-      question: "What should you do first when someone interrupts?",
+      question: "What should you do when someone interrupts?",
       options: [
         "Speak louder right away",
         "Stop talking completely",
         "Use a calm holding sentence",
-        "Ignore them and keep going faster"
+        "Keep going faster"
       ],
       correctAnswer: 2
     },
@@ -335,7 +364,7 @@ export const day27: Lesson = {
     {
       id: "day27_finish_then_return",
       title: "Finish Then Return",
-      description: "In 1 conversation, if interrupted, say let me finish, finish your sentence, then give them the floor.",
+      description: "In 1 conversation, if interrupted, calmly say \"let me finish,\" finish your sentence, then give them the floor.",
       reflectivePrompt: "Did I stay calm and finish before handing back?",
       durationDays: 6,
       day: 27

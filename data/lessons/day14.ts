@@ -16,26 +16,27 @@ export const day14: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Good conversation feels light.\nYou do not need perfect things to say.\nYou need flow.\nToday you learn how to keep connection moving without pressure."
+      text: "Good conversation feels easy, not forced.\nOn Day 13, you trained clear body language. Today, you train clear conversational flow.\nYou do not need perfect things to say. You need to notice one thread and continue from there."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Many people ask too many questions or talk too much.\nThen the conversation feels stiff.\nFlow breaks when there is too much effort."
+      text: "Many people try too hard in conversation.\nThey ask too many questions, talk too much, or panic when silence appears.\nWhen there is too much effort, the conversation can feel stiff."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Natural conversation follows threads.\nYou listen.\nYou pick one thread.\nYou continue from there.\nSimple is enough."
+      text: "Natural conversation follows threads.\nYou listen, pick one detail, and continue from there.\nSimple comments, light questions, and brief sharing keep the flow moving."
     }
   ],
 
   identityShift:
-    "You are becoming someone who keeps conversation moving naturally.\nYou are not trying to impress.\nYou are becoming someone who:\n• Listens for interesting threads\n• Shares briefly\n• Restarts smoothly after silence\nThat is calm, easy conversation.",
+    "You are becoming someone who keeps conversation moving naturally.\nYou are not trying to impress.\nYou listen for interesting threads.\nYou share briefly.\nYou restart smoothly after silence.\nThat is calm, easy conversation.",
 
   reflectionPrompts: [
     "Which thread created the best conversation today?",
     "When did I overtalk or over-question?",
+    "Which recovery line helped after silence?",
     "Tomorrow I will focus on: threading, echoing, sharing, or recovery."
   ],
 
@@ -67,13 +68,13 @@ export const day14: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, you may not know which thread to follow.\nThat is normal.\nPick one simple thread and continue from there."
+          title: "Why This Matters",
+          text: "Most sentences give you more than one possible direction.\nIf you try to use every direction, the conversation can feel scattered.\nChoosing one thread keeps the flow simple and natural."
         },
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Most sentences give you more than one possible direction.\nYou do not need to use all of them.\nChoose one and continue there."
+          title: "Simple Rule",
+          text: "Listen for one detail.\nChoose one thread.\nMake one short comment or ask one light question."
         },
         {
           type: "numbered",
@@ -81,7 +82,7 @@ export const day14: Lesson = {
           items: [
             "Listen to their sentence.",
             "Notice 2 or 3 possible threads.",
-            "Choose one.",
+            "Choose one thread.",
             "Make a short comment.",
             "Ask one light question about it."
           ]
@@ -89,19 +90,20 @@ export const day14: Lesson = {
         {
           type: "callout",
           title: "Example",
-          text: "They say:\n\"I went hiking this weekend, but it started raining.\"\n\nPossible threads:\nHiking\nWeekend\nRain\n\nYou choose one:\n\"Hiking in the rain actually sounds kind of fun. Where did you go?\"\n\nYou do not need to use every thread. One is enough.",
-          variant: "example"
+          text:
+            "They say:\n\"I went hiking this weekend, but it started raining.\"\n\nPossible threads:\nHiking\nWeekend\nRain\n\nYou choose one:\n\"Hiking in the rain actually sounds kind of fun. Where did you go?\"\n\nOne thread is enough.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did the conversation feel more natural?",
+          text: "Did choosing one thread make the conversation easier to continue?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning natural flow.",
+          text: "You are learning to create natural flow from what they already said.",
           variant: "win"
         }
       ],
@@ -120,8 +122,13 @@ export const day14: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Sometimes one word is enough to help the other person say more.\nRepeat one important word and sound curious."
+          title: "Why This Matters",
+          text: "Sometimes one word is enough to keep someone talking.\nWhen you repeat a key word with real interest, the other person often explains more.\nThis helps the conversation continue without pressure."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Repeat 1 to 3 important words.\nSay them with curiosity.\nThen stay quiet."
         },
         {
           type: "numbered",
@@ -129,26 +136,28 @@ export const day14: Lesson = {
           items: [
             "Listen for one important word or idea.",
             "Repeat 1 to 3 words back.",
-            "Say it with interest.",
-            "Then stay quiet."
+            "Use a curious tone.",
+            "Pause after the echo.",
+            "Let them continue."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They say:\n\"I just started a new job last week.\"\nYou say:\n\"New job?\"\n\nThey say:\n\"It was actually really stressful.\"\nYou say:\n\"Really stressful?\"\n\nThe echo helps them keep going.",
-          variant: "example"
+          text:
+            "They say:\n\"I just started a new job last week.\"\n\nYou say:\n\"New job?\"\n\nThey say:\n\"It was actually really stressful.\"\n\nYou say:\n\"Really stressful?\"\n\nThe echo helps them keep going.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did they naturally say more?",
+          text: "Did they naturally say more after the echo?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are helping them open up.",
+          text: "You are helping the other person open up without forcing the conversation.",
           variant: "win"
         }
       ],
@@ -167,34 +176,41 @@ export const day14: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Conversation feels better when both people share.\nBut your part should stay short.\nThen bring the focus back to them."
+          title: "Why This Matters",
+          text: "Conversation feels better when both people share.\nIf you only ask questions, it can feel like an interview.\nIf you talk too long, it becomes self-focused."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Share one short sentence or memory.\nThen return the focus to them."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
             "Match their topic with a short memory or opinion.",
-            "Keep it brief.",
-            "Then ask about them again."
+            "Keep your share brief.",
+            "Avoid taking over the story.",
+            "Ask one question that returns the focus to them."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They say:\n\"I've been going to the gym more lately.\"\n\nYou say:\n\"Nice, I started going again last month too. It took me a while to get back into it. What kind of workouts are you doing?\"\n\nYou share a little, then return the conversation to them.",
-          variant: "example"
+          text:
+            "They say:\n\"I've been going to the gym more lately.\"\n\nYou say:\n\"Nice, I started going again last month too. It took me a while to get back into it. What kind of workouts are you doing?\"\n\nYou share a little, then return the conversation to them.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did it feel balanced, not self-focused?",
+          text: "Did your share feel balanced, not self-focused?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making the conversation feel balanced.",
+          text: "You are making the conversation feel more balanced and natural.",
           variant: "win"
         }
       ],
@@ -213,29 +229,36 @@ export const day14: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Silence is normal.\nYou do not need to panic.\nA simple observation can restart the flow."
+          title: "Why This Matters",
+          text: "Silence is normal.\nYou do not need to panic, rush, or fill every quiet moment.\nA simple observation can restart the flow without pressure."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Accept the silence.\nNotice something simple.\nAdd one light question."
         },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Accept the silence.",
-            "Notice the environment.",
-            "Make one positive observation.",
-            "Link it to one light question."
+            "Accept the silence for a moment.",
+            "Notice the environment or shared situation.",
+            "Make one simple observation.",
+            "Link it to one light question.",
+            "Stay relaxed."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "The conversation goes quiet.\nYou do not rush.\nYou look around and say:\n\"It's actually really nice here. Have you been here before?\"\n\nA simple observation gives the conversation a new starting point.",
-          variant: "example"
+          text:
+            "The conversation goes quiet.\nYou do not rush.\nYou look around and say:\n\"It's actually really nice here. Have you been here before?\"\n\nA simple observation gives the conversation a new starting point.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did the silence feel less awkward?",
+          text: "Did the silence feel less awkward when you accepted it first?",
           variant: "check"
         },
         {
@@ -268,7 +291,7 @@ export const day14: Lesson = {
     {
       id: 3,
       question: "Why should you share briefly?",
-      answer: "It keeps the conversation balanced without making it about you."
+      answer: "It keeps the conversation balanced without making it only about you."
     },
     {
       id: 4,
@@ -289,7 +312,7 @@ export const day14: Lesson = {
       options: [
         "Use all of them",
         "Choose one and continue there",
-        "Change the topic",
+        "Change the topic immediately",
         "Say nothing"
       ],
       correctAnswer: 1
@@ -299,7 +322,7 @@ export const day14: Lesson = {
       question: "What does echoing one key word help with?",
       options: [
         "Ending the talk",
-        "Making the other person say more",
+        "Helping the other person say more",
         "Changing the subject",
         "Making you sound smarter"
       ],

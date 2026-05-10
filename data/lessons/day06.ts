@@ -16,17 +16,17 @@ export const day06: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "You have learned to calm your body and your reactions.\nNow listen to your voice.\nYour voice should match your calm.\nToday, you train how you sound.\nYour voice becomes more steady, clear, and controlled."
+      text: "You have trained calm in your body, face, posture, movement, and reactions.\nNow you train how you sound.\nYour voice should match your calm.\nToday you practice speaking with steadiness, clarity, and control."
     },
     {
       type: "paragraph",
-      title: "Why This Matters",
-      text: "People hear confidence in your voice, not only in your words.\nRushed speech, rising endings, and filler words weaken your message.\nSlow pace and clear endings make you sound more sure."
+      title: "The Problem",
+      text: "People hear confidence in your voice, not only in your words.\nRushed speech, rising endings, and filler words can make a strong message sound unsure.\nWhen your voice is calm and clear, people can follow you more easily."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Slow down and finish your words clearly.\nCalm speakers do not need to talk louder.\nThey slow down.\nThey pause.\nThey finish clearly.\nToday, you practice vocal control."
+      text: "Calm speakers do not need to talk louder.\nThey slow down. They pause. They finish clearly.\nA steady voice makes your message feel stronger."
     }
   ],
 

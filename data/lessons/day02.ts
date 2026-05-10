@@ -3,11 +3,11 @@ import { Lesson } from "./types";
 export const day02: Lesson = {
   id: 2,
   day: 2,
-  title: "Warm Eye Contact",
+  title: "Warm Face & Eye Contact",
   description: "Use your eyes and face to make people feel safe.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Warm Eye Contact",
+  skillName: "Warm Face & Eye Contact",
   identityFrame: "A person whose face feels calm, open, and friendly.",
 
   content: "",
@@ -16,17 +16,17 @@ export const day02: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "People see your face before they hear your words.\n\nYesterday you trained calm inside.\n\nToday you show it outside.\n\nA tense face creates distance.\nA warm face creates connection.\n\nToday you train visible calm."
+      text: "People see your face before they hear your words.\nYesterday you trained calm inside. Today you show it outside.\nA tense face creates distance. A warm face creates connection.\nToday you train visible calm."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Your face may not show what you feel.\n\nYou may feel friendly.\nBut your face can look tense or blank.\n\nPeople trust what they see.\nIf your face does not match how you feel, connection becomes weak."
+      text: "Your face may not always show what you feel.\nYou may feel friendly, but your face can look tense, blank, or distracted.\nPeople trust what they see. If your face does not match your intention, connection becomes weaker."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Warmth is a skill.\n\nYou can train it.\n\nSoft eyes.\nRelaxed jaw.\nReal smile.\n\nCalm inside + warm face = trust."
+      text: "Warmth is a skill you can train.\nSoft eyes. Relaxed jaw. Natural smile.\nCalm inside + warm face = trust."
     }
   ],
 
@@ -67,22 +67,28 @@ export const day02: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "Eye contact may feel intense at first.\n\nThat is normal.\n\nYou are learning something new."
+          title: "Why This Matters",
+          text: "Eye contact helps people feel seen.\nBut if you stare too long, it can feel intense.\nThe goal is not to stare. The goal is to look, relax, and return naturally."
         },
         {
           type: "paragraph",
           title: "Simple Rule",
-          text: "Look for a few seconds.\nLook away.\nThen look back."
+          text: "Look for 2 to 4 seconds.\nLook away naturally.\nThen look back again."
+        },
+        {
+          type: "paragraph",
+          title: "Example",
+          text: "When someone starts talking, look at them with a relaxed face.\nAfter a few seconds, glance to the side, then return your eyes to them.\nThis feels calmer than staring."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
             "Look at someone for 2 to 4 seconds.",
+            "Keep your face relaxed.",
             "Look to the side.",
             "Look back again.",
-            "Keep your face relaxed."
+            "Repeat without forcing it."
           ]
         },
         {
@@ -241,7 +247,7 @@ export const day02: Lesson = {
         {
           label: "Practicing Eye Contact",
           url: "https://www.youtube.com/watch?v=aZmlS7n7Re4"
-        },
+        }
       ]
     }
   ],

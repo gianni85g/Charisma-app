@@ -16,22 +16,17 @@ export const day01: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Charisma begins with calm.\n\nMost people think charisma is about speaking well.\nIt is not.\n\nBefore people hear your words, they feel how you are.\nIf you are distracted, they feel it.\nIf your body is tense, they see it.\n\nToday you train calm presence."
-    },
-    {
-      type: "paragraph",
-      title: "What Presence Means",
-      text: "Presence means you are fully here.\n\nYou listen.\nYou are calm.\nYou are not thinking about something else."
+      text: "Charisma begins with calm.\n\nMost people think charisma is about speaking well.\nBut before people hear your words, they feel how you are.\n\nIf you are distracted, they feel it.\nIf your body is tense, they see it.\n\nToday you train calm presence: being fully here, steady, and easy to connect with."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "When your attention is not in one place, connection becomes weak.\n\nThink about your last conversation.\n\nWere you fully listening?\nOr thinking about what to say next?\n\nWhen your focus breaks, connection breaks.\n\nThat is why real presence feels rare."
+      text: "Most people are only half-present in conversation.\n\nThey listen, but they also think about what to say next.\nThey look calm, but their body feels tense.\n\nWhen your focus breaks, connection breaks.\n\nThat is why real presence feels rare."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Slow breathing creates calm presence.\n\nIt is not personality.\nIt is a skill.\n\nSlow breath → relaxed body.\nRelaxed body → steady voice.\nSteady voice → clear mind.\n\nCalm breath creates calm presence."
+      text: "Calm presence is not a personality trait.\nIt is a trainable skill.\n\nSlow breath → relaxed body.\nRelaxed body → steady voice.\nSteady voice → clearer mind.\n\nCalm breath creates calm presence."
     }
   ],
 
@@ -66,19 +61,19 @@ export const day01: Lesson = {
   steps: [
     {
       id: 1,
-      title: "Start Your Day Calm",
-      description: "Build calm presence in the morning.",
+      title: "Do a 5-Minute Calm Breathing Practice",
+      description: "Use slow breathing to create a calm base before your day starts.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "Your mind may wander.\n\nThat is normal.\n\nJust return to your breath.\n\nThat is the training."
+          title: "Why This Matters",
+          text: "Your breath is the fastest way to calm your body.\nWhen your body feels calmer, your voice becomes steadier and your mind feels clearer.\nThis is the base of calm presence."
         },
         {
           type: "paragraph",
-          title: "Practice (5 minutes)",
-          text: "Start your day in a calm way.\n\nThis helps you stay calm all day."
+          title: "When to Do It",
+          text: "Do this in the morning, before you start your day.\nYou can do it sitting on a chair, on your bed, or anywhere quiet."
         },
         {
           type: "numbered",
@@ -89,19 +84,24 @@ export const day01: Lesson = {
             "Breathe in for 4 seconds.",
             "Breathe out for 6 seconds.",
             "Relax your shoulders.",
-            "If your mind wanders, return to your breath."
+            "If your mind wanders, gently return to your breath."
           ]
+        },
+        {
+          type: "paragraph",
+          title: "If Your Mind Wanders",
+          text: "That is normal. You are not failing.\nEvery time you return to your breath, you are training presence."
         },
         {
           type: "callout",
           title: "Check",
-          text: "After a few breaths, does your body feel more relaxed?",
+          text: "After a few breaths, does your body feel even slightly more relaxed?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building calm control.\nThis is the base of confidence.",
+          text: "You created a calm base before the day began.",
           variant: "win"
         }
       ],
@@ -109,7 +109,7 @@ export const day01: Lesson = {
         {
           label: "5 Min Mindful Breathing",
           url: "https://www.youtube.com/watch?v=I-SFdhVwrVA"
-        },
+        }
       ]
     },
     {
@@ -120,8 +120,13 @@ export const day01: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "Before You Start",
-          text: "Before your next conversation, pause for a moment."
+          title: "Why This Matters",
+          text: "Many people enter conversations already rushed.\nA short reset helps your body slow down before you speak."
+        },
+        {
+          type: "paragraph",
+          title: "When to Use It",
+          text: "Use this before one conversation today.\nIt can be before a call, a message, a meeting, or a casual chat."
         },
         {
           type: "numbered",
@@ -134,11 +139,6 @@ export const day01: Lesson = {
           ]
         },
         {
-          type: "paragraph",
-          title: "Body Check",
-          text: "Keep your breath slow.\nKeep your body relaxed.\nThen speak."
-        },
-        {
           type: "callout",
           title: "Check",
           text: "Did you feel calmer before speaking?",
@@ -147,7 +147,7 @@ export const day01: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are choosing how you feel on purpose.",
+          text: "You started the conversation from calm instead of tension.",
           variant: "win"
         }
       ],
@@ -166,16 +166,17 @@ export const day01: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What Is the Power Pause",
-          text: "The Power Pause is one slow breath before you speak.\n\nIt helps you stay calm and think clearly."
+          title: "What It Is",
+          text: "The Power Pause is one slow breath before you speak.\nIt helps you stay calm and think clearly."
         },
         {
           type: "paragraph",
           title: "When to Use It",
-          text: "Use it when you feel:"
+          text: "Use it when you feel tension rising.\nIt works especially well when you feel the urge to interrupt or react too fast."
         },
         {
           type: "bullets",
+          title: "Signs You Need It",
           items: [
             "Tight chest",
             "Fast thoughts",
@@ -220,7 +221,13 @@ export const day01: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          text: "Choose 3 daily actions:"
+          title: "Why This Matters",
+          text: "Calm presence becomes stronger when you repeat it during normal moments.\nYou do not need a perfect situation. You just need small reminders."
+        },
+        {
+          type: "paragraph",
+          title: "Choose Your Anchors",
+          text: "Pick 3 simple daily actions that already happen often."
         },
         {
           type: "bullets",
@@ -235,17 +242,20 @@ export const day01: Lesson = {
           title: "Each Time",
           items: [
             "Take one slow breath.",
-            "Relax your shoulders."
+            "Relax your shoulders.",
+            "Return your attention to the present moment."
           ]
         },
         {
-          type: "paragraph",
-          text: "This helps calm presence become automatic."
+          type: "callout",
+          title: "Check",
+          text: "Did one simple action remind you to slow down?",
+          variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are training calm all day.",
+          text: "You are training calm presence throughout the day.",
           variant: "win"
         }
       ],
@@ -255,7 +265,7 @@ export const day01: Lesson = {
           url: "https://www.youtube.com/shorts/KStbD4dRmAc"
         }
       ]
-    }
+    },
   ],
 
   flashcards: [

@@ -4,11 +4,11 @@ export const day09: Lesson = {
   id: 9,
   day: 9,
   title: "Natural Mirroring",
-  description: "Match gently so the conversation feels more easy and natural.",
+  description: "Match gently so conversations feel easier and more natural.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Subtle Mirroring",
-  identityFrame: "A person who helps others feel comfortable through gentle matching.",
+  skillName: "Gentle Mirroring",
+  identityFrame: "A person who helps others feel comfortable through gentle, natural matching.",
 
   content: "",
 
@@ -16,22 +16,22 @@ export const day09: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Gentle matching creates comfort.\nYou learned to listen deeply.\nNow you help people feel comfortable without words.\nYou do not copy others.\nYou gently match their rhythm."
+      text: "Gentle matching creates comfort.\nOn Day 8, you learned to listen deeply. Today, you learn how to make your presence feel even easier to be around.\nYou do not copy people. You gently match their rhythm in a natural way."
     },
     {
       type: "paragraph",
-      title: "Why This Matters",
-      text: "People often feel more comfortable with what feels familiar.\nSmall, natural matching can create that feeling without words.\nYou will match lightly and naturally."
+      title: "The Problem",
+      text: "Some conversations feel stiff because the energy does not match.\nOne person speaks fast while the other speaks slowly. One person feels relaxed while the other feels intense.\nWhen the rhythm feels too different, connection can feel harder."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "People often relax more when the other person feels easy and familiar.\nYou do not copy behavior.\nYou match rhythm.\nMatch pace.\nMatch energy.\nMatch tone.\nSmall matching creates comfort."
+      text: "People often relax when the other person feels familiar and easy.\nYou can create that feeling by matching one small cue: posture, pace, tone, or energy.\nThe key is to keep it subtle, delayed, and respectful."
     }
   ],
 
   identityShift:
-    "You are becoming someone who creates comfort without effort.\nListening built trust.\nGentle matching builds ease.\nPeople feel relaxed around you.",
+    "You are becoming someone who creates comfort without forcing it.\nYou do not copy people.\nYou notice their rhythm and meet them gently.\nPeople feel relaxed around you.",
 
   reflectionPrompts: [
     "When did matching feel natural today?",
@@ -50,7 +50,7 @@ export const day09: Lesson = {
       url: "https://www.youtube.com/shorts/U8ZmB4pWlAs"
     },
     {
-      label: "Trick to Make Anyone Agree With You",
+      label: "Social Mirroring Example",
       url: "https://www.youtube.com/watch?v=EV_ewfdViKM"
     }
   ],
@@ -64,35 +64,42 @@ export const day09: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, this may feel strange.\nThat is normal.\nThe goal is not to copy.\nThe goal is to match gently."
+          title: "Why This Matters",
+          text: "Body language can make a conversation feel easier or more tense.\nWhen you gently match one body cue, the interaction can feel more familiar.\nThe goal is comfort, not copying."
         },
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Notice posture, head angle, or leaning.\nMatch one element only.\nMore than that can feel fake."
+          title: "Simple Rule",
+          text: "Notice one cue.\nWait a moment.\nMatch it slightly, not exactly."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
-            "Notice one cue: posture, lean, or head tilt.",
+            "Notice one cue: posture, lean, or head angle.",
             "Wait 2 to 3 seconds.",
             "Match it slightly, not exactly.",
-            "Hold briefly, then return to neutral."
+            "Keep your body relaxed.",
+            "Return to neutral when it feels natural."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
-          text: "They lean forward.\nYou lean slightly after a few seconds.",
-          variant: "insight"
+          title: "Example",
+          variant: "insight",
+          text: "They lean forward while talking.\nAfter a few seconds, you lean forward slightly too.\nYou keep it small so it feels natural."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did the matching feel natural, or did it feel forced?"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "The talk feels easier.",
-          variant: "win"
+          variant: "win",
+          text: "You helped the conversation feel easier without forcing it."
         }
       ],
       videos: [
@@ -111,30 +118,42 @@ export const day09: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Voice rhythm can make people feel more comfortable."
+          title: "Why This Matters",
+          text: "Voice rhythm affects how comfortable a conversation feels.\nIf someone speaks softly and you respond with too much intensity, the moment can feel uneven.\nGentle vocal matching helps the conversation flow."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Match one voice cue only.\nChoose pace, tone, or energy."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
-            "If they speak slowly, slow down a little.",
-            "If they speak softly, soften your tone.",
-            "If they speak with energy, raise your energy slightly.",
-            "Do not exaggerate."
+            "Notice how fast they speak.",
+            "Notice their tone: soft, steady, or energetic.",
+            "Choose one cue to match.",
+            "Adjust slightly, not dramatically.",
+            "Return to your natural voice when the moment changes."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
-          text: "They speak slowly.\nYou slow down a little.\nThe flow becomes easier.",
-          variant: "insight"
+          title: "Example",
+          variant: "insight",
+          text: "They speak slowly and calmly.\nYou slow down a little and soften your tone.\nThe flow becomes easier."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did your voice feel more connected to their rhythm?"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "Your voice feels familiar.",
-          variant: "win"
+          variant: "win",
+          text: "Your voice helped the conversation feel more natural."
         }
       ],
       videos: [
@@ -147,76 +166,101 @@ export const day09: Lesson = {
 
     {
       id: 3,
-      title: "Try It in Real Life",
-      description: "Match one element at a time.",
+      title: "Match Energy",
+      description: "Adjust your energy without losing yourself.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Small, delayed matching feels natural.\nInstant copying feels fake."
+          title: "Why This Matters",
+          text: "Energy mismatch can make people feel uncomfortable.\nToo much energy can feel intense. Too little energy can feel distant.\nMatching energy gently helps the conversation feel balanced."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Meet their energy halfway.\nDo not become someone else."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
-            "Choose one element before the conversation.",
-            "Match posture or voice or energy.",
-            "Wait 2 to 3 seconds.",
-            "Keep it small."
+            "Notice if their energy is calm, neutral, or lively.",
+            "Adjust your energy slightly toward theirs.",
+            "Keep your voice and body relaxed.",
+            "Stay natural.",
+            "Do not exaggerate."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
-          text: "You match their relaxed stance and slower pace.",
-          variant: "insight"
+          title: "Example",
+          variant: "insight",
+          text: "They are relaxed and speaking slowly.\nYou lower your intensity and slow your pace a little.\nThe conversation feels smoother."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did your energy help the conversation feel more balanced?"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "Connection grows naturally.",
-          variant: "win"
+          variant: "win",
+          text: "You created ease by matching the emotional rhythm of the moment."
         }
       ]
     },
 
     {
       id: 4,
-      title: "Match One Body Cue and One Voice Cue",
-      description: "Use one body cue and one voice cue.",
+      title: "Keep Mirroring Natural",
+      description: "Use one or two cues, then return to your own style.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Real connection often feels easier when body and voice match gently."
+          title: "Why This Matters",
+          text: "Mirroring works best when it is small and respectful.\nIf you copy too much, it can feel fake.\nThe goal is to create ease while staying natural."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Match lightly.\nDelay it.\nReturn to your natural style."
         },
         {
           type: "numbered",
-          title: "Practice (3 min)",
+          title: "Practice",
           items: [
-            "Match one body signal.",
-            "Match one voice cue.",
+            "Choose one body cue or one voice cue.",
+            "Wait 2 to 3 seconds before matching.",
+            "Match it slightly.",
+            "Notice if the conversation feels easier.",
             "Return to your natural style."
           ]
         },
         {
           type: "callout",
-          title: "Use It",
-          text: "You match tone and posture.\nThe interaction feels easy.",
-          variant: "insight"
+          title: "Example",
+          variant: "insight",
+          text: "They speak calmly and sit slightly forward.\nYou slow down a little and lean forward slightly.\nThen you return to your natural posture."
+        },
+        {
+          type: "callout",
+          title: "Check",
+          variant: "check",
+          text: "Did you match lightly without feeling fake?"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You help the conversation feel easy.",
-          variant: "win"
+          variant: "win",
+          text: "You helped the conversation feel easy while staying yourself."
         }
       ],
       videos: [
         {
-          label: "Trick to Make Anyone Agree With You",
+          label: "Social Mirroring Example",
           url: "https://www.youtube.com/watch?v=EV_ewfdViKM"
         }
       ]
@@ -226,13 +270,13 @@ export const day09: Lesson = {
   flashcards: [
     {
       id: 1,
-      question: "What is subtle mirroring?",
-      answer: "It is gently matching one small cue in the other person."
+      question: "What is gentle mirroring?",
+      answer: "It is lightly matching one small cue in the other person, such as posture, pace, tone, or energy."
     },
     {
       id: 2,
       question: "Why should mirroring stay small?",
-      answer: "Because too much matching feels fake."
+      answer: "Because too much matching can feel fake or uncomfortable."
     },
     {
       id: 3,
@@ -247,7 +291,7 @@ export const day09: Lesson = {
     {
       id: 5,
       question: "When does mirroring work best?",
-      answer: "When it is delayed, small, and natural."
+      answer: "When it is delayed, subtle, respectful, and natural."
     }
   ],
 
@@ -298,7 +342,7 @@ export const day09: Lesson = {
     },
     {
       id: 5,
-      question: "Subtle mirroring helps people feel:",
+      question: "Gentle mirroring helps people feel:",
       options: [
         "Pressed",
         "Judged",

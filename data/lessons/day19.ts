@@ -16,26 +16,27 @@ export const day19: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Groups need direction.\nWithout it, energy scatters.\nPeople talk, but the room does not move.\nToday you learn how to guide group attention without forcing it."
+      text: "Groups need direction.\nOn Day 18, you trained clear, credible language. Today, you use clarity to guide a group.\nYou do not need to dominate the room. You need to help people focus, follow, and finish."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Many group conversations drift.\nThere is no clear focus.\nNo clear path.\nNo clear end.\nThat creates friction and wasted energy."
+      text: "Many group conversations drift.\nPeople talk, but the room does not move.\nThere is no clear focus, no clear path, and no clear ending. That creates friction and wasted energy."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Strong group presence starts with direction.\nWhen people know the goal, the path, and the outcome, they relax.\nClarity reduces noise.\nToday you practice calm leadership in a group setting."
+      text: "Strong group presence starts with direction.\nWhen people know the goal, the path, and the outcome, they relax.\nClarity reduces noise and helps the group move forward calmly."
     }
   ],
 
   identityShift:
-    "You are becoming someone who helps groups focus.\nYou are not trying to dominate the room.\nYou are becoming someone who:\n• Sets direction early\n• Keeps attention on what matters\n• Moves the group forward calmly\nThat is calm group leadership.",
+    "You are becoming someone who helps groups focus.\nYou are not trying to dominate the room.\nYou set direction early.\nYou keep attention on what matters.\nYou move the group forward calmly.\nThat is calm group leadership.",
 
   reflectionPrompts: [
     "When did I help a group focus today?",
     "When did a conversation start to drift?",
+    "Did I end with a clear outcome?",
     "Tomorrow I will focus on: goal, path, or outcome."
   ],
 
@@ -67,23 +68,31 @@ export const day19: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "At the start, say what the group is here to do.\nA clear goal helps people focus faster."
+          title: "Why This Matters",
+          text: "A group focuses faster when people know why they are talking.\nWithout a clear goal, the conversation can drift into details too early.\nA simple goal gives the room a clear center."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Say the goal near the beginning.\nKeep it short.\nMake it clear what the group needs to achieve."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "State the goal in one sentence.",
-            "Keep it simple.",
-            "Say it near the beginning."
+            "Use simple words.",
+            "Say it near the beginning.",
+            "Check that people understand the focus.",
+            "Return to the goal if the conversation drifts."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Unclear:\n\"Let's talk about the timeline.\"\n\nClear:\n\"The goal today is to decide on the final timeline.\"\n\nA clear goal gives the group a clear center.",
-          variant: "example"
+          text:
+            "Unclear:\n\"Let's talk about the timeline.\"\n\nClear:\n\"The goal today is to decide on the final timeline.\"\n\nA clear goal gives the group a clear center.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -113,28 +122,36 @@ export const day19: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People listen better when they know the path.\nA simple order makes the conversation easier to follow."
+          title: "Why This Matters",
+          text: "People follow better when they know the order.\nA simple path lowers confusion and helps everyone track the conversation.\nIt also makes the group feel calmer because they know what comes next."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Name 2 or 3 parts.\nMove through them in order.\nKeep the path easy to remember."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Name the 2 or 3 parts.",
+            "Name the 2 or 3 parts of the conversation.",
             "Keep the order simple.",
-            "Move through them clearly."
+            "Move through one part at a time.",
+            "Signal when you move to the next part.",
+            "Avoid jumping between topics."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Instead of jumping around, say:\n\"First, we'll review the current status.\nThen we'll look at the issues.\nFinally, we'll decide next steps.\"\n\nA clear path makes the conversation easier to follow.",
-          variant: "example"
+          text:
+            "Instead of jumping around, say:\n\"First, we'll review the current status.\nThen we'll look at the issues.\nFinally, we'll decide next steps.\"\n\nA clear path makes the conversation easier to follow.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did the group follow more easily?",
+          text: "Did the group follow the conversation more easily?",
           variant: "check"
         },
         {
@@ -153,36 +170,44 @@ export const day19: Lesson = {
     },
     {
       id: 3,
-      title: "Bring Attention Back When It Drifts",
+      title: "Bring Attention Back",
       description: "Redirect gently when the group loses focus.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "You do not need to cut people off sharply.\nYou only need to bring the room back.\nWarm and clear works better than force."
+          title: "Why This Matters",
+          text: "Group conversations naturally drift.\nYou do not need to cut people off sharply.\nA calm redirect protects the group's attention without creating tension."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Acknowledge the side point.\nReturn to the main goal.\nStay warm and clear."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Notice when the conversation drifts.",
             "Acknowledge the point briefly.",
-            "Bring the group back to the goal."
+            "Connect back to the goal.",
+            "Use a calm voice.",
+            "Continue with the main decision or next step."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "The group starts talking about side issues.\nYou say:\n\"That matters. Let's come back to the main decision first.\"\n\nYou acknowledge the point, then bring the room back.",
-          variant: "example"
+          text:
+            "The group starts talking about side issues.\nYou say:\n\"That matters. Let's come back to the main decision first.\"\n\nYou acknowledge the point, then bring the room back.",
+          variant: "insight"
         },
         {
           type: "bullets",
           title: "Useful Lines",
           items: [
             "\"That matters. Let's come back to the main decision first.\"",
-            "\"Good point—let's finish this part, then we can return to that.\"",
+            "\"Good point — let's finish this part, then return to that.\"",
             "\"Let's focus on the key decision for a moment.\""
           ]
         },
@@ -214,28 +239,36 @@ export const day19: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Strong group communication ends with clarity.\nPeople should leave knowing what was decided and what happens next."
+          title: "Why This Matters",
+          text: "A group conversation is not complete until people know what changed.\nIf the ending is unclear, people leave with different ideas.\nA clear close helps everyone know the decision and the next move."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Say what was decided.\nSay what happens next.\nKeep the ending short and clear."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Summarize the outcome.",
             "Say the next move.",
-            "Keep it short."
+            "Name who owns it if needed.",
+            "Say when it will happen if needed.",
+            "End clearly."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Unclear ending:\n\"Okay, I think that's everything for now.\"\n\nClear ending:\n\"So we agreed on the timeline, and I'll send the final version by tomorrow.\"\n\nThe group leaves knowing what was decided and what happens next.",
-          variant: "example"
+          text:
+            "Unclear ending:\n\"Okay, I think that's everything for now.\"\n\nClear ending:\n\"So we agreed on the timeline, and I'll send the final version by tomorrow.\"\n\nThe group leaves knowing what was decided and what happens next.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did people leave with a clear understanding?",
+          text: "Did people leave with a clear understanding of the outcome?",
           variant: "check"
         },
         {
@@ -258,7 +291,7 @@ export const day19: Lesson = {
     {
       id: 1,
       question: "Why name the goal early?",
-      answer: "It helps the group focus."
+      answer: "It helps the group focus faster."
     },
     {
       id: 2,
@@ -268,7 +301,7 @@ export const day19: Lesson = {
     {
       id: 3,
       question: "What should you do when the group drifts?",
-      answer: "Acknowledge it briefly, then return to the main goal."
+      answer: "Acknowledge the side point briefly, then return to the main goal."
     },
     {
       id: 4,

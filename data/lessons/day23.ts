@@ -3,11 +3,11 @@ import { Lesson } from "./types";
 export const day23: Lesson = {
   id: 23,
   day: 23,
-  title: "Mirror Naturally",
+  title: "Match and Guide Gently",
   description: "Match rhythm and energy in a natural way so people feel more at ease.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Natural Mirroring",
+  skillName: "Natural Calibration",
   identityFrame: "A person who adjusts naturally to others without losing themselves.",
 
   content: "",
@@ -16,26 +16,27 @@ export const day23: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Comfort grows through alignment.\nPeople relax when your energy fits the moment.\nToday you learn how to mirror naturally and calibrate with care."
+      text: "Comfort grows when your energy fits the moment.\nOn Day 22, you learned to notice social cues. Today, you use those cues to match lightly and guide gently.\nYou do not copy people. You adjust with care."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Too much mismatch creates friction.\nToo much copying feels fake.\nGood calibration is subtle."
+      text: "Too much mismatch can create friction.\nToo much copying can feel fake.\nIf your energy is far from the other person's, the conversation may feel harder than it needs to."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Mirror lightly.\nMatch first.\nThen lead gently.\nThat is how comfort grows."
+      text: "Natural connection starts with calibration.\nFirst, notice their rhythm. Then match one small cue. If the moment needs calm, gently guide the energy down.\nThe goal is comfort, not control."
     }
   ],
 
   identityShift:
-    "You are becoming someone who adjusts with ease.\nYou are not trying to imitate.\nYou are becoming someone who:\n• Matches naturally\n• Leads smoothly\n• Stays authentic\nThat is natural social ease.",
+    "You are becoming someone who adjusts with ease.\nYou are not trying to imitate.\nYou match naturally.\nYou guide gently.\nYou stay authentic.\nThat is natural social ease.",
 
   reflectionPrompts: [
-    "When did mirroring feel natural?",
+    "When did matching feel natural today?",
     "When did it feel forced?",
+    "Did I stay authentic while adjusting?",
     "Tomorrow I will focus on: body, voice, or energy."
   ],
 
@@ -49,7 +50,7 @@ export const day23: Lesson = {
       url: "https://www.youtube.com/watch?v=hs7il71k4e8"
     },
     {
-      label: "Mirroring | Criss Voss",
+      label: "Mirroring | Chris Voss",
       url: "https://www.youtube.com/shorts/U8ZmB4pWlAs"
     }
   ],
@@ -63,29 +64,36 @@ export const day23: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "You do not need to mirror everything.\nOne small body cue is enough.\nThat keeps it natural."
+          title: "Why This Matters",
+          text: "Body cues can make a conversation feel more familiar.\nYou do not need to mirror everything.\nOne small cue is enough to create comfort without looking fake."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Notice one body cue.\nWait a moment.\nMatch it slightly, not exactly."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Notice posture, lean, or head angle.",
+            "Notice one cue: posture, lean, or head angle.",
             "Wait 2 to 3 seconds.",
             "Match it slightly.",
+            "Keep your body relaxed.",
             "Return to neutral later."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They lean forward a little while listening.\nYou wait a moment, then lean forward slightly too.\n\nYou match one small cue.\nNot everything.",
-          variant: "example"
+          text:
+            "They lean forward a little while listening.\nYou wait a moment, then lean forward slightly too.\n\nYou match one small cue.\nNot everything.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did the interaction feel smoother?",
+          text: "Did the interaction feel smoother without feeling fake?",
           variant: "check"
         },
         {
@@ -110,24 +118,31 @@ export const day23: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "You do not need to copy their whole voice.\nJust match one vocal cue lightly.\nThat often makes the conversation feel easier."
+          title: "Why This Matters",
+          text: "Voice rhythm affects how easy a conversation feels.\nIf someone is calm and you reply with too much intensity, the moment can feel uneven.\nA small vocal match helps the conversation flow."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Choose one vocal cue.\nMatch it lightly.\nStay natural."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Listen first.",
-            "Choose one vocal element.",
-            "Adjust your reply slightly.",
-            "Keep it natural."
+            "Listen before replying.",
+            "Notice their pace, tone, or energy.",
+            "Choose one cue to match.",
+            "Adjust slightly.",
+            "Return to your natural voice when the moment changes."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They speak slowly and calmly.\nYou reply a little more slowly and soften your tone.\n\nYou match one vocal cue.\nNot your whole personality.",
-          variant: "example"
+          text:
+            "They speak slowly and calmly.\nYou reply a little more slowly and soften your tone.\n\nYou match one vocal cue.\nNot your whole personality.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -151,47 +166,55 @@ export const day23: Lesson = {
     },
     {
       id: 3,
-      title: "Pace, Then Lead",
-      description: "Match the energy first, then guide it gently.",
+      title: "Match, Then Guide Calmly",
+      description: "Meet the energy first, then guide it gently.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People follow you more easily when they first feel matched.\nMeet their energy briefly.\nThen guide it in a calmer direction."
+          title: "Why This Matters",
+          text: "People often relax more easily when they first feel met.\nIf someone is tense, jumping straight into calm can feel disconnected.\nMatch briefly, then soften your pace, tone, and body."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Meet them first.\nThen guide toward calm.\nDo not force the shift."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Match the room for a short moment.",
-            "Then slow your breathing.",
-            "Drop your shoulders.",
-            "Soften your pace and tone."
+            "Notice the other person's energy.",
+            "Match it lightly for a short moment.",
+            "Slow your breathing.",
+            "Relax your shoulders.",
+            "Soften your pace and tone.",
+            "Notice if the moment becomes calmer."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They speak quickly and with tension.\nYou match briefly so they feel understood.\nThen you slow your pace and relax your tone.\n\nYou meet their energy first, then guide it down.",
-          variant: "example"
+          text:
+            "They speak quickly and with tension.\nYou match briefly so they feel met.\nThen you slow your pace and relax your tone.\n\nYou meet their energy first, then gently guide it down.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did others begin to follow your calmer state?",
+          text: "Did the interaction become calmer without you forcing it?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning gentle influence.",
+          text: "You are learning calm social influence with care.",
           variant: "win"
         }
       ],
       videos: [
         {
-          label: "Mirroring | Criss Voss",
+          label: "Mirroring | Chris Voss",
           url: "https://www.youtube.com/shorts/U8ZmB4pWlAs"
         }
       ]
@@ -204,23 +227,31 @@ export const day23: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Mirroring should still feel like you.\nIf it feels fake, pull back.\nThe goal is connection, not performance."
+          title: "Why This Matters",
+          text: "Mirroring should still feel like you.\nIf you adjust too much, it can feel fake or uncomfortable.\nThe goal is connection, not performance."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Adjust lightly.\nStay yourself.\nPull back if it feels fake."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Ask: do I still feel like myself?",
-            "If yes, continue.",
-            "If no, return closer to your natural baseline."
+            "If yes, continue lightly.",
+            "If no, return closer to your natural baseline.",
+            "Keep your voice and body relaxed.",
+            "Focus on comfort, not performance."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "The other person is very loud and animated.\nYou do not copy that exactly.\nYou raise your energy a little, but stay natural.\n\nYou adjust without losing yourself.",
-          variant: "example"
+          text:
+            "The other person is loud and animated.\nYou do not copy that exactly.\nYou raise your energy a little, but stay natural.\n\nYou adjust without losing yourself.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -247,12 +278,12 @@ export const day23: Lesson = {
     {
       id: 2,
       question: "Why should mirroring stay subtle?",
-      answer: "Too much copying feels fake."
+      answer: "Because too much copying feels fake or uncomfortable."
     },
     {
       id: 3,
-      question: "What does 'pace, then lead' mean?",
-      answer: "Match the other person's energy first, then guide it gently."
+      question: "What does match, then guide mean?",
+      answer: "Meet the other person's energy first, then gently guide the moment toward calm."
     },
     {
       id: 4,
@@ -261,8 +292,8 @@ export const day23: Lesson = {
     },
     {
       id: 5,
-      question: "Why does natural mirroring help?",
-      answer: "It helps people feel more comfortable."
+      question: "Why does natural calibration help?",
+      answer: "It helps people feel more comfortable while you stay authentic."
     }
   ],
 
@@ -291,11 +322,11 @@ export const day23: Lesson = {
     },
     {
       id: 3,
-      question: "What comes first in 'pace, then lead'?",
+      question: "What comes first in match, then guide?",
       options: [
-        "Lead",
+        "Guide",
         "Match",
-        "Pause",
+        "Correct",
         "Explain"
       ],
       correctAnswer: 1
@@ -313,7 +344,7 @@ export const day23: Lesson = {
     },
     {
       id: 5,
-      question: "Natural mirroring helps people feel:",
+      question: "Natural calibration helps people feel:",
       options: [
         "Pressured",
         "Confused",

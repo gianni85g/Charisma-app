@@ -16,26 +16,27 @@ export const day13: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Your body speaks before your words do.\nYou already trained voice and silence.\nNow you make your message easier to see.\nGood body language makes your words easier to trust."
+      text: "Your body can make your message easier to understand.\nOn Day 12, you trained clear speech and calm pauses. Today, you make your message clearer with your hands, face, and posture.\nGood body language does not perform. It supports your words."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Random gestures create noise.\nHidden hands reduce trust.\nToo much movement distracts.\nToo little expression can feel cold."
+      text: "Random gestures create visual noise.\nHidden hands can reduce trust. Too much movement can distract. Too little expression can feel cold.\nWhen your body does not match your message, people may trust the message less."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Controlled gestures create clarity.\nYour hands should support the message.\nNot compete with it.\nA calm face and clear gestures make communication stronger."
+      text: "Controlled gestures create clarity.\nYour hands should support the message, not compete with it.\nA calm face, open hands, and purposeful gestures make communication easier to trust."
     }
   ],
 
   identityShift:
-    "You are becoming someone whose body supports the message.\nYou are not trying to perform.\nYou are becoming someone who:\n• Moves with purpose\n• Uses open signals\n• Looks clear and trustworthy\nThat is calm, clear body language.",
+    "You are becoming someone whose body supports the message.\nYou are not trying to perform.\nYou move with purpose.\nYou use open signals.\nYou look clear, calm, and trustworthy.",
 
   reflectionPrompts: [
     "Which gesture felt most natural today?",
     "When did my hands feel random?",
+    "Which rest position felt calmest?",
     "Tomorrow I will focus on: gesture size, open palms, or resting position."
   ],
 
@@ -66,26 +67,37 @@ export const day13: Lesson = {
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Why This Matters",
+          text: "Large or random gestures can pull attention away from your words.\nA clear gesture box keeps your movement controlled.\nThis makes your body language easier to follow."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Keep most gestures between your waist and chest.\nReturn your hands to rest after each point."
+        },
+        {
           type: "numbered",
           title: "Practice",
           items: [
             "Imagine a box from waist to chest.",
             "Keep your gestures inside it.",
-            "Avoid gestures above shoulders.",
-            "Return hands to rest after each point."
+            "Avoid gestures above your shoulders.",
+            "Use one gesture for one point.",
+            "Return your hands to rest after the point."
           ]
         },
         {
           type: "callout",
           title: "Example",
           text:
-            "Too large:\n\"This is a BIG idea\" (arms wide, above shoulders)\n\nControlled:\n\"This is a big idea\" (hands move slightly within chest level)\n\nSmaller gestures keep the focus on your words.",
-          variant: "example"
+            "Too large:\n\"This is a BIG idea\" with arms wide and high.\n\nControlled:\n\"This is a big idea\" with hands moving slightly at chest level.\n\nSmaller gestures keep the focus on your words.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did your movements feel more controlled?",
+          text: "Did your movements feel more controlled and less distracting?",
           variant: "check"
         },
         {
@@ -110,21 +122,32 @@ export const day13: Lesson = {
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Why This Matters",
+          text: "Hidden hands, crossed arms, or sharp pointing can make a message feel closed or tense.\nOpen palms feel softer and more transparent.\nThey help your words feel calmer and easier to trust."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Keep your hands visible.\nUse open palms when offering an idea, explaining, or giving feedback."
+        },
+        {
           type: "numbered",
           title: "Practice",
           items: [
             "Relax your hands.",
-            "Turn palms slightly upward or outward.",
-            "Avoid pointing.",
-            "Use this when offering ideas or feedback."
+            "Turn your palms slightly upward or outward.",
+            "Avoid pointing hard.",
+            "Use open palms when offering an idea.",
+            "Return your hands to a calm rest position."
           ]
         },
         {
           type: "callout",
           title: "Example",
           text:
-            "Closed:\n\"I think this is the best option\" (arms crossed or hands hidden)\n\nOpen:\n\"I think this is the best option\" (palms slightly visible and open)\n\nOpen palms make the same words feel more honest and calm.",
-          variant: "example"
+            "Closed:\n\"I think this is the best option\" with arms crossed or hands hidden.\n\nOpen:\n\"I think this is the best option\" with palms slightly visible and relaxed.\n\nOpen palms make the same words feel calmer and more honest.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -135,7 +158,7 @@ export const day13: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are signaling honesty.",
+          text: "You are signaling openness without forcing it.",
           variant: "win"
         }
       ],
@@ -154,21 +177,32 @@ export const day13: Lesson = {
       content: "",
       structuredContent: [
         {
+          type: "paragraph",
+          title: "Why This Matters",
+          text: "Gestures are useful when they make your idea easier to see.\nIf your hands move without meaning, they distract.\nWhen your gesture matches the point, people understand faster."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "One idea. One clear gesture.\nThen return to stillness."
+        },
+        {
           type: "numbered",
           title: "Practice",
           items: [
             "Count on fingers for lists.",
-            "Use a small pinch for detail.",
-            "Open both hands for a bigger idea.",
-            "Then return to neutral."
+            "Use a small pinch for a detail.",
+            "Open both hands slightly for a bigger idea.",
+            "Pause after the gesture.",
+            "Return your hands to neutral."
           ]
         },
         {
           type: "callout",
           title: "Example",
           text:
-            "Say:\n\"There are three priorities\"\n→ Count them on your fingers\n\nSay:\n\"It is a small detail\"\n→ Use a small pinch gesture\n\nSay:\n\"This is a bigger idea\"\n→ Open both hands slightly\n\nThe gesture helps people see what you mean.",
-          variant: "example"
+            "Say:\n\"There are three priorities.\"\nCount them on your fingers.\n\nSay:\n\"It is a small detail.\"\nUse a small pinch gesture.\n\nSay:\n\"This is a bigger idea.\"\nOpen both hands slightly.\n\nThe gesture helps people see what you mean.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -193,37 +227,48 @@ export const day13: Lesson = {
 
     {
       id: 4,
-      title: "Use the Steeple as a Rest Position",
-      description: "Train a calm, confident listening posture.",
+      title: "Return to a Calm Rest Position",
+      description: "Use stillness between gestures.",
       content: "",
       structuredContent: [
+        {
+          type: "paragraph",
+          title: "Why This Matters",
+          text: "Gestures are stronger when there is stillness between them.\nIf your hands keep moving, each gesture loses meaning.\nA calm rest position makes every movement feel more intentional."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Gesture once.\nFinish the point.\nReturn your hands to rest."
+        },
         {
           type: "numbered",
           title: "Practice",
           items: [
-            "Lightly touch your fingertips together.",
-            "Keep your palms slightly apart.",
-            "Hold your hands at navel or chest height.",
-            "Relax your shoulders."
+            "Choose a comfortable rest position.",
+            "Rest your hands lightly in your lap, on the table, or near your stomach.",
+            "Use one gesture when you make a point.",
+            "Return your hands to rest.",
+            "Keep your shoulders relaxed."
           ]
         },
         {
           type: "callout",
           title: "Example",
           text:
-            "Uncontrolled:\nHands keep moving while you listen\n\nControlled:\nHands rest calmly (or in a light steeple)\n→ Gesture once when you speak\n→ Then return to stillness\n\nStillness between gestures makes each movement more intentional.",
-          variant: "example"
+            "Uncontrolled:\nYour hands keep moving while you listen.\n\nControlled:\nYour hands rest calmly while you listen.\nYou gesture once when you speak.\nThen you return to stillness.\n\nStillness between gestures makes each movement more intentional.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did it make you feel calmer and more composed?",
+          text: "Did returning to rest make your gestures feel more controlled?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building quiet authority.",
+          text: "You are building calm, clear body language.",
           variant: "win"
         }
       ],

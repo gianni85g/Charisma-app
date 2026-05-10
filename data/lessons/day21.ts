@@ -16,26 +16,27 @@ export const day21: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Connection starts with how you listen.\nNot only to words.\nAlso to feelings.\nToday you practice the kind of listening that helps people open up.\nSlow down.\nListen below the surface."
+      text: "Connection starts with how you listen.\nOn Day 20, you completed Expression. Now you begin the Connection module.\nToday you listen not only to words, but also to the feeling underneath them."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Many people listen for facts.\nFew listen for emotion.\nThey prepare their reply.\nThey miss what the other person feels.\nWhen feelings are missed, trust stays shallow."
+      text: "Many people listen for facts but miss the emotion.\nThey prepare their reply, offer advice too quickly, or focus only on what happened.\nWhen feelings are missed, trust stays shallow."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Reflection creates safety.\nWhen someone feels understood, they relax.\nThen they share more.\nThat is where deeper connection begins."
+      text: "People open up when they feel understood.\nYou do not need to fix them. You only need to notice, reflect gently, and ask one open question.\nThat is how deeper connection begins."
     }
   ],
 
   identityShift:
-    "You are becoming someone who listens for feeling, not only facts.\nYou are not trying to fix people.\nYou are becoming someone who:\n• Notices emotion\n• Reflects with care\n• Invites deeper sharing\nThat is empathic listening.",
+    "You are becoming someone who listens for feelings, not only facts.\nYou are not trying to fix people.\nYou notice emotion.\nYou reflect with care.\nYou invite deeper sharing.\nThat is empathic listening.",
 
   reflectionPrompts: [
     "Which feeling did I notice most clearly today?",
     "How did reflection change the conversation?",
+    "Did I listen without trying to fix too fast?",
     "Tomorrow I will focus on: emotion, pause, or open questions."
   ],
 
@@ -55,7 +56,7 @@ export const day21: Lesson = {
     {
       label: "6 Reflective Listening Skills Combined - Chris Voss",
       url: "https://www.youtube.com/watch?v=wQwP4j0AqmU"
-    },
+    }
   ],
 
   steps: [
@@ -67,23 +68,31 @@ export const day21: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "People do not only speak with words.\nThey also speak with tone, pace, pauses, and facial tension.\nThose signals often show the feeling underneath."
+          title: "Why This Matters",
+          text: "People do not only communicate with words.\nThey also communicate through tone, pace, pauses, facial tension, and energy.\nThese signals often show the feeling underneath."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Do not guess with certainty.\nJust notice what they might be feeling."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Watch tone, pace, and facial tension.",
+            "Listen to their words.",
+            "Watch their tone, pace, and facial tension.",
             "Notice sighs, pauses, or low energy.",
-            "Ask yourself: what might they be feeling?"
+            "Ask yourself: what might they be feeling?",
+            "Do not reply yet. Just notice first."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They say:\n\"It's been a long week...\"\n\nYou notice:\nSlow voice. Small sigh. Shoulders drop.\n\nYou think:\n\"They might feel tired or overwhelmed.\"\n\nYou do not react yet.\nYou just notice the feeling first.",
-          variant: "example"
+          text:
+            "They say:\n\"It's been a long week.\"\n\nYou notice:\nSlow voice. Small sigh. Shoulders drop.\n\nYou think:\n\"They might feel tired or overwhelmed.\"\n\nYou do not react yet. You notice the feeling first.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -113,15 +122,21 @@ export const day21: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A simple reflection helps people feel understood.\nThen one open question helps them say more.\nYou do not need to say much."
+          title: "Why This Matters",
+          text: "A simple reflection helps people feel understood.\nIt shows that you are not only hearing the facts.\nThen one open question gives them space to say more."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Reflect gently.\nThen ask one open question.\nKeep the focus on them."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Let them finish.",
-            "Reflect what they feel or mean.",
+            "Pause for one breath.",
+            "Reflect what they might feel or mean.",
             "Ask one open question.",
             "Stay focused on them."
           ]
@@ -129,8 +144,9 @@ export const day21: Lesson = {
         {
           type: "callout",
           title: "Example",
-          text: "They say:\n\"Everything has felt like too much lately.\"\n\nYou say:\n\"Sounds like it's been overwhelming.\"\n\nThen you ask:\n\"What's been taking most of your energy?\"\n\nOne short reflection.\nOne simple open question.",
-          variant: "example"
+          text:
+            "They say:\n\"Everything has felt like too much lately.\"\n\nYou say:\n\"Sounds like it's been overwhelming.\"\n\nThen you ask:\n\"What's been taking most of your energy?\"\n\nOne short reflection. One simple open question.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -141,7 +157,7 @@ export const day21: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making people feel understood.",
+          text: "You are helping people feel understood.",
           variant: "win"
         }
       ],
@@ -160,24 +176,31 @@ export const day21: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Your body can help the other person feel safe.\nA soft face, slight lean, and calm encouragers show that you are with them."
+          title: "Why This Matters",
+          text: "Your body can help the other person feel safe.\nA soft face, slight lean, and calm stillness show that you are present.\nWhen your body feels calm, your listening feels more sincere."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Stay soft, still, and present.\nDo not rush to interrupt."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Soften your face.",
             "Lean in slightly.",
+            "Keep your shoulders relaxed.",
             "Nod slowly once.",
-            "Use light encouragers like \"I see.\""
+            "Use light encouragers like: I see."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They are sharing something difficult.\n\nYou:\n• Keep eye contact\n• Slightly lean forward\n• Nod once\n• Say: \"I see.\"\n\nYou do not interrupt.\nYou stay still and present.",
-          variant: "example"
+          text:
+            "They are sharing something difficult.\n\nYou:\n• Keep calm eye contact\n• Slightly lean forward\n• Nod once\n• Say: \"I see.\"\n\nYou do not interrupt. You stay still and present.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -207,29 +230,36 @@ export const day21: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "A small pause shows patience.\nIt stops you from jumping in too fast.\nThat silence often helps the conversation go deeper."
+          title: "Why This Matters",
+          text: "A small pause shows patience.\nIt stops you from jumping in too fast.\nThat silence often makes your response feel more thoughtful and caring."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Let them finish.\nWait one breath.\nThen reflect."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Let them finish.",
+            "Let them finish speaking.",
             "Wait 1 to 2 seconds.",
-            "Take one breath.",
-            "Then reflect."
+            "Take one quiet breath.",
+            "Reflect what you heard.",
+            "Ask one open question if needed."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "They finish speaking.\n\nYou:\n(wait one breath)\n\nThen say:\n\"That sounds really frustrating.\"\n\nThe pause stops you from reacting too fast.\nIt makes your response feel more thoughtful.",
-          variant: "example"
+          text:
+            "They finish speaking.\n\nYou wait one breath.\n\nThen say:\n\"That sounds really frustrating.\"\n\nThe pause stops you from reacting too fast. It makes your response feel more thoughtful.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did the silence deepen the conversation?",
+          text: "Did the pause make your response feel calmer and more thoughtful?",
           variant: "check"
         },
         {
@@ -252,27 +282,27 @@ export const day21: Lesson = {
     {
       id: 1,
       question: "What should you listen for besides words?",
-      answer: "Tone, pace, pauses, and facial tension."
+      answer: "Tone, pace, pauses, facial tension, and energy."
     },
     {
       id: 2,
-      question: "What comes first in the empathy loop?",
-      answer: "Reflect what they feel or mean."
+      question: "What is the empathy loop in this lesson?",
+      answer: "Notice the feeling, reflect gently, then ask one open question."
     },
     {
       id: 3,
-      question: "What comes after reflection?",
-      answer: "One open question."
+      question: "Why should you reflect gently?",
+      answer: "It helps the other person feel understood without feeling judged."
     },
     {
       id: 4,
       question: "How can your body support listening?",
-      answer: "With a soft face, slight lean, small nod, and calm encouragers."
+      answer: "With a soft face, slight lean, relaxed shoulders, and calm encouragers."
     },
     {
       id: 5,
       question: "Why use a short pause before replying?",
-      answer: "It shows patience and helps the conversation go deeper."
+      answer: "It shows patience and makes your response feel more thoughtful."
     }
   ],
 
@@ -294,7 +324,7 @@ export const day21: Lesson = {
       options: [
         "Change the subject",
         "Ask one open question",
-        "Give advice",
+        "Give advice immediately",
         "Tell your story"
       ],
       correctAnswer: 1
@@ -315,7 +345,7 @@ export const day21: Lesson = {
       question: "Why use the 2-second pause?",
       options: [
         "To sound formal",
-        "To deepen the conversation",
+        "To respond with more patience",
         "To end the talk",
         "To prepare advice"
       ],

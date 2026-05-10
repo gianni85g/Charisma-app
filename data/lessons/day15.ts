@@ -16,26 +16,27 @@ export const day15: Lesson = {
     {
       type: "paragraph",
       title: "Start Here",
-      text: "Connection grows when the mask drops.\nYou do not need to overshare.\nYou do not need to act strong all the time.\nToday you practice calm, honest openness."
+      text: "Connection grows when people feel something real from you.\nOn Day 14, you practiced keeping conversation moving. Today, you practice adding honest connection.\nYou do not need to overshare. A small truth, said calmly, can make you feel more human and easier to connect with."
     },
     {
       type: "paragraph",
       title: "The Problem",
-      text: "Perfection creates distance.\nWhen you always seem polished, people may admire you.\nBut they do not always relax around you.\nSmall honesty creates safety."
+      text: "Trying to seem perfect can create distance.\nPeople may admire a polished version of you, but they may not relax around it.\nAt the same time, sharing too much too fast can feel heavy. The skill is balance."
     },
     {
       type: "paragraph",
       title: "The Insight",
-      text: "Small honesty builds trust.\nA simple truth is enough.\nNot heavy.\nNot dramatic.\nJust real.\nKeep it right for the situation and the person."
+      text: "Small honesty builds trust.\nA simple truth is enough: not heavy, not dramatic, just real.\nWhen your sharing fits the moment and the relationship, people feel safer with you."
     }
   ],
 
   identityShift:
-    "You are becoming someone who feels real and approachable.\nYou are not trying to be dramatic.\nYou are becoming someone who:\n• Shares honestly\n• Knows how much to share\n• Builds trust without oversharing\nThat is calm, honest connection.",
+    "You are becoming someone who feels real and approachable.\nYou are not trying to be dramatic.\nYou share honestly.\nYou know how much to share.\nYou build trust without oversharing.",
 
   reflectionPrompts: [
     "What small truth did I share today?",
     "Did it create more trust or more tension?",
+    "Did I keep it brief and balanced?",
     "Tomorrow I will focus on: honesty, level of sharing, or staying brief."
   ],
 
@@ -67,40 +68,42 @@ export const day15: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "What You Might Feel",
-          text: "At first, honest sharing may feel uncomfortable.\nThat is normal.\nYou do not need to say something big.\nA small truth is enough."
+          title: "Why This Matters",
+          text: "Small honesty helps people feel closer to you.\nYou do not need to reveal something big.\nOne calm, real sentence is often enough."
         },
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Simple honesty is not emotional dumping.\nIt is one real thing said in a calm, brief way."
+          title: "Simple Rule",
+          text: "Say one real thing.\nKeep it brief.\nThen continue naturally."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Choose one simple truth.",
             "Say it calmly.",
             "Keep it short.",
-            "Then continue naturally."
+            "Avoid making it too heavy.",
+            "Then continue the conversation naturally."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Too heavy:\n\"I am always a mess before presentations and it ruins everything for me.\"\n\nBetter:\n\"I get a bit nervous before presentations, but it usually settles once I start.\"\n\nThe second version feels honest, but still easy to receive.",
-          variant: "example"
+          text:
+            "Too heavy:\n\"I am always a mess before presentations and it ruins everything for me.\"\n\nBetter:\n\"I get a bit nervous before presentations, but it usually settles once I start.\"\n\nThe second version feels honest, but still easy to receive.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did it feel honest without feeling heavy?",
+          text: "Did it feel honest without feeling too heavy?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making connection feel safer.",
+          text: "You are making connection feel safer and more real.",
           variant: "win"
         }
       ],
@@ -120,24 +123,31 @@ export const day15: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Not every situation needs deep sharing.\nTrust builds in steps.\nStart light, then go deeper when it feels safe."
+          title: "Why This Matters",
+          text: "Not every situation needs the same level of openness.\nTrust builds in steps.\nWhen your sharing matches the relationship, honesty feels safe instead of too intense."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Start light.\nGo deeper only when the trust is there.\nKeep the moment appropriate."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "With someone new, share something light.",
-            "With a colleague, share a small feeling.",
-            "With a close friend, share something more personal.",
+            "With a colleague, share a small feeling or effort.",
+            "With a close friend, you can share something more personal.",
+            "Notice if the other person seems comfortable.",
             "Keep it right for the level of trust."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Too deep, too fast:\n\"I'm really overwhelmed with everything in my life right now.\"\n\nBetter in a lighter setting:\n\"It's been a busy week. I'm trying to manage it better.\"\n\nThe second version is more appropriate for early trust.",
-          variant: "example"
+          text:
+            "Too deep, too fast:\n\"I'm really overwhelmed with everything in my life right now.\"\n\nBetter in a lighter setting:\n\"It's been a busy week. I'm trying to manage it better.\"\n\nThe second version is more appropriate for early trust.",
+          variant: "insight"
         },
         {
           type: "callout",
@@ -148,7 +158,7 @@ export const day15: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning what feels right to share.",
+          text: "You are learning how to be real without oversharing.",
           variant: "win"
         }
       ],
@@ -162,41 +172,48 @@ export const day15: Lesson = {
 
     {
       id: 3,
-      title: "Share What Happened and What You Did",
-      description: "Talk about the challenge and your response.",
+      title: "Share the Challenge and the Response",
+      description: "Talk about what happened and what you did next.",
       content: "",
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Honest sharing feels stronger when it includes movement.\nNot only what was hard.\nAlso what you did about it.\nThis keeps your message grounded."
+          title: "Why This Matters",
+          text: "Honest sharing feels stronger when it includes movement.\nIf you only share the problem, it can feel heavy.\nWhen you also share what you did, your story feels grounded."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Name the challenge.\nSay what you did.\nKeep the story steady."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
-            "Name the feeling.",
+            "Name the feeling or challenge.",
             "Give brief context.",
-            "Say what you did.",
-            "End with the result."
+            "Say what you did next.",
+            "End with the result or what you learned.",
+            "Keep it short."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "Only the problem:\n\"I was really stressed about my exams last week.\"\n\nMore grounded:\n\"I was pretty stressed about my exams last week, so I made a simple study plan and stuck to it. It helped me feel more in control.\"\n\nThe second version feels honest and steady.",
-          variant: "example"
+          text:
+            "Only the problem:\n\"I was really stressed about my exams last week.\"\n\nMore grounded:\n\"I was pretty stressed about my exams last week, so I made a simple study plan and stuck to it. It helped me feel more in control.\"\n\nThe second version feels honest and steady.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did it sound grounded instead of like a complaint?\nDid it feel balanced, not heavy?",
+          text: "Did it sound grounded instead of like a complaint?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are sounding honest and steady.",
+          text: "You are sounding honest, steady, and easy to connect with.",
           variant: "win"
         }
       ],
@@ -216,35 +233,42 @@ export const day15: Lesson = {
       structuredContent: [
         {
           type: "paragraph",
-          title: "The Insight",
-          text: "Not every thought needs to be said.\nGood sharing has a purpose.\nA short pause helps you stay clear."
+          title: "Why This Matters",
+          text: "Not every thought needs to be shared in the moment.\nGood sharing has a purpose.\nA short pause helps you choose honesty that builds connection, not pressure."
+        },
+        {
+          type: "paragraph",
+          title: "Simple Rule",
+          text: "Pause before sharing.\nAsk: will this help connection?\nIf yes, keep it brief and balanced."
         },
         {
           type: "numbered",
-          title: "Your Practice",
+          title: "Practice",
           items: [
             "Ask yourself: why am I saying this?",
             "If it helps connection, continue.",
-            "If it is only to release emotion, pause.",
-            "Keep it clean and appropriate."
+            "If it is only to unload, save it for a better space.",
+            "Keep it clean and appropriate.",
+            "Ask a question back after you share."
           ]
         },
         {
           type: "callout",
           title: "Example",
-          text: "First urge:\n\"I've been really overwhelmed with everything lately...\"\n\nPause and check why.\nIf it is only to unload, stop.\nIf it helps connection, say:\n\"It's been a busy week. I'm trying to manage it better.\"\n\nThe pause helps you share in a calm and balanced way.",
-          variant: "example"
+          text:
+            "First urge:\n\"I've been really overwhelmed with everything lately...\"\n\nPause and check why.\nIf it is only to unload, save it for the right person or moment.\nIf it helps connection, say:\n\"It's been a busy week. I'm trying to manage it better.\"\n\nThe pause helps you share in a calm and balanced way.",
+          variant: "insight"
         },
         {
           type: "callout",
           title: "Check",
-          text: "Did this help you stay clear and balanced?",
+          text: "Did the pause help you stay clear and balanced?",
           variant: "check"
         },
         {
           type: "callout",
           title: "Small Win",
-          text: "You are sharing in a calm and balanced way.",
+          text: "You are sharing with intention, not pressure.",
           variant: "win"
         }
       ],
@@ -271,7 +295,7 @@ export const day15: Lesson = {
     {
       id: 3,
       question: "What makes a story feel grounded?",
-      answer: "Saying what happened and what you did."
+      answer: "Saying what happened and what you did next."
     },
     {
       id: 4,
@@ -313,7 +337,7 @@ export const day15: Lesson = {
       question: "What makes a personal story feel balanced?",
       options: [
         "Only talking about the problem",
-        "Talking about the problem and what you did",
+        "Talking about the challenge and what you did next",
         "Making it dramatic",
         "Making it very long"
       ],
