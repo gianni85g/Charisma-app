@@ -23,6 +23,7 @@
 
     "android": {
       "package": "com.charisma30.app",
+      "icon": "./assets/images/icon.png",
       "permissions": [],
       "adaptiveIcon": {
         "backgroundColor": "#4F46E5",
