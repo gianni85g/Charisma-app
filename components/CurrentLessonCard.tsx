@@ -119,7 +119,7 @@ function ActiveCard({
           </View>
         </View>
 
-        <ThemedText style={styles.activeTitle}>{lesson.title}</ThemedText>
+        <ThemedText type="h2" style={styles.activeTitle}>{lesson.title}</ThemedText>
 
         <View style={styles.metaRow}>
           {lesson.skillName ? (
@@ -194,7 +194,7 @@ function CompletedCard({
 
       <View style={styles.completedHeader}>
         <Feather name="check-circle" size={18} color={theme.success} />
-        <ThemedText style={[styles.completedHeaderText, { color: theme.text }]}>
+        <ThemedText type="h3" style={[styles.completedHeaderText, { color: theme.text }]}>
           Day {lesson.day} Complete
         </ThemedText>
       </View>

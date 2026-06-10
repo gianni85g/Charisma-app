@@ -166,7 +166,7 @@ export default function ProfileScreen() {
           </Pressable>
 
           <View style={styles.nameRow}>
-            <ThemedText style={styles.name}>
+            <ThemedText type="h2" style={styles.name}>
               {userProgress.userName?.trim() ? userProgress.userName : "Charisma Learner"}
             </ThemedText>
             <Pressable
@@ -261,7 +261,7 @@ export default function ProfileScreen() {
           <View style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
             <Feather name="alert-triangle" size={44} color={theme.error} style={styles.modalIcon} />
 
-            <ThemedText style={styles.modalTitle}>Reset progress?</ThemedText>
+            <ThemedText type="h2" style={styles.modalTitle}>Reset progress?</ThemedText>
             <ThemedText style={[styles.modalMessage, { color: theme.textSecondary }]}>
               Your lessons and streak will be cleared.
             </ThemedText>
@@ -292,7 +292,7 @@ export default function ProfileScreen() {
       <Modal visible={showNameModal} transparent animationType="fade" onRequestClose={() => setShowNameModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
-            <ThemedText style={styles.modalTitle}>Edit name</ThemedText>
+            <ThemedText type="h2" style={styles.modalTitle}>Edit name</ThemedText>
 
             <TextInput
               value={tempName}
@@ -327,7 +327,7 @@ export default function ProfileScreen() {
       <Modal visible={showAvatarModal} transparent animationType="fade" onRequestClose={() => setShowAvatarModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
-            <ThemedText style={styles.modalTitle}>Choose an avatar</ThemedText>
+            <ThemedText type="h2" style={styles.modalTitle}>Choose an avatar</ThemedText>
 
             <View style={styles.avatarRow}>
               {AVATARS.map((img, index) => {

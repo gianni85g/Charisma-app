@@ -58,7 +58,7 @@ export function CompletionModal({
             <Feather name="check" size={48} color={theme.success} />
           </View>
 
-          <ThemedText style={styles.title}>Day {day} Complete!</ThemedText>
+          <ThemedText type="h1" style={styles.title}>Day {day} Complete!</ThemedText>
 
           <ThemedText style={[styles.streak, { color: theme.textSecondary }]}>
             Daily practices added.

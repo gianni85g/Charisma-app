@@ -191,7 +191,7 @@ export default function HomeScreen() {
               <Feather name="star" size={52} color={theme.primary} />
             </Animated.View>
 
-            <ThemedText style={styles.modalTitle}>Level Up!</ThemedText>
+            <ThemedText type="h1" style={styles.modalTitle}>Level Up!</ThemedText>
             <ThemedText style={styles.modalLevel}>
               You are now {charismaTitle}
             </ThemedText>
@@ -233,7 +233,7 @@ export default function HomeScreen() {
               <Feather name="award" size={52} color={theme.success} />
             </Animated.View>
 
-            <ThemedText style={styles.modalTitle}>Daily Practice Complete!</ThemedText>
+            <ThemedText type="h1" style={styles.modalTitle}>Daily Practice Complete!</ThemedText>
             <ThemedText style={[styles.celebrationPoints, { color: theme.success }]}>
               +10 Charisma
             </ThemedText>
@@ -274,7 +274,7 @@ export default function HomeScreen() {
             <ThemedText style={[styles.dayLabel, { color: theme.primary }]}>
               DAY {nextDay} OF 30
             </ThemedText>
-            <ThemedText style={styles.greeting}>
+            <ThemedText type="h2" style={styles.greeting}>
               {getGreeting()}
               {userProgress.userName ? `, ${userProgress.userName}` : ""}
             </ThemedText>

@@ -248,7 +248,7 @@ export default function LessonScreen() {
               },
             ]}
           >
-            <ThemedText style={styles.title}>
+            <ThemedText type="h2" style={styles.title}>
               Day {lesson.day}: {lesson.title}
             </ThemedText>
             <ThemedText

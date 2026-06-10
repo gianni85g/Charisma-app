@@ -170,7 +170,7 @@ export default function ProgressScreen() {
             <ThemedText style={[styles.kicker, { color: theme.primary }]}>
               PROGRESS
             </ThemedText>
-            <ThemedText style={styles.title}>Your Journey</ThemedText>
+            <ThemedText type="h1" style={styles.title}>Your Journey</ThemedText>
             <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
               Track your growth across the 30 days
             </ThemedText>

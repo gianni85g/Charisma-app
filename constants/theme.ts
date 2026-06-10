@@ -1,5 +1,9 @@
 import { Platform } from "react-native";
 
+// On iOS, SF Pro Rounded gives the app warmth and personality vs the default SF Pro.
+// On Android/web we leave fontFamily unset (undefined is a no-op in RN style arrays).
+const headingFont = Platform.select({ ios: "ui-rounded", default: undefined });
+
 const primary = "#4F46E5";
 const success = "#10B981";
 const warning = "#F59E0B";
@@ -25,22 +29,22 @@ export const Colors = {
     border: "#E5E7EB",
   },
   dark: {
-    primary: primary,
-    success: success,
-    warning: warning,
-    error: error,
-    text: "#1F2937",
-    textSecondary: "#6B7280",
+    primary: "#818CF8",       // indigo-400 — legible on dark surfaces
+    success: "#34D399",       // emerald-400
+    warning: "#FBBF24",       // amber-400
+    error: "#F87171",         // red-400
+    text: "#F1F5F9",          // slate-100
+    textSecondary: "#94A3B8", // slate-400
     buttonText: "#FFFFFF",
-    tabIconDefault: "#6B7280",
-    tabIconSelected: primary,
-    link: primary,
-    background: "#FFFFFF",
-    backgroundRoot: "#FFFFFF",
-    backgroundDefault: "#F9FAFB",
-    backgroundSecondary: "#F9FAFB",
-    backgroundTertiary: "#F9FAFB",
-    border: "#E5E7EB",
+    tabIconDefault: "#64748B", // slate-500
+    tabIconSelected: "#818CF8",
+    link: "#818CF8",
+    background: "#0F172A",          // slate-900
+    backgroundRoot: "#0F172A",
+    backgroundDefault: "#1E293B",   // slate-800 — card surfaces
+    backgroundSecondary: "#1E293B",
+    backgroundTertiary: "#334155",  // slate-700 — raised surfaces
+    border: "#334155",              // slate-700
   },
 };
 
@@ -66,18 +70,22 @@ export const Typography = {
   h1: {
     fontSize: 32,
     fontWeight: "700" as const,
+    fontFamily: headingFont,
   },
   h2: {
     fontSize: 24,
     fontWeight: "600" as const,
+    fontFamily: headingFont,
   },
   h3: {
     fontSize: 18,
     fontWeight: "600" as const,
+    fontFamily: headingFont,
   },
   h4: {
     fontSize: 16,
     fontWeight: "600" as const,
+    fontFamily: headingFont,
   },
   body: {
     fontSize: 16,
