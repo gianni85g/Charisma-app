@@ -16,7 +16,6 @@ import {
   evaluateDailyTasksOnce,
   getLastDailyEvalDate,
   markDailyEvaluationDone,
-  type DailyTaskStatus,
   type DailyEvalResult,
 } from "@/logic/charismaPoints";
 
@@ -40,6 +39,8 @@ import { activateLessonHabits } from "@/logic/habits/habitActivation";
 import { parseLocalDate, formatLocalDate } from "@/utils/date";
 import { advanceDayForDate } from "@/logic/dayRollover";
 import { clearAllLessonStepKeys } from "@/logic/lessonSteps";
+import { calculateCalendarStreak } from "@/logic/streak";
+import { evaluateDayStatus } from "@/logic/dailyEvaluation";
 
 // Lesson lock utilities
 import {
@@ -86,6 +87,13 @@ interface AppContextType {
    * in effect deps to re-run date-sensitive checks (e.g. lesson locks).
    */
   todayKey: string;
+
+  /**
+   * Live streak derived from completionDates and today's date. Use this for
+   * display instead of userProgress.streakCount, which is a snapshot from the
+   * last completion and goes stale after missed days (ROADMAP §2.5).
+   */
+  currentStreak: number;
 
   habitsToday: {
     id: string;
@@ -246,15 +254,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     if (lastEval === todayStr) return;
 
-    const formatDate = formatLocalDate;
-    const parseDate = parseLocalDate;
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = parseLocalDate(todayStr);
 
     let startDate: Date;
     if (lastEval) {
-      startDate = parseDate(lastEval);
+      startDate = parseLocalDate(lastEval);
       startDate.setDate(startDate.getDate() + 1);
     } else {
       startDate = new Date(today);
@@ -263,41 +267,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const active = await loadActiveHabits();
 
-    const yesterdayDate = new Date(today);
-    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
-    const yesterdayStr = formatDate(yesterdayDate);
-
+    // Score every unevaluated day from its actual habit records — days with
+    // nothing scheduled produce no score change (status null).
     const evalDate = new Date(startDate);
     while (evalDate < today) {
-      const evalStr = formatDate(evalDate);
-      const isYesterday = evalStr === yesterdayStr;
-
-      if (isYesterday) {
-        const habitsForDate = active.filter((h) => {
-          const hStart = parseLocalDate(h.startDate);
-          const hEnd = new Date(hStart);
-          hEnd.setDate(hStart.getDate() + h.durationDays);
-          return evalDate >= hStart && evalDate < hEnd;
-        });
-
-        if (habitsForDate.length > 0) {
-          const completedCount = habitsForDate.filter((h) =>
-            h.completedDays.includes(evalStr)
-          ).length;
-
-          let status: DailyTaskStatus = "some";
-          if (completedCount === habitsForDate.length) {
-            status = "all";
-          } else if (completedCount === 0) {
-            status = "none";
-          }
-
-          await evaluateDailyTasks(status);
-        }
-      } else {
-        await evaluateDailyTasks("none");
+      const evalStr = formatLocalDate(evalDate);
+      const status = evaluateDayStatus(active, evalStr);
+      if (status !== null) {
+        await evaluateDailyTasks(status);
       }
-
       await markDailyEvaluationDone(evalStr);
       evalDate.setDate(evalDate.getDate() + 1);
     }
@@ -415,33 +393,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       };
     });
   };
-
-  // ------------------------------------------------------
-  // HELPERS
-  // ------------------------------------------------------
-
-  function calculateCalendarStreak(dates: string[], todayStr: string): number {
-    if (!dates.length) return 0;
-
-    const parse = parseLocalDate;
-
-    const sorted = [...new Set(dates)].sort((a, b) => b.localeCompare(a));
-    let streak = 1;
-
-    for (let i = 0; i < sorted.length - 1; i++) {
-      // Round: a DST transition makes consecutive local midnights 23h/25h
-      // apart, so an exact 24h comparison would break a valid streak.
-      const diff = Math.round(
-        (parse(sorted[i]).getTime() - parse(sorted[i + 1]).getTime()) /
-          86400000,
-      );
-
-      if (diff === 1) streak++;
-      else break;
-    }
-
-    return streak;
-  }
 
   // ------------------------------------------------------
   // UTILITIES
@@ -593,6 +544,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         userProgress,
         lessons: ALL_LESSONS,
         todayKey,
+        currentStreak: calculateCalendarStreak(
+          userProgress.completionDates,
+          todayKey,
+        ),
         habitsToday,
         habitsMore,
         habitsLoaded,

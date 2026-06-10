@@ -39,7 +39,7 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, habitsLoaded, reloadHabits, checkAndAwardDailyBonus, todayKey } = useApp();
+  const { userProgress, lessons, habitsToday, habitsLoaded, reloadHabits, checkAndAwardDailyBonus, todayKey, currentStreak } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
@@ -341,7 +341,7 @@ export default function HomeScreen() {
               <View style={styles.statColumn}>
                 <ThemedText style={[styles.statColumnLabel, { color: theme.textSecondary }]}>STREAK</ThemedText>
                 <View style={styles.streakRow}>
-                  <ThemedText style={[styles.statColumnValue, { color: theme.text }]}>{userProgress.streakCount}</ThemedText>
+                  <ThemedText style={[styles.statColumnValue, { color: theme.text }]}>{currentStreak}</ThemedText>
                   <Feather name="zap" size={16} color={theme.warning} />
                 </View>
               </View>

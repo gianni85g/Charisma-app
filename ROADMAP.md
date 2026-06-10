@@ -54,7 +54,7 @@
 
 ### 2.4 Backfill decay penalizes partially-completed days
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — per-day scoring extracted to `logic/dailyEvaluation.ts` (`habitsActiveOnDate` + `evaluateDayStatus`, unit-tested); backfill loop now evaluates every unevaluated day from actual habit records; days with no scheduled habits produce no score change.
 - **Priority:** Medium
 - **Risk:** Medium — users lose points for days they were active; data to evaluate correctly is already stored
 - **Difficulty:** Low–Medium
@@ -65,7 +65,7 @@
 
 ### 2.5 Stale streak display after missed days
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — `calculateCalendarStreak` extracted to `logic/streak.ts`, now anchored to today (lapsed streak reads 0); context exposes derived `currentStreak` (recomputes on day rollover via `todayKey`); Home and Progress screens display it instead of the stored snapshot.
 - **Priority:** Medium
 - **Risk:** Low — display-only; stored data is correct
 - **Difficulty:** Low

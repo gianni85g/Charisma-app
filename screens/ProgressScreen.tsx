@@ -47,7 +47,7 @@ function moduleColorForDay(day: number): string {
 
 export default function ProgressScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons } = useApp();
+  const { userProgress, lessons, currentStreak } = useApp();
   const { theme } = useTheme();
 
   const completedDays = userProgress.completedDays ?? [];
@@ -198,7 +198,7 @@ export default function ProgressScreen() {
                 <View style={styles.streakItem}>
                   <Feather name="zap" size={12} color={theme.warning} />
                   <ThemedText style={styles.streakItemValue}>
-                    {userProgress.streakCount}
+                    {currentStreak}
                   </ThemedText>
                   <ThemedText
                     style={[styles.streakItemLabel, { color: theme.textSecondary }]}
