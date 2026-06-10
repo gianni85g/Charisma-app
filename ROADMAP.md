@@ -32,7 +32,7 @@
 
 ### 2.2 Day rollover requires app relaunch
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — day-advance rule extracted to `logic/dayRollover.ts` (unit-tested); AppState listener in AppContext re-runs advance + habit reload + daily evaluation on foreground when the local date changed; `todayKey` exposed in context and wired into HomeScreen's lock check. Manual device test (change date → background → foreground) still recommended before release.
 - **Priority:** High
 - **Risk:** High — core daily loop breaks for users who keep the app in memory overnight (the default on modern phones)
 - **Difficulty:** Medium

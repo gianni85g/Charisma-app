@@ -39,7 +39,7 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, habitsLoaded, reloadHabits, checkAndAwardDailyBonus } = useApp();
+  const { userProgress, lessons, habitsToday, habitsLoaded, reloadHabits, checkAndAwardDailyBonus, todayKey } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
@@ -130,7 +130,9 @@ export default function HomeScreen() {
   useEffect(() => {
     setIsUnlocked(null);
     checkLockState();
-  }, [nextDay, userProgress.currentDay]);
+    // todayKey: lock state is date-sensitive — re-check when a new calendar
+    // day starts while the app stays in memory (AppContext day rollover).
+  }, [nextDay, userProgress.currentDay, todayKey]);
 
   const checkLockState = async () => {
     const locked = await isLessonLocked(nextDay, userProgress.currentDay);

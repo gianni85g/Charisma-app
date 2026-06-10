@@ -7,6 +7,7 @@ import React, {
   useRef,
 } from "react";
 
+import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   addLessonPoints,
@@ -37,6 +38,7 @@ import {
 import { activateLessonHabits } from "@/logic/habits/habitActivation";
 
 import { parseLocalDate, formatLocalDate } from "@/utils/date";
+import { advanceDayForDate } from "@/logic/dayRollover";
 
 // Lesson lock utilities
 import {
@@ -76,6 +78,13 @@ interface UserProgress {
 interface AppContextType {
   userProgress: UserProgress;
   lessons: Lesson[];
+
+  /**
+   * The local calendar date ("YYYY-MM-DD") the app state was last computed
+   * for. Changes when a new day starts while the app is in memory — use it
+   * in effect deps to re-run date-sensitive checks (e.g. lesson locks).
+   */
+  todayKey: string;
 
   habitsToday: {
     id: string;
@@ -153,6 +162,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
+  const [todayKey, setTodayKey] = useState(getTodayString());
+  // Ref mirror so the mount-once AppState listener sees the current value.
+  const todayKeyRef = useRef(todayKey);
+
   const [habitsToday, setHabitsToday] = useState<any[]>([]);
   const [habitsMore, setHabitsMore] = useState<any[]>([]);
   const [habitsLoaded, setHabitsLoaded] = useState(false);
@@ -184,6 +197,36 @@ export function AppProvider({ children }: { children: ReactNode }) {
       runDailyEvaluation();
     });
     bootstrapReminders();
+  }, []);
+
+  // ------------------------------------------------------
+  // DAY ROLLOVER (app kept in memory across midnight)
+  // ------------------------------------------------------
+  // Without this, day-advance / habit reload / daily evaluation only ran at
+  // launch, so users who never force-quit the app never saw the next day.
+  // Note: fires on background→foreground transitions; a device left on-screen
+  // across midnight still rolls over on its next foreground transition.
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state !== "active") return;
+
+      const newToday = getTodayString();
+      if (newToday === todayKeyRef.current) return;
+
+      todayKeyRef.current = newToday;
+      setTodayKey(newToday);
+
+      setUserProgress((prev) => advanceDayForDate(prev, newToday));
+      // Recompute completedToday flags / expiry for the new date, then settle
+      // yesterday's daily evaluation. Both read storage fresh, so the stale
+      // closure from this mount-once effect is harmless.
+      reloadHabits().then(() => {
+        runDailyEvaluation();
+      });
+    });
+
+    return () => subscription.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const bootstrapReminders = async () => {
@@ -263,23 +306,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const stored = await AsyncStorage.getItem(PROGRESS_KEY);
       if (stored) {
-        const parsed = { ...initialProgress, ...JSON.parse(stored) };
-        const todayStr = getTodayString();
-        const completed = parsed.completedDays || [];
-
-        if (
-          completed.length > 0 &&
-          parsed.lastCompletedDate &&
-          parsed.lastCompletedDate !== todayStr
-        ) {
-          const maxCompleted = Math.max(...completed);
-          const advancedDay = Math.min(maxCompleted + 1, 30);
-          if (parsed.currentDay < advancedDay) {
-            parsed.currentDay = advancedDay;
-          }
-        }
-
-        setUserProgress(parsed);
+        const parsed: UserProgress = {
+          ...initialProgress,
+          ...JSON.parse(stored),
+        };
+        setUserProgress(advanceDayForDate(parsed, getTodayString()));
       }
     } finally {
       setIsLoading(false);
@@ -559,6 +590,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       value={{
         userProgress,
         lessons: ALL_LESSONS,
+        todayKey,
         habitsToday,
         habitsMore,
         habitsLoaded,
