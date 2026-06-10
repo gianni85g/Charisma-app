@@ -113,7 +113,7 @@
 
 ### 3.3 Documentation drift
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — CLAUDE.md and replit.md navigation hierarchies corrected to 4 tabs (Notifications → Reminders) and current screen routes; Exercise screen references removed.
 - **Priority:** Low
 - **Risk:** Low
 - **Difficulty:** Low

@@ -21,7 +21,7 @@ Preferred communication style: Simple, everyday language.
 
 **Navigation Structure:**
 - Root level: Stack navigator managing onboarding flow vs. main app
-- Main app: Bottom tab navigator with 3 tabs (Home, Progress, Profile)
+- Main app: Bottom tab navigator with 4 tabs (Home, Progress, Profile, Notifications)
 - Each tab contains its own stack navigator for nested navigation
 - Onboarding: Modal stack shown once on first app launch
 
@@ -33,12 +33,15 @@ RootNavigator
     ├── HomeTab (HomeStackNavigator)
     │   ├── Home
     │   ├── Lesson
-    │   ├── Exercise
-    │   └── FlashcardsQuiz
+    │   ├── Flashcards / Quiz
+    │   ├── TodayTasks / HabitSelection
+    │   └── About
     ├── ProgressTab (ProgressStackNavigator)
-    │   └── Progress
-    └── ProfileTab (ProfileStackNavigator)
-        └── Profile
+    │   └── Progress (+ Lesson, Flashcards, Quiz, TodayTasks, HabitSelection)
+    ├── ProfileTab (ProfileStackNavigator)
+    │   └── Profile → Reminders / About / Terms / Privacy
+    └── NotificationsTab (NotificationsStackNavigator)
+        └── Reminders
 ```
 
 **State Management:**
