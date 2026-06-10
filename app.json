@@ -8,11 +8,9 @@
     "scheme": "charisma30",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-
     "runtimeVersion": {
       "policy": "sdkVersion"
     },
-
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.charisma30.app",
@@ -20,7 +18,6 @@
         "ITSAppUsesNonExemptEncryption": false
       }
     },
-
     "android": {
       "package": "com.charisma30.app",
       "icon": "./assets/images/icon.png",
@@ -33,12 +30,10 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
-
     "web": {
       "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
-
     "plugins": [
       [
         "expo-splash-screen",
@@ -52,19 +47,17 @@
           }
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-font"
     ],
-
     "experiments": {
       "reactCompiler": true
     },
-
     "extra": {
       "eas": {
         "projectId": "a850624c-2223-4821-a7ee-8e169cb6d6cb"
       }
     },
-
     "owner": "gianni85g"
   }
 }

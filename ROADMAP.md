@@ -212,7 +212,7 @@
 
 ### 6.1 Align remaining package versions with SDK 54
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — `npx expo install --fix` aligned all 14 packages (expo 54.0.35, jest-expo 54.0.17, etc.); `--check` reports up to date. `babel-preset-expo` added as explicit devDependency (was un-hoisted by the dedupe and broke jest). `expo-font` config plugin auto-added to app.json.
 - **Priority:** Medium
 - **Risk:** Low — all patch-level bumps
 - **Difficulty:** Low
