@@ -53,7 +53,7 @@ All global state lives in `context/AppContext.tsx` (React Context, no Redux). It
 ### Lesson content
 
 - 30 lesson files: `data/lessons/day01.ts` – `day30.ts`, re-exported by `data/lessons/index.ts`
-- **Never create a file at `data/lessons.js` or `data/lessons.ts` at the root** — Metro will resolve it instead of the folder
+- **Never create a file that shadows a data folder** (`data/lessons.ts`, `data/habits.ts`, etc.) — Metro resolves the file instead of the folder, silently breaking folder imports. A stale `data/habits.ts` was removed for exactly this reason
 - Each lesson has `introBlocks`, `steps`, `identityShift`, `habits`, flashcard/quiz references, and optional video links
 - `utils/lessonPreview.ts` extracts preview/reinforcing sentences and step progress from lesson data
 

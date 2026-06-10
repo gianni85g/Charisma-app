@@ -102,7 +102,7 @@
 
 ### 3.2 Defuse the `data/habits.ts` vs `data/habits/` Metro trap
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — `data/habits.ts` deleted (only importer was the dead `logic/habits.ts`, removed in 3.1); CLAUDE.md hazard note generalized to all data folders.
 - **Priority:** Medium
 - **Risk:** Medium — same file-shadows-folder resolution hazard CLAUDE.md documents for lessons; one wrong import resolves silently to the stale file
 - **Difficulty:** Low
