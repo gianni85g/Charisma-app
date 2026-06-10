@@ -11,7 +11,7 @@
 - **State:** Single-user, offline-first, all persistence in AsyncStorage, no backend
 - **Migrated from Replit to local development** (see §9)
 - **Runs locally:** `npx expo start` — Metro bundles cleanly (1932 modules), zero TS errors in app source
-- **No test suite** — TypeScript is the only automated correctness check
+- **Tests:** Jest (`npm test`) covers pure scoring/date logic; `npm run test:timezones` sweeps UTC−12…+14. Screens/AsyncStorage flows untested (see §6.2)
 - **Known structural debt:** state split across React Context + raw AsyncStorage; no midnight-rollover handling; date parsing inconsistencies
 
 ---
@@ -20,7 +20,7 @@
 
 ### 2.1 Timezone bug: habits expire a day early
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — `utils/date.ts` added; `calculateDayNumber`, AppContext backfill window, and streak math now parse dates locally and round across DST. Verified by `npm run test:timezones` (UTC−12, UTC, US Pacific, UTC+14).
 - **Priority:** High
 - **Risk:** High — affects every user in a timezone behind UTC (all Americas); habits silently lose one day of duration
 - **Difficulty:** Low (~20 lines)

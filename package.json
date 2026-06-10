@@ -9,7 +9,8 @@
     "ios": "npx expo start --ios",
     "web": "npx expo start --web",
     "lint": "npx expo lint",
-    "test": "TZ=UTC jest",
+    "test": "jest",
+    "test:timezones": "TZ=Etc/GMT+12 jest && TZ=UTC jest && TZ=America/Los_Angeles jest && TZ=Pacific/Kiritimati jest",
     "check:format": "prettier --check \"**/*.{js,ts,tsx,css,json}\"",
     "format": "prettier --write \"**/*.{js,ts,tsx,css,json}\""
   },

@@ -1,16 +1,14 @@
 // Unit tests for calculateDayNumber in logic/habits/habitUtils.ts.
 //
-// These tests run under TZ=UTC (set by the `npm test` script) and pin "today"
-// with fake timers so results are deterministic across machines. Under UTC,
-// new Date("YYYY-MM-DD") parses to local midnight, so day math is exact.
-//
-// NOTE: In timezones BEHIND UTC, new Date("YYYY-MM-DD") parses to the previous
-// local day, making calculateDayNumber off-by-one. That bug (ROADMAP.md §2.1)
-// is intentionally out of scope here — see the test.todo at the bottom.
+// "Today" is pinned with fake timers using the LOCAL-time Date constructor, so
+// these tests are timezone-agnostic: they must pass under any TZ value.
+// `npm run test:timezones` sweeps UTC-12, UTC, US Pacific (DST), and UTC+14.
+// (The former off-by-one in UTC-negative zones was ROADMAP §2.1, fixed by
+// parsing date strings with utils/date.parseLocalDate.)
 
-import { calculateDayNumber } from "@/logic/habits/habitUtils";
+import { calculateDayNumber, getTodayString } from "@/logic/habits/habitUtils";
 
-describe("calculateDayNumber (TZ=UTC, today pinned to 2026-06-10)", () => {
+describe("calculateDayNumber (today pinned to local 2026-06-10)", () => {
   beforeAll(() => {
     jest.useFakeTimers();
   });
@@ -20,11 +18,16 @@ describe("calculateDayNumber (TZ=UTC, today pinned to 2026-06-10)", () => {
   });
 
   beforeEach(() => {
-    jest.setSystemTime(new Date("2026-06-10T12:00:00Z"));
+    // Local noon, June 10 2026 — same calendar date in every timezone.
+    jest.setSystemTime(new Date(2026, 5, 10, 12, 0, 0));
   });
 
   it("returns day 1 on the start date itself", () => {
     expect(calculateDayNumber("2026-06-10")).toBe(1);
+  });
+
+  it("returns day 1 for a habit started 'today' in the device timezone (ROADMAP §2.1)", () => {
+    expect(calculateDayNumber(getTodayString())).toBe(1);
   });
 
   it("returns day 2 for a habit started yesterday", () => {
@@ -43,9 +46,18 @@ describe("calculateDayNumber (TZ=UTC, today pinned to 2026-06-10)", () => {
   it("returns 0 for a start date one day in the future", () => {
     expect(calculateDayNumber("2026-06-11")).toBe(0);
   });
-});
 
-// ROADMAP.md §2.1 — cover when the timezone parsing bug is fixed.
-test.todo(
-  "calculateDayNumber returns day 1 for a habit started today in UTC-negative timezones (ROADMAP §2.1)",
-);
+  it("spans a spring DST transition without losing a day", () => {
+    // In US timezones, DST starts 2026-03-08; one midnight gap in this range
+    // is 23h. Math.round keeps the count exact; in non-DST zones this is a
+    // plain 5-day span either way.
+    jest.setSystemTime(new Date(2026, 2, 10, 12, 0, 0)); // local Mar 10 2026
+    expect(calculateDayNumber("2026-03-06")).toBe(5);
+  });
+
+  it("spans a fall DST transition without gaining a day", () => {
+    // US DST ends 2026-11-01; one midnight gap in this range is 25h.
+    jest.setSystemTime(new Date(2026, 10, 3, 12, 0, 0)); // local Nov 3 2026
+    expect(calculateDayNumber("2026-10-30")).toBe(5);
+  });
+});

@@ -36,6 +36,8 @@ import {
 
 import { activateLessonHabits } from "@/logic/habits/habitActivation";
 
+import { parseLocalDate, formatLocalDate } from "@/utils/date";
+
 // Lesson lock utilities
 import {
   saveLessonCompletionDate as saveGlobalCompletionDate,
@@ -200,13 +202,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     if (lastEval === todayStr) return;
 
-    const formatDate = (d: Date) =>
-      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-
-    const parseDate = (s: string) => {
-      const [y, m, d] = s.split("-").map(Number);
-      return new Date(y, m - 1, d);
-    };
+    const formatDate = formatLocalDate;
+    const parseDate = parseLocalDate;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -233,7 +230,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       if (isYesterday) {
         const habitsForDate = active.filter((h) => {
-          const hStart = new Date(h.startDate);
+          const hStart = parseLocalDate(h.startDate);
           const hEnd = new Date(hStart);
           hEnd.setDate(hStart.getDate() + h.durationDays);
           return evalDate >= hStart && evalDate < hEnd;
@@ -394,19 +391,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
   function calculateCalendarStreak(dates: string[], todayStr: string): number {
     if (!dates.length) return 0;
 
-    const parse = (d: string) => {
-      const [y, m, day] = d.split("-").map(Number);
-      return new Date(y, m - 1, day);
-    };
+    const parse = parseLocalDate;
 
     const sorted = [...new Set(dates)].sort((a, b) => b.localeCompare(a));
     let streak = 1;
 
     for (let i = 0; i < sorted.length - 1; i++) {
-      const diff =
-        (parse(sorted[i]).getTime() -
-          parse(sorted[i + 1]).getTime()) /
-        86400000;
+      // Round: a DST transition makes consecutive local midnights 23h/25h
+      // apart, so an exact 24h comparison would break a valid streak.
+      const diff = Math.round(
+        (parse(sorted[i]).getTime() - parse(sorted[i + 1]).getTime()) /
+          86400000,
+      );
 
       if (diff === 1) streak++;
       else break;

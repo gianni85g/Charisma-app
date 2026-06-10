@@ -18,9 +18,13 @@ npx expo lint
 # Format check / fix
 npm run check:format
 npm run format
+
+# Tests (pure logic only — scoring, dates; no screen/component tests)
+npm test
+npm run test:timezones   # same suite swept across UTC-12, UTC, US Pacific, UTC+14
 ```
 
-There is no test suite. TypeScript is the primary correctness tool — run `npx tsc --noEmit` to check types.
+TypeScript is the primary correctness tool — run `npx tsc --noEmit` to check types. Date math is timezone-sensitive: never parse "YYYY-MM-DD" with `new Date(str)`; use `parseLocalDate`/`formatLocalDate` from `utils/date.ts`.
 
 ## Architecture
 
