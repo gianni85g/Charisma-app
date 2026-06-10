@@ -141,7 +141,7 @@ export default function LessonScreen() {
     setIsProcessing(true);
 
     try {
-      await completeDay(currentDay, "");
+      await completeDay(currentDay);
 
       // ✅ ONLY set state here
       hasNavigatedRef.current = false;

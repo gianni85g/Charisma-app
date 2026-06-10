@@ -30,7 +30,6 @@ function shouldHideTabBar(route: any) {
     "Quiz",
     "Lesson",
     "Flashcards",
-    "Exercise",
     "TodayTasks",
     "HabitSelection",
   ].includes(routeName);

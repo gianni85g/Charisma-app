@@ -226,25 +226,6 @@ export async function markDailyEvaluationDone(dateStr: string): Promise<void> {
 }
 
 /* ======================
-   DECAY (for inactive days)
-====================== */
-
-export async function applyDailyDecay(): Promise<number> {
-  try {
-    const currentTotal = await getTotalCharismaScore();
-    const lessonFloor = await getLessonPoints();
-
-    const newTotal = Math.max(currentTotal - DAILY_DECAY_PENALTY, lessonFloor);
-    await AsyncStorage.setItem(TOTAL_SCORE_KEY, String(newTotal));
-
-    return newTotal;
-  } catch (error) {
-    console.error("Error applying decay:", error);
-    return 0;
-  }
-}
-
-/* ======================
    LEVEL CALCULATION
 ====================== */
 
@@ -313,14 +294,6 @@ export async function addCharismaPoints(amount: number): Promise<number> {
   const current = await getTotalCharismaScore();
   const lessonFloor = await getLessonPoints();
   const newTotal = Math.max(current + amount, lessonFloor);
-  await AsyncStorage.setItem(TOTAL_SCORE_KEY, String(newTotal));
-  return newTotal;
-}
-
-export async function removeCharismaPoints(amount: number): Promise<number> {
-  const current = await getTotalCharismaScore();
-  const lessonFloor = await getLessonPoints();
-  const newTotal = Math.max(current - amount, lessonFloor);
   await AsyncStorage.setItem(TOTAL_SCORE_KEY, String(newTotal));
   return newTotal;
 }

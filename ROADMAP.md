@@ -91,7 +91,7 @@
 
 ### 3.1 Dead code removal
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — removed `logic/habits.ts`, `applyDailyDecay`/`removeCharismaPoints`, `ExerciseScreen` (was registered in BOTH Home and Progress stacks, unreachable from either), and the write-only `reflections` field (`completeDay` signature simplified). Bundle shrank ~19 KB.
 - **Priority:** Medium
 - **Risk:** Low — all items verified unreferenced (or write-only) during review
 - **Difficulty:** Low

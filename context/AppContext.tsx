@@ -72,7 +72,6 @@ interface UserProgress {
   longestStreak: number;
   userName: string;
   selectedAvatar: number;
-  reflections: { [day: number]: string };
   lastCompletedDate: string | null;
   completionDates: string[];
 }
@@ -117,7 +116,7 @@ interface AppContextType {
   reloadHabits: () => Promise<void>;
   addNewHabit: (habitId: string, durationDays: number) => Promise<void>;
 
-  completeDay: (day: number, reflection: string) => Promise<void>;
+  completeDay: (day: number) => Promise<void>;
   isLessonUnlocked: (day: number) => Promise<boolean>;
 
   checkAndAwardDailyBonus: () => Promise<DailyEvalResult>;
@@ -155,7 +154,6 @@ const initialProgress: UserProgress = {
   longestStreak: 0,
   userName: "",
   selectedAvatar: 1,
-  reflections: {},
   lastCompletedDate: null,
   completionDates: [],
 };
@@ -362,7 +360,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // COMPLETE LESSON (FINAL, SINGLE SOURCE)
   // ------------------------------------------------------
 
-  const completeDay = async (day: number, reflection: string) => {
+  const completeDay = async (day: number) => {
     await activateLessonHabits(day);
     await addLessonPoints(day); // +10 permanent lesson points (idempotent)
     await saveGlobalCompletionDate();
@@ -388,7 +386,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         currentDay: day,
         streakCount: streak,
         longestStreak: Math.max(prev.longestStreak, streak),
-        reflections: { ...prev.reflections, [day]: reflection },
         lastCompletedDate: todayStr,
       };
     });
