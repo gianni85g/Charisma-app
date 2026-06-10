@@ -39,6 +39,7 @@ import { activateLessonHabits } from "@/logic/habits/habitActivation";
 
 import { parseLocalDate, formatLocalDate } from "@/utils/date";
 import { advanceDayForDate } from "@/logic/dayRollover";
+import { clearAllLessonStepKeys } from "@/logic/lessonSteps";
 
 // Lesson lock utilities
 import {
@@ -471,6 +472,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await saveActiveHabits([]);
     await resetCharisma();
     await clearLessonCompletionDate();
+    await clearAllLessonStepKeys();
 
     await AsyncStorage.multiRemove([
       PROGRESS_KEY,

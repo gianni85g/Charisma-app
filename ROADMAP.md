@@ -43,7 +43,7 @@
 
 ### 2.3 `resetProgress` leaves lesson step completion behind
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — `logic/lessonSteps.ts` discovers and removes all `day{N}-steps` keys via `getAllKeys`; called from `resetProgress`. Unit-tested against the AsyncStorage mock.
 - **Priority:** High
 - **Risk:** Medium — after reset, Day 1 opens with steps pre-checked and can be completed instantly
 - **Difficulty:** Low
