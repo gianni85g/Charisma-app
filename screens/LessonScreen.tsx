@@ -51,6 +51,10 @@ export default function LessonScreen() {
   const lesson = lessons.find((l) => l.day === currentDay);
 
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
+  // Which day's steps are currently loaded. Persistence is gated on this so
+  // we never write before the initial read finishes, and never write to the
+  // wrong key while the day param changes mid-load.
+  const [loadedStepsDay, setLoadedStepsDay] = useState<number | null>(null);
   const [selectedStep, setSelectedStep] = useState<Step | null>(null);
   const [stepModalVisible, setStepModalVisible] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -95,31 +99,30 @@ export default function LessonScreen() {
       setCompletedSteps(stored ? JSON.parse(stored) : []);
     } catch (e) {
       console.log("Error loading steps:", e);
+    } finally {
+      setLoadedStepsDay(currentDay);
     }
   };
 
-  const toggleStep = useCallback(
-    async (stepId: number) => {
-      let updatedSteps: number[] = [];
+  const toggleStep = useCallback((stepId: number) => {
+    setCompletedSteps((prev) =>
+      prev.includes(stepId)
+        ? prev.filter((id) => id !== stepId)
+        : [...prev, stepId]
+    );
+  }, []);
 
-      setCompletedSteps((prev) => {
-        updatedSteps = prev.includes(stepId)
-          ? prev.filter((id) => id !== stepId)
-          : [...prev, stepId];
-        return updatedSteps;
-      });
-
-      try {
-        await AsyncStorage.setItem(
-          getStorageKey(currentDay),
-          JSON.stringify(updatedSteps)
-        );
-      } catch (e) {
-        console.log("Error saving step completion:", e);
-      }
-    },
-    [currentDay]
-  );
+  // Persist as a reaction to state change. The saved value must never be
+  // derived inside a setState updater and read synchronously — React defers
+  // updaters, so that pattern wrote stale "[]" whenever another update was
+  // batched first (see __tests__/stepPersistence.test.ts).
+  useEffect(() => {
+    if (loadedStepsDay !== currentDay) return;
+    AsyncStorage.setItem(
+      getStorageKey(currentDay),
+      JSON.stringify(completedSteps)
+    ).catch((e) => console.log("Error saving step completion:", e));
+  }, [completedSteps, loadedStepsDay, currentDay]);
 
   // -------------------------------------------------------------
   // COMPLETE LESSON
