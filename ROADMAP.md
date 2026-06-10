@@ -1,6 +1,7 @@
 # Charisma30 — Project Roadmap
 
 > Generated from full codebase review (2026-06-10). App code unchanged — this file tracks planned work only.
+> Updated 2026-06-10: added §7 Feedback-Driven Initiatives from recurring user feedback review.
 
 ---
 
@@ -8,7 +9,7 @@
 
 - **Stack:** React Native 0.81.5, Expo SDK 54 (managed), React 19.1 + React Compiler, TypeScript 5.9
 - **State:** Single-user, offline-first, all persistence in AsyncStorage, no backend
-- **Migrated from Replit to local development** (see §8)
+- **Migrated from Replit to local development** (see §9)
 - **Runs locally:** `npx expo start` — Metro bundles cleanly (1932 modules), zero TS errors in app source
 - **No test suite** — TypeScript is the only automated correctness check
 - **Known structural debt:** state split across React Context + raw AsyncStorage; no midnight-rollover handling; date parsing inconsistencies
@@ -244,7 +245,108 @@
 
 ---
 
-## 7. Backlog / future features
+## 7. Feedback-Driven Initiatives
+
+> Source: recurring user feedback review (2026-06-10). **Download-related complaints are excluded** — they appear resolved in current builds; re-open only if new reports arrive.
+>
+> **Cross-cutting dependency — measurement:** the app is offline-first with no analytics/telemetry. The success metrics below are not measurable today; each initiative that depends on behavioral metrics needs either lightweight local instrumentation, an in-app survey prompt, or store-review theme tracking first. Treat that as "Phase 0" wherever metrics are listed.
+
+### Prioritization summary
+
+| Initiative | User impact | Retention impact | Strategic value | Priority |
+|---|---|---|---|---|
+| 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 |
+| 7.2 Premium content perception | High | High | High | P1 |
+| 7.3 Localization strategy (IT first) | Med–High | Medium | High | P1/P2 |
+| 7.4 Learning journey continuity | Medium | High | Medium | P2 |
+| 7.5 Baseline assessment system | Medium | High | Medium | P2 |
+| 7.6 Home screen simplification | Medium | Medium | Medium | P2 |
+| 7.7 Favorites / save for later | Low–Med | Low–Med | Low | P3 |
+| 7.8 Visual identity refresh | Low | Low | Medium | P3 |
+
+### 7.1 Clarify 30-Day Transformation & Outcomes — P1
+
+- **Problem statement:** Users do not clearly understand what they will achieve after 30 days. Onboarding sells daily activity, not outcomes; no milestone or transformation framing exists anywhere in the journey.
+- **User impact:** High — unclear expectations undermine motivation from Day 1 and drive early drop-off.
+- **Business impact:** High — expectation-setting is the cheapest retention lever available, and for a paid product it directly affects reviews and refunds.
+- **Priority:** P1
+- **Suggested implementation phase:** Phase 1 (next product cycle). Content/copy work first — define per-module outcomes and a "by Day 30 you will…" promise — then surface it in onboarding and at module boundaries. No new systems required.
+- **Success metrics:** D1→D7 retention lift; onboarding completion rate; reduction of "what do I get?" feedback themes; store-rating trend.
+- **Dependencies:** Outcome/milestone definitions per module (content work); `screens/OnboardingScreen.tsx`, `data/trainingStages.ts` (module framing already exists there), module-boundary surfaces on Progress screen. Measurement Phase 0 (see note above).
+
+### 7.2 Premium Content Perception — P1
+
+- **Problem statement:** Some users feel disappointed encountering public YouTube content inside a paid product — external links read as "free content resold."
+- **User impact:** High — perceived value drops at exactly the moment a user engages most deeply (opening lesson resources).
+- **Business impact:** High — refund risk and review damage for a paid app; perception, not content quality, is the issue.
+- **Priority:** P1
+- **Suggested implementation phase:** Phase 1: audit every external video reference (`videos` arrays in `data/lessons/day*.ts` and per-step `videos`) — count, source, framing. Phase 2: reframe presentation (curation rationale, "hand-picked because…" copy, possibly in-app embedded playback instead of kicking users to YouTube). Phase 3 (longer-term): evaluate licensed or original content for the highest-traffic lessons.
+- **Success metrics:** Reduction of this feedback theme; video engagement rate; refund rate.
+- **Dependencies:** Content audit (no code); `components/VideoButton.tsx` presentation layer; in-app playback would add a dependency (e.g. `expo-video` / WebView embed) — evaluate in Phase 2.
+
+### 7.3 Localization Strategy — P1/P2
+
+- **Problem statement:** Multiple requests for Italian; Spanish and French plausible next. The app has zero i18n infrastructure — every UI string is hardcoded in components, and ~11,400 lines of English lesson content live in TypeScript files.
+- **User impact:** Med–High — for non-English-native users this is the difference between usable and not; for others, zero.
+- **Business impact:** High strategic value — opens new markets; Italian is also the founder's home market.
+- **Priority:** P1 for validation/planning, P2 for implementation.
+- **Suggested implementation phase:** Phase 1 (validate before building): quantify demand (store analytics by country, feedback volume) and produce an effort estimate — UI-string inventory vs. lesson-content translation are wildly different costs. Phase 2: i18n scaffold for UI chrome (`expo-localization` + an i18n library), extract hardcoded strings. Phase 3: Italian lesson content translation pipeline. Phase 4: ES/FR only after Italian proves out.
+- **Success metrics:** Italian-market installs/conversion after launch; demand-validation signal quality in Phase 1.
+- **Dependencies:** i18n library decision; string extraction across all screens/components; lesson-content translation interacts with the lesson data structure (coordinate with §4.2 before restructuring data twice). Largest-effort initiative in this section — do not start Phase 2 without Phase 1 results.
+
+### 7.4 Learning Journey Continuity — P2
+
+- **Problem statement:** Each day ends abruptly and starts cold: no end-of-day teaser for tomorrow, no morning recap of yesterday. The journey feels like 30 disconnected lessons.
+- **User impact:** Medium — engaged users feel it most; new users churn before noticing.
+- **Business impact:** High retention leverage — curiosity loops (teaser) and re-anchoring (recap) are proven daily-habit mechanics.
+- **Priority:** P2
+- **Suggested implementation phase:** Phase 1: teaser in the post-completion flow (`components/CompletionModal.tsx` / completed-state `CurrentLessonCard`) — `utils/lessonPreview.ts` already extracts preview sentences, so the building block exists. Phase 2: morning recap state on Home. Phase 3: optionally extend reminder copy (`logic/reminders/reminderService.ts`) with tomorrow's hook.
+- **Success metrics:** Next-day return rate; streak-length distribution shift; lesson-start rate in the first hour after the morning reminder.
+- **Dependencies:** **Roadmap §2.2 (day rollover) must land first** — continuity features are incoherent if "the next day" only begins after an app relaunch. Uses `utils/lessonPreview.ts`, `CurrentLessonCard`, `CompletionModal`.
+
+### 7.5 Baseline Assessment System — P2
+
+- **Problem statement:** Users can't measure where they started, so they can't perceive growth — progress is shown as completion (days done), not transformation (skill change).
+- **User impact:** Medium — strongest for completion-oriented users who want proof it's working.
+- **Business impact:** High retention/word-of-mouth value — "measurable growth" is also the natural answer to initiative 7.1's outcome promise.
+- **Priority:** P2
+- **Suggested implementation phase:** Phase 1: design a short self-assessment (per module or whole-journey baseline at Day 0). Phase 2: build assessment flow + storage. Phase 3: re-assessment at module boundaries / Day 30 with before–after display on Progress.
+- **Success metrics:** Assessment completion rate; retest delta; retention of assessed vs. non-assessed users.
+- **Dependencies:** New screens + AsyncStorage schema (new keys, must be included in `resetProgress` — note roadmap §2.3's lesson); `components/MultipleChoiceQuiz.tsx` is reusable as the question-flow base; Progress screen display work. Pairs with 7.1 (outcomes) — consider designing them together.
+
+### 7.6 Home Screen Simplification — P2
+
+- **Problem statement:** Users report the home screen feels crowded and unclear — level, points, streak, module pills, phase bar, lesson card, daily practice list, and library link all compete on one screen.
+- **User impact:** Medium — affects every session, hits new users hardest (onboarding friction).
+- **Business impact:** Medium — clarity of the first screen shapes day-one impressions and time-to-first-lesson.
+- **Priority:** P2
+- **Suggested implementation phase:** Phase 1: UX audit — what does a Day-1 user actually need? (Likely: today's lesson + start button; everything else is secondary.) Phase 2: redesign with progressive disclosure. **Execute together with roadmap §3.4** (HomeScreen decomposition, 780 lines) — one restructuring pass, not two.
+- **Success metrics:** Time-to-first-lesson-start for new users; reduction of "confusing/crowded" feedback themes.
+- **Dependencies:** Roadmap §3.4; a design pass before code; measurement Phase 0 for the time-to-start metric.
+
+### 7.7 Favorites / Save for Later — P3
+
+- **Problem statement:** No way to bookmark a lesson, step, or video for future review; re-finding content means scrolling the Progress list.
+- **User impact:** Low–Med — a convenience for engaged users in the back half of the journey.
+- **Business impact:** Low–Med — increases content re-engagement after Day 30 (post-completion retention).
+- **Priority:** P3
+- **Suggested implementation phase:** Single phase: new AsyncStorage key (include in reset), save toggle on lesson/video surfaces, a "Saved" list (Profile tab or Practice Library are natural homes).
+- **Success metrics:** Adoption rate (% of users saving ≥1 item); repeat-view rate of saved content.
+- **Dependencies:** None hard; cleanest after §3.4 decomposition so the toggle lands in extracted components.
+
+### 7.8 Visual Identity Refresh — P3
+
+- **Problem statement:** Some users perceive the app as too neutral/generic — the indigo-on-white system reads as functional rather than premium or distinctive.
+- **User impact:** Low — aesthetic, not functional.
+- **Business impact:** Medium strategic value — visual distinctiveness supports premium pricing (ties into 7.2) and store-listing conversion.
+- **Priority:** P3
+- **Suggested implementation phase:** Phase 1: design exploration (mood boards, store-listing A/B if available) — direction before code. Phase 2: token refresh. Mechanically low-risk: `constants/theme.ts` is the single color source and CLAUDE.md already mandates token usage over hardcoded hex; the module accent system (`utils/moduleVisuals.ts`) is a starting point for more personality. The unused dark-mode token set (backlog) could ride along.
+- **Success metrics:** Qualitative (feedback themes, store rating); store-listing conversion if screenshots are refreshed.
+- **Dependencies:** Design direction (external input); audit for stray hardcoded hex values in screens (a few exist, e.g. HomeScreen journey card) before a token swap fully propagates.
+
+---
+
+## 8. Backlog / future features
 
 | Item | Notes | Status |
 |---|---|---|
@@ -257,7 +359,7 @@
 
 ---
 
-## 8. Completed migration checklist (Replit → local)
+## 9. Completed migration checklist (Replit → local)
 
 | Item | Status | Date |
 |---|---|---|
