@@ -140,12 +140,12 @@
 
 ### 4.1 Memoize the AppContext value
 
-- **Status:** Todo
-- **Priority:** Medium
+- **Status:** Closed (2026-06-11) — resolved by analysis, no code change. Two findings: (1) the mechanical part (memoize `value`, stabilize callbacks) is already handled by React Compiler, which is enabled (`app.json` → `experiments.reactCompiler`) and auto-memoizes the provider's value object and callbacks; manual `useMemo`/`useCallback` would be redundant. (2) The acceptance criterion below is not achievable by memoization at all: `userName` lives inside `userProgress`, which is part of the context value, so typing in Profile changes the value and re-renders every consumer by design of a single context. Fixing that requires splitting the context (e.g. separate profile/score/habits contexts) — a larger restructuring that is not justified unless profiling shows real jank. Re-open as a context-split item if that evidence appears.
+- **Priority:** ~~Medium~~ n/a
 - **Risk:** Low–Medium — broad blast radius (every consumer), but mechanical
 - **Difficulty:** Low–Medium
 - **Files:** `context/AppContext.tsx`
-- **Acceptance criteria:**
+- **Acceptance criteria (original, see status for why not pursued):**
   - Context `value` wrapped in `useMemo`; callbacks stable across renders
   - Typing in the Profile name field no longer re-renders Home/Progress consumers (verify with React DevTools highlight)
 
@@ -175,7 +175,7 @@
 
 ### 5.1 Move charisma score into AppContext
 
-- **Status:** Todo
+- **Status:** Done (2026-06-11) — `charismaScore`/`charismaLevel` live in context (score is `null` until the stored value loads, so screens can't animate the initial load as a gain). All five mutation paths (lesson points, habit award, daily bonus, backfill evaluation, reset) funnel through a serialized score queue in AppContext — also closes a latent lost-update race between the foreground backfill and habit toggles. New `toggleHabit()` is the single award path; HomeScreen no longer writes points. Home/Progress focus-effect loaders deleted; level-up modal now gated on Home focus (matches old behavior; prevents it popping over LessonScreen's completion flow). Dead aliases removed from `charismaPoints.ts`. Manual test pending: delta animation, level-up modal, celebration modal, reset.
 - **Priority:** High (prerequisite for clean state architecture)
 - **Risk:** Medium — touches scoring, level-up detection, and the delta animation
 - **Difficulty:** Medium–High

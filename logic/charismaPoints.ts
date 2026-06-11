@@ -282,13 +282,9 @@ export async function resetCharisma(): Promise<void> {
 }
 
 /* ======================
-   BACKWARD COMPATIBILITY ALIASES
-   (for existing imports that use old names)
+   GENERIC AWARD
+   (per-habit points; floor-clamped like all score writes)
 ====================== */
-
-export const getCharismaPoints = getTotalCharismaScore;
-export const getLessonCharismaPoints = getLessonPoints;
-export const resetCharismaPoints = resetCharisma;
 
 export async function addCharismaPoints(amount: number): Promise<number> {
   const current = await getTotalCharismaScore();

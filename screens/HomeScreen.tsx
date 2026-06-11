@@ -1,6 +1,6 @@
 import { View, StyleSheet, Pressable, Modal } from "react-native";
-import React, { useState, useCallback, useEffect, useRef } from "react";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import React, { useState, useEffect, useRef } from "react";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { useApp } from "@/context/AppContext";
@@ -13,12 +13,7 @@ import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import Animated, { FadeIn, FadeOut, SlideInUp, ZoomIn } from "react-native-reanimated";
 
-import {
-  getTotalCharismaScore,
-  calculateCharismaLevel,
-  getCharismaTitle,
-  addCharismaPoints,
-} from "@/logic/charismaPoints";
+import { getCharismaTitle } from "@/logic/charismaPoints";
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
@@ -27,7 +22,6 @@ import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
-import { toggleHabitAndClaimReward } from "@/logic/habits/habitStorage";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleProgress } from "@/utils/moduleUtils";
 import { trainingStages } from "@/data/trainingStages";
@@ -39,13 +33,11 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, habitsLoaded, reloadHabits, checkAndAwardDailyBonus, todayKey, currentStreak } = useApp();
+  const { userProgress, lessons, habitsToday, habitsLoaded, charismaScore, charismaLevel, toggleHabit, todayKey, currentStreak } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
 
-  const [charismaPoints, setCharismaPoints] = useState(0);
-  const [charismaLevel, setCharismaLevel] = useState(1);
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [scoreDelta, setScoreDelta] = useState<number | null>(null);
   const prevPointsRef = useRef<number | null>(null);
@@ -72,17 +64,17 @@ export default function HomeScreen() {
   const tasksCompletedToday = habitsToday.filter((h) => h.completedToday).length;
   const totalTasksToday = habitsToday.length;
 
-  useFocusEffect(
-    useCallback(() => {
-      loadCharismaData();
-    }, [])
-  );
+  const isFocused = useIsFocused();
 
-  const loadCharismaData = async () => {
-    const totalScore = await getTotalCharismaScore();
-    const level = calculateCharismaLevel(totalScore);
-    if (prevPointsRef.current !== null && totalScore > prevPointsRef.current) {
-      const delta = totalScore - prevPointsRef.current;
+  // Score delta animation, driven by context score changes. Skips the
+  // null→N transition on initial load so app start doesn't animate as a gain.
+  useEffect(() => {
+    if (charismaScore === null) return;
+    if (
+      prevPointsRef.current !== null &&
+      charismaScore > prevPointsRef.current
+    ) {
+      const delta = charismaScore - prevPointsRef.current;
       setScoreDelta(delta);
       if (deltaTimerRef.current) clearTimeout(deltaTimerRef.current);
       deltaTimerRef.current = setTimeout(() => {
@@ -90,22 +82,31 @@ export default function HomeScreen() {
         deltaTimerRef.current = null;
       }, 1800);
     }
-    prevPointsRef.current = totalScore;
+    prevPointsRef.current = charismaScore;
+  }, [charismaScore]);
 
-    setCharismaPoints(totalScore);
-    setCharismaLevel(level);
-    try {
-      const storedLevel = await AsyncStorage.getItem(HIGHEST_SEEN_LEVEL_KEY);
-      const highestSeenLevel = storedLevel ? parseInt(storedLevel, 10) : 1;
+  // Level-up modal. Gated on focus so a lesson completed on LessonScreen
+  // shows the modal when the user returns Home, not over the lesson's own
+  // completion flow (RN Modal renders app-wide).
+  useEffect(() => {
+    if (!isFocused || charismaScore === null) return;
+    (async () => {
+      try {
+        const storedLevel = await AsyncStorage.getItem(HIGHEST_SEEN_LEVEL_KEY);
+        const highestSeenLevel = storedLevel ? parseInt(storedLevel, 10) : 1;
 
-      if (level > highestSeenLevel) {
-        setShowLevelUp(true);
-        await AsyncStorage.setItem(HIGHEST_SEEN_LEVEL_KEY, String(level));
+        if (charismaLevel > highestSeenLevel) {
+          setShowLevelUp(true);
+          await AsyncStorage.setItem(
+            HIGHEST_SEEN_LEVEL_KEY,
+            String(charismaLevel),
+          );
+        }
+      } catch (e) {
+        console.log("Error checking level-up state:", e);
       }
-    } catch (e) {
-      console.log("Error checking level-up state:", e);
-    }
-  };
+    })();
+  }, [isFocused, charismaScore, charismaLevel]);
 
   const charismaTitle = getCharismaTitle(charismaLevel);
 
@@ -144,35 +145,12 @@ export default function HomeScreen() {
   };
 
   const handleToggleHabit = async (habit: any) => {
-    const newCompleted = !habit.completedToday;
-
-    // Atomic toggle + first-claim gate in a single queued storage write.
-    // Eliminates double-award race on rapid double-taps because completion
-    // flip and lastRewardedDate flip happen in one load→save pass.
-    const { awarded } = await toggleHabitAndClaimReward(habit.id, newCompleted);
-    if (awarded) {
-      const perHabitPoints = typeof habit.points === "number" ? habit.points : 5;
-      await addCharismaPoints(perHabitPoints);
-      loadCharismaData();
+    // Award logic lives in AppContext (single points path — ROADMAP §5.1);
+    // this screen only reacts to the outcome.
+    const { dailyBonusAwarded } = await toggleHabit(habit.id);
+    if (dailyBonusAwarded) {
+      setShowCelebration(true);
     }
-
-    if (newCompleted) {
-      const alreadyCompleted = habitsToday.filter(
-        (h: any) => h.id !== habit.id && h.completedToday
-      ).length;
-      const newCompletedCount = alreadyCompleted + 1;
-      const totalTasks = habitsToday.length;
-
-      if (newCompletedCount === totalTasks && totalTasks > 0) {
-        const result = await checkAndAwardDailyBonus();
-        if (result.awarded) {
-          setShowCelebration(true);
-          loadCharismaData();
-        }
-      }
-    }
-
-    await reloadHabits();
   };
 
   return (
@@ -323,7 +301,7 @@ export default function HomeScreen() {
               <View style={styles.statColumn}>
                 <ThemedText style={[styles.statColumnLabel, { color: theme.textSecondary }]}>POINTS</ThemedText>
                 <View>
-                  <ThemedText style={[styles.statColumnValue, { color: theme.primary }]}>{charismaPoints}</ThemedText>
+                  <ThemedText style={[styles.statColumnValue, { color: theme.primary }]}>{charismaScore ?? 0}</ThemedText>
                   {scoreDelta !== null ? (
                     <Animated.View
                       entering={SlideInUp.duration(300).springify()}

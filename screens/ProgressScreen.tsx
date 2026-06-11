@@ -13,8 +13,6 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 
 import {
-  getTotalCharismaScore,
-  calculateCharismaLevel,
   getCharismaTitle,
   getNextLevelThreshold,
   getCurrentLevelThreshold,
@@ -47,14 +45,14 @@ function moduleColorForDay(day: number): string {
 
 export default function ProgressScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, currentStreak } = useApp();
+  const { userProgress, lessons, currentStreak, charismaScore, charismaLevel } = useApp();
   const { theme } = useTheme();
 
   const completedDays = userProgress.completedDays ?? [];
   const currentDay = Math.min(completedDays.length + 1, 30);
 
-  const [points, setPoints] = useState(0);
-  const [level, setLevel] = useState(1);
+  const points = charismaScore ?? 0;
+  const level = charismaLevel;
 
   const [lockedVisible, setLockedVisible] = useState(false);
   const [lockMode, setLockMode] = useState<"tomorrow" | "previous">("tomorrow");
@@ -67,16 +65,9 @@ export default function ProgressScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      loadCharisma();
       computeLockStates();
     }, [userProgress.currentDay, completedDays])
   );
-
-  async function loadCharisma() {
-    const totalScore = await getTotalCharismaScore();
-    setPoints(totalScore);
-    setLevel(calculateCharismaLevel(totalScore));
-  }
 
   const computeLockStates = async () => {
     const states: Record<number, boolean> = {};

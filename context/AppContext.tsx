@@ -11,11 +11,14 @@ import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   addLessonPoints,
+  addCharismaPoints,
   resetCharisma,
   evaluateDailyTasks,
   evaluateDailyTasksOnce,
   getLastDailyEvalDate,
+  getTotalCharismaScore,
   markDailyEvaluationDone,
+  calculateCharismaLevel,
   type DailyEvalResult,
 } from "@/logic/charismaPoints";
 
@@ -27,6 +30,7 @@ import {
   loadActiveHabits,
   saveActiveHabits,
   restartHabitInstance,
+  toggleHabitAndClaimReward,
 } from "@/logic/habits/habitStorage";
 
 import {
@@ -116,6 +120,25 @@ interface AppContextType {
   reloadHabits: () => Promise<void>;
   addNewHabit: (habitId: string, durationDays: number) => Promise<void>;
 
+  /**
+   * Total charisma score. null until the stored value loads on launch —
+   * consumers must ignore the null state (e.g. don't animate the null→N
+   * transition as a score gain).
+   */
+  charismaScore: number | null;
+  /** Level derived from charismaScore (1 while loading). */
+  charismaLevel: number;
+
+  /**
+   * Toggle a habit's completion for today. Awards per-habit points on the
+   * first completion of the day and the daily bonus when all of today's
+   * habits are done. The single award path — screens must not write points
+   * themselves (ROADMAP §5.1).
+   */
+  toggleHabit: (
+    habitId: string,
+  ) => Promise<{ pointsAwarded: number; dailyBonusAwarded: boolean }>;
+
   completeDay: (day: number) => Promise<void>;
   isLessonUnlocked: (day: number) => Promise<boolean>;
 
@@ -177,6 +200,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [habitsMore, setHabitsMore] = useState<any[]>([]);
   const [habitsLoaded, setHabitsLoaded] = useState(false);
 
+  // Charisma score: AsyncStorage stays the persistent record (same keys as
+  // before — see logic/charismaPoints.ts); this state is the single live copy
+  // screens render from. null until the stored value loads.
+  const [charismaScore, setCharismaScore] = useState<number | null>(null);
+  // Serialize all score read-modify-writes (habit award, daily bonus,
+  // backfill evaluation, lesson points, reset) so concurrent paths — e.g. a
+  // foreground backfill racing a habit toggle — can't interleave on the same
+  // storage key and drop an update.
+  const scoreChainRef = useRef<Promise<unknown>>(Promise.resolve());
+
   const [reminderSettings, setReminderSettings] = useState<ReminderSettings>(
     DEFAULT_REMINDER_SETTINGS
   );
@@ -200,10 +233,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     loadUserProgress();
     loadOnboardingState();
+    enqueueScoreTask(refreshScoreFromStorage);
     reloadHabits().then(() => {
       runDailyEvaluation();
     });
     bootstrapReminders();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ------------------------------------------------------
@@ -246,38 +281,59 @@ export function AppProvider({ children }: { children: ReactNode }) {
     // skip-if-done context.
   };
 
-  const runDailyEvaluation = async () => {
-    const todayStr = getTodayString();
-    const lastEval = await getLastDailyEvalDate();
+  // ------------------------------------------------------
+  // CHARISMA SCORE (single write path — ROADMAP §5.1)
+  // ------------------------------------------------------
 
-    if (lastEval === todayStr) return;
-
-    const today = parseLocalDate(todayStr);
-
-    let startDate: Date;
-    if (lastEval) {
-      startDate = parseLocalDate(lastEval);
-      startDate.setDate(startDate.getDate() + 1);
-    } else {
-      startDate = new Date(today);
-      startDate.setDate(startDate.getDate() - 1);
-    }
-
-    const active = await loadActiveHabits();
-
-    // Score every unevaluated day from its actual habit records — days with
-    // nothing scheduled produce no score change (status null).
-    const evalDate = new Date(startDate);
-    while (evalDate < today) {
-      const evalStr = formatLocalDate(evalDate);
-      const status = evaluateDayStatus(active, evalStr);
-      if (status !== null) {
-        await evaluateDailyTasks(status);
-      }
-      await markDailyEvaluationDone(evalStr);
-      evalDate.setDate(evalDate.getDate() + 1);
-    }
+  const enqueueScoreTask = <T,>(task: () => Promise<T>): Promise<T> => {
+    const queued = scoreChainRef.current.then(task, task);
+    scoreChainRef.current = queued.catch(() => undefined);
+    return queued;
   };
+
+  // Re-reading after each mutation (rather than trusting return values) keeps
+  // state correct even on mutator error paths, which return 0 or stale totals.
+  const refreshScoreFromStorage = async (): Promise<number> => {
+    const total = await getTotalCharismaScore();
+    setCharismaScore(total);
+    return total;
+  };
+
+  const runDailyEvaluation = () =>
+    enqueueScoreTask(async () => {
+      const todayStr = getTodayString();
+      const lastEval = await getLastDailyEvalDate();
+
+      if (lastEval === todayStr) return;
+
+      const today = parseLocalDate(todayStr);
+
+      let startDate: Date;
+      if (lastEval) {
+        startDate = parseLocalDate(lastEval);
+        startDate.setDate(startDate.getDate() + 1);
+      } else {
+        startDate = new Date(today);
+        startDate.setDate(startDate.getDate() - 1);
+      }
+
+      const active = await loadActiveHabits();
+
+      // Score every unevaluated day from its actual habit records — days with
+      // nothing scheduled produce no score change (status null).
+      const evalDate = new Date(startDate);
+      while (evalDate < today) {
+        const evalStr = formatLocalDate(evalDate);
+        const status = evaluateDayStatus(active, evalStr);
+        if (status !== null) {
+          await evaluateDailyTasks(status);
+        }
+        await markDailyEvaluationDone(evalStr);
+        evalDate.setDate(evalDate.getDate() + 1);
+      }
+
+      await refreshScoreFromStorage();
+    });
 
   const loadUserProgress = async () => {
     try {
@@ -362,7 +418,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const completeDay = async (day: number) => {
     await activateLessonHabits(day);
-    await addLessonPoints(day); // +10 permanent lesson points (idempotent)
+    await enqueueScoreTask(async () => {
+      await addLessonPoints(day); // +10 permanent lesson points (idempotent)
+      await refreshScoreFromStorage();
+    });
     await saveGlobalCompletionDate();
     await reloadHabits();
 
@@ -398,8 +457,55 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const isLessonUnlocked = async (day: number) =>
     !(await isLessonLocked(day, userProgress.currentDay));
 
-  const checkAndAwardDailyBonus = async (): Promise<DailyEvalResult> => {
-    return await evaluateDailyTasksOnce();
+  const checkAndAwardDailyBonus = (): Promise<DailyEvalResult> =>
+    enqueueScoreTask(async () => {
+      const result = await evaluateDailyTasksOnce();
+      setCharismaScore(result.newTotal);
+      return result;
+    });
+
+  // Habit toggle orchestration, moved here from HomeScreen so screens never
+  // write points themselves. Reads habit state from storage (not React
+  // state) so the result can't be stale against rapid taps.
+  const toggleHabit = async (
+    habitId: string,
+  ): Promise<{ pointsAwarded: number; dailyBonusAwarded: boolean }> => {
+    const todayStr = getTodayString();
+    const active = await loadActiveHabits();
+    const habit = active.find((h) => h.id === habitId);
+    if (!habit) return { pointsAwarded: 0, dailyBonusAwarded: false };
+
+    const newCompleted = !habit.completedDays.includes(todayStr);
+
+    // Atomic toggle + first-claim gate in a single queued storage write.
+    // Eliminates double-award race on rapid double-taps because completion
+    // flip and lastRewardedDate flip happen in one load→save pass.
+    const { awarded } = await toggleHabitAndClaimReward(habit.id, newCompleted);
+
+    let pointsAwarded = 0;
+    if (awarded) {
+      pointsAwarded = typeof habit.points === "number" ? habit.points : 5;
+      await enqueueScoreTask(async () => {
+        await addCharismaPoints(pointsAwarded);
+        await refreshScoreFromStorage();
+      });
+    }
+
+    let dailyBonusAwarded = false;
+    if (newCompleted) {
+      const refreshed = await loadActiveHabits();
+      const todays = refreshed.filter((h) => !isHabitExpired(h, todayStr));
+      const allDone =
+        todays.length > 0 &&
+        todays.every((h) => h.completedDays.includes(todayStr));
+      if (allDone) {
+        const result = await checkAndAwardDailyBonus();
+        dailyBonusAwarded = result.awarded;
+      }
+    }
+
+    await reloadHabits();
+    return { pointsAwarded, dailyBonusAwarded };
   };
 
   const setUserName = (name: string) =>
@@ -418,7 +524,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setHasCompletedOnboarding(false);
 
     await saveActiveHabits([]);
-    await resetCharisma();
+    await enqueueScoreTask(async () => {
+      await resetCharisma();
+      setCharismaScore(0);
+    });
     await clearLessonCompletionDate();
     await clearAllLessonStepKeys();
 
@@ -550,6 +659,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         habitsLoaded,
         reloadHabits,
         addNewHabit,
+        charismaScore,
+        charismaLevel: calculateCharismaLevel(charismaScore ?? 0),
+        toggleHabit,
         completeDay,
         isLessonUnlocked,
         checkAndAwardDailyBonus,
