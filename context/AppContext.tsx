@@ -39,6 +39,7 @@ import {
 } from "@/logic/habits/habitUtils";
 
 import { activateLessonHabits } from "@/logic/habits/habitActivation";
+import type { ActiveHabit } from "@/data/habits/types";
 
 import { parseLocalDate, formatLocalDate } from "@/utils/date";
 import { advanceDayForDate } from "@/logic/dayRollover";
@@ -80,6 +81,26 @@ interface UserProgress {
   completionDates: string[];
 }
 
+/**
+ * Projection of ActiveHabit for habits still in their active window today.
+ * `points` is resolved to its default and `lastRewardedDate` normalized to
+ * null so consumers don't repeat that logic.
+ */
+export type TodayHabit = Pick<
+  ActiveHabit,
+  "id" | "title" | "description" | "day"
+> & {
+  completedToday: boolean;
+  points: number;
+  lastRewardedDate: string | null;
+};
+
+/** Projection of ActiveHabit for habits whose active window has expired. */
+export type ExpiredHabit = Pick<
+  ActiveHabit,
+  "id" | "title" | "description" | "day" | "category"
+>;
+
 interface AppContextType {
   userProgress: UserProgress;
   lessons: Lesson[];
@@ -98,23 +119,9 @@ interface AppContextType {
    */
   currentStreak: number;
 
-  habitsToday: {
-    id: string;
-    title: string;
-    description: string;
-    completedToday: boolean;
-    day: number;
-    points: number;
-    lastRewardedDate: string | null;
-  }[];
+  habitsToday: TodayHabit[];
 
-  habitsMore: {
-    id: string;
-    title: string;
-    description: string;
-    day: number;
-    category?: import("@/data/habits/types").PracticeCategory;
-  }[];
+  habitsMore: ExpiredHabit[];
 
   habitsLoaded: boolean;
   reloadHabits: () => Promise<void>;
@@ -196,8 +203,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Ref mirror so the mount-once AppState listener sees the current value.
   const todayKeyRef = useRef(todayKey);
 
-  const [habitsToday, setHabitsToday] = useState<any[]>([]);
-  const [habitsMore, setHabitsMore] = useState<any[]>([]);
+  const [habitsToday, setHabitsToday] = useState<TodayHabit[]>([]);
+  const [habitsMore, setHabitsMore] = useState<ExpiredHabit[]>([]);
   const [habitsLoaded, setHabitsLoaded] = useState(false);
 
   // Charisma score: AsyncStorage stays the persistent record (same keys as
@@ -373,8 +380,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     const todayStr = getTodayString();
 
-    const today: any[] = [];
-    const more: any[] = [];
+    const today: TodayHabit[] = [];
+    const more: ExpiredHabit[] = [];
 
     for (const h of active) {
       if (!isHabitExpired(h, todayStr)) {

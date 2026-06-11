@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
-import { useApp } from "@/context/AppContext";
+import { useApp, type TodayHabit } from "@/context/AppContext";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -144,7 +144,7 @@ export default function HomeScreen() {
     }
   };
 
-  const handleToggleHabit = async (habit: any) => {
+  const handleToggleHabit = async (habit: TodayHabit) => {
     // Award logic lives in AppContext (single points path — ROADMAP §5.1);
     // this screen only reacts to the outcome.
     const { dailyBonusAwarded } = await toggleHabit(habit.id);

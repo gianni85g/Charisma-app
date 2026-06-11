@@ -198,7 +198,7 @@
 
 ### 5.3 Type the habit state properly
 
-- **Status:** Todo
+- **Status:** Done (2026-06-11) — `TodayHabit`/`ExpiredHabit` types added to AppContext as `Pick`-projections of `ActiveHabit` from `data/habits/types.ts`; replaced `useState<any[]>` × 2, the inline interface object types, the local `any[]` arrays in `reloadHabits`, and `handleToggleHabit(habit: any)` in HomeScreen. `npx tsc --noEmit` clean.
 - **Priority:** Medium
 - **Risk:** Low
 - **Difficulty:** Low
