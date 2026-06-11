@@ -11,8 +11,8 @@
 - **State:** Single-user, offline-first, all persistence in AsyncStorage, no backend
 - **Migrated from Replit to local development** (see §9)
 - **Runs locally:** `npx expo start` — Metro bundles cleanly (1932 modules), zero TS errors in app source
-- **Tests:** Jest (`npm test`) covers pure scoring/date logic; `npm run test:timezones` sweeps UTC−12…+14. Screens/AsyncStorage flows untested (see §6.2)
-- **Known structural debt:** state split across React Context + raw AsyncStorage; no midnight-rollover handling; date parsing inconsistencies
+- **Tests:** Jest (`npm test`) covers pure scoring/date logic; `npm run test:timezones` sweeps UTC−12…+14. Screens/AsyncStorage flows untested
+- **Known structural debt:** state split across React Context + raw AsyncStorage (see §5); midnight rollover and date parsing fixed 2026-06-10 (§2.1, §2.2)
 
 ---
 
@@ -76,14 +76,15 @@
 
 ### 2.6 Android notification channel never created
 
-- **Status:** Todo
-- **Priority:** High (before any Android store build)
-- **Risk:** High on standalone Android builds — scheduled reminders can silently fail; masked in Expo Go which pre-creates a channel
+- **Status:** Done (2026-06-10) — `ensureAndroidChannel()` in `reminderService.ts` creates the `"default"` channel ("Daily reminders", high importance) before any scheduling.
+- **Priority:** ~~High~~ Low — downgraded after source review (2026-06-10). The original "silently fail" risk was overstated: expo-notifications 0.32.x falls back to an auto-created high-importance channel when the requested one doesn't exist, so reminders fire on standalone Android builds (confirmed by owner's release test). The real cost was cosmetic — the channel appeared as "Miscellaneous" in system notification settings and an error was logged per notification.
+- **Risk:** Low — polish only
 - **Difficulty:** Low
 - **Files:** `logic/reminders/reminderService.ts`
 - **Acceptance criteria:**
   - `Notifications.setNotificationChannelAsync("default", …)` called on Android before any scheduling
-  - Reminder fires on a standalone Android build (dev build or APK), not just Expo Go
+  - On a standalone Android build, app notification settings show "Daily reminders" instead of "Miscellaneous"
+- **Note (permission prompt):** the Android 13+ notification permission dialog is mandatory for any current Play Store build (target API requirement) and cannot be removed; earlier releases skipped it only because they targeted an older API level. The app already follows best practice — it prompts contextually when a reminder is toggled on (`context/AppContext.tsx` `updateReminder`), never at launch.
 
 ---
 
@@ -223,7 +224,7 @@
 
 ### 6.2 Add unit tests for pure logic
 
-- **Status:** Todo
+- **Status:** Done (2026-06-10) — Jest harness + tests for scoring/date/streak/rollover/lesson-step logic landed across the P1 fixes (`npm test`, `npm run test:timezones` sweeping UTC−12…+14); CLAUDE.md documents the test commands. Status had lagged the work.
 - **Priority:** High (locks in the P1 bug fixes)
 - **Risk:** Low
 - **Difficulty:** Medium (Jest + jest-expo setup from zero)

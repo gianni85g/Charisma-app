@@ -51,6 +51,19 @@ const ensureHandler = () => {
   handlerConfigured = true;
 };
 
+// Android 8+ requires an explicit channel; without this, expo-notifications
+// falls back to an auto-created channel named "Miscellaneous" in system
+// settings and logs an error per notification.
+let channelEnsured = false;
+const ensureAndroidChannel = async () => {
+  if (channelEnsured || Platform.OS !== "android") return;
+  await Notifications.setNotificationChannelAsync("default", {
+    name: "Daily reminders",
+    importance: Notifications.AndroidImportance.HIGH,
+  });
+  channelEnsured = true;
+};
+
 export async function loadReminderSettings(): Promise<ReminderSettings> {
   try {
     const raw = await AsyncStorage.getItem(STORAGE_KEY);
@@ -164,6 +177,7 @@ async function scheduleKind(
 ): Promise<void> {
   if (!isNotificationsSupported()) return;
   ensureHandler();
+  await ensureAndroidChannel();
   await cancelKind(kind);
   if (!config.enabled) return;
 
