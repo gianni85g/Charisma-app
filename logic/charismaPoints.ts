@@ -96,39 +96,31 @@ export async function getLastDailyEvalDate(): Promise<string | null> {
    LESSON COMPLETION
 ====================== */
 
+// Legacy parallel record of completed lessons (pre-§5.2). No longer written:
+// userProgress.completedDays is the single source of truth and
+// AppContext.completeDay guards the once-per-lesson award. The key is kept
+// readable for the one-time boot migration and is only deleted on reset, so
+// rolling back to an older build restores the old guard intact.
 const COMPLETED_LESSONS_KEY = "charisma30_completedLessons";
 
-async function getCompletedLessonSet(): Promise<Set<number>> {
+export async function readLegacyCompletedLessons(): Promise<unknown[]> {
   try {
     const stored = await AsyncStorage.getItem(COMPLETED_LESSONS_KEY);
-    return stored ? new Set(JSON.parse(stored)) : new Set();
+    const parsed = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return new Set();
+    return [];
   }
 }
 
-async function markLessonCompleted(day: number): Promise<boolean> {
-  try {
-    const completed = await getCompletedLessonSet();
-    if (completed.has(day)) return false; // Already completed
-    completed.add(day);
-    await AsyncStorage.setItem(COMPLETED_LESSONS_KEY, JSON.stringify([...completed]));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
+/**
+ * Awards lesson points unconditionally. NOT idempotent — the caller
+ * (AppContext.completeDay) must check userProgress.completedDays first.
+ */
 export async function addLessonPoints(
-  day: number,
-  amount: number = POINTS_PER_LESSON
+  amount: number = POINTS_PER_LESSON,
 ): Promise<number> {
   try {
-    const isNew = await markLessonCompleted(day);
-    if (!isNew) {
-      return await getTotalCharismaScore();
-    }
-
     const currentLesson = await getLessonPoints();
     const currentTotal = await getTotalCharismaScore();
 

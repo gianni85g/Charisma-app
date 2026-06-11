@@ -187,7 +187,7 @@
 
 ### 5.2 Unify the two "completed lessons" sources of truth
 
-- **Status:** Todo
+- **Status:** Done (2026-06-11) — `userProgress.completedDays` is now the single source of truth. The award guard moved from `charismaPoints.markLessonCompleted` (removed) into `AppContext.completeDay`, which persists `completedDays` to storage *before* awarding points (crash bias: under-award, never double-award). One-time boot migration (`logic/completedLessonsMigration.ts`, flag `charisma30_completedLessonsMigrated_v1`) unions the legacy `charisma30_completedLessons` record into `completedDays`; the legacy key is never deleted outside reset, so rolling back to an older build restores the old guard intact. 9 unit tests cover the pure reconcile (union, no-shrink, idempotency, invalid-entry filtering, currentDay bump).
 - **Priority:** Medium
 - **Risk:** Medium — needs a migration read for existing installs
 - **Difficulty:** Medium

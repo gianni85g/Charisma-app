@@ -19,8 +19,10 @@ import {
   getTotalCharismaScore,
   markDailyEvaluationDone,
   calculateCharismaLevel,
+  readLegacyCompletedLessons,
   type DailyEvalResult,
 } from "@/logic/charismaPoints";
+import { reconcileCompletedLessons } from "@/logic/completedLessonsMigration";
 
 // Lessons
 import { ALL_LESSONS, Lesson } from "@/data/lessons";
@@ -176,6 +178,10 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const PROGRESS_KEY = "charisma30_userProgress";
 const ONBOARDING_KEY = "charisma30_onboarding";
+// One-time §5.2 migration marker — merge of the legacy
+// "charisma30_completedLessons" record into userProgress.completedDays.
+const COMPLETED_LESSONS_MIGRATED_KEY =
+  "charisma30_completedLessonsMigrated_v1";
 
 const initialProgress: UserProgress = {
   completedDays: [],
@@ -345,12 +351,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const loadUserProgress = async () => {
     try {
       const stored = await AsyncStorage.getItem(PROGRESS_KEY);
-      if (stored) {
-        const parsed: UserProgress = {
-          ...initialProgress,
-          ...JSON.parse(stored),
-        };
-        setUserProgress(advanceDayForDate(parsed, getTodayString()));
+      let progress: UserProgress | null = stored
+        ? { ...initialProgress, ...JSON.parse(stored) }
+        : null;
+
+      // §5.2 one-time migration: merge the legacy completed-lessons record
+      // into completedDays so no completion state is lost for existing
+      // installs. The legacy key itself is left untouched (rollback safety).
+      const migrated = await AsyncStorage.getItem(
+        COMPLETED_LESSONS_MIGRATED_KEY,
+      );
+      if (migrated !== "true") {
+        const legacy = await readLegacyCompletedLessons();
+        const base = progress ?? initialProgress;
+        const result = reconcileCompletedLessons(
+          base.completedDays,
+          legacy,
+          base.currentDay,
+        );
+        if (result.changed) {
+          progress = {
+            ...base,
+            completedDays: result.completedDays,
+            currentDay: result.currentDay,
+          };
+          await AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+        }
+        await AsyncStorage.setItem(COMPLETED_LESSONS_MIGRATED_KEY, "true");
+      }
+
+      if (progress) {
+        setUserProgress(advanceDayForDate(progress, getTodayString()));
       }
     } finally {
       setIsLoading(false);
@@ -424,37 +455,46 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // ------------------------------------------------------
 
   const completeDay = async (day: number) => {
+    // completedDays is the single award guard (§5.2) — addLessonPoints is no
+    // longer idempotent on its own.
+    const isNewCompletion = !userProgress.completedDays.includes(day);
+
     await activateLessonHabits(day);
-    await enqueueScoreTask(async () => {
-      await addLessonPoints(day); // +10 permanent lesson points (idempotent)
-      await refreshScoreFromStorage();
-    });
-    await saveGlobalCompletionDate();
-    await reloadHabits();
 
     const todayStr = getTodayString();
+    const completed = isNewCompletion
+      ? [...userProgress.completedDays, day]
+      : userProgress.completedDays;
+    const dates = userProgress.completionDates.includes(todayStr)
+      ? userProgress.completionDates
+      : [...userProgress.completionDates, todayStr];
+    const streak = calculateCalendarStreak(dates, todayStr);
 
-    setUserProgress((prev) => {
-      const completed = prev.completedDays.includes(day)
-        ? prev.completedDays
-        : [...prev.completedDays, day];
+    const nextProgress: UserProgress = {
+      ...userProgress,
+      completedDays: completed,
+      completionDates: dates,
+      currentDay: day,
+      streakCount: streak,
+      longestStreak: Math.max(userProgress.longestStreak, streak),
+      lastCompletedDate: todayStr,
+    };
 
-      const dates = prev.completionDates.includes(todayStr)
-        ? prev.completionDates
-        : [...prev.completionDates, todayStr];
+    // Persist the canonical record BEFORE awarding points: a crash in
+    // between can only under-award (same bias as the old guard), never
+    // double-award on retry.
+    await AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(nextProgress));
+    setUserProgress(nextProgress);
 
-      const streak = calculateCalendarStreak(dates, todayStr);
+    if (isNewCompletion) {
+      await enqueueScoreTask(async () => {
+        await addLessonPoints(); // +10 permanent lesson points
+        await refreshScoreFromStorage();
+      });
+    }
 
-      return {
-        ...prev,
-        completedDays: completed,
-        completionDates: dates,
-        currentDay: day,
-        streakCount: streak,
-        longestStreak: Math.max(prev.longestStreak, streak),
-        lastCompletedDate: todayStr,
-      };
-    });
+    await saveGlobalCompletionDate();
+    await reloadHabits();
   };
 
   // ------------------------------------------------------
@@ -541,6 +581,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await AsyncStorage.multiRemove([
       PROGRESS_KEY,
       ONBOARDING_KEY,
+      COMPLETED_LESSONS_MIGRATED_KEY,
       "charisma30_highestSeenLevel",
     ]);
 
