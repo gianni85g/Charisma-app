@@ -42,12 +42,19 @@ export function DailyHabitCard({
   return (
     <Pressable
       onPress={onToggle}
-      style={[
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: completed }}
+      accessibilityLabel={habit.title}
+      style={({ pressed }) => [
         styles.card,
         {
-          backgroundColor: theme.backgroundDefault,
-          borderColor: theme.border,
-          opacity: completed ? 0.7 : 1,
+          backgroundColor: completed
+            ? getColorWithAlpha(theme.success, 0.08)
+            : theme.backgroundDefault,
+          borderColor: completed
+            ? getColorWithAlpha(theme.success, 0.3)
+            : theme.border,
+          opacity: pressed ? 0.85 : 1,
         },
       ]}
     >
@@ -56,8 +63,8 @@ export function DailyHabitCard({
         style={[
           styles.checkbox,
           {
-            borderColor: completed ? theme.primary : theme.border,
-            backgroundColor: completed ? theme.primary : "transparent",
+            borderColor: completed ? theme.success : theme.border,
+            backgroundColor: completed ? theme.success : "transparent",
           },
         ]}
       >
@@ -66,15 +73,7 @@ export function DailyHabitCard({
 
       {/* CONTENT */}
       <View style={styles.content}>
-        <ThemedText
-          style={[
-            styles.title,
-            {
-              color: theme.text,
-              textDecorationLine: completed ? "line-through" : "none",
-            },
-          ]}
-        >
+        <ThemedText style={[styles.title, { color: theme.text }]}>
           {habit.title}
         </ThemedText>
 
@@ -90,7 +89,10 @@ export function DailyHabitCard({
           style={styles.sourceLink}
         >
           <Feather name="arrow-up-right" size={11} color={theme.primary} />
-          <ThemedText style={[styles.sourceText, { color: theme.primary }]}>
+          <ThemedText
+            style={[styles.sourceText, { color: theme.primary }]}
+            numberOfLines={1}
+          >
             Day {habit.day}
             {lessonTitle ? ` · ${lessonTitle}` : ""}
           </ThemedText>
@@ -105,10 +107,20 @@ export function DailyHabitCard({
         <View
           style={[
             styles.pointsPill,
-            { backgroundColor: getColorWithAlpha(theme.primary, 0.12) },
+            {
+              backgroundColor: getColorWithAlpha(
+                completed ? theme.success : theme.primary,
+                0.12,
+              ),
+            },
           ]}
         >
-          <ThemedText style={[styles.pointsText, { color: theme.primary }]}>
+          <ThemedText
+            style={[
+              styles.pointsText,
+              { color: completed ? theme.success : theme.primary },
+            ]}
+          >
             +{points} pts
           </ThemedText>
         </View>
@@ -136,7 +148,8 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   rightCol: {
-    width: 52,
+    minWidth: 52,
+    flexShrink: 0,
     alignItems: "center",
     gap: 6,
     marginTop: 2,
@@ -169,6 +182,7 @@ const styles = StyleSheet.create({
   sourceText: {
     fontSize: 12,
     fontWeight: "500",
+    flexShrink: 1,
   },
   pointsPill: {
     alignSelf: "stretch",

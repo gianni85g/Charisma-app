@@ -109,8 +109,8 @@ function ActiveCard({
 
         <View style={styles.activeTopRow}>
           <View style={styles.moduleBadge}>
-            <ThemedText style={styles.moduleBadgeText}>
-              {mod.name.toUpperCase()} · DAY {lesson.day} OF 30
+            <ThemedText style={styles.moduleBadgeText} numberOfLines={1}>
+              {mod.name.toUpperCase()}
             </ThemedText>
           </View>
           <View style={styles.pointsPill}>
@@ -125,7 +125,9 @@ function ActiveCard({
           {lesson.skillName ? (
             <View style={styles.skillInline}>
               <Feather name="target" size={12} color="rgba(255,255,255,0.75)" />
-              <ThemedText style={styles.skillInlineText}>{lesson.skillName}</ThemedText>
+              <ThemedText style={styles.skillInlineText} numberOfLines={1}>
+                {lesson.skillName}
+              </ThemedText>
             </View>
           ) : null}
           {lesson.estimatedDurationMinutes ? (
@@ -147,6 +149,7 @@ function ActiveCard({
             <ThemedText style={[styles.buttonText, { color: mod.accent }]}>
               Start Day {lesson.day}
             </ThemedText>
+            <Feather name="arrow-right" size={18} color={mod.accent} />
           </View>
         </View>
       </LinearGradient>
@@ -314,6 +317,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
+    flexShrink: 1,
   },
   moduleBadgeText: {
     fontSize: 10,
@@ -329,6 +333,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
+    flexShrink: 0,
   },
   pointsPillText: {
     fontSize: 11,
@@ -336,25 +341,30 @@ const styles = StyleSheet.create({
     color: "#fff",
   },
   activeTitle: {
-    fontSize: 20,
-    fontWeight: "600",
+    fontSize: 26,
+    lineHeight: 30,
+    fontWeight: "700",
     color: "#fff",
   },
   metaRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: Spacing.md,
+    flexWrap: "wrap",
+    columnGap: Spacing.md,
+    rowGap: 4,
     marginTop: 4,
   },
   skillInline: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
+    flexShrink: 1,
   },
   skillInlineText: {
     fontSize: 13,
     fontWeight: "500",
     color: "rgba(255,255,255,0.75)",
+    flexShrink: 1,
   },
   identitySection: {
     marginTop: Spacing.sm + 2,
@@ -383,12 +393,15 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: "#fff",
-    paddingVertical: 11,
+    minHeight: Spacing.buttonHeight,
     borderRadius: BorderRadius.medium,
+    flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.sm,
   },
   buttonText: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "600",
   },
 
@@ -464,6 +477,7 @@ const styles = StyleSheet.create({
   upNextSkillText: {
     fontSize: 13,
     fontWeight: "500",
+    flexShrink: 1,
   },
   lockedTeaserSection: {
     marginBottom: 10,
