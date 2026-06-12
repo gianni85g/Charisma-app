@@ -278,6 +278,7 @@
 
 ### 7.2 Premium Content Perception — P1
 
+- **Status:** Phase 1 audit done (2026-06-12) — full report in `docs/7.2-video-audit.md`. Headline: 110 unique videos (223 refs, all YouTube, every lesson has 1–4), 63 channels with heavy concentration (Alexander Lyon 20%, TED family 9%), **2 broken links (days 12, 28)**, 1 mislabeled manipulation-framed video (day 9), 3 repost-channel links — ~6 URL swaps are content-only quick wins. Framing confirmed as the core issue: bare "Video Resources" header + external-link buttons that boot users into YouTube; no rationale, attribution, or duration shown. Phase 2 (presentation reframe) recommendations in the report.
 - **Problem statement:** Some users feel disappointed encountering public YouTube content inside a paid product — external links read as "free content resold."
 - **User impact:** High — perceived value drops at exactly the moment a user engages most deeply (opening lesson resources).
 - **Business impact:** High — refund risk and review damage for a paid app; perception, not content quality, is the issue.
