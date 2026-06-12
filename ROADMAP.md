@@ -267,6 +267,7 @@
 
 ### 7.1 Clarify 30-Day Transformation & Outcomes — P1
 
+- **Status:** Design done (2026-06-11) — three approaches explored: A "Promise Arc" (outcome-led copy on onboarding/module-boundary modals/Day-30 screen), B "Identity Ladder" (becoming-statements as the spine, builds on the authored `identityFrame`s), C "Measured Transformation" (baseline + before/after, = 7.1 designed with 7.5). **Direction: A now, B next cycle, C with §7.5.** Final copy deck + verified implementation plan for A: `docs/7.1-promise-arc.md`. Whole-journey promise: "In 30 days you stop performing charisma and start living it." Implementation pending.
 - **Problem statement:** Users do not clearly understand what they will achieve after 30 days. Onboarding sells daily activity, not outcomes; no milestone or transformation framing exists anywhere in the journey.
 - **User impact:** High — unclear expectations undermine motivation from Day 1 and drive early drop-off.
 - **Business impact:** High — expectation-setting is the cheapest retention lever available, and for a paid product it directly affects reviews and refunds.
