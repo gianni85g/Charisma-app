@@ -22,6 +22,7 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getColorWithAlpha } from "@/utils/color";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 import { Step, ContentBlock } from "@/data/lessons/types";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -186,6 +187,8 @@ export default function LessonScreen() {
     );
   }
 
+  const mod = getModuleVisual(lesson.day);
+
   const totalSteps = lesson.steps?.length || 0;
   const completedCount = completedSteps.length;
   const allStepsCompleted = completedCount === totalSteps;
@@ -251,24 +254,29 @@ export default function LessonScreen() {
               },
             ]}
           >
-            <ThemedText type="h2" style={styles.title}>
-              Day {lesson.day}: {lesson.title}
-            </ThemedText>
+            <View style={styles.headerTitleBlock}>
+              <ThemedText style={[styles.moduleKicker, { color: mod.accent }]}>
+                {mod.name.toUpperCase()} · DAY {lesson.day}
+              </ThemedText>
+              <ThemedText type="h2" style={styles.title}>
+                {lesson.title}
+              </ThemedText>
+            </View>
             <ThemedText
               style={[styles.description, { color: theme.textSecondary }]}
             >
               {lesson.description}
             </ThemedText>
             {lesson.skillName ? (
-              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha(theme.primary, 0.06) }]}>
-                <Feather name="target" size={14} color={theme.primary} />
+              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha(mod.accent, 0.06) }]}>
+                <Feather name="target" size={14} color={mod.accent} />
                 <ThemedText style={[styles.metaLabel, { color: theme.textSecondary }]}>Skill Today</ThemedText>
-                <ThemedText style={[styles.metaValue, { color: theme.primary }]}>{lesson.skillName}</ThemedText>
+                <ThemedText style={[styles.metaValue, { color: mod.accent }]}>{lesson.skillName}</ThemedText>
               </View>
             ) : null}
             {lesson.identityFrame ? (
-              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha("#10B981", 0.06) }]}>
-                <Feather name="user" size={14} color="#10B981" />
+              <View style={[styles.metaRow, { backgroundColor: getColorWithAlpha(mod.accent, 0.06) }]}>
+                <Feather name="user" size={14} color={mod.accent} />
                 <ThemedText style={[styles.metaLabel, { color: theme.textSecondary }]}>Who You Are Becoming</ThemedText>
                 <ThemedText style={[styles.metaValueWrap, { color: theme.text }]}>{lesson.identityFrame}</ThemedText>
               </View>
@@ -422,7 +430,7 @@ export default function LessonScreen() {
           {lesson.videos?.length ? (
             <View style={{ gap: Spacing.md }}>
               <ThemedText style={styles.sectionTitle}>
-                Video Resources
+                Hand-picked for this skill
               </ThemedText>
 
               {lesson.videos.map((video, index) => (
@@ -437,10 +445,10 @@ export default function LessonScreen() {
 
           {/* IDENTITY SHIFT */}
           {lesson.identityShift ? (
-            <View style={[styles.identityShiftCard, { backgroundColor: getColorWithAlpha(theme.primary, 0.06), borderColor: getColorWithAlpha(theme.primary, 0.15) }]}>
+            <View style={[styles.identityShiftCard, { backgroundColor: getColorWithAlpha(mod.accent, 0.06), borderColor: getColorWithAlpha(mod.accent, 0.15) }]}>
               <View style={styles.identityShiftHeader}>
-                <Feather name="refresh-cw" size={16} color={theme.primary} />
-                <ThemedText style={[styles.sectionTitle, { color: theme.primary }]}>Identity Shift</ThemedText>
+                <Feather name="refresh-cw" size={16} color={mod.accent} />
+                <ThemedText style={[styles.sectionTitle, { color: mod.accent }]}>Identity Shift</ThemedText>
               </View>
               <ThemedText style={[styles.identityShiftText, { color: theme.text }]}>
                 {lesson.identityShift}
@@ -531,6 +539,12 @@ const styles = StyleSheet.create({
     gap: 12,
   },
 
+  headerTitleBlock: { gap: 4 },
+  moduleKicker: {
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 1.2,
+  },
   title: { fontSize: 20, fontWeight: "700", lineHeight: 28 },
   description: { fontSize: 14, lineHeight: 22 },
 

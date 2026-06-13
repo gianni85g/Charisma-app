@@ -48,6 +48,13 @@ export const Colors = {
   },
 };
 
+// Accessible text/icon colors for use ON the warning/success tints. The theme
+// warning (#F59E0B) and success (#10B981) tokens fail 4.5:1 contrast as text on
+// their own light fills, so these darkened variants are used for streak/bonus
+// labels instead. Shared by HomeScreen and ProgressScreen.
+export const AccessibleAmber = "#B45309"; // darkened amber — on warning tint
+export const AccessibleEmerald = "#047857"; // darkened emerald — on success tint
+
 export const Spacing = {
   xs: 4,
   sm: 8,

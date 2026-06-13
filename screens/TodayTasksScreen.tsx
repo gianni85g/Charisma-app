@@ -282,14 +282,21 @@ export default function TodayTasksScreen() {
                             navigation.navigate("Lesson", { day: habit.day })
                           }
                           hitSlop={6}
+                          style={styles.sourceLink}
                         >
+                          <Feather
+                            name="arrow-up-right"
+                            size={11}
+                            color={theme.textSecondary}
+                          />
                           <ThemedText
                             style={[
                               styles.sourceLabel,
                               { color: theme.textSecondary },
                             ]}
+                            numberOfLines={1}
                           >
-                            {"↑ "}Day {habit.day}
+                            Day {habit.day}
                             {lessonTitle ? ` · ${lessonTitle}` : ""}
                           </ThemedText>
                         </Pressable>
@@ -465,10 +472,16 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     marginTop: 4,
   },
-  sourceLabel: {
-    fontSize: 12,
+  sourceLink: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
     marginTop: 6,
     opacity: 0.7,
+  },
+  sourceLabel: {
+    fontSize: 12,
+    flexShrink: 1,
   },
   divider: {
     height: StyleSheet.hairlineWidth,

@@ -4,7 +4,8 @@ import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
-import { Button } from "./Button"; 
+import { Button } from "./Button";
+import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 
 interface CompletionModalProps {
   visible: boolean;
@@ -12,15 +13,6 @@ interface CompletionModalProps {
   skillName?: string;
   onContinue: () => void;
 }
-
-const QUOTES = [
-  "Every small step builds lasting confidence.",
-  "You're becoming more charismatic every day.",
-  "Consistency is the key to transformation.",
-  "Your presence is growing stronger.",
-  "Keep showing up—you've got this.",
-  "Progress over perfection, always.",
-];
 
 export function CompletionModal({
   visible,
@@ -30,7 +22,8 @@ export function CompletionModal({
 }: CompletionModalProps) {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const quote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  const quote =
+    QUOTES_ARCHIVE[Math.floor(Math.random() * QUOTES_ARCHIVE.length)];
 
   return (
     <Modal

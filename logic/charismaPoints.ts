@@ -252,6 +252,40 @@ export function getCurrentLevelThreshold(totalScore: number): number {
   return LEVEL_THRESHOLDS[level - 1] || 0;
 }
 
+/**
+ * Single source of truth for the level progress bar. Both HomeScreen's
+ * ThirtyDayArc and ProgressScreen derived these values inline with slightly
+ * different formulas; this consolidates them so they can't drift.
+ */
+export interface LevelProgress {
+  /** Points threshold at the start of the current level. */
+  base: number;
+  /** Points threshold to reach the next level. */
+  next: number;
+  /** Points span of the current level (>= 1). */
+  span: number;
+  /** Points earned within the current level. */
+  earned: number;
+  /** Points remaining to the next level (0 at max). */
+  pointsToNext: number;
+  /** True when at the maximum level. */
+  isMax: boolean;
+  /** Fill fraction for the progress bar, clamped to 0..1. */
+  fraction: number;
+}
+
+export function getLevelProgress(totalScore: number): LevelProgress {
+  const level = calculateCharismaLevel(totalScore);
+  const isMax = level >= 5;
+  const base = getCurrentLevelThreshold(totalScore);
+  const next = getNextLevelThreshold(totalScore);
+  const span = Math.max(1, next - base);
+  const earned = Math.max(0, totalScore - base);
+  const pointsToNext = getPointsForNextLevel(totalScore);
+  const fraction = isMax ? 1 : Math.min(1, earned / span);
+  return { base, next, span, earned, pointsToNext, isMax, fraction };
+}
+
 /* ======================
    HELPERS
 ====================== */

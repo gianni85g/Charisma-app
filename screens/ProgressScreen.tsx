@@ -10,13 +10,9 @@ import { LockedLessonModal } from "@/components/LockedLessonModal";
 
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius } from "@/constants/theme";
+import { Spacing, BorderRadius, AccessibleAmber } from "@/constants/theme";
 
-import {
-  getCharismaTitle,
-  getNextLevelThreshold,
-  getCurrentLevelThreshold,
-} from "@/logic/charismaPoints";
+import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 import { trainingStages } from "@/data/trainingStages";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -140,11 +136,11 @@ export default function ProgressScreen() {
     });
   }, [completedDays, currentDay]);
 
-  const nextThreshold = getNextLevelThreshold(points);
-  const currentThreshold = getCurrentLevelThreshold(points);
-  const levelSpan = Math.max(1, nextThreshold - currentThreshold);
-  const levelEarned = Math.max(0, points - currentThreshold);
-  const levelPct = level >= 5 ? 1 : Math.min(1, levelEarned / levelSpan);
+  const {
+    earned: levelEarned,
+    span: levelSpan,
+    fraction: levelPct,
+  } = getLevelProgress(points);
 
   return (
     <>
@@ -161,7 +157,7 @@ export default function ProgressScreen() {
             <ThemedText style={[styles.kicker, { color: theme.primary }]}>
               PROGRESS
             </ThemedText>
-            <ThemedText type="h1" style={styles.title}>Your Journey</ThemedText>
+            <ThemedText type="h1" style={styles.title}>Your Charisma Journey</ThemedText>
             <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
               Track your growth across the 30 days
             </ThemedText>
@@ -187,7 +183,7 @@ export default function ProgressScreen() {
 
               <View style={styles.streakGroup}>
                 <View style={styles.streakItem}>
-                  <Feather name="zap" size={12} color={theme.warning} />
+                  <Feather name="zap" size={12} color={AccessibleAmber} />
                   <ThemedText style={styles.streakItemValue}>
                     {currentStreak}
                   </ThemedText>

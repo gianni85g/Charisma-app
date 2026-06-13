@@ -7,7 +7,12 @@ import { useApp, type TodayHabit } from "@/context/AppContext";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { MainTabParamList } from "@/navigation/MainTabNavigator";
-import { Spacing, BorderRadius } from "@/constants/theme";
+import {
+  Spacing,
+  BorderRadius,
+  AccessibleAmber,
+  AccessibleEmerald,
+} from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
@@ -33,11 +38,10 @@ import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 
-// Darkened amber/emerald for text on warning/success tints — the theme's
-// warning and success tokens fail 4.5:1 contrast when used as text on
-// their own light fills.
-const STREAK_TEXT_COLOR = "#B45309";
-const BONUS_TEXT_COLOR = "#047857";
+// Local aliases for the shared accessible-on-tint tokens (constants/theme.ts).
+// The theme warning/success tokens fail 4.5:1 as text on their own light fills.
+const STREAK_TEXT_COLOR = AccessibleAmber;
+const BONUS_TEXT_COLOR = AccessibleEmerald;
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -332,7 +336,7 @@ export default function HomeScreen() {
             </View>
           ) : null}
 
-          {/* THE 30-DAY ARC */}
+          {/* YOUR CHARISMA JOURNEY */}
           <View style={{ marginTop: Spacing.sm + 4 }}>
             <ThirtyDayArc
               level={charismaLevel}

@@ -154,7 +154,8 @@ export default function AboutScreen() {
           >
             Charisma is a structured 30-day journey designed to help you build
             presence, confidence, emotional intelligence, and communication
-            mastery through daily lessons and exercises.
+            mastery through daily lessons and exercises. It unfolds in three
+            stages — Presence, Expression, and Connection.
           </ThemedText>
         </View>
 

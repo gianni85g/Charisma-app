@@ -222,7 +222,7 @@ export function StepModal({
                 <ThemedText
                   style={[styles.videoLabel, { color: theme.textSecondary }]}
                 >
-                  Video Resources
+                  Hand-picked for this skill
                 </ThemedText>
                 {videos.map((v, i) => (
                   <VideoButton key={i} url={v.url} label={v.label} />

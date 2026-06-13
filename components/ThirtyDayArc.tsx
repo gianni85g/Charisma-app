@@ -7,12 +7,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { trainingStages } from "@/data/trainingStages";
 import { getColorWithAlpha } from "@/utils/color";
-import {
-  getCharismaTitle,
-  getCurrentLevelThreshold,
-  getNextLevelThreshold,
-  getPointsForNextLevel,
-} from "@/logic/charismaPoints";
+import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 
 interface ThirtyDayArcProps {
   level: number;
@@ -32,16 +27,11 @@ export function ThirtyDayArc({
   const { theme } = useTheme();
 
   const title = getCharismaTitle(level);
-  const isMaxLevel = level >= 5;
-  const baseThreshold = getCurrentLevelThreshold(score);
-  const nextThreshold = getNextLevelThreshold(score);
-  const pointsToNext = getPointsForNextLevel(score);
-  const levelFraction = isMaxLevel
-    ? 1
-    : Math.min(
-        1,
-        Math.max(0, (score - baseThreshold) / (nextThreshold - baseThreshold)),
-      );
+  const {
+    fraction: levelFraction,
+    pointsToNext,
+    isMax: isMaxLevel,
+  } = getLevelProgress(score);
   const levelCaption = isMaxLevel
     ? "Max level"
     : `${pointsToNext} to Lv ${level + 1}`;
