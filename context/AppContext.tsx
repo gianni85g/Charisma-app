@@ -48,6 +48,12 @@ import { advanceDayForDate } from "@/logic/dayRollover";
 import { clearAllLessonStepKeys } from "@/logic/lessonSteps";
 import { calculateCalendarStreak } from "@/logic/streak";
 import { evaluateDayStatus } from "@/logic/dailyEvaluation";
+import {
+  recordOpen,
+  recordEvent,
+  recordCounter,
+  clearMetrics,
+} from "@/logic/metrics";
 
 // Lesson lock utilities
 import {
@@ -244,6 +250,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // ------------------------------------------------------
 
   useEffect(() => {
+    recordOpen();
     loadUserProgress();
     loadOnboardingState();
     enqueueScoreTask(refreshScoreFromStorage);
@@ -264,6 +271,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) => {
       if (state !== "active") return;
+      recordOpen();
 
       const newToday = getTodayString();
       if (newToday === todayKeyRef.current) return;
@@ -487,6 +495,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setUserProgress(nextProgress);
 
     if (isNewCompletion) {
+      recordCounter("lessons_completed");
+      if (day === 1) recordEvent("day1_complete");
       await enqueueScoreTask(async () => {
         await addLessonPoints(); // +10 permanent lesson points
         await refreshScoreFromStorage();
@@ -564,6 +574,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const completeOnboarding = async () => {
     setHasCompletedOnboarding(true);
     await AsyncStorage.setItem(ONBOARDING_KEY, "true");
+    recordEvent("onboarding_complete");
   };
 
   const resetProgress = async () => {
@@ -577,6 +588,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
     await clearLessonCompletionDate();
     await clearAllLessonStepKeys();
+    await clearMetrics();
 
     await AsyncStorage.multiRemove([
       PROGRESS_KEY,
