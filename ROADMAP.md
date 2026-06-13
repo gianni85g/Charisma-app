@@ -2,6 +2,7 @@
 
 > Generated from full codebase review (2026-06-10). App code unchanged — this file tracks planned work only.
 > Updated 2026-06-10: added §7 Feedback-Driven Initiatives from recurring user feedback review.
+> Updated 2026-06-12: §7.6 home screen redesign shipped; §7.2 Phase 1 URL inventory complete.
 
 ---
 
@@ -254,16 +255,16 @@
 
 ### Prioritization summary
 
-| Initiative | User impact | Retention impact | Strategic value | Priority |
-|---|---|---|---|---|
-| 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 |
-| 7.2 Premium content perception | High | High | High | P1 |
-| 7.3 Localization strategy (IT first) | Med–High | Medium | High | P1/P2 |
-| 7.4 Learning journey continuity | Medium | High | Medium | P2 |
-| 7.5 Baseline assessment system | Medium | High | Medium | P2 |
-| 7.6 Home screen simplification | Medium | Medium | Medium | P2 |
-| 7.7 Favorites / save for later | Low–Med | Low–Med | Low | P3 |
-| 7.8 Visual identity refresh | Low | Low | Medium | P3 |
+| Initiative | User impact | Retention impact | Strategic value | Priority | Status |
+|---|---|---|---|---|---|
+| 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 | Design done — implementation pending |
+| 7.2 Premium content perception | High | High | High | P1 | Phase 1 done — Phase 2 pending |
+| 7.3 Localization strategy (IT first) | Med–High | Medium | High | P1/P2 | Todo |
+| 7.4 Learning journey continuity | Medium | High | Medium | P2 | Todo |
+| 7.5 Baseline assessment system | Medium | High | Medium | P2 | Todo |
+| 7.6 Home screen simplification | Medium | Medium | Medium | P2 | **Phase 1 done (2026-06-12)** |
+| 7.7 Favorites / save for later | Low–Med | Low–Med | Low | P3 | Todo |
+| 7.8 Visual identity refresh | Low | Low | Medium | P3 | Todo |
 
 ### 7.1 Clarify 30-Day Transformation & Outcomes — P1
 
@@ -278,7 +279,7 @@
 
 ### 7.2 Premium Content Perception — P1
 
-- **Status:** Phase 1 audit done (2026-06-12) — full report in `docs/7.2-video-audit.md`. Headline: 110 unique videos (223 refs, all YouTube, every lesson has 1–4), 63 channels with heavy concentration (Alexander Lyon 20%, TED family 9%), **2 broken links (days 12, 28)**, 1 mislabeled manipulation-framed video (day 9), 3 repost-channel links — ~6 URL swaps are content-only quick wins. Framing confirmed as the core issue: bare "Video Resources" header + external-link buttons that boot users into YouTube; no rationale, attribution, or duration shown. Phase 2 (presentation reframe) recommendations in the report.
+- **Status:** Phase 1 audit + URL inventory done (2026-06-12) — full report in `docs/7.2-video-audit.md`. Headline: 110 unique videos (223 refs, all YouTube, every lesson has 1–4), 63 channels with heavy concentration (Alexander Lyon 20%, TED family 9%), **2 broken links (days 12, 28)**, 1 mislabeled manipulation-framed video (day 9), 3 repost-channel links — ~6 URL swaps are content-only quick wins. All 110 video URLs now inventoried in the appendix with broken/flagged items annotated inline. Framing confirmed as the core issue: bare "Video Resources" header + external-link buttons that boot users into YouTube; no rationale, attribution, or duration shown. Phase 2 (presentation reframe) recommendations in the report. **Phase 2 pending: fix 6 broken/flagged URLs in lesson data + presentation reframe in `VideoButton.tsx`.**
 - **Problem statement:** Some users feel disappointed encountering public YouTube content inside a paid product — external links read as "free content resold."
 - **User impact:** High — perceived value drops at exactly the moment a user engages most deeply (opening lesson resources).
 - **Business impact:** High — refund risk and review damage for a paid app; perception, not content quality, is the issue.
@@ -319,11 +320,19 @@
 
 ### 7.6 Home Screen Simplification — P2
 
+- **Status:** Phase 1 redesign shipped (2026-06-12). Full Mission Brief / Hybrid (Concept D) design implemented:
+  - Header: "DAY N OF 30 · MODULE" label + amber streak chip; 2-line greeting with `flex:1` name guard; indigo pull-quote bar
+  - `CurrentLessonCard` — gradient hero with module theming (`getModuleVisual`), module badge, +pts pill, `identityFrame` copy, `minHeight: 52` CTA button with arrow; completed state shows success-green header + "Review" ghost button + "UP NEXT" teaser or locked-teaser section
+  - `ThirtyDayArc` — replaced JourneyStrip; shows 3-stage rows (check/play/lock icons, tinted active row), bottom level-progress bar wired to `getCurrentLevelThreshold`/`getNextLevelThreshold`, `scoreDelta` animation
+  - `DailyHabitCard` — success-green completed state (tinted bg + border + checkbox), points pill turns green; all flex collisions resolved
+  - All flex layout collisions fixed (`flex:1` / `flexShrink:0` / `flexWrap:wrap` audit across all rows)
+  - Accessibility: `accessibilityRole`/`accessibilityLabel`/`accessibilityHint` on all interactive elements
+  - §3.4 partially addressed: `ThirtyDayArc` extracted as a standalone component (remaining: `LevelUpModal`, `CelebrationModal` from HomeScreen)
 - **Problem statement:** Users report the home screen feels crowded and unclear — level, points, streak, module pills, phase bar, lesson card, daily practice list, and library link all compete on one screen.
 - **User impact:** Medium — affects every session, hits new users hardest (onboarding friction).
 - **Business impact:** Medium — clarity of the first screen shapes day-one impressions and time-to-first-lesson.
-- **Priority:** P2
-- **Suggested implementation phase:** Phase 1: UX audit — what does a Day-1 user actually need? (Likely: today's lesson + start button; everything else is secondary.) Phase 2: redesign with progressive disclosure. **Execute together with roadmap §3.4** (HomeScreen decomposition, 780 lines) — one restructuring pass, not two.
+- **Priority:** P2 → **Done (Phase 1)**
+- **Remaining:** §3.4 full decomposition (extract `LevelUpModal`, `CelebrationModal` from HomeScreen to finish the ~300-line target); measurement Phase 0 for time-to-start metric.
 - **Success metrics:** Time-to-first-lesson-start for new users; reduction of "confusing/crowded" feedback themes.
 - **Dependencies:** Roadmap §3.4; a design pass before code; measurement Phase 0 for the time-to-start metric.
 
@@ -374,3 +383,24 @@
 | `README.md` with local dev instructions (`npx expo start`, not `npm run dev`) | Done | 2026-06-10 |
 | `react-native-svg` aligned with Expo SDK 54 (15.15.3 → 15.12.1) | Done | 2026-06-10 |
 | Replit files retained (`.replit`, `scripts/build.js`, `post-merge.sh`) — removal deferred | Todo | — |
+
+---
+
+## 10. Video Library Simplification (Future Editorial Pass)
+
+- **Status:** Todo — not started. Captured for later; no action needed now.
+- **Priority:** Very low. Revisit only after the current UX, onboarding, journey continuity (§7.4), and Promise Arc (§7.1) work is complete.
+- **Context:** The video audit (§7.2, `docs/7.2-video-audit.md`) is complete and all current videos are intentional. There is no immediate need to replace, remove, or re-curate videos unless a link becomes broken.
+- **Goal:** Evaluate whether the current video load per lesson is too high from a user-experience perspective. Some lessons contain up to four videos, which may create decision fatigue or reduce completion rates.
+- **Future exercise — for each lesson, review the existing videos and determine:**
+  1. If a user watched only one video, which would provide the highest value?
+  2. Which video should be considered the primary recommendation?
+  3. Which videos add genuinely different perspectives versus repeating the same lesson?
+  4. Whether the lesson could be reduced from 3–4 videos to 1–2 carefully selected videos.
+- **Principles:**
+  - Preserve editorial control.
+  - Do not replace videos simply because alternatives exist.
+  - Do not treat audit findings as mandatory changes.
+  - Prioritize quality and relevance over quantity.
+  - Consider introducing a structure such as **Recommended** / **Go Deeper**.
+- **Relationship to other work:** A presentation-only refinement that sits downstream of §7.2 Phase 2 (video presentation reframe). The per-lesson `videos` arrays in `data/lessons/day*.ts` are the only data touched; no engine or schema change unless a Recommended/Go Deeper split is adopted (would add an optional grouping field).
