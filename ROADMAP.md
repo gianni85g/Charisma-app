@@ -3,6 +3,7 @@
 > Generated from full codebase review (2026-06-10). App code unchanged — this file tracks planned work only.
 > Updated 2026-06-10: added §7 Feedback-Driven Initiatives from recurring user feedback review.
 > Updated 2026-06-12: §7.6 home screen redesign shipped; §7.2 Phase 1 URL inventory complete.
+> Updated 2026-06-13: Waves 0–3 alignment shipped (recorded in §7.6, §7.4, §3.4); onboarding discovery → Hybrid "First Rep" (§7.1, deferred); new tracked items §12 Measurement Phase 0 and §13 Day-30 / Post-Program Experience; §10 video reduction and §11 Charisma Tools remain deferred/discovery.
 
 ---
 
@@ -126,14 +127,15 @@
 
 ### 3.4 Decompose oversized screens
 
-- **Status:** Todo
+- **Status:** Partially done (2026-06-13) — HomeScreen extractions complete; Progress/Profile/Lesson pending.
 - **Priority:** Low
 - **Risk:** Low — mechanical extraction, no behavior change
 - **Difficulty:** Medium (mostly volume)
-- **Files:** `screens/HomeScreen.tsx` (780 lines → extract `LevelUpModal`, `CelebrationModal`, `JourneyCard`), `screens/ProgressScreen.tsx` (715), `screens/ProfileScreen.tsx` (557)
+- **Done:** `screens/HomeScreen.tsx` — `ThirtyDayArc` (the JourneyCard), `LevelUpModal`, and `CelebrationModal` extracted to `components/` (HomeScreen now well under the original 780 lines).
+- **Remaining:** `screens/ProgressScreen.tsx` (~715), `screens/ProfileScreen.tsx` (~557), and `screens/LessonScreen.tsx` (~660 — not previously listed; also the home for the deferred full module-themed lesson hero from Wave 1).
 - **Acceptance criteria:**
-  - HomeScreen under ~300 lines; extracted components have typed props
-  - Visual behavior unchanged (manual smoke test of all three Home card states)
+  - Each oversized screen under ~300 lines; extracted components have typed props
+  - Visual behavior unchanged (manual smoke test)
 
 ---
 
@@ -251,7 +253,7 @@
 
 > Source: recurring user feedback review (2026-06-10). **Download-related complaints are excluded** — they appear resolved in current builds; re-open only if new reports arrive.
 >
-> **Cross-cutting dependency — measurement:** the app is offline-first with no analytics/telemetry. The success metrics below are not measurable today; each initiative that depends on behavioral metrics needs either lightweight local instrumentation, an in-app survey prompt, or store-review theme tracking first. Treat that as "Phase 0" wherever metrics are listed.
+> **Cross-cutting dependency — measurement:** the app is offline-first with no analytics/telemetry. The success metrics below are not measurable today; each initiative that depends on behavioral metrics needs either lightweight local instrumentation, an in-app survey prompt, or store-review theme tracking first. Treat that as "Phase 0" wherever metrics are listed. **Now tracked as a discrete item — see §12 Measurement Phase 0.**
 
 ### Prioritization summary
 
@@ -260,7 +262,7 @@
 | 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 | Design done — implementation pending |
 | 7.2 Premium content perception | High | High | High | P1 | Phase 1 done — Phase 2 deferred (→ §10) |
 | 7.3 Localization strategy (IT first) | Med–High | Medium | High | P1/P2 | Todo |
-| 7.4 Learning journey continuity | Medium | High | Medium | P2 | Todo |
+| 7.4 Learning journey continuity | Medium | High | Medium | P2 | Phase 1 done — remainder pending |
 | 7.5 Baseline assessment system | Medium | High | Medium | P2 | Todo |
 | 7.6 Home screen simplification | Medium | Medium | Medium | P2 | **Phase 1 done (2026-06-12)** |
 | 7.7 Favorites / save for later | Low–Med | Low–Med | Low | P3 | Todo |
@@ -306,6 +308,7 @@
 
 ### 7.4 Learning Journey Continuity — P2
 
+- **Status:** Phase 1 shipped (2026-06-13, Wave 2) — the next-day teaser landed in the post-completion flow: `CompletionModal` shows an "UP NEXT" teaser for tomorrow's lesson (and echoes the lesson `identityFrame`), and the completed-state `CurrentLessonCard` carries the same. Dependency §2.2 (day rollover) is satisfied. **Remaining:** LockedLessonModal teaser (turn the daily lock dead-end into a curiosity loop); morning recap on Home (Phase 2); tomorrow's-hook reminder copy (Phase 3).
 - **Problem statement:** Each day ends abruptly and starts cold: no end-of-day teaser for tomorrow, no morning recap of yesterday. The journey feels like 30 disconnected lessons.
 - **User impact:** Medium — engaged users feel it most; new users churn before noticing.
 - **Business impact:** High retention leverage — curiosity loops (teaser) and re-anchoring (recap) are proven daily-habit mechanics.
@@ -333,12 +336,18 @@
   - `DailyHabitCard` — success-green completed state (tinted bg + border + checkbox), points pill turns green; all flex collisions resolved
   - All flex layout collisions fixed (`flex:1` / `flexShrink:0` / `flexWrap:wrap` audit across all rows)
   - Accessibility: `accessibilityRole`/`accessibilityLabel`/`accessibilityHint` on all interactive elements
-  - §3.4 partially addressed: `ThirtyDayArc` extracted as a standalone component (remaining: `LevelUpModal`, `CelebrationModal` from HomeScreen)
+  - §3.4 partially addressed: `ThirtyDayArc`, `LevelUpModal`, and `CelebrationModal` all extracted from HomeScreen (see §3.4 for the remaining Progress/Profile/Lesson decomposition)
+- **Follow-on alignment (Waves 0–3, 2026-06-13)** — consistency work that propagated the Home design language across the rest of the journey, shipped after the redesign:
+  - **Wave 0 (consistency):** unified "Your Charisma Journey" naming; shared accessible amber/emerald tint tokens (Home ↔ Progress); consolidated the level-progress math into `getLevelProgress()`; completion quotes sourced from `QUOTES_ARCHIVE`; Practice Library arrow; named the three-stage arc in About.
+  - **Wave 1 (lesson module-awareness):** Lesson header gained a Presence / Expression / Connection kicker + module-accent threading (removed a hardcoded hex); "Video Resources" → "Hand-picked for this skill".
+  - **Wave 2 (completion flow):** `CompletionModal` echoes the lesson `identityFrame` + a next-day teaser (= §7.4 Phase 1); `LevelUpModal` / `CelebrationModal` extracted (= §3.4 progress).
+  - **Wave 3 (Profile identity surface):** Profile header now shows level + charisma title + current-stage chip + Day N of 30.
+  - **Wave 4 (onboarding copy):** intentionally not shipped — folded into the §7.1 onboarding discovery (deferred).
 - **Problem statement:** Users report the home screen feels crowded and unclear — level, points, streak, module pills, phase bar, lesson card, daily practice list, and library link all compete on one screen.
 - **User impact:** Medium — affects every session, hits new users hardest (onboarding friction).
 - **Business impact:** Medium — clarity of the first screen shapes day-one impressions and time-to-first-lesson.
 - **Priority:** P2 → **Done (Phase 1)**
-- **Remaining:** §3.4 full decomposition (extract `LevelUpModal`, `CelebrationModal` from HomeScreen to finish the ~300-line target); measurement Phase 0 for time-to-start metric.
+- **Remaining:** §3.4 Progress/Profile/Lesson decomposition (HomeScreen extractions now done); measurement Phase 0 (§12) for the time-to-start metric.
 - **Success metrics:** Time-to-first-lesson-start for new users; reduction of "confusing/crowded" feedback themes.
 - **Dependencies:** Roadmap §3.4; a design pass before code; measurement Phase 0 for the time-to-start metric.
 
@@ -463,3 +472,28 @@ The 60-second Presence Reset is **simultaneously the onboarding "First Rep" aha 
 ### Relationship to post-Day-30 retention
 
 Tools are the **only** lever identified so far that addresses *post-completion* retention — they directly solve the "Day-30 cliff," where a finished course loses its reason to exist. Their habit loop is the strongest kind: the cue is a **real-life event** (a meeting), not an app notification, which converts a 30-day engagement spike into a long flat tail. After Day 30, the app should **re-home around the Toolkit** as its primary surface — which also answers the currently-unsolved question "what should Home show once there are no more lessons?" A dedicated **"Your Toolkit"** surface is therefore essential (start as a Home strip + screen during the journey; consider promoting to a tab post-launch once density justifies it). For a paid app, "I still use it months later" is the strongest defense against refunds and weak reviews.
+
+---
+
+## 12. Measurement Phase 0 (Analytics Prerequisite)
+
+- **Status:** Not started — tracked prerequisite. Promoted to a discrete item (was only a cross-cutting footnote in §7) because it gates validation of onboarding (§7.1), Charisma Tools (§11), the §7.5 assessment retention claims, and the §7.6 time-to-start metric.
+- **Priority:** Strategic prerequisite — cheap, but do it *before* investing in any metric-dependent initiative, not before there is one on the horizon.
+- **Problem:** The app is offline-first with no analytics/telemetry, so no success metric in §7 (activation, D1→D7 retention, time-to-first-lesson, etc.) is measurable today. Any onboarding or Tools build would ship blind.
+- **Scope (lightweight, offline, no backend):** a local funnel of timestamps/counters in AsyncStorage — first-open → identity-chosen → Day-1-complete → Day-2-return, plus a small set of event counters. No third-party SDK required; a remote sink can be added later if/when a backend exists.
+- **Gates:** §7.1 (onboarding build), §11 (Charisma Tools), §7.5 (assessment retention claims), §7.6 (time-to-start metric).
+- **Relevance:** Worth building only when at least one metric-dependent initiative is genuinely near-term (e.g. approaching an acquisition push). Until then: captured, idle.
+
+---
+
+## 13. Day-30 / Post-Program Experience (Single Owner)
+
+- **Status:** Open question — consolidated here so it stops being scattered across §7.1, §7.7, and §11. This item owns the question; the others contribute inputs.
+- **Priority:** Rises with launch / retention focus; currently a known gap, not a build.
+- **Problem:** Charisma30 is a 30-day program with no defined experience at or after Day 30. "What does Home show once there are no more lessons?" is unanswered, and the journey currently ends on a cliff.
+- **Inputs already captured elsewhere (this item reconciles them):**
+  - §7.1 — a Day-30 / Promise-Arc completion screen (outcome framing).
+  - §11 — re-home the app around the Toolkit after Day 30 (the strongest post-completion retention lever).
+  - §7.7 — Favorites/Saved as post-completion re-engagement.
+  - §7.5 — Day-30 re-assessment (the before/after payoff).
+- **Direction (not yet a build):** a Day-30 completion moment plus an app that re-homes around the Toolkit (§11), with the assessment payoff (§7.5) and saved content (§7.7) as supporting surfaces. Sequenced with §11 and gated on the same launch / measurement considerations.
