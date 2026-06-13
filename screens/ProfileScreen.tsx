@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import {
   StyleSheet,
   View,
@@ -20,6 +20,9 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
 import { summarizeReminders } from "@/logic/reminders/reminderService";
+import { getCharismaTitle } from "@/logic/charismaPoints";
+import { getModuleVisual } from "@/utils/moduleVisuals";
+import { getColorWithAlpha } from "@/utils/color";
 
 const AVATARS = [
   require("@/assets/images/avatars/user_avatar_preset_1.png"),
@@ -101,6 +104,7 @@ export default function ProfileScreen() {
     setUserName,
     setSelectedAvatar,
     reminderSettings,
+    charismaLevel,
   } = useApp();
   const { theme } = useTheme();
   const navigation = useNavigation();
@@ -114,7 +118,9 @@ export default function ProfileScreen() {
     Constants.expoConfig?.version ?? (Constants as any).manifest?.version ?? "1.0.0";
 
   const completedCount = userProgress.completedDays?.length ?? 0;
-  const progressText = useMemo(() => `${completedCount} / 30 days completed`, [completedCount]);
+  const currentDay = Math.min(completedCount + 1, 30);
+  const charismaTitle = getCharismaTitle(charismaLevel);
+  const stage = getModuleVisual(currentDay);
 
   const safeAvatarIndex = Math.max(0, Math.min((userProgress.selectedAvatar ?? 1) - 1, AVATARS.length - 1));
 
@@ -178,9 +184,28 @@ export default function ProfileScreen() {
             </Pressable>
           </View>
 
-          <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
-            {progressText}
-          </ThemedText>
+          <View style={styles.identityBlock}>
+            <ThemedText style={[styles.levelTitle, { color: theme.text }]}>
+              Lv {charismaLevel} · {charismaTitle}
+            </ThemedText>
+            <View style={styles.identityMetaRow}>
+              <View
+                style={[
+                  styles.stageChip,
+                  { backgroundColor: getColorWithAlpha(stage.accent, 0.12) },
+                ]}
+              >
+                <ThemedText
+                  style={[styles.stageChipText, { color: stage.accent }]}
+                >
+                  {stage.name}
+                </ThemedText>
+              </View>
+              <ThemedText style={[styles.dayText, { color: theme.textSecondary }]}>
+                Day {currentDay} of 30
+              </ThemedText>
+            </View>
+          </View>
         </View>
 
         {/* REMINDERS */}
@@ -405,9 +430,31 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 
-  progressText: {
+  identityBlock: {
+    alignItems: "center",
+    gap: 6,
+    marginTop: 2,
+  },
+  levelTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  identityMetaRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  stageChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  stageChipText: {
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  dayText: {
     fontSize: 13,
-    lineHeight: 18,
   },
 
   section: {
