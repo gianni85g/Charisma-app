@@ -258,7 +258,7 @@
 | Initiative | User impact | Retention impact | Strategic value | Priority | Status |
 |---|---|---|---|---|---|
 | 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 | Design done — implementation pending |
-| 7.2 Premium content perception | High | High | High | P1 | Phase 1 done — Phase 2 pending |
+| 7.2 Premium content perception | High | High | High | P1 | Phase 1 done — Phase 2 deferred (→ §10) |
 | 7.3 Localization strategy (IT first) | Med–High | Medium | High | P1/P2 | Todo |
 | 7.4 Learning journey continuity | Medium | High | Medium | P2 | Todo |
 | 7.5 Baseline assessment system | Medium | High | Medium | P2 | Todo |
@@ -285,7 +285,7 @@
 
 ### 7.2 Premium Content Perception — P1
 
-- **Status:** Phase 1 audit + URL inventory done (2026-06-12) — full report in `docs/7.2-video-audit.md`. Headline: 110 unique videos (223 refs, all YouTube, every lesson has 1–4), 63 channels with heavy concentration (Alexander Lyon 20%, TED family 9%), **2 broken links (days 12, 28)**, 1 mislabeled manipulation-framed video (day 9), 3 repost-channel links — ~6 URL swaps are content-only quick wins. All 110 video URLs now inventoried in the appendix with broken/flagged items annotated inline. Framing confirmed as the core issue: bare "Video Resources" header + external-link buttons that boot users into YouTube; no rationale, attribution, or duration shown. Phase 2 (presentation reframe) recommendations in the report. **Phase 2 pending: fix 6 broken/flagged URLs in lesson data + presentation reframe in `VideoButton.tsx`.**
+- **Status:** Phase 1 audit + URL inventory done (2026-06-12) — full report in `docs/7.2-video-audit.md`. Headline: 110 unique videos (223 refs, all YouTube, every lesson has 1–4), 63 channels with heavy concentration (Alexander Lyon 20%, TED family 9%), **2 broken links (days 12, 28)**, 1 mislabeled manipulation-framed video (day 9), 3 repost-channel links — ~6 URL swaps are content-only quick wins. All 110 video URLs now inventoried in the appendix with broken/flagged items annotated inline. Framing confirmed as the core issue: bare "Video Resources" header + external-link buttons that boot users into YouTube; no rationale, attribution, or duration shown. Phase 2 (presentation reframe) recommendations in the report. **Phase 2 deferred (2026-06-13) — the video topic is parked.** The 6 broken/flagged URL fixes are **folded into the §10 editorial reduction pass** (which may cut or replace those very videos), not run as a standalone "quick win" — the earlier framing of these as a do-now bug fix is withdrawn. One carve-out: if the app ships to the store *before* §10 runs, patch the 2 dead links (days 12, 28) as a ~10-minute pre-launch fix. The `VideoButton.tsx` presentation reframe likewise waits on the §10 direction.
 - **Problem statement:** Some users feel disappointed encountering public YouTube content inside a paid product — external links read as "free content resold."
 - **User impact:** High — perceived value drops at exactly the moment a user engages most deeply (opening lesson resources).
 - **Business impact:** High — refund risk and review damage for a paid app; perception, not content quality, is the issue.
@@ -409,7 +409,7 @@
   - Do not treat audit findings as mandatory changes.
   - Prioritize quality and relevance over quantity.
   - Consider introducing a structure such as **Recommended** / **Go Deeper**.
-- **Relationship to other work:** A presentation-only refinement that sits downstream of §7.2 Phase 2 (video presentation reframe). The per-lesson `videos` arrays in `data/lessons/day*.ts` are the only data touched; no engine or schema change unless a Recommended/Go Deeper split is adopted (would add an optional grouping field).
+- **Relationship to other work:** A presentation-only refinement that sits downstream of §7.2 Phase 2 (video presentation reframe). **This pass now also absorbs the §7.2 link-health fixes** (the 2 broken links on days 12/28, the day-9 mislabel, and the 3 repost-channel swaps) — fix-or-cut decided together per lesson rather than patched separately, since the reduction may remove those videos anyway. The per-lesson `videos` arrays in `data/lessons/day*.ts` are the only data touched; no engine or schema change unless a Recommended/Go Deeper split is adopted (would add an optional grouping field).
 
 ---
 
