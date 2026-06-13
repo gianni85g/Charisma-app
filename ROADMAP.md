@@ -269,11 +269,17 @@
 ### 7.1 Clarify 30-Day Transformation & Outcomes — P1
 
 - **Status:** Design done (2026-06-11) — three approaches explored: A "Promise Arc" (outcome-led copy on onboarding/module-boundary modals/Day-30 screen), B "Identity Ladder" (becoming-statements as the spine, builds on the authored `identityFrame`s), C "Measured Transformation" (baseline + before/after, = 7.1 designed with 7.5). **Direction: A now, B next cycle, C with §7.5.** Final copy deck + verified implementation plan for A: `docs/7.1-promise-arc.md`. Whole-journey promise: "In 30 days you stop performing charisma and start living it." Implementation pending.
+- **Onboarding redesign — DEFERRED pending product discovery (2026-06-13):** The onboarding copy-refresh (rewrite around Presence → Expression → Connection) is **removed from the immediate implementation sequence**. What looked like a simple copy refresh is actually a larger product decision — it is no longer settled that onboarding should simply be rewritten around the three stages. Four candidate directions, which lead to meaningfully different products, must be decided before any onboarding code changes:
+  1. **Outcome-led** — explain the three stages (Presence / Expression / Connection) and promise the 30-day transformation. Closest to Direction A (Promise Arc) above.
+  2. **Identity-led** — ask who the user wants to become (e.g. *calm under pressure*, *confident speaker*, *magnetic conversationalist*, *trusted leader*) and personalize the journey around that identity. Aligns with Direction B (Identity Ladder).
+  3. **Assessment-led** — a short self-assessment before Day 1 to understand the user's starting point and personalize from there. Overlaps §7.5 (Baseline Assessment).
+  4. **Hybrid** — short assessment + personalized identity framing + then explain the Presence → Expression → Connection journey. Combines 7.1 / 7.1-B / 7.5.
+  No `screens/OnboardingScreen.tsx` changes until a direction is chosen. The rest of §7.1 (module-boundary framing, Day-30 screen, Promise Arc copy on non-onboarding surfaces) is unaffected and may still proceed independently.
 - **Problem statement:** Users do not clearly understand what they will achieve after 30 days. Onboarding sells daily activity, not outcomes; no milestone or transformation framing exists anywhere in the journey.
 - **User impact:** High — unclear expectations undermine motivation from Day 1 and drive early drop-off.
 - **Business impact:** High — expectation-setting is the cheapest retention lever available, and for a paid product it directly affects reviews and refunds.
 - **Priority:** P1
-- **Suggested implementation phase:** Phase 1 (next product cycle). Content/copy work first — define per-module outcomes and a "by Day 30 you will…" promise — then surface it in onboarding and at module boundaries. No new systems required.
+- **Suggested implementation phase:** Phase 1 (next product cycle). Content/copy work first — define per-module outcomes and a "by Day 30 you will…" promise — then surface it at module boundaries and the Day-30 screen. **Onboarding surface deferred pending product discovery — see the onboarding note above.** No new systems required.
 - **Success metrics:** D1→D7 retention lift; onboarding completion rate; reduction of "what do I get?" feedback themes; store-rating trend.
 - **Dependencies:** Outcome/milestone definitions per module (content work); `screens/OnboardingScreen.tsx`, `data/trainingStages.ts` (module framing already exists there), module-boundary surfaces on Progress screen. Measurement Phase 0 (see note above).
 
