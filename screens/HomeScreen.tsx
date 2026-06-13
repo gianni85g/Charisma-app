@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, Modal } from "react-native";
+import { View, StyleSheet, Pressable } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -20,7 +20,6 @@ import {
   BottomTabNavigationProp,
   useBottomTabBarHeight,
 } from "@react-navigation/bottom-tabs";
-import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 
 import {
   getCharismaTitle,
@@ -30,6 +29,8 @@ import {
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
+import { LevelUpModal } from "@/components/LevelUpModal";
+import { CelebrationModal } from "@/components/CelebrationModal";
 import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
 import { ThirtyDayArc } from "@/components/ThirtyDayArc";
@@ -181,39 +182,11 @@ export default function HomeScreen() {
   return (
     <>
       {/* LEVEL UP MODAL */}
-      <Modal
+      <LevelUpModal
         visible={showLevelUp}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowLevelUp(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <Animated.View
-            entering={FadeIn.duration(300)}
-            style={[styles.modalBox, { backgroundColor: theme.backgroundDefault }]}
-          >
-            <Animated.View entering={ZoomIn.delay(80)}>
-              <Feather name="star" size={52} color={theme.primary} />
-            </Animated.View>
-
-            <ThemedText type="h1" style={styles.modalTitle}>Level Up!</ThemedText>
-            <ThemedText style={styles.modalLevel}>
-              You are now {charismaTitle}
-            </ThemedText>
-
-            <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
-              Keep showing up — your presence is evolving.
-            </ThemedText>
-
-            <Pressable
-              onPress={() => setShowLevelUp(false)}
-              style={[styles.modalButton, { backgroundColor: theme.primary }]}
-            >
-              <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
-            </Pressable>
-          </Animated.View>
-        </View>
-      </Modal>
+        charismaTitle={charismaTitle}
+        onClose={() => setShowLevelUp(false)}
+      />
 
       {/* LOCKED LESSON MODAL */}
       <LockedLessonModal
@@ -223,39 +196,10 @@ export default function HomeScreen() {
       />
 
       {/* DAILY COMPLETION CELEBRATION */}
-      <Modal
+      <CelebrationModal
         visible={showCelebration}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowCelebration(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <Animated.View
-            entering={FadeIn.duration(300)}
-            style={[styles.modalBox, { backgroundColor: theme.backgroundDefault }]}
-          >
-            <Animated.View entering={ZoomIn.delay(80)}>
-              <Feather name="award" size={52} color={theme.success} />
-            </Animated.View>
-
-            <ThemedText type="h1" style={styles.modalTitle}>Daily Practice Complete!</ThemedText>
-            <ThemedText style={[styles.celebrationPoints, { color: theme.success }]}>
-              +10 Charisma
-            </ThemedText>
-
-            <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
-              You showed up today. Keep building the habit.
-            </ThemedText>
-
-            <Pressable
-              onPress={() => setShowCelebration(false)}
-              style={[styles.modalButton, { backgroundColor: theme.primary }]}
-            >
-              <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
-            </Pressable>
-          </Animated.View>
-        </View>
-      </Modal>
+        onClose={() => setShowCelebration(false)}
+      />
 
       {/* MAIN SCROLL */}
       <ScreenScrollView noTopPadding contentContainerStyle={{ paddingBottom: tabBarHeight + Spacing.xl }}>
@@ -544,58 +488,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: BONUS_TEXT_COLOR,
     flexShrink: 1,
-  },
-  modalOverlay: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: "rgba(0,0,0,0.25)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-    zIndex: 999,
-  },
-  modalBox: {
-    width: "85%",
-    paddingVertical: 28,
-    paddingHorizontal: 20,
-    borderRadius: 22,
-    alignItems: "center",
-    gap: 10,
-  },
-  modalTitle: {
-    fontSize: 26,
-    fontWeight: "700",
-    marginTop: 10,
-  },
-  modalLevel: {
-    fontSize: 18,
-    fontWeight: "600",
-    marginTop: 4,
-  },
-  modalText: {
-    fontSize: 13,
-    textAlign: "center",
-    lineHeight: 18,
-    marginTop: 4,
-  },
-  modalButton: {
-    marginTop: 16,
-    paddingVertical: 10,
-    paddingHorizontal: 24,
-    borderRadius: 999,
-  },
-  modalButtonText: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#fff",
-  },
-  celebrationPoints: {
-    fontSize: 26,
-    fontWeight: "800",
-    marginTop: 4,
   },
   authorModeBanner: {
     flexDirection: "row",

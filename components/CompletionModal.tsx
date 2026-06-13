@@ -11,6 +11,8 @@ interface CompletionModalProps {
   visible: boolean;
   day: number;
   skillName?: string;
+  identityFrame?: string;
+  nextLesson?: { day: number; title: string } | null;
   onContinue: () => void;
 }
 
@@ -18,6 +20,8 @@ export function CompletionModal({
   visible,
   day,
   skillName,
+  identityFrame,
+  nextLesson,
   onContinue,
 }: CompletionModalProps) {
   const { theme } = useTheme();
@@ -63,9 +67,38 @@ export function CompletionModal({
             </ThemedText>
           ) : null}
 
-          <ThemedText style={[styles.quote, { color: theme.textSecondary }]}>
-            "{quote}"
-          </ThemedText>
+          {identityFrame ? (
+            <View style={styles.identityBlock}>
+              <ThemedText
+                style={[styles.identityLabel, { color: theme.textSecondary }]}
+              >
+                WHO YOU ARE BECOMING
+              </ThemedText>
+              <ThemedText style={[styles.identityText, { color: theme.text }]}>
+                {identityFrame}
+              </ThemedText>
+            </View>
+          ) : (
+            <ThemedText style={[styles.quote, { color: theme.textSecondary }]}>
+              "{quote}"
+            </ThemedText>
+          )}
+
+          {nextLesson ? (
+            <View style={[styles.teaser, { borderColor: theme.border }]}>
+              <ThemedText
+                style={[styles.teaserLabel, { color: theme.textSecondary }]}
+              >
+                UP NEXT · DAY {nextLesson.day}
+              </ThemedText>
+              <ThemedText
+                style={[styles.teaserTitle, { color: theme.text }]}
+                numberOfLines={2}
+              >
+                {nextLesson.title}
+              </ThemedText>
+            </View>
+          ) : null}
 
           <View style={styles.buttonContainer}>
             <Button title="Continue" onPress={onContinue} />
@@ -126,6 +159,40 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontStyle: "italic",
     marginBottom: Spacing.md,
+  },
+  identityBlock: {
+    alignItems: "center",
+    gap: 4,
+  },
+  identityLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1.2,
+  },
+  identityText: {
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
+    lineHeight: 22,
+  },
+  teaser: {
+    width: "100%",
+    borderWidth: 1,
+    borderRadius: BorderRadius.medium,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    alignItems: "center",
+    gap: 3,
+  },
+  teaserLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1,
+  },
+  teaserTitle: {
+    fontSize: 15,
+    fontWeight: "600",
+    textAlign: "center",
   },
   buttonContainer: {
     width: "100%",

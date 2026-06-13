@@ -188,6 +188,7 @@ export default function LessonScreen() {
   }
 
   const mod = getModuleVisual(lesson.day);
+  const nextLesson = lessons.find((l) => l.day === lesson.day + 1) ?? null;
 
   const totalSteps = lesson.steps?.length || 0;
   const completedCount = completedSteps.length;
@@ -521,6 +522,10 @@ export default function LessonScreen() {
         visible={showCompletedState}
         day={lesson.day}
         skillName={lesson.skillName}
+        identityFrame={lesson.identityFrame}
+        nextLesson={
+          nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null
+        }
         onContinue={goHome}
       />
 
