@@ -6,7 +6,10 @@ import { Feather } from "@expo/vector-icons";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
-import { LockedLessonModal } from "@/components/LockedLessonModal";
+import {
+  LockedLessonModal,
+  type LockedLessonPreview,
+} from "@/components/LockedLessonModal";
 
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
@@ -17,6 +20,7 @@ import { trainingStages } from "@/data/trainingStages";
 import { getColorWithAlpha } from "@/utils/color";
 
 import { isLessonLocked } from "@/utils/lessonLock";
+import { getTeaserSentence } from "@/utils/lessonPreview";
 import type { ProgressStackParamList } from "@/navigation/ProgressStackNavigator";
 import type { Lesson } from "@/data/lessons/types";
 
@@ -52,6 +56,9 @@ export default function ProgressScreen() {
 
   const [lockedVisible, setLockedVisible] = useState(false);
   const [lockMode, setLockMode] = useState<"tomorrow" | "previous">("tomorrow");
+  const [lockPreview, setLockPreview] = useState<LockedLessonPreview | null>(
+    null,
+  );
   const [lockStates, setLockStates] = useState<Record<number, boolean>>({});
 
   const [search, setSearch] = useState("");
@@ -85,7 +92,23 @@ export default function ProgressScreen() {
     const locked =
       lockStates[day] ?? (await isLessonLocked(day, userProgress.currentDay));
     if (locked) {
-      setLockMode(day === userProgress.currentDay + 1 ? "tomorrow" : "previous");
+      const isTomorrow = day === userProgress.currentDay + 1;
+      setLockMode(isTomorrow ? "tomorrow" : "previous");
+      if (isTomorrow) {
+        const l = (lessons as Lesson[]).find((x) => x.day === day);
+        setLockPreview(
+          l
+            ? {
+                day: l.day,
+                title: l.title,
+                skillName: l.skillName,
+                teaser: getTeaserSentence(l),
+              }
+            : null,
+        );
+      } else {
+        setLockPreview(null);
+      }
       setLockedVisible(true);
       return;
     }
@@ -147,6 +170,7 @@ export default function ProgressScreen() {
       <LockedLessonModal
         visible={lockedVisible}
         mode={lockMode}
+        preview={lockPreview}
         onClose={() => setLockedVisible(false)}
       />
 

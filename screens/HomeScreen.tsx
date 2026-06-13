@@ -28,6 +28,7 @@ import {
 
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
+import { getTeaserSentence } from "@/utils/lessonPreview";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
 import { LevelUpModal } from "@/components/LevelUpModal";
 import { CelebrationModal } from "@/components/CelebrationModal";
@@ -192,6 +193,16 @@ export default function HomeScreen() {
       <LockedLessonModal
         visible={lockedVisible}
         mode="tomorrow"
+        preview={
+          displayLesson
+            ? {
+                day: displayLesson.day,
+                title: displayLesson.title,
+                skillName: displayLesson.skillName,
+                teaser: getTeaserSentence(displayLesson),
+              }
+            : null
+        }
         onClose={() => setLockedVisible(false)}
       />
 
