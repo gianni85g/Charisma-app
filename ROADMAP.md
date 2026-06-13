@@ -274,7 +274,7 @@
   2. **Identity-led** — ask who the user wants to become (e.g. *calm under pressure*, *confident speaker*, *magnetic conversationalist*, *trusted leader*) and personalize the journey around that identity. Aligns with Direction B (Identity Ladder).
   3. **Assessment-led** — a short self-assessment before Day 1 to understand the user's starting point and personalize from there. Overlaps §7.5 (Baseline Assessment).
   4. **Hybrid** — short assessment + personalized identity framing + then explain the Presence → Expression → Connection journey. Combines 7.1 / 7.1-B / 7.5.
-  No `screens/OnboardingScreen.tsx` changes until a direction is chosen. The rest of §7.1 (module-boundary framing, Day-30 screen, Promise Arc copy on non-onboarding surfaces) is unaffected and may still proceed independently.
+  **Discovery outcome (2026-06-13) — direction chosen: Hybrid ("The First Rep").** First-principles exploration (5 concepts with flows + mockups) landed on a four-beat model: **Identity → First Rep → Promise → Commitment.** Identity = pick who you're becoming (calm under pressure / confident speaker / magnetic connector / trusted leader); First Rep = a **60-second guided micro-exercise** (e.g. the Presence Reset) delivering a *felt* win before any explanation — the aha; Promise = the 30-day arc (Presence → Expression → Connection); Commitment = pick a daily reminder time (implementation intention). The Assessment direction is **repositioned to the end of Day 1** (not first-run) as the seed of a measurable before/after, tying to §7.5. **Build remains deferred** — not because the direction is unsettled, but because (a) onboarding only affects new users, so ROI is gated on an acquisition push, and (b) it needs **measurement Phase 0** first (a local first-open → identity-chosen → Day-1-complete → Day-2-return funnel) so the redesign isn't shipped blind. Note: the 60-second Presence Reset is shared with the **Charisma Tools** concept (§11) — it is simultaneously the onboarding aha and the user's first owned tool. The rest of §7.1 (module-boundary framing, Day-30 screen, Promise Arc copy on non-onboarding surfaces) is unaffected and may still proceed independently.
 - **Problem statement:** Users do not clearly understand what they will achieve after 30 days. Onboarding sells daily activity, not outcomes; no milestone or transformation framing exists anywhere in the journey.
 - **User impact:** High — unclear expectations undermine motivation from Day 1 and drive early drop-off.
 - **Business impact:** High — expectation-setting is the cheapest retention lever available, and for a paid product it directly affects reviews and refunds.
@@ -410,3 +410,56 @@
   - Prioritize quality and relevance over quantity.
   - Consider introducing a structure such as **Recommended** / **Go Deeper**.
 - **Relationship to other work:** A presentation-only refinement that sits downstream of §7.2 Phase 2 (video presentation reframe). The per-lesson `videos` arrays in `data/lessons/day*.ts` are the only data touched; no engine or schema change unless a Recommended/Go Deeper split is adopted (would add an optional grouping field).
+
+---
+
+## 11. Charisma Tools (Product Discovery)
+
+> **Status:** Discovery stage (captured 2026-06-13). This is a structured reference for a future product initiative — **not** an implementation plan. No code, no tasks, no schema yet. Sequence it *after* lightweight analytics exist (the "measurement Phase 0" referenced in §7.1), and ahead of most of the remaining §7 backlog. Distinct from §7.1 (onboarding) and from §7.7 (Favorites / Saved content) — see boundaries below.
+
+### Vision
+
+Every lesson leaves you something you keep. By Day 30 you haven't just finished a course — you've built a personal charisma toolkit you carry into every meeting, date, and hard conversation for years. The product becomes knowledge you learned, habits you built, and **tools you own.** This converts Charisma30 from a *consumable* (a 30-day course you complete and delete) into a *durable* (an app that earns a permanent home-screen slot).
+
+### Principles
+
+- **Three engines, three jobs.** Lesson = *learn it* (understand the concept; one-time, time-locked). Daily practice = *drill it* (build the habit; recurring, streak-bearing, the app *pushes*). Tool = *use it* (apply it in a real moment; on-demand, permanent, the user *pulls*).
+- **Push vs pull is the bright line.** Practice is scheduled and nudged; a tool is summoned because the user has a real situation right now. If practice and tools ever read as two similar lists, the concept has failed.
+- **The qualifying standard — the "Day 200 test":** *"Would a user intentionally open this on Day 200 because they have a real situation right now?"* If no, it is **not** a tool.
+- **Quality over quantity.** A tight toolkit of ~8–14 genuinely useful tools beats 30 thin ones. Shallow/gimmicky tools *lower* perceived value, especially for a paid app.
+- **Tools are permanent.** Once unlocked, a tool is accessible independent of its source lesson, including after Day 30 and as a kept artifact.
+- **Boundary — what is NOT a tool (route to §7.7 Saved/Favorites instead):** lesson summaries, static reference cards, "saved content," framework explainers, tip lists. These are reference material to *read*, not interactive utilities to *use*. Keeping them out of the Toolkit is what protects its quality.
+
+### Categories
+
+- **Resets** *(flagship)* — regulate state before an event. Highest long-term value: the need is acute and recurring, delivers in ~60s, attaches to real calendar moments.
+- **Prep** — plan a specific upcoming moment (difficult conversation, date).
+- **Generators** — produce fresh output on demand (value hinges on quality).
+- **Builders** — a guided canvas filled for a real situation.
+- **Warm-ups** — do-it-now micro-drills.
+
+### Examples
+
+- **Presence Reset** *(flagship; also the onboarding "First Rep" — see below)* — a 60-second guided breathing/centering exercise. Usable before meetings, presentations, difficult conversations, and dates; remains useful long after the course ends. The single strongest tool candidate.
+- **Pre-Meeting Confidence Reset** — a pre-event state primer (e.g. unlocked from a Day-12 vocal/presence lesson).
+- **Conversation Starter Generator** — produces fresh openers on demand.
+- **Story Builder** — a reusable canvas/framework for shaping a real story.
+- **Voice Warm-up**, **Difficult-Conversation Planner**, **Question Bank** — additional candidates to be filtered through the Day-200 test.
+
+### Unlock philosophy
+
+- **Hybrid, content-tied, not points-gated.** Tools unlock **per lesson, but only where a genuine reusable tool exists** (not every lesson — forcing 1:1 manufactures filler that fails the Day-200 test). This yields ~8–14 quality tools, each tied to its source ("Day 12 unlocked your Pre-Meeting Reset"), paced so the toolkit feels *built and earned* (endowment / IKEA effect).
+- **A Day-1 starter:** the Presence Reset is owned from the first minute (it is the onboarding aha), seeding the collection instinct.
+- Avoid points/level gating — it decouples tools from the content that justifies them and makes them feel like grind rewards. Module-completion unlocking is a weaker alternative (only three reward moments).
+
+### Customization philosophy
+
+Customization is a second ownership layer on an already-owned tool — it makes tools feel *owned rather than consumed* (deepening the endowment effect; a tool you tuned is harder to abandon). Candidates: duration variants (e.g. 60 sec / 3 min / 5 min), personalized/saved prompts, favorite configurations, and per-tool reminder preferences. Customization state is per-user and offline-friendly (AsyncStorage); no backend required until any sharing feature.
+
+### Relationship to onboarding (§7.1)
+
+The 60-second Presence Reset is **simultaneously the onboarding "First Rep" aha and the user's first owned tool.** One object pays off in three places: activation (onboarding proof-of-value), the journey (a daily-reachable utility), and post-Day-30 retention (a kept tool). Building that one exercise well is unusually high-leverage. Tools and onboarding reinforce each other — onboarding hands over the first tool; the journey fills the toolkit.
+
+### Relationship to post-Day-30 retention
+
+Tools are the **only** lever identified so far that addresses *post-completion* retention — they directly solve the "Day-30 cliff," where a finished course loses its reason to exist. Their habit loop is the strongest kind: the cue is a **real-life event** (a meeting), not an app notification, which converts a 30-day engagement spike into a long flat tail. After Day 30, the app should **re-home around the Toolkit** as its primary surface — which also answers the currently-unsolved question "what should Home show once there are no more lessons?" A dedicated **"Your Toolkit"** surface is therefore essential (start as a Home strip + screen during the journey; consider promoting to a tab post-launch once density justifies it). For a paid app, "I still use it months later" is the strongest defense against refunds and weak reviews.
