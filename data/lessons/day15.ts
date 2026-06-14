@@ -3,7 +3,7 @@ import { Lesson } from "./types";
 export const day15: Lesson = {
   id: 15,
   day: 15,
-  title: "Be Real, Stay Balanced",
+  title: "Share Honestly, Stay Balanced",
   description: "Share small truths in a calm and natural way.",
   estimatedDurationMinutes: 15,
 

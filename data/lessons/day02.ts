@@ -207,7 +207,7 @@ export const day02: Lesson = {
     },
     {
       id: 4,
-      title: "Use It in Real Life",
+      title: "Use It in a Real Conversation",
       description: "Show warmth in conversations.",
       content: "",
       structuredContent: [

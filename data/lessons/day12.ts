@@ -264,7 +264,7 @@ export const day12: Lesson = {
     },
     {
       id: 5,
-      title: "Use It in Real Life",
+      title: "Use Your Pauses Today",
       description: "Use calm pauses in real conversations.",
       content: "",
       structuredContent: [

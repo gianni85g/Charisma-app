@@ -3,7 +3,7 @@ import { Lesson } from "./types";
 export const day07: Lesson = {
   id: 7,
   day: 7,
-  title: "Use Space Well",
+  title: "Position Yourself Well",
   description: "Stand in a way that feels open and comfortable.",
   estimatedDurationMinutes: 15,
 

@@ -278,7 +278,7 @@ export const day11: Lesson = {
     },
     {
       id: 5,
-      title: "Use It in Real Life",
+      title: "Use It When You Speak Today",
       description: "Use vocal variety in real conversations.",
       content: "",
       structuredContent: [
