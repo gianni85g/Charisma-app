@@ -4,6 +4,7 @@
 > Updated 2026-06-10: added §7 Feedback-Driven Initiatives from recurring user feedback review.
 > Updated 2026-06-12: §7.6 home screen redesign shipped; §7.2 Phase 1 URL inventory complete.
 > Updated 2026-06-13: Waves 0–3 alignment shipped (recorded in §7.6, §7.4, §3.4); onboarding discovery → Hybrid "First Rep" (§7.1, deferred); new tracked items §12 Measurement Phase 0 and §13 Day-30 / Post-Program Experience; §10 video reduction and §11 Charisma Tools remain deferred/discovery.
+> Updated 2026-06-14: launch-prep shipped — §7.4 lock teaser, §12 Measurement Phase 0, §13 minimal Day-30 completion, §7.2 broken-video removal, and §8 release-pipeline prep (EAS profiles + `expo-notifications` config + `docs/launch-checklist.md`). What remains to ship is owner-side (store accounts, build/submit, privacy-policy URL, store forms, device QA).
 
 ---
 
@@ -260,9 +261,9 @@
 | Initiative | User impact | Retention impact | Strategic value | Priority | Status |
 |---|---|---|---|---|---|
 | 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 | Design done — implementation pending |
-| 7.2 Premium content perception | High | High | High | P1 | Phase 1 done — Phase 2 deferred (→ §10) |
+| 7.2 Premium content perception | High | High | High | P1 | Phase 1 done; 2 broken videos removed — Phase 2 deferred (→ §10) |
 | 7.3 Localization strategy (IT first) | Med–High | Medium | High | P1/P2 | Todo |
-| 7.4 Learning journey continuity | Medium | High | Medium | P2 | Phase 1 done — remainder pending |
+| 7.4 Learning journey continuity | Medium | High | Medium | P2 | Phase 1 + lock teaser done — recap/reminder pending |
 | 7.5 Baseline assessment system | Medium | High | Medium | P2 | Todo |
 | 7.6 Home screen simplification | Medium | Medium | Medium | P2 | **Phase 1 done (2026-06-12)** |
 | 7.7 Favorites / save for later | Low–Med | Low–Med | Low | P3 | Todo |
@@ -287,7 +288,7 @@
 
 ### 7.2 Premium Content Perception — P1
 
-- **Status:** Phase 1 audit + URL inventory done (2026-06-12) — full report in `docs/7.2-video-audit.md`. Headline: 110 unique videos (223 refs, all YouTube, every lesson has 1–4), 63 channels with heavy concentration (Alexander Lyon 20%, TED family 9%), **2 broken links (days 12, 28)**, 1 mislabeled manipulation-framed video (day 9), 3 repost-channel links — ~6 URL swaps are content-only quick wins. All 110 video URLs now inventoried in the appendix with broken/flagged items annotated inline. Framing confirmed as the core issue: bare "Video Resources" header + external-link buttons that boot users into YouTube; no rationale, attribution, or duration shown. Phase 2 (presentation reframe) recommendations in the report. **Phase 2 deferred (2026-06-13) — the video topic is parked.** The 6 broken/flagged URL fixes are **folded into the §10 editorial reduction pass** (which may cut or replace those very videos), not run as a standalone "quick win" — the earlier framing of these as a do-now bug fix is withdrawn. One carve-out: if the app ships to the store *before* §10 runs, patch the 2 dead links (days 12, 28) as a ~10-minute pre-launch fix. The `VideoButton.tsx` presentation reframe likewise waits on the §10 direction.
+- **Status:** Phase 1 audit + URL inventory done (2026-06-12) — full report in `docs/7.2-video-audit.md`. Headline: 110 unique videos (223 refs, all YouTube, every lesson has 1–4), 63 channels with heavy concentration (Alexander Lyon 20%, TED family 9%), **2 broken links (days 12, 28)**, 1 mislabeled manipulation-framed video (day 9), 3 repost-channel links — ~6 URL swaps are content-only quick wins. All 110 video URLs now inventoried in the appendix with broken/flagged items annotated inline. Framing confirmed as the core issue: bare "Video Resources" header + external-link buttons that boot users into YouTube; no rationale, attribution, or duration shown. Phase 2 (presentation reframe) recommendations in the report. **Phase 2 deferred (2026-06-13) — the video topic is parked.** The 6 broken/flagged URL fixes are **folded into the §10 editorial reduction pass** (which may cut or replace those very videos), not run as a standalone "quick win" — the earlier framing of these as a do-now bug fix is withdrawn. **Update (2026-06-14):** the 2 dead links (days 12, 28) were **removed** from the lesson data (commit `8e57a87`) so no broken content ships at launch. The day-9 mislabel and 3 repost-channel links remain folded into §10. The `VideoButton.tsx` presentation reframe likewise waits on the §10 direction.
 - **Problem statement:** Some users feel disappointed encountering public YouTube content inside a paid product — external links read as "free content resold."
 - **User impact:** High — perceived value drops at exactly the moment a user engages most deeply (opening lesson resources).
 - **Business impact:** High — refund risk and review damage for a paid app; perception, not content quality, is the issue.
@@ -308,7 +309,7 @@
 
 ### 7.4 Learning Journey Continuity — P2
 
-- **Status:** Phase 1 shipped (2026-06-13, Wave 2) — the next-day teaser landed in the post-completion flow: `CompletionModal` shows an "UP NEXT" teaser for tomorrow's lesson (and echoes the lesson `identityFrame`), and the completed-state `CurrentLessonCard` carries the same. Dependency §2.2 (day rollover) is satisfied. **Remaining:** LockedLessonModal teaser (turn the daily lock dead-end into a curiosity loop); morning recap on Home (Phase 2); tomorrow's-hook reminder copy (Phase 3).
+- **Status:** Phase 1 shipped (2026-06-13, Wave 2) — the next-day teaser landed in the post-completion flow: `CompletionModal` shows an "UP NEXT" teaser for tomorrow's lesson (and echoes the lesson `identityFrame`), and the completed-state `CurrentLessonCard` carries the same. The **LockedLessonModal teaser also shipped (2026-06-14, commit `bdb23a4`)** — tapping a lesson that unlocks tomorrow now previews it (Home + Progress). Dependency §2.2 (day rollover) is satisfied. **Remaining:** morning recap on Home (Phase 2); tomorrow's-hook reminder copy (Phase 3).
 - **Problem statement:** Each day ends abruptly and starts cold: no end-of-day teaser for tomorrow, no morning recap of yesterday. The journey feels like 30 disconnected lessons.
 - **User impact:** Medium — engaged users feel it most; new users churn before noticing.
 - **Business impact:** High retention leverage — curiosity loops (teaser) and re-anchoring (recap) are proven daily-habit mechanics.
@@ -382,7 +383,7 @@
 | Cloud backup / sync | Architecture is offline-only by design; revisit post-launch | Todo |
 | Lesson content lazy-loading | See 4.2 — only if content volume grows | Todo |
 | Resources tab | Mentioned in `design_guidelines.md` as "optional future expansion" | Todo |
-| App Store / Play Store release pipeline | EAS config exists (`eas.json`, project `a850624c…`); needs owner decision on accounts | Todo |
+| App Store / Play Store release pipeline | EAS profiles + `expo-notifications` config + `docs/launch-checklist.md` in place (commit `9343ca7`); owner store accounts, signing, privacy-policy URL, and store forms remain | In progress |
 
 ---
 
@@ -477,7 +478,7 @@ Tools are the **only** lever identified so far that addresses *post-completion* 
 
 ## 12. Measurement Phase 0 (Analytics Prerequisite)
 
-- **Status:** Not started — tracked prerequisite. Promoted to a discrete item (was only a cross-cutting footnote in §7) because it gates validation of onboarding (§7.1), Charisma Tools (§11), the §7.5 assessment retention claims, and the §7.6 time-to-start metric.
+- **Status:** **Capture shipped (2026-06-14, commit `c91908c`)** — `logic/metrics.ts` (pure reducers + serialized async wrappers) instrumented in AppContext (first_open / app_opens on each open, onboarding_complete, day1_complete, journey_complete, day2_return; lessons_completed counter), `clearMetrics` wired into reset, plus an Author-Mode funnel readout in the dev screen; 9 unit tests. **The capture layer is live; validation still awaits real traffic (post-launch).** Was promoted from a §7 footnote because it gates onboarding (§7.1), Charisma Tools (§11), the §7.5 retention claims, and the §7.6 time-to-start metric.
 - **Priority:** Strategic prerequisite — cheap, but do it *before* investing in any metric-dependent initiative, not before there is one on the horizon.
 - **Problem:** The app is offline-first with no analytics/telemetry, so no success metric in §7 (activation, D1→D7 retention, time-to-first-lesson, etc.) is measurable today. Any onboarding or Tools build would ship blind.
 - **Scope (lightweight, offline, no backend):** a local funnel of timestamps/counters in AsyncStorage — first-open → identity-chosen → Day-1-complete → Day-2-return, plus a small set of event counters. No third-party SDK required; a remote sink can be added later if/when a backend exists.
@@ -488,7 +489,7 @@ Tools are the **only** lever identified so far that addresses *post-completion* 
 
 ## 13. Day-30 / Post-Program Experience (Single Owner)
 
-- **Status:** Open question — consolidated here so it stops being scattered across §7.1, §7.7, and §11. This item owns the question; the others contribute inputs.
+- **Status:** **Minimal version shipped (2026-06-14, commit `f280c31`)** — a journey-complete variant of `CompletionModal` (award icon, final level/title, no teaser) at Day 30, a persistent `JourneyCompleteCard` on Home once all 30 days are done (with a "Revisit your journey" CTA → Progress), and a `journey_complete` metric. **The full version remains deferred** (see Direction). Still the single owner for this question; §7.1/§7.7/§11/§7.5 contribute inputs.
 - **Priority:** Rises with launch / retention focus; currently a known gap, not a build.
 - **Problem:** Charisma30 is a 30-day program with no defined experience at or after Day 30. "What does Home show once there are no more lessons?" is unanswered, and the journey currently ends on a cliff.
 - **Inputs already captured elsewhere (this item reconciles them):**
@@ -496,4 +497,4 @@ Tools are the **only** lever identified so far that addresses *post-completion* 
   - §11 — re-home the app around the Toolkit after Day 30 (the strongest post-completion retention lever).
   - §7.7 — Favorites/Saved as post-completion re-engagement.
   - §7.5 — Day-30 re-assessment (the before/after payoff).
-- **Direction (not yet a build):** a Day-30 completion moment plus an app that re-homes around the Toolkit (§11), with the assessment payoff (§7.5) and saved content (§7.7) as supporting surfaces. Sequenced with §11 and gated on the same launch / measurement considerations.
+- **Direction:** the Day-30 completion *moment* shipped (see Status). The **full version remains deferred** — an app that re-homes around the Toolkit (§11), with the assessment payoff (§7.5) and saved content (§7.7) as supporting surfaces — sequenced with §11 and gated on the same launch / measurement considerations.
