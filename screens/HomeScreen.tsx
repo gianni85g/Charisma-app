@@ -33,6 +33,7 @@ import { LockedLessonModal } from "@/components/LockedLessonModal";
 import { LevelUpModal } from "@/components/LevelUpModal";
 import { CelebrationModal } from "@/components/CelebrationModal";
 import { CurrentLessonCard } from "@/components/CurrentLessonCard";
+import { JourneyCompleteCard } from "@/components/JourneyCompleteCard";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
 import { ThirtyDayArc } from "@/components/ThirtyDayArc";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -274,8 +275,20 @@ export default function HomeScreen() {
             ) : null}
           </View>
 
-          {/* TODAY'S LESSON CARD — the primary action, first thing on screen */}
-          {displayLesson && isUnlocked !== null ? (
+          {/* TODAY'S LESSON CARD — or the journey-complete capstone at day 30 */}
+          {completedDays.length >= 30 ? (
+            <View style={{ marginTop: Spacing.md }}>
+              <JourneyCompleteCard
+                level={charismaLevel}
+                title={charismaTitle}
+                onReview={() =>
+                  navigation
+                    .getParent<BottomTabNavigationProp<MainTabParamList>>()
+                    ?.navigate("ProgressTab")
+                }
+              />
+            </View>
+          ) : displayLesson && isUnlocked !== null ? (
             <View style={{ marginTop: Spacing.md }}>
               <CurrentLessonCard
                 lesson={displayLesson}

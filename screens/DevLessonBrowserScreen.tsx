@@ -19,6 +19,7 @@ const FUNNEL: { key: string; label: string }[] = [
   { key: "onboarding_complete", label: "Onboarding done" },
   { key: "day1_complete", label: "Day 1 complete" },
   { key: "day2_return", label: "Day-2 return" },
+  { key: "journey_complete", label: "Journey complete" },
 ];
 
 const COUNTERS: { key: string; label: string }[] = [

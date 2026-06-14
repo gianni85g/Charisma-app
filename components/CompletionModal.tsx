@@ -13,6 +13,8 @@ interface CompletionModalProps {
   skillName?: string;
   identityFrame?: string;
   nextLesson?: { day: number; title: string } | null;
+  isFinalDay?: boolean;
+  charismaTitle?: string;
   onContinue: () => void;
 }
 
@@ -22,6 +24,8 @@ export function CompletionModal({
   skillName,
   identityFrame,
   nextLesson,
+  isFinalDay,
+  charismaTitle,
   onContinue,
 }: CompletionModalProps) {
   const { theme } = useTheme();
@@ -51,58 +55,107 @@ export function CompletionModal({
             <Feather name="x" size={24} color={theme.text} />
           </Pressable>
 
-          <View style={[styles.iconContainer, { backgroundColor: theme.success + "20" }]}>
-            <Feather name="check" size={48} color={theme.success} />
-          </View>
-
-          <ThemedText type="h1" style={styles.title}>Day {day} Complete!</ThemedText>
-
-          <ThemedText style={[styles.streak, { color: theme.textSecondary }]}>
-            Daily practices added.
-          </ThemedText>
-
-          {skillName ? (
-            <ThemedText style={[styles.skillMessage, { color: theme.primary }]}>
-              You trained: {skillName}
-            </ThemedText>
-          ) : null}
-
-          {identityFrame ? (
-            <View style={styles.identityBlock}>
-              <ThemedText
-                style={[styles.identityLabel, { color: theme.textSecondary }]}
+          {isFinalDay ? (
+            <>
+              <View
+                style={[
+                  styles.iconContainer,
+                  { backgroundColor: theme.primary + "20" },
+                ]}
               >
-                WHO YOU ARE BECOMING
+                <Feather name="award" size={48} color={theme.primary} />
+              </View>
+
+              <ThemedText type="h1" style={styles.title}>
+                You did it
               </ThemedText>
-              <ThemedText style={[styles.identityText, { color: theme.text }]}>
-                {identityFrame}
+
+              <ThemedText style={[styles.streak, { color: theme.textSecondary }]}>
+                Your 30-day journey is complete.
               </ThemedText>
-            </View>
+
+              {charismaTitle ? (
+                <ThemedText
+                  style={[styles.skillMessage, { color: theme.primary }]}
+                >
+                  You are now {charismaTitle}
+                </ThemedText>
+              ) : null}
+
+              <ThemedText style={[styles.quote, { color: theme.textSecondary }]}>
+                You set out to stop performing charisma and start living it. The
+                practice is yours now.
+              </ThemedText>
+
+              <View style={styles.buttonContainer}>
+                <Button title="Continue" onPress={onContinue} />
+              </View>
+            </>
           ) : (
-            <ThemedText style={[styles.quote, { color: theme.textSecondary }]}>
-              "{quote}"
-            </ThemedText>
+            <>
+              <View
+                style={[
+                  styles.iconContainer,
+                  { backgroundColor: theme.success + "20" },
+                ]}
+              >
+                <Feather name="check" size={48} color={theme.success} />
+              </View>
+
+              <ThemedText type="h1" style={styles.title}>
+                Day {day} Complete!
+              </ThemedText>
+
+              <ThemedText style={[styles.streak, { color: theme.textSecondary }]}>
+                Daily practices added.
+              </ThemedText>
+
+              {skillName ? (
+                <ThemedText
+                  style={[styles.skillMessage, { color: theme.primary }]}
+                >
+                  You trained: {skillName}
+                </ThemedText>
+              ) : null}
+
+              {identityFrame ? (
+                <View style={styles.identityBlock}>
+                  <ThemedText
+                    style={[styles.identityLabel, { color: theme.textSecondary }]}
+                  >
+                    WHO YOU ARE BECOMING
+                  </ThemedText>
+                  <ThemedText style={[styles.identityText, { color: theme.text }]}>
+                    {identityFrame}
+                  </ThemedText>
+                </View>
+              ) : (
+                <ThemedText style={[styles.quote, { color: theme.textSecondary }]}>
+                  "{quote}"
+                </ThemedText>
+              )}
+
+              {nextLesson ? (
+                <View style={[styles.teaser, { borderColor: theme.border }]}>
+                  <ThemedText
+                    style={[styles.teaserLabel, { color: theme.textSecondary }]}
+                  >
+                    UP NEXT · DAY {nextLesson.day}
+                  </ThemedText>
+                  <ThemedText
+                    style={[styles.teaserTitle, { color: theme.text }]}
+                    numberOfLines={2}
+                  >
+                    {nextLesson.title}
+                  </ThemedText>
+                </View>
+              ) : null}
+
+              <View style={styles.buttonContainer}>
+                <Button title="Continue" onPress={onContinue} />
+              </View>
+            </>
           )}
-
-          {nextLesson ? (
-            <View style={[styles.teaser, { borderColor: theme.border }]}>
-              <ThemedText
-                style={[styles.teaserLabel, { color: theme.textSecondary }]}
-              >
-                UP NEXT · DAY {nextLesson.day}
-              </ThemedText>
-              <ThemedText
-                style={[styles.teaserTitle, { color: theme.text }]}
-                numberOfLines={2}
-              >
-                {nextLesson.title}
-              </ThemedText>
-            </View>
-          ) : null}
-
-          <View style={styles.buttonContainer}>
-            <Button title="Continue" onPress={onContinue} />
-          </View>
         </View>
       </View>
     </Modal>

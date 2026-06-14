@@ -497,6 +497,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (isNewCompletion) {
       recordCounter("lessons_completed");
       if (day === 1) recordEvent("day1_complete");
+      if (day === 30) recordEvent("journey_complete");
       await enqueueScoreTask(async () => {
         await addLessonPoints(); // +10 permanent lesson points
         await refreshScoreFromStorage();

@@ -23,6 +23,7 @@ import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { getCharismaTitle } from "@/logic/charismaPoints";
 import { Step, ContentBlock } from "@/data/lessons/types";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -45,7 +46,7 @@ const getStorageKey = (day: number) => `day${day}-steps`;
 export default function LessonScreen() {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<LessonRouteProp>();
-  const { lessons, userProgress, completeDay } = useApp();
+  const { lessons, userProgress, completeDay, charismaLevel } = useApp();
   const { theme } = useTheme();
 
   const currentDay = route.params.day;
@@ -526,6 +527,8 @@ export default function LessonScreen() {
         nextLesson={
           nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null
         }
+        isFinalDay={lesson.day === 30}
+        charismaTitle={getCharismaTitle(charismaLevel)}
         onContinue={goHome}
       />
 
