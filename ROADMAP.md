@@ -5,6 +5,7 @@
 > Updated 2026-06-12: §7.6 home screen redesign shipped; §7.2 Phase 1 URL inventory complete.
 > Updated 2026-06-13: Waves 0–3 alignment shipped (recorded in §7.6, §7.4, §3.4); onboarding discovery → Hybrid "First Rep" (§7.1, deferred); new tracked items §12 Measurement Phase 0 and §13 Day-30 / Post-Program Experience; §10 video reduction and §11 Charisma Tools remain deferred/discovery.
 > Updated 2026-06-14: launch-prep shipped — §7.4 lock teaser, §12 Measurement Phase 0, §13 minimal Day-30 completion, §7.2 broken-video removal, and §8 release-pipeline prep (EAS profiles + `expo-notifications` config + `docs/launch-checklist.md`). What remains to ship is owner-side (store accounts, build/submit, privacy-policy URL, store forms, device QA).
+> Updated 2026-06-14 (planning): split §7.1 onboarding into align-refresh (pre-launch) vs full First Rep (post-launch); added §14 Lesson Content QA and §15 Lesson Screen polish (pre-launch nice-to-haves); recorded the FR/IT localization readiness assessment in §7.3. Planning only — no implementation.
 
 ---
 
@@ -260,7 +261,7 @@
 
 | Initiative | User impact | Retention impact | Strategic value | Priority | Status |
 |---|---|---|---|---|---|
-| 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 | Design done — implementation pending |
+| 7.1 Clarify 30-day transformation & outcomes | High | High | High | P1 | Align refresh nice-to-have pre-launch; full First Rep redesign post-launch |
 | 7.2 Premium content perception | High | High | High | P1 | Phase 1 done; 2 broken videos removed — Phase 2 deferred (→ §10) |
 | 7.3 Localization strategy (IT first) | Med–High | Medium | High | P1/P2 | Todo |
 | 7.4 Learning journey continuity | Medium | High | Medium | P2 | Phase 1 + lock teaser done — recap/reminder pending |
@@ -278,6 +279,9 @@
   3. **Assessment-led** — a short self-assessment before Day 1 to understand the user's starting point and personalize from there. Overlaps §7.5 (Baseline Assessment).
   4. **Hybrid** — short assessment + personalized identity framing + then explain the Presence → Expression → Connection journey. Combines 7.1 / 7.1-B / 7.5.
   **Discovery outcome (2026-06-13) — direction chosen: Hybrid ("The First Rep").** First-principles exploration (5 concepts with flows + mockups) landed on a four-beat model: **Identity → First Rep → Promise → Commitment.** Identity = pick who you're becoming (calm under pressure / confident speaker / magnetic connector / trusted leader); First Rep = a **60-second guided micro-exercise** (e.g. the Presence Reset) delivering a *felt* win before any explanation — the aha; Promise = the 30-day arc (Presence → Expression → Connection); Commitment = pick a daily reminder time (implementation intention). The Assessment direction is **repositioned to the end of Day 1** (not first-run) as the seed of a measurable before/after, tying to §7.5. **Build remains deferred** — not because the direction is unsettled, but because (a) onboarding only affects new users, so ROI is gated on an acquisition push, and (b) it needs **measurement Phase 0** first (a local first-open → identity-chosen → Day-1-complete → Day-2-return funnel) so the redesign isn't shipped blind. Note: the 60-second Presence Reset is shared with the **Charisma Tools** concept (§11) — it is simultaneously the onboarding aha and the user's first owned tool. The rest of §7.1 (module-boundary framing, Day-30 screen, Promise Arc copy on non-onboarding surfaces) is unaffected and may still proceed independently.
+- **Split for launch (2026-06-14):** the onboarding work is now tracked as two distinct items —
+  - **(A) Onboarding alignment refresh — nice-to-have *before* launch.** A small copy/framing update so the current 3-slide onboarding ("Build Magnetic Presence" / "Daily Lessons & Practice" / "Track Your Growth") matches the shipped app — the "Your Charisma Journey" identity framing, the Presence → Expression → Connection arc, and the Day-30 capstone. **Not** gated on measurement (it fixes a front-door mismatch, it is not an experiment). Requires a review of `screens/OnboardingScreen.tsx` + a plan before any code.
+  - **(B) Full Hybrid / "First Rep" redesign — post-launch.** The larger interactive build described above (identity selection → 60-second first rep → promise → commitment), validation-gated on Measurement Phase 0 (§12) and shared with the Charisma Tools Presence Reset (§11). Review + plan before any code.
 - **Problem statement:** Users do not clearly understand what they will achieve after 30 days. Onboarding sells daily activity, not outcomes; no milestone or transformation framing exists anywhere in the journey.
 - **User impact:** High — unclear expectations undermine motivation from Day 1 and drive early drop-off.
 - **Business impact:** High — expectation-setting is the cheapest retention lever available, and for a paid product it directly affects reviews and refunds.
@@ -306,6 +310,11 @@
 - **Suggested implementation phase:** Phase 1 (validate before building): quantify demand (store analytics by country, feedback volume) and produce an effort estimate — UI-string inventory vs. lesson-content translation are wildly different costs. Phase 2: i18n scaffold for UI chrome (`expo-localization` + an i18n library), extract hardcoded strings. Phase 3: Italian lesson content translation pipeline. Phase 4: ES/FR only after Italian proves out.
 - **Success metrics:** Italian-market installs/conversion after launch; demand-validation signal quality in Phase 1.
 - **Dependencies:** i18n library decision; string extraction across all screens/components; lesson-content translation interacts with the lesson data structure (coordinate with §4.2 before restructuring data twice). Largest-effort initiative in this section — do not start Phase 2 without Phase 1 results.
+- **Readiness assessment (2026-06-14) — French + Italian:** Codebase is **greenfield for i18n** — no `expo-localization`, no i18n library; all UI strings hardcoded; lesson content hardcoded English with no language dimension. Three cost buckets:
+  - **(1) Engineering scaffold — medium, bounded.** `expo-localization` + i18n library, extract ~300–500 hardcoded UI strings (568 `ThemedText` usages across 15 screens + 34 components), language setting + persistence, locale detection.
+  - **(2) Lesson-data restructuring — medium.** Add a language dimension to lesson/flashcard/quiz data (per-language files or keyed structure); coordinate with §4.2 to avoid restructuring twice. Main *technical* risk.
+  - **(3) Translation — the large effort.** ~28k words of lesson content + ~5k flashcard/quiz words ≈ **~33k words per language**, so **~66k words for French + Italian** of quality coaching translation. Content/cost/time, not engineering.
+  - **Verdict: post-launch, demand-gated.** No i18n scaffolding or data restructuring before launch (retrofit cost is identical later; premature data changes risk churn). **No auto-translation.** FR + IT add no extra engineering beyond 2× translation once the scaffold exists. Cheap discipline now: keep lesson copy in data files / out of components (already the case).
 
 ### 7.4 Learning Journey Continuity — P2
 
@@ -498,3 +507,24 @@ Tools are the **only** lever identified so far that addresses *post-completion* 
   - §7.7 — Favorites/Saved as post-completion re-engagement.
   - §7.5 — Day-30 re-assessment (the before/after payoff).
 - **Direction:** the Day-30 completion *moment* shipped (see Status). The **full version remains deferred** — an app that re-homes around the Toolkit (§11), with the assessment payoff (§7.5) and saved content (§7.7) as supporting surfaces — sequenced with §11 and gated on the same launch / measurement considerations.
+
+---
+
+## 14. Lesson Content QA (Pre-launch)
+
+- **Status:** Planned — **nice-to-have before launch.** Not started.
+- **Priority:** Pre-launch nice-to-have; **higher than §15.**
+- **Goal:** A structured content-quality review of all 30 lessons to catch issues that hurt launch quality — unclear copy, broken flow, weak lesson titles, inconsistent steps, confusing exercises, typos.
+- **Approach:** **Report first** — a categorized, severity-tagged findings doc (like the §7.2 video audit) → **targeted fixes only after approval.** Hard boundary: **QA + surgical polish, not a rewrite of the 30-day program**; substantial content rework is post-launch.
+- **Scope:** lesson titles, descriptions, `identityFrame` / `identityShift`, intro blocks, steps, flashcards, quizzes, reflection prompts. **Content only** — not the screen UI (see §15).
+- **Output:** `docs/lesson-content-qa.md` (findings), then a scoped fix list.
+
+---
+
+## 15. Lesson Screen Polish (Pre-launch)
+
+- **Status:** Planned — **nice-to-have before launch.** Not started. **Lower priority than §14.**
+- **Priority:** Pre-launch nice-to-have; do **after** §14.
+- **Goal:** Light UI improvement to the lesson-reading experience (`screens/LessonScreen.tsx`), the highest-traffic surface. Builds on Wave 1 (which added a module kicker + accent threading).
+- **Approach:** **Review / plan first, keep it light.** **No full lesson-screen redesign unless explicitly approved** — the full module-themed hero / step theming from the original UX review stays deferred to §3.4 (Lesson decomposition).
+- **Boundary:** visual/UX polish only; no behaviour, scoring, or lock-logic changes.
