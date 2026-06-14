@@ -52,10 +52,6 @@ export const day28: Lesson = {
     {
       label: "How to Disagree Respectfully and Assertively",
       url: "https://www.youtube.com/watch?v=odcJ1g82jUc"
-    },
-    {
-      label: "What is Steel Manning? Philosophy Beyond",
-      url: "https://www.youtube.com/watch?v=GQaieXSKAvU"
     }
   ],
 
@@ -269,12 +265,6 @@ export const day28: Lesson = {
           variant: "win"
         }
       ],
-      videos: [
-        {
-          label: "What is Steel Manning? Philosophy Beyond",
-          url: "https://www.youtube.com/watch?v=GQaieXSKAvU"
-        }
-      ]
     }
   ],
 

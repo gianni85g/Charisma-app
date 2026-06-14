@@ -46,10 +46,6 @@ export const day12: Lesson = {
       url: "https://www.youtube.com/watch?v=cjcYjsvU1e0"
     },
     {
-      label: "Power of Pausing",
-      url: "https://www.youtube.com/watch?v=-3PORS6gWF0"
-    },
-    {
       label: "How to Instantly Stop Saying Um",
       url: "https://www.youtube.com/watch?v=k_ruPBuSSL0"
     },
@@ -159,12 +155,6 @@ export const day12: Lesson = {
           variant: "win"
         }
       ],
-      videos: [
-        {
-          label: "Power of Pausing",
-          url: "https://www.youtube.com/watch?v=-3PORS6gWF0"
-        }
-      ]
     },
     {
       id: 3,
