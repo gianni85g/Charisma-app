@@ -512,7 +512,7 @@ Tools are the **only** lever identified so far that addresses *post-completion* 
 
 ## 14. Lesson Content QA (Pre-launch)
 
-- **Status:** Planned — **nice-to-have before launch.** Not started.
+- **Status:** **Report + approved polish shipped (2026-06-14).** Report: `docs/lesson-content-qa.md`. Shipped (commits `bf5f25a`, `e953b12`): **L3** — retitled Day 7 ("Use Space Well" → "Position Yourself Well") and Day 15 ("Be Real, Stay Balanced" → "Share Honestly, Stay Balanced"); **L2** — varied the 3 repeated "Use It in Real Life" step titles (Days 2/11/12); **L1 (narrowed)** — renamed 5 skillNames (Days 4, 6, 22, 25, 28). **Deferred (post-launch):** the rest of L1 (Days 1/2/3/5/13/26), P1 ("Calm"-variety pass), P2 (module-completion titles), P3 (full skill rename), and any substantial content rework.
 - **Priority:** Pre-launch nice-to-have; **higher than §15.**
 - **Goal:** A structured content-quality review of all 30 lessons to catch issues that hurt launch quality — unclear copy, broken flow, weak lesson titles, inconsistent steps, confusing exercises, typos.
 - **Approach:** **Report first** — a categorized, severity-tagged findings doc (like the §7.2 video audit) → **targeted fixes only after approval.** Hard boundary: **QA + surgical polish, not a rewrite of the 30-day program**; substantial content rework is post-launch.
