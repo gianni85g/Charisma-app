@@ -48,7 +48,13 @@
         }
       ],
       "expo-web-browser",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#4F46E5"
+        }
+      ]
     ],
     "experiments": {
       "reactCompiler": true
