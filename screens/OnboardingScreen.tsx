@@ -8,24 +8,29 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { getColorWithAlpha } from "@/utils/color";
+import { MODULES } from "@/utils/moduleVisuals";
 
 const { width } = Dimensions.get("window");
 
 const SLIDES = [
   {
     image: require("@/assets/images/onboarding/onboarding_slide_1_illustration.png"),
-    title: "Build Magnetic Presence",
-    description: "Transform how people experience you in 30 days",
+    title: "Your Charisma Journey",
+    description:
+      "In 30 days, build the calm presence, clear expression, and real connection people feel.",
   },
   {
     image: require("@/assets/images/onboarding/onboarding_slide_2_illustration.png"),
-    title: "Daily Lessons & Practice",
-    description: "Learn practical skills through guided exercises",
+    title: "Presence, Expression, Connection",
+    description:
+      "Move through three stages, each one building the next layer of your charisma.",
   },
   {
     image: require("@/assets/images/onboarding/onboarding_slide_3_illustration.png"),
-    title: "Track Your Growth",
-    description: "Build momentum with streaks and progress tracking",
+    title: "Five Minutes a Day",
+    description:
+      "One short lesson and one simple practice each day — that’s how the change sticks.",
   },
 ];
 
@@ -104,19 +109,24 @@ export default function OnboardingScreen() {
 
         <View style={styles.footer}>
           <View style={styles.dots}>
-            {SLIDES.map((_, index) => (
-              <Pressable
-                key={index}
-                onPress={() => goToPage(index)}
-                style={[
-                  styles.dot,
-                  {
-                    backgroundColor:
-                      index === currentPage ? theme.primary : theme.border,
-                  },
-                ]}
-              />
-            ))}
+            {SLIDES.map((_, index) => {
+              const accent = MODULES[index]?.accent ?? theme.primary;
+              return (
+                <Pressable
+                  key={index}
+                  onPress={() => goToPage(index)}
+                  style={[
+                    styles.dot,
+                    {
+                      backgroundColor:
+                        index === currentPage
+                          ? accent
+                          : getColorWithAlpha(accent, 0.3),
+                    },
+                  ]}
+                />
+              );
+            })}
           </View>
 
           {isLastSlide ? (
