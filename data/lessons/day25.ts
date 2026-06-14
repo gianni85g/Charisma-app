@@ -7,7 +7,7 @@ export const day25: Lesson = {
   description: "Say meaningful things in a simple, honest, and steady way.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Calm Conviction",
+  skillName: "Meaningful Speech",
   identityFrame: "A person whose words feel honest, clear, and steady.",
 
   content: "",

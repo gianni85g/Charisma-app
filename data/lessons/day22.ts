@@ -7,7 +7,7 @@ export const day22: Lesson = {
   description: "Notice what people show beyond their words.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Social Cue Awareness",
+  skillName: "Reading the Room",
   identityFrame: "A person who notices tone, body language, and emotional shifts with care.",
 
   content: "",

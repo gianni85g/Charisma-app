@@ -7,7 +7,7 @@ export const day04: Lesson = {
   description: "Use stillness so your words feel stronger.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Calm Stillness",
+  skillName: "Controlled Movement",
   identityFrame: "A person who stays still and moves with purpose.",
 
   content: "",

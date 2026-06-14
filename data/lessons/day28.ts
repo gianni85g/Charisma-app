@@ -7,7 +7,7 @@ export const day28: Lesson = {
   description: "Disagree clearly without damaging connection.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Respectful Disagreement",
+  skillName: "Constructive Disagreement",
   identityFrame: "A person who stays calm, fair, and clear during disagreement.",
 
   content: "",

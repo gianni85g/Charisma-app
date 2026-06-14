@@ -7,7 +7,7 @@ export const day06: Lesson = {
   description: "Slow down, speak clearly, and finish your sentences well.",
   estimatedDurationMinutes: 15,
 
-  skillName: "Calm Voice",
+  skillName: "Vocal Clarity",
   identityFrame: "A person whose voice sounds calm, clear, and steady.",
 
   content: "",
