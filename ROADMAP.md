@@ -6,6 +6,7 @@
 > Updated 2026-06-13: Waves 0–3 alignment shipped (recorded in §7.6, §7.4, §3.4); onboarding discovery → Hybrid "First Rep" (§7.1, deferred); new tracked items §12 Measurement Phase 0 and §13 Day-30 / Post-Program Experience; §10 video reduction and §11 Charisma Tools remain deferred/discovery.
 > Updated 2026-06-14: launch-prep shipped — §7.4 lock teaser, §12 Measurement Phase 0, §13 minimal Day-30 completion, §7.2 broken-video removal, and §8 release-pipeline prep (EAS profiles + `expo-notifications` config + `docs/launch-checklist.md`). What remains to ship is owner-side (store accounts, build/submit, privacy-policy URL, store forms, device QA).
 > Updated 2026-06-14 (planning): split §7.1 onboarding into align-refresh (pre-launch) vs full First Rep (post-launch); added §14 Lesson Content QA and §15 Lesson Screen polish (pre-launch nice-to-haves); recorded the FR/IT localization readiness assessment in §7.3. Planning only — no implementation.
+> Updated 2026-06-20: feedback-driven revision from the 5-response user survey (`Charisma APP - Feedback Survey`, avg 2.8/5). Added **§7.9 Lesson Density & Practice-First Rebalance (P1)** — the top theme ("too theoretical / too much text", 4/5); raised **§7.8 Visual Identity P3 → P2** (5/5 flagged the design as dull/flat/dated); reopened the **§8 Reflection journaling** item as user-validated; and **promoted §15 from light polish to a full Lesson Screen Redesign** at the owner's direction. Stability scored clean (0 crashes / 0 slowdowns across all 5), validating the §2 bug work. The journey-clarity cluster (§7.1 / §7.4 / §7.6) was confirmed (4/5 "can't see how the pieces connect"); §7.7 favorites, §7.3 IT localization, and §7.2 in-app playback were each explicitly requested. Planning only — no implementation.
 
 ---
 
@@ -267,8 +268,9 @@
 | 7.4 Learning journey continuity | Medium | High | Medium | P2 | Phase 1 + lock teaser done — recap/reminder pending |
 | 7.5 Baseline assessment system | Medium | High | Medium | P2 | Todo |
 | 7.6 Home screen simplification | Medium | Medium | Medium | P2 | **Phase 1 done (2026-06-12)** |
-| 7.7 Favorites / save for later | Low–Med | Low–Med | Low | P3 | Todo |
-| 7.8 Visual identity refresh | Low | Low | Medium | P3 | Todo |
+| 7.7 Favorites / save for later | Low–Med | Low–Med | Low | P3 | Todo — survey-validated (explicitly requested) |
+| 7.8 Visual identity refresh | Med | Low–Med | Medium | **P2** (was P3) | Todo — raised 2026-06-20: 5/5 survey respondents flagged the design as dull/flat/dated |
+| 7.9 Lesson density & practice-first rebalance | High | High | High | **P1** | Todo — added 2026-06-20 (top survey theme) |
 
 ### 7.1 Clarify 30-Day Transformation & Outcomes — P1
 
@@ -371,15 +373,28 @@
 - **Success metrics:** Adoption rate (% of users saving ≥1 item); repeat-view rate of saved content.
 - **Dependencies:** None hard; cleanest after §3.4 decomposition so the toggle lands in extracted components.
 
-### 7.8 Visual Identity Refresh — P3
+### 7.8 Visual Identity Refresh — P2
 
-- **Problem statement:** Some users perceive the app as too neutral/generic — the indigo-on-white system reads as functional rather than premium or distinctive.
-- **User impact:** Low — aesthetic, not functional.
+- **Status:** Raised P3 → P2 on 2026-06-20 from the user survey — **5/5 respondents** rated the design negatively or neutrally (none found it engaging), volunteering "monotona, dimenticabile, spoglia, monocolore, spenta, datata." The strongest single re-prioritization signal in the survey, and it shares a hero/theming direction with the §15 lesson-screen redesign.
+- **Problem statement:** Users perceive the app as too neutral/generic — the indigo-on-white system reads as functional rather than premium or distinctive. The survey sharpens this: the look is described as flat and forgettable, and it is the most consistent single complaint across respondents.
+- **User impact:** Med — the dull/flat aesthetic actively suppresses the urge to explore and return (0/5 reopened spontaneously; design cited among the reasons).
 - **Business impact:** Medium strategic value — visual distinctiveness supports premium pricing (ties into 7.2) and store-listing conversion.
-- **Priority:** P3
+- **Priority:** P2 (raised from P3 — see Status)
 - **Suggested implementation phase:** Phase 1: design exploration (mood boards, store-listing A/B if available) — direction before code. Phase 2: token refresh. Mechanically low-risk: `constants/theme.ts` is the single color source and CLAUDE.md already mandates token usage over hardcoded hex; the module accent system (`utils/moduleVisuals.ts`) is a starting point for more personality. The unused dark-mode token set (backlog) could ride along.
 - **Success metrics:** Qualitative (feedback themes, store rating); store-listing conversion if screenshots are refreshed.
 - **Dependencies:** Design direction (external input); audit for stray hardcoded hex values in screens (a few exist, e.g. HomeScreen journey card) before a token swap fully propagates.
+
+### 7.9 Lesson Density & Practice-First Rebalance — P1
+
+- **Status:** Todo — added 2026-06-20 from the user survey. The single most-cited complaint and the strongest driver of the 2.8/5 average.
+- **Problem statement:** Lessons read as too theoretical and text-heavy — "troppo teorico/lungo… rischia di diventare pesante" (4/5 of the respondents who answered the balance question). The same sentiment dominates the usefulness question: the app has "buone potenzialità, ma va calata più nella pratica… troppo astratta per generare un vero cambiamento." The content sells *understanding* over *doing*.
+- **User impact:** High — this is the root cause of the "flat / abstract / not a real change" perception that depresses both the overall score and the willingness to return.
+- **Business impact:** High — for a paid 30-day program, "too theoretical to actually change me" is a direct refund/abandonment driver.
+- **Priority:** P1.
+- **Distinct from §14 and §15:** §14 is content QA (titles, typos, consistency); §15 is the lesson-screen UI/redesign. **§7.9 is content structure** — how much text each step carries and where the action lives. The three are complementary and should be sequenced together (content rebalance feeds the screen redesign — change copy and presentation once).
+- **Suggested implementation phase:** Phase 1 — define a per-step density target and a "lead with the rep" principle (the actionable practice surfaces before the explanation, not after it); audit the most text-dense lessons against it. Phase 2 — tighten step copy and shift the theory:practice balance toward action across the 30 lessons (surgical, not a full rewrite — same boundary as §14). Phase 3 — validate the rebalanced lessons feel lighter (qualitative re-test + the §12 completion funnel).
+- **Success metrics:** reduction of the "too theoretical / too much text" feedback theme; lesson/step completion rate; time-in-lesson distribution (via §12).
+- **Dependencies:** `data/lessons/day*.ts` (step content); coordinate with §14 (content QA) and §15 (lesson-screen redesign) so copy and presentation change once, together. Measurement Phase 0 (§12) for the completion/time metrics.
 
 ---
 
@@ -387,7 +402,7 @@
 
 | Item | Notes | Status |
 |---|---|---|
-| Reflection journaling UI | `reflections` storage field exists but no UI ever wrote real data; decide to build or delete (see 3.1) | Todo |
+| Reflection journaling UI | **User-validated (2026-06-20 survey):** a respondent explicitly wants to *write & save* reflection answers, and to see reflection surfaced higher in the lesson rather than buried at the bottom ("le sposterei più in alto, anche come step 5"). The write-only `reflections` field was removed in §3.1, so this is now a build-from-scratch feature (new AsyncStorage key — include in `resetProgress`, per §2.3). Coordinate with the §15 reflections-placement work. | Reopened — Todo |
 | Dark mode | Full dark token set already in `constants/theme.ts`, unused | Todo |
 | Cloud backup / sync | Architecture is offline-only by design; revisit post-launch | Todo |
 | Lesson content lazy-loading | See 4.2 — only if content volume grows | Todo |
@@ -521,10 +536,17 @@ Tools are the **only** lever identified so far that addresses *post-completion* 
 
 ---
 
-## 15. Lesson Screen Polish (Pre-launch)
+## 15. Lesson Screen Redesign (Pre-launch)
 
-- **Status:** Planned — **nice-to-have before launch.** Not started. **Lower priority than §14.**
-- **Priority:** Pre-launch nice-to-have; do **after** §14.
-- **Goal:** Light UI improvement to the lesson-reading experience (`screens/LessonScreen.tsx`), the highest-traffic surface. Builds on Wave 1 (which added a module kicker + accent threading).
-- **Approach:** **Review / plan first, keep it light.** **No full lesson-screen redesign unless explicitly approved** — the full module-themed hero / step theming from the original UX review stays deferred to §3.4 (Lesson decomposition).
-- **Boundary:** visual/UX polish only; no behaviour, scoring, or lock-logic changes.
+- **Status:** **Approved 2026-06-20** — promoted from "light polish" to a **full redesign of the lesson-reading experience** (`screens/LessonScreen.tsx`, the highest-traffic surface) at the owner's direction, informed by the user survey. Review + design pass (mockups) first, then implementation. Not started.
+- **Priority:** Pre-launch. Do **after** §14 (content QA) and **alongside §7.9** (density rebalance) — the redesign should present already-tightened content, not wrap fresh UI around text that is still too dense.
+- **Goal:** Rebuild the lesson screen so a single lesson reads as a guided, practical sequence rather than a long wall of text — directly answering the survey's "too theoretical / disorienting / each step a different format" findings. Builds on Wave 1 (module kicker + accent threading).
+- **Scope (from the survey + the prior UX review):**
+  - **Step-format consistency** — a respondent: "ogni step ha un format diverso." Unify how steps render so the structure is predictable across all 30 days.
+  - **Surface the action** — pair with §7.9: the practice / "do this" beat should be visually primary, not buried after the theory.
+  - **Reflections placement** — a respondent never saw the reflections because they sit at the bottom of the list ("le sposterei più in alto, anche come step 5"). Reorder so reflection is a first-class step, not a footer. Ties to the reopened §8 Reflection journaling item (write + save answers).
+  - **Intro accordion engagement** — the `introBlocks` accordion (`components/WhyThisWorks.tsx`: "Start / The Problem / The Shift") has near-zero engagement ("non li ho mai cliccati"). Decide: make it earn its place (clearer affordance / value) or demote it.
+  - **Module-themed hero** — bring in the full module-themed lesson hero / step theming previously deferred to §3.4, so the screen carries the same visual identity as Home (shares direction with §7.8).
+- **Approach:** **Review / plan first** — mockups before code. Fold the `LessonScreen.tsx` decomposition (§3.4) into the redesign rather than running it as a separate mechanical pass.
+- **Boundary:** no scoring or lock-logic changes; lesson *content* rewrites belong to §7.9 / §14, not here (this item owns presentation/structure).
+- **Dependencies:** §14 (content QA) and §7.9 (density) land first or in tandem; §3.4 (Lesson decomposition) is absorbed here; §7.8 (visual identity) shares the hero/theming direction; §8 (reflection journaling) for the reflection step.
