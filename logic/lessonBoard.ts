@@ -67,7 +67,7 @@ export async function clearAllLessonBoardKeys(): Promise<void> {
 // Pure derivations (unit-tested)
 // ---------------------------------------------------------------------------
 
-export type ModuleKey = "learn" | "cards" | "quiz" | "watch" | "unlock";
+type ModuleKey = "learn" | "cards" | "quiz" | "watch" | "unlock";
 
 export function isLearnDone(
   completedStepIds: number[],
@@ -94,7 +94,7 @@ export function isReadyToClaim(
   return isCoreDone(learnDone, board) && board.afterRating != null;
 }
 
-export function moduleDoneMap(
+function moduleDoneMap(
   learnDone: boolean,
   board: LessonBoardState,
 ): Record<ModuleKey, boolean> {

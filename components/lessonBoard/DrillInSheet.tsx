@@ -119,7 +119,7 @@ export function DrillInSheet({
               ]}
               onPress={onClose}
               accessibilityRole="button"
-              accessibilityLabel="Back to board"
+              accessibilityLabel="Back to lesson"
             >
               <Feather name="chevron-left" size={22} color={theme.text} />
             </Pressable>

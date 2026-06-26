@@ -80,6 +80,7 @@ function RatingRow({
               },
             ]}
             accessibilityRole="button"
+            accessibilityState={{ selected: sel }}
             accessibilityLabel={`Rate ${n} of 5`}
           >
             <ThemedText
@@ -355,7 +356,9 @@ export function LessonJourney({
               sub={
                 effectiveBoard.quizDone && effectiveBoard.quizTotal != null
                   ? `Score: ${effectiveBoard.quizScore}/${effectiveBoard.quizTotal}`
-                  : "Check yourself"
+                  : effectiveBoard.quizDone
+                    ? "Done"
+                    : "Check yourself"
               }
               done={effectiveBoard.quizDone}
               accent={mod.accent}
