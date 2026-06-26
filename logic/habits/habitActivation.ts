@@ -70,6 +70,13 @@ const HABIT_MAP: Record<number, HabitDefinition[]> = {
   
 };
 
+// The habit(s) a lesson activates on completion — the Stage Board "today's
+// mission". Read-only view of HABIT_MAP so the Unlock panel shows exactly what
+// activateLessonHabits will add. No behaviour change to activation.
+export function getLessonHabits(day: number): HabitDefinition[] {
+  return HABIT_MAP[day] || [];
+}
+
 export async function activateLessonHabits(day: number) {
   const habits = HABIT_MAP[day] || [];
   if (habits.length === 0) return;

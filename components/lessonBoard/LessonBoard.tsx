@@ -1,27 +1,38 @@
-import { useState } from "react";
-import { View, StyleSheet, Pressable } from "react-native";
+import { useRef, useState } from "react";
+import { View, StyleSheet, Pressable, Alert } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
+import { CompletionModal } from "@/components/CompletionModal";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { Lesson } from "@/data/lessons/types";
+import { useApp } from "@/context/AppContext";
+import { getCharismaTitle } from "@/logic/charismaPoints";
+import { getLessonHabits } from "@/logic/habits/habitActivation";
+import { AUTHOR_MODE } from "@/constants/devConfig";
+import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
 import { useLessonBoardState } from "./useLessonBoardState";
 import { DrillInSheet } from "./DrillInSheet";
 import { LearnPanel } from "./LearnPanel";
 import { CardsPanel } from "./CardsPanel";
 import { QuizPanel } from "./QuizPanel";
-import { PlaceholderPanel } from "./PlaceholderPanel";
+import { WatchPanel } from "./WatchPanel";
+import { UnlockPanel } from "./UnlockPanel";
 import {
   ModuleKey,
   isLearnDone,
   isCoreDone,
   boardDoneCount,
 } from "@/logic/lessonBoard";
+
+type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 
 interface LessonBoardProps {
   lesson: Lesson;
@@ -58,21 +69,82 @@ export function LessonBoard({
   onToggleStep,
 }: LessonBoardProps) {
   const { theme } = useTheme();
+  const navigation = useNavigation<NavigationProp>();
+  const { completeDay, charismaLevel, lessons, userProgress } = useApp();
   const { board, update } = useLessonBoardState(lesson.day);
   const [open, setOpen] = useState<ModuleKey | null>(null);
+  const [showCompletion, setShowCompletion] = useState(false);
+  const [isClaiming, setIsClaiming] = useState(false);
+  const hasNavigatedRef = useRef(false);
+
+  // A lesson finished before the board existed (or via the legacy screen) has no
+  // complete day{N}-board record. Treat any completed lesson as a review state:
+  // derive a fully-done board for display/gating only — never write, re-award,
+  // re-run completeDay, or reactivate habits.
+  const isAlreadyCompleted = userProgress.completedDays.includes(lesson.day);
+
+  const nextLesson = lessons.find((l) => l.day === lesson.day + 1) ?? null;
+
+  // Claim the reward → run the existing completeDay flow (points, streak,
+  // metrics, habit activation, Day-30) and show the existing CompletionModal.
+  // Mirrors LessonScreen's handleComplete, including the AUTHOR_MODE guard.
+  const handleClaim = async () => {
+    if (isClaiming || isAlreadyCompleted) return;
+    if (AUTHOR_MODE) {
+      Alert.alert(
+        "Author Mode",
+        "Lesson completion is disabled in author mode. Progress will not be saved.",
+      );
+      return;
+    }
+    setIsClaiming(true);
+    try {
+      await completeDay(lesson.day);
+      update({ rewardClaimed: true });
+      hasNavigatedRef.current = false;
+      setOpen(null);
+      setShowCompletion(true);
+    } catch (e) {
+      console.error("Error completing lesson:", e);
+    } finally {
+      setIsClaiming(false);
+    }
+  };
+
+  const goHome = () => {
+    if (hasNavigatedRef.current) return;
+    hasNavigatedRef.current = true;
+    setShowCompletion(false);
+    navigation.navigate("Home");
+  };
 
   const mod = getModuleVisual(lesson.day);
   const totalSteps = lesson.steps?.length ?? 0;
-  const learnDone = isLearnDone(completedSteps, totalSteps);
-  const coreDone = isCoreDone(learnDone, board);
-  const doneCount = boardDoneCount(learnDone, board);
+
+  // Display/gating board: forced fully-done for an already-completed lesson,
+  // otherwise the real persisted state. Storage is never touched here.
+  const effectiveBoard = isAlreadyCompleted
+    ? {
+        cardsDone: true,
+        quizDone: true,
+        quizScore: board.quizScore,
+        quizTotal: board.quizTotal,
+        watched: true,
+        rewardClaimed: true,
+      }
+    : board;
+
+  const learnDone =
+    isAlreadyCompleted || isLearnDone(completedSteps, totalSteps);
+  const coreDone = isCoreDone(learnDone, effectiveBoard);
+  const doneCount = boardDoneCount(learnDone, effectiveBoard);
 
   const doneMap: Record<ModuleKey, boolean> = {
     learn: learnDone,
-    cards: board.cardsDone,
-    quiz: board.quizDone,
-    watch: board.watched,
-    unlock: board.rewardClaimed,
+    cards: effectiveBoard.cardsDone,
+    quiz: effectiveBoard.quizDone,
+    watch: effectiveBoard.watched,
+    unlock: effectiveBoard.rewardClaimed,
   };
 
   const isLocked = (key: ModuleKey) => key === "unlock" && !coreDone;
@@ -260,13 +332,38 @@ export function LessonBoard({
               setOpen(null);
             }}
           />
-        ) : open ? (
-          <PlaceholderPanel
-            label={`${SHEET_TITLE[open]} — coming next`}
-            detail="This module is wired up in the next build step (Phase 1c). The board, Learn, Flashcards, Quiz, and progress are live now."
+        ) : open === "watch" ? (
+          <WatchPanel
+            videos={lesson.videos ?? []}
+            watched={effectiveBoard.watched}
+            onWatched={() => {
+              update({ watched: true });
+              setOpen(null);
+            }}
+          />
+        ) : open === "unlock" ? (
+          <UnlockPanel
+            habits={getLessonHabits(lesson.day)}
+            accent={mod.accent}
+            claimed={effectiveBoard.rewardClaimed}
+            claiming={isClaiming}
+            onClaim={handleClaim}
           />
         ) : null}
       </DrillInSheet>
+
+      <CompletionModal
+        visible={showCompletion}
+        day={lesson.day}
+        skillName={lesson.skillName}
+        identityFrame={lesson.identityFrame}
+        nextLesson={
+          nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null
+        }
+        isFinalDay={lesson.day === 30}
+        charismaTitle={getCharismaTitle(charismaLevel)}
+        onContinue={goHome}
+      />
     </>
   );
 }
