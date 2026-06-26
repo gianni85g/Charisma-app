@@ -46,6 +46,7 @@ import type { ActiveHabit } from "@/data/habits/types";
 import { parseLocalDate, formatLocalDate } from "@/utils/date";
 import { advanceDayForDate } from "@/logic/dayRollover";
 import { clearAllLessonStepKeys } from "@/logic/lessonSteps";
+import { clearAllLessonBoardKeys } from "@/logic/lessonBoard";
 import { calculateCalendarStreak } from "@/logic/streak";
 import { evaluateDayStatus } from "@/logic/dailyEvaluation";
 import {
@@ -589,6 +590,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
     await clearLessonCompletionDate();
     await clearAllLessonStepKeys();
+    await clearAllLessonBoardKeys();
     await clearMetrics();
 
     await AsyncStorage.multiRemove([

@@ -28,7 +28,8 @@ import { Step, ContentBlock } from "@/data/lessons/types";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { isLessonLocked } from "@/utils/lessonLock";
-import { AUTHOR_MODE } from "@/constants/devConfig";
+import { AUTHOR_MODE, LESSON_BOARD_UI } from "@/constants/devConfig";
+import { LessonBoard } from "@/components/lessonBoard/LessonBoard";
 import {
   ContentSection,
   Paragraph,
@@ -185,6 +186,18 @@ export default function LessonScreen() {
       <View style={styles.center}>
         <ThemedText>Lesson not found</ThemedText>
       </View>
+    );
+  }
+
+  // §15 Phase 1 — Stage Board. Reuses the same step state/persistence (completedSteps
+  // ⇄ day{N}-steps) that the legacy screen below owns. Completion wiring lands in 1c.
+  if (LESSON_BOARD_UI) {
+    return (
+      <LessonBoard
+        lesson={lesson}
+        completedSteps={completedSteps}
+        onToggleStep={toggleStep}
+      />
     );
   }
 
