@@ -23,6 +23,10 @@ interface DrillInSheetProps {
   accent?: string;
   onClose: () => void;
   footer?: React.ReactNode;
+  // `fill` hosts a self-managing flex:1 child (e.g. FlashcardViewer /
+  // MultipleChoiceQuiz, which scroll internally) in a fixed-height body instead
+  // of the default ScrollView — avoids nested scrolling and collapsed flex.
+  fill?: boolean;
   children: React.ReactNode;
 }
 
@@ -36,6 +40,7 @@ export function DrillInSheet({
   accent,
   onClose,
   footer,
+  fill = false,
   children,
 }: DrillInSheetProps) {
   const { theme } = useTheme();
@@ -98,6 +103,7 @@ export function DrillInSheet({
         <Animated.View
           style={[
             styles.sheet,
+            fill ? styles.sheetFill : null,
             {
               backgroundColor: theme.background,
               paddingBottom: insets.bottom + 16,
@@ -132,12 +138,16 @@ export function DrillInSheet({
             ) : null}
           </View>
 
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.content}
-          >
-            {children}
-          </ScrollView>
+          {fill ? (
+            <View style={styles.fillBody}>{children}</View>
+          ) : (
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.content}
+            >
+              {children}
+            </ScrollView>
+          )}
 
           {footer ? <View style={styles.footer}>{footer}</View> : null}
         </Animated.View>
@@ -156,6 +166,13 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     maxHeight: "92%",
+  },
+  // Fixed height so a flex:1 child resolves to a bounded box.
+  sheetFill: {
+    height: "92%",
+  },
+  fillBody: {
+    flex: 1,
   },
   header: {
     paddingHorizontal: Spacing.lg,

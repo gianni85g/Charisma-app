@@ -1,0 +1,38 @@
+import { View, StyleSheet } from "react-native";
+import { FlashcardViewer } from "@/components/FlashcardViewer";
+import { ThemedText } from "@/components/ThemedText";
+import { getFlashcardsForLesson } from "@/data/flashcards";
+import { Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/useTheme";
+
+interface CardsPanelProps {
+  day: number;
+  // Fired when the user reaches the end of the deck ("Done" on the last card).
+  onComplete: () => void;
+}
+
+export function CardsPanel({ day, onComplete }: CardsPanelProps) {
+  const { theme } = useTheme();
+  const flashcards = getFlashcardsForLesson(day) ?? [];
+
+  if (flashcards.length === 0) {
+    return (
+      <View style={styles.empty}>
+        <ThemedText style={{ color: theme.textSecondary }}>
+          No flashcards for this lesson.
+        </ThemedText>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.fill}>
+      <FlashcardViewer flashcards={flashcards} onComplete={onComplete} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  empty: { flex: 1, alignItems: "center", justifyContent: "center", padding: Spacing.lg },
+});

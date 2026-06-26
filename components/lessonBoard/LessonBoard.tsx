@@ -13,6 +13,8 @@ import { Lesson } from "@/data/lessons/types";
 import { useLessonBoardState } from "./useLessonBoardState";
 import { DrillInSheet } from "./DrillInSheet";
 import { LearnPanel } from "./LearnPanel";
+import { CardsPanel } from "./CardsPanel";
+import { QuizPanel } from "./QuizPanel";
 import { PlaceholderPanel } from "./PlaceholderPanel";
 import {
   ModuleKey,
@@ -56,7 +58,7 @@ export function LessonBoard({
   onToggleStep,
 }: LessonBoardProps) {
   const { theme } = useTheme();
-  const { board } = useLessonBoardState(lesson.day);
+  const { board, update } = useLessonBoardState(lesson.day);
   const [open, setOpen] = useState<ModuleKey | null>(null);
 
   const mod = getModuleVisual(lesson.day);
@@ -81,11 +83,18 @@ export function LessonBoard({
         ? `${completedSteps.length}/${totalSteps}`
         : "Open";
     }
-    if (key === "quiz" && board.quizDone && board.quizTotal) {
-      return `${board.quizScore}/${board.quizTotal}`;
-    }
     if (key === "unlock") return coreDone ? "Ready" : "Locked";
     return "Open";
+  };
+
+  // Once the quiz is complete, show the persisted score in its sub-label
+  // (the ✓ completion badge still renders on the right). Other tiles keep
+  // their static description.
+  const subLabel = (key: ModuleKey, fallback: string): string => {
+    if (key === "quiz" && board.quizDone && board.quizTotal != null) {
+      return `Score: ${board.quizScore}/${board.quizTotal}`;
+    }
+    return fallback;
   };
 
   return (
@@ -188,7 +197,7 @@ export function LessonBoard({
                     <ThemedText
                       style={[styles.tileSub, { color: theme.textSecondary }]}
                     >
-                      {t.sub}
+                      {subLabel(t.key, t.sub)}
                     </ThemedText>
                   </View>
                   {done ? (
@@ -222,6 +231,7 @@ export function LessonBoard({
         title={open ? SHEET_TITLE[open] : ""}
         kicker={`${mod.name} · Day ${lesson.day}`}
         accent={mod.accent}
+        fill={open === "cards" || open === "quiz"}
         onClose={() => setOpen(null)}
       >
         {open === "learn" ? (
@@ -234,10 +244,26 @@ export function LessonBoard({
             accent={mod.accent}
             onDone={() => setOpen(null)}
           />
+        ) : open === "cards" ? (
+          <CardsPanel
+            day={lesson.day}
+            onComplete={() => {
+              update({ cardsDone: true });
+              setOpen(null);
+            }}
+          />
+        ) : open === "quiz" ? (
+          <QuizPanel
+            day={lesson.day}
+            onComplete={(score, total) => {
+              update({ quizDone: true, quizScore: score, quizTotal: total });
+              setOpen(null);
+            }}
+          />
         ) : open ? (
           <PlaceholderPanel
             label={`${SHEET_TITLE[open]} — coming next`}
-            detail="This module is wired up in the next build step (Phase 1b/1c). The board layout, Learn flow, and progress are what's live in 1a."
+            detail="This module is wired up in the next build step (Phase 1c). The board, Learn, Flashcards, Quiz, and progress are live now."
           />
         ) : null}
       </DrillInSheet>
