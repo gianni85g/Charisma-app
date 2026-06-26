@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet } from "react-native";
 
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
@@ -113,42 +113,29 @@ export function StepPanel({
 
       <View style={{ gap: Spacing.lg }}>{renderBody()}</View>
 
-      <Pressable
-        onPress={onToggle}
-        style={[
-          styles.didRow,
-          {
-            backgroundColor: done
-              ? getColorWithAlpha(theme.success, 0.12)
-              : getColorWithAlpha(accent, 0.08),
-            borderColor: done ? theme.success : getColorWithAlpha(accent, 0.25),
-          },
-        ]}
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: done }}
-        accessibilityLabel="I did it"
-      >
+      {done ? (
         <View
           style={[
-            styles.checkbox,
-            {
-              backgroundColor: done ? theme.success : "transparent",
-              borderColor: done ? theme.success : accent,
-            },
+            styles.doneNote,
+            { backgroundColor: getColorWithAlpha(theme.success, 0.12) },
           ]}
         >
-          {done ? <Feather name="check" size={15} color="#fff" /> : null}
+          <Feather name="check-circle" size={16} color={theme.success} />
+          <ThemedText style={[styles.doneText, { color: theme.success }]}>
+            You did this
+          </ThemedText>
         </View>
-        <ThemedText
-          style={[styles.didLabel, { color: done ? theme.success : theme.text }]}
-        >
-          {done ? "Done — nice" : "I did it"}
-        </ThemedText>
-      </Pressable>
+      ) : null}
 
+      {/* One intentional affirmation: "I did it" marks the step complete AND
+          returns to the journey. Leaving without completing is the sheet's back
+          chevron / tap-outside (handled by DrillInSheet). */}
       <Button
-        title={done ? "Back to lesson" : "Back to lesson"}
-        onPress={onDone}
+        title={done ? "Back to lesson" : "I did it"}
+        onPress={() => {
+          if (!done) onToggle();
+          onDone();
+        }}
       />
     </View>
   );
@@ -158,21 +145,13 @@ const styles = StyleSheet.create({
   stepCounter: { fontSize: 12, fontWeight: "700" },
   stepTitle: { fontSize: 21, fontWeight: "700", lineHeight: 28 },
   stepDesc: { fontSize: 14, lineHeight: 21 },
-  didRow: {
+  doneNote: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    padding: 14,
+    gap: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
     borderRadius: BorderRadius.medium,
-    borderWidth: 1.5,
   },
-  checkbox: {
-    width: 26,
-    height: 26,
-    borderRadius: BorderRadius.full,
-    borderWidth: 2,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  didLabel: { fontSize: 15, fontWeight: "600" },
+  doneText: { fontSize: 14, fontWeight: "600" },
 });
