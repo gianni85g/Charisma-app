@@ -13,6 +13,10 @@ export interface LessonBoardState {
   quizTotal: number | null;
   watched: boolean;
   rewardClaimed: boolean;
+  // 1–5 self-rating before the lesson and after it — the before/after "proof
+  // it worked". Persisted in the same day{N}-board record.
+  beforeRating: number | null;
+  afterRating: number | null;
 }
 
 export const EMPTY_BOARD: LessonBoardState = {
@@ -22,6 +26,8 @@ export const EMPTY_BOARD: LessonBoardState = {
   quizTotal: null,
   watched: false,
   rewardClaimed: false,
+  beforeRating: null,
+  afterRating: null,
 };
 
 export const boardKey = (day: number) => `day${day}-board`;
@@ -77,6 +83,15 @@ export function isCoreDone(
   board: LessonBoardState,
 ): boolean {
   return learnDone && board.cardsDone && board.quizDone && board.watched;
+}
+
+// The reward becomes "Ready" once the four modules are done, but claiming also
+// requires the after-rating (the before/after self-rating is the proof it worked).
+export function isReadyToClaim(
+  learnDone: boolean,
+  board: LessonBoardState,
+): boolean {
+  return isCoreDone(learnDone, board) && board.afterRating != null;
 }
 
 export function moduleDoneMap(

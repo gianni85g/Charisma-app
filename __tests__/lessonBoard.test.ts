@@ -10,6 +10,7 @@ import {
   clearAllLessonBoardKeys,
   isLearnDone,
   isCoreDone,
+  isReadyToClaim,
   boardDoneCount,
 } from "@/logic/lessonBoard";
 
@@ -22,7 +23,7 @@ describe("lessonBoard persistence", () => {
     expect(await loadBoard(3)).toEqual(EMPTY_BOARD);
   });
 
-  it("round-trips a saved board", async () => {
+  it("round-trips a saved board incl. before/after ratings", async () => {
     const s = {
       ...EMPTY_BOARD,
       cardsDone: true,
@@ -30,14 +31,21 @@ describe("lessonBoard persistence", () => {
       quizScore: 5,
       quizTotal: 6,
       watched: true,
+      beforeRating: 2,
+      afterRating: 4,
     };
     await saveBoard(3, s);
     expect(await loadBoard(3)).toEqual(s);
   });
 
-  it("merges missing fields onto a stored partial", async () => {
+  it("merges missing fields (incl. ratings) onto an older partial", async () => {
     await AsyncStorage.setItem(boardKey(7), JSON.stringify({ cardsDone: true }));
-    expect(await loadBoard(7)).toEqual({ ...EMPTY_BOARD, cardsDone: true });
+    expect(await loadBoard(7)).toEqual({
+      ...EMPTY_BOARD,
+      cardsDone: true,
+      beforeRating: null,
+      afterRating: null,
+    });
   });
 
   it("falls back to EMPTY_BOARD on malformed json", async () => {
@@ -86,6 +94,15 @@ describe("board derivations", () => {
     expect(isCoreDone(true, { ...ready, watched: false })).toBe(false);
     // unlock/reward does not affect core completion
     expect(isCoreDone(true, { ...ready, rewardClaimed: true })).toBe(true);
+  });
+
+  it("isReadyToClaim also requires the after-rating", () => {
+    const core = { ...EMPTY_BOARD, cardsDone: true, quizDone: true, watched: true };
+    // core done but no after-rating yet → not claimable
+    expect(isReadyToClaim(true, core)).toBe(false);
+    expect(isReadyToClaim(true, { ...core, afterRating: 4 })).toBe(true);
+    // after-rating set but a module missing → still not claimable
+    expect(isReadyToClaim(true, { ...EMPTY_BOARD, afterRating: 4 })).toBe(false);
   });
 
   it("boardDoneCount counts all five modules including unlock", () => {

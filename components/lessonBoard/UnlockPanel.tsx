@@ -12,6 +12,9 @@ interface UnlockPanelProps {
   accent: string;
   claimed: boolean;
   claiming: boolean;
+  // Held disabled (separate from claimed/claiming) until the after-rating is set.
+  disabled?: boolean;
+  disabledHint?: string;
   onClaim: () => void;
 }
 
@@ -22,6 +25,8 @@ export function UnlockPanel({
   accent,
   claimed,
   claiming,
+  disabled = false,
+  disabledHint,
   onClaim,
 }: UnlockPanelProps) {
   const { theme } = useTheme();
@@ -61,9 +66,14 @@ export function UnlockPanel({
 
       <Button
         title={claimed ? "Claimed" : claiming ? "Saving…" : "Claim & finish"}
-        disabled={claimed || claiming}
+        disabled={claimed || claiming || disabled}
         onPress={onClaim}
       />
+      {disabled && !claimed && disabledHint ? (
+        <ThemedText style={[styles.hint, { color: theme.textSecondary }]}>
+          {disabledHint}
+        </ThemedText>
+      ) : null}
     </View>
   );
 }
@@ -89,4 +99,5 @@ const styles = StyleSheet.create({
   },
   cardTitle: { fontSize: 15, fontWeight: "700", flex: 1 },
   cardDesc: { fontSize: 14, lineHeight: 21 },
+  hint: { fontSize: 13, textAlign: "center" },
 });

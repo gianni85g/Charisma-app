@@ -29,7 +29,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { AUTHOR_MODE, LESSON_BOARD_UI } from "@/constants/devConfig";
-import { LessonBoard } from "@/components/lessonBoard/LessonBoard";
+import { LessonJourney } from "@/components/lessonBoard/LessonJourney";
 import {
   ContentSection,
   Paragraph,
@@ -189,11 +189,11 @@ export default function LessonScreen() {
     );
   }
 
-  // §15 Phase 1 — Stage Board. Reuses the same step state/persistence (completedSteps
-  // ⇄ day{N}-steps) that the legacy screen below owns. Completion wiring lands in 1c.
+  // §15 Phase 1 — Lesson Journey (guided vertical layout). Reuses the same step
+  // state/persistence (completedSteps ⇄ day{N}-steps) that the legacy screen owns.
   if (LESSON_BOARD_UI) {
     return (
-      <LessonBoard
+      <LessonJourney
         lesson={lesson}
         completedSteps={completedSteps}
         onToggleStep={toggleStep}
