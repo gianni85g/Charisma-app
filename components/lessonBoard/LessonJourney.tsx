@@ -16,6 +16,8 @@ import { Lesson } from "@/data/lessons/types";
 import { useApp } from "@/context/AppContext";
 import { getCharismaTitle } from "@/logic/charismaPoints";
 import { getLessonHabits } from "@/logic/habits/habitActivation";
+import { getLessonTool } from "@/data/tools";
+import { unlockTool } from "@/logic/toolkit";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
@@ -26,6 +28,7 @@ import { CardsPanel } from "./CardsPanel";
 import { QuizPanel } from "./QuizPanel";
 import { WatchPanel } from "./WatchPanel";
 import { UnlockPanel } from "./UnlockPanel";
+import { ToolUnlockPanel } from "./ToolUnlockPanel";
 import {
   isLearnDone,
   isCoreDone,
@@ -173,6 +176,11 @@ export function LessonJourney({
   const totalSteps = steps.length;
   const nextLesson = lessons.find((l) => l.day === lesson.day + 1) ?? null;
 
+  // Reward is lesson-determined: a Charisma Tool where the lesson has one (§11),
+  // otherwise the day's mission/habit. The tool is additive — completeDay and
+  // habit activation are unchanged.
+  const tool = getLessonTool(lesson.day);
+
   // Completed lessons (incl. ones finished on the legacy screen, which have no
   // day{N}-board record) render as a fully-done review state — never written,
   // never re-claimed. See §1c.
@@ -203,6 +211,9 @@ export function LessonJourney({
     setIsClaiming(true);
     try {
       await completeDay(lesson.day);
+      // Additive: save the tool to the toolkit. completeDay (points, streak,
+      // metrics, habit activation) is untouched.
+      if (tool) await unlockTool(tool.id);
       update({ rewardClaimed: true });
       hasNavigatedRef.current = false;
       setShowCompletion(true);
@@ -430,14 +441,24 @@ export function LessonJourney({
             </View>
           ) : null}
 
-          {/* UNLOCK */}
+          {/* UNLOCK — a Charisma Tool where the lesson has one, else the mission */}
           {!coreDone ? (
             <View style={[styles.lockedCard, { borderColor: theme.border }]}>
               <Feather name="lock" size={18} color={theme.textSecondary} />
               <ThemedText style={[styles.lockedText, { color: theme.textSecondary }]}>
-                Finish the steps, flashcards, quiz, and video to unlock today's mission.
+                Finish the steps, flashcards, quiz, and video to unlock today's reward.
               </ThemedText>
             </View>
+          ) : tool ? (
+            <ToolUnlockPanel
+              tool={tool}
+              accent={mod.accent}
+              claimed={effectiveBoard.rewardClaimed}
+              claiming={isClaiming}
+              disabled={!readyToClaim}
+              disabledHint="Set your after-rating above to claim."
+              onClaim={handleClaim}
+            />
           ) : (
             <UnlockPanel
               habits={getLessonHabits(lesson.day)}
