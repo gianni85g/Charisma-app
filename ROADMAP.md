@@ -7,6 +7,7 @@
 > Updated 2026-06-14: launch-prep shipped — §7.4 lock teaser, §12 Measurement Phase 0, §13 minimal Day-30 completion, §7.2 broken-video removal, and §8 release-pipeline prep (EAS profiles + `expo-notifications` config + `docs/launch-checklist.md`). What remains to ship is owner-side (store accounts, build/submit, privacy-policy URL, store forms, device QA).
 > Updated 2026-06-14 (planning): split §7.1 onboarding into align-refresh (pre-launch) vs full First Rep (post-launch); added §14 Lesson Content QA and §15 Lesson Screen polish (pre-launch nice-to-haves); recorded the FR/IT localization readiness assessment in §7.3. Planning only — no implementation.
 > Updated 2026-06-20: feedback-driven revision from the 5-response user survey (`Charisma APP - Feedback Survey`, avg 2.8/5). Added **§7.9 Lesson Density & Practice-First Rebalance (P1)** — the top theme ("too theoretical / too much text", 4/5); raised **§7.8 Visual Identity P3 → P2** (5/5 flagged the design as dull/flat/dated); reopened the **§8 Reflection journaling** item as user-validated; and **promoted §15 from light polish to a full Lesson Screen Redesign** at the owner's direction. Stability scored clean (0 crashes / 0 slowdowns across all 5), validating the §2 bug work. The journey-clarity cluster (§7.1 / §7.4 / §7.6) was confirmed (4/5 "can't see how the pieces connect"); §7.7 favorites, §7.3 IT localization, and §7.2 in-app playback were each explicitly requested. Planning only — no implementation.
+> Updated 2026-06-26: **§15 Lesson Screen Redesign SHIPPED — the lesson screen is now the "Lesson Journey"** (a guided vertical layout: hero → before-rating → visible step rows → reinforce → watch → after-rating → mission unlock). Built incrementally (1a–1d) reusing lesson-step persistence, inline flashcards/quiz/video, the habit unlock, and `completeDay`; includes a before/after 1–5 self-rating (after-rating required before claim) and single-tap step completion. Then flipped to default and **removed the `LESSON_BOARD_UI` flag + the legacy `LessonScreen`/`StepModal`/`StepCard`** (commits `75af727`→`44505b7`). **Next: Lesson Journey Phase 2 — the reusable Charisma Tools unlock (§11), now moving from discovery into implementation.** **§7.9 (Lesson Density) deferred to later in the roadmap** by owner sequencing — the journey ships first, Phase 2 (Tools) next, then the content rebalance.
 
 ---
 
@@ -386,7 +387,7 @@
 
 ### 7.9 Lesson Density & Practice-First Rebalance — P1
 
-- **Status:** Todo — added 2026-06-20 from the user survey. The single most-cited complaint and the strongest driver of the 2.8/5 average.
+- **Status:** Todo — added 2026-06-20 from the user survey. The single most-cited complaint and the strongest driver of the 2.8/5 average. **Deferred to later in the roadmap (2026-06-26)** by owner sequencing: §15 (Lesson Journey) shipped first and its **Phase 2 (§11 Tools) is next**; the content rebalance follows. Still P1 — the journey now presents the content cleanly, so §7.9 becomes the content-tightening pass *on top of* the shipped journey rather than a co-requisite of it.
 - **Problem statement:** Lessons read as too theoretical and text-heavy — "troppo teorico/lungo… rischia di diventare pesante" (4/5 of the respondents who answered the balance question). The same sentiment dominates the usefulness question: the app has "buone potenzialità, ma va calata più nella pratica… troppo astratta per generare un vero cambiamento." The content sells *understanding* over *doing*.
 - **User impact:** High — this is the root cause of the "flat / abstract / not a real change" perception that depresses both the overall score and the willingness to return.
 - **Business impact:** High — for a paid 30-day program, "too theoretical to actually change me" is a direct refund/abandonment driver.
@@ -447,9 +448,9 @@
 
 ---
 
-## 11. Charisma Tools (Product Discovery)
+## 11. Charisma Tools — now Lesson Journey Phase 2
 
-> **Status:** Discovery stage (captured 2026-06-13). This is a structured reference for a future product initiative — **not** an implementation plan. No code, no tasks, no schema yet. Sequence it *after* lightweight analytics exist (the "measurement Phase 0" referenced in §7.1), and ahead of most of the remaining §7 backlog. Distinct from §7.1 (onboarding) and from §7.7 (Favorites / Saved content) — see boundaries below.
+> **Status:** Discovery → **implementation starting 2026-06-26 as Lesson Journey Phase 2.** §15 shipped the journey with a **mission/habit** unlock; Phase 2 adds the **reusable Charisma Tool** as the alternative reward (the mission-or-tool choice at the Unlock step) plus a kept-tools surface (the Toolkit). The Vision / Principles / Categories / Unlock-philosophy below are the design reference for that build — start with the flagship **Presence Reset** and the smallest end-to-end slice (one tool: definition → toolkit storage → runner → Unlock choice), then widen. Originally captured 2026-06-13 as discovery; §12 Measurement Phase 0 capture has shipped. Distinct from §7.1 (onboarding) and §7.7 (Favorites / Saved content) — see boundaries below.
 
 ### Vision
 
@@ -536,10 +537,11 @@ Tools are the **only** lever identified so far that addresses *post-completion* 
 
 ---
 
-## 15. Lesson Screen Redesign (Pre-launch)
+## 15. Lesson Screen Redesign — SHIPPED (Lesson Journey)
 
-- **Status:** **Approved 2026-06-20** — promoted from "light polish" to a **full redesign of the lesson-reading experience** (`screens/LessonScreen.tsx`, the highest-traffic surface) at the owner's direction, informed by the user survey. Review + design pass (mockups) first, then implementation. Not started.
-- **Priority:** Pre-launch. Do **after** §14 (content QA) and **alongside §7.9** (density rebalance) — the redesign should present already-tightened content, not wrap fresh UI around text that is still too dense.
+- **Status:** **Shipped 2026-06-26 — the "Lesson Journey" is the default lesson screen.** Explored (Stage Board → Lesson Journey hybrid) and built incrementally: **1a** journey shell + Learn drill-in + per-day board persistence (`logic/lessonBoard.ts`, `day{N}-board`) + reset coverage; **1b** inline flashcards + quiz with completion tracking; **1c** watch (mark-watched) + mission/habit unlock + `completeDay` + `CompletionModal` (Day-30 variant preserved) + completed-lesson review state; **1d** guided vertical layout (hero → before-rating → visible step rows → reinforce → watch → after-rating → unlock) + before/after 1–5 self-rating (after-rating **required** before claim) + single-tap "I did it". Then flipped to default and **removed the `LESSON_BOARD_UI` flag + legacy `LessonScreen`/`StepModal`/`StepCard`**. Commits `75af727`→`44505b7`. **Reward is mission/habit only in Phase 1 — the reusable-tool unlock is Phase 2 (§11).** Components live in `components/lessonBoard/` (`LessonJourney`, `StepPanel`, `CardsPanel`, `QuizPanel`, `WatchPanel`, `UnlockPanel`, `DrillInSheet`).
+- **Follow-ups (not blocking):** retire the now-unreachable `FlashcardsScreen`/`QuizScreen` + their navigator routes (the journey runs them inline); visual polish (progress ring vs the current bar); §7.9 content rebalance feeds the journey later.
+- **Priority:** ~~Pre-launch~~ Done. Originally to land alongside §7.9 (density rebalance); shipped first by owner sequencing — the journey now presents the content, and §7.9 tightens that content later.
 - **Goal:** Rebuild the lesson screen so a single lesson reads as a guided, practical sequence rather than a long wall of text — directly answering the survey's "too theoretical / disorienting / each step a different format" findings. Builds on Wave 1 (module kicker + accent threading).
 - **Scope (from the survey + the prior UX review):**
   - **Step-format consistency** — a respondent: "ogni step ha un format diverso." Unify how steps render so the structure is predictable across all 30 days.
