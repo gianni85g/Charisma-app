@@ -35,11 +35,11 @@ TypeScript is the primary correctness tool — run `npx tsc --noEmit` to check t
 ```
 RootNavigator (stack)
 ├── OnboardingScreen  (shown once on first launch)
-└── MainTabNavigator  (bottom tabs: Home, Progress, Profile, Notifications)
+└── MainTabNavigator  (bottom tabs: Home, Toolkit, Progress, Profile)
     ├── HomeStackNavigator  → Home → Lesson → Flashcards / Quiz → TodayTasks → HabitSelection → About
+    ├── ToolkitStackNavigator  → Toolkit
     ├── ProgressStackNavigator  → Progress → Lesson → Flashcards / Quiz → TodayTasks → HabitSelection
-    ├── ProfileStackNavigator  → Profile → Reminders → About / Legal
-    └── NotificationsStackNavigator  → Reminders
+    └── ProfileStackNavigator  → Profile → Reminders → About / Legal
 ```
 
 ### State management
