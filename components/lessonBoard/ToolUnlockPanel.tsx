@@ -36,10 +36,10 @@ export function ToolUnlockPanel({
     <View style={{ gap: Spacing.md }}>
       <View style={{ gap: 4 }}>
         <ThemedText style={[styles.kicker, { color: accent }]}>
-          A tool — yours to keep
+          You unlocked a tool
         </ThemedText>
         <ThemedText style={[styles.lead, { color: theme.textSecondary }]}>
-          You've earned a reusable tool. Claim it and reopen it anytime you need it.
+          {tool.name} is yours to keep — reopen it anytime from Your Toolkit.
         </ThemedText>
       </View>
 

@@ -35,6 +35,8 @@ import { CelebrationModal } from "@/components/CelebrationModal";
 import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import { JourneyCompleteCard } from "@/components/JourneyCompleteCard";
 import { ToolkitStrip } from "@/components/ToolkitStrip";
+import { ToolRunnerModal } from "@/components/tools/ToolRunnerModal";
+import { getToolForHabit, Tool } from "@/data/tools";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
 import { ThirtyDayArc } from "@/components/ThirtyDayArc";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -66,6 +68,7 @@ export default function HomeScreen() {
   const [lockedVisible, setLockedVisible] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [openTool, setOpenTool] = useState<Tool | null>(null);
 
   const completedDays = userProgress.completedDays || [];
   const nextDay = userProgress.currentDay || 1;
@@ -346,6 +349,7 @@ export default function HomeScreen() {
                 {habitsToday.map((habit) => {
                   const habitLesson = lessons?.find((l) => l.day === habit.day);
                   const lessonTitle = habitLesson?.title ?? "";
+                  const habitTool = getToolForHabit(habit.id);
                   return (
                     <DailyHabitCard
                       key={habit.id}
@@ -355,6 +359,17 @@ export default function HomeScreen() {
                       onToggle={() => handleToggleHabit(habit)}
                       onLessonPress={() =>
                         navigation.navigate("Lesson", { day: habit.day })
+                      }
+                      toolLink={
+                        habitTool
+                          ? {
+                              label: "Tool-powered habit",
+                              cta: `Start with ${habitTool.name}`,
+                              helper:
+                                "This habit uses your saved breathing tool. You can also open it anytime from Your Toolkit.",
+                              onStart: () => setOpenTool(habitTool),
+                            }
+                          : undefined
                       }
                     />
                   );
@@ -399,6 +414,12 @@ export default function HomeScreen() {
           </View>
         </View>
       </ScreenScrollView>
+
+      <ToolRunnerModal
+        tool={openTool}
+        visible={openTool !== null}
+        onClose={() => setOpenTool(null)}
+      />
     </>
   );
 }

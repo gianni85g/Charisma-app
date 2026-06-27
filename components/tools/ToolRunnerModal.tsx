@@ -35,6 +35,7 @@ export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps
   const insets = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>("idle");
   const [remaining, setRemaining] = useState(0);
+  const [selectedSec, setSelectedSec] = useState<number | null>(null);
 
   const scale = useSharedValue(0.6);
   const phaseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -53,6 +54,7 @@ export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps
       cancelAnimation(scale);
       setPhase("idle");
       setRemaining(0);
+      setSelectedSec(null);
       scale.value = 0.6;
     }
     return () => {
@@ -64,7 +66,9 @@ export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps
 
   if (!visible || !tool || tool.type !== "breathing") return null;
 
-  const { inhaleSec, exhaleSec, durationSec } = tool.config;
+  const { inhaleSec, exhaleSec, durationSec, durationOptions } = tool.config;
+  const activeSec = selectedSec ?? durationSec;
+  const secLabel = (s: number) => (s % 60 === 0 ? `${s / 60} min` : `${s}s`);
 
   const clearTimers = () => {
     if (phaseTimeout.current) clearTimeout(phaseTimeout.current);
@@ -100,8 +104,8 @@ export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps
 
   const start = () => {
     clearTimers();
-    remainingRef.current = durationSec;
-    setRemaining(durationSec);
+    remainingRef.current = activeSec;
+    setRemaining(activeSec);
     countdown.current = setInterval(() => {
       remainingRef.current -= 1;
       setRemaining(Math.max(0, remainingRef.current));
@@ -163,9 +167,38 @@ export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps
             </ThemedText>
           ) : null}
           {phase === "idle" ? (
-            <ThemedText style={[styles.hint, { color: theme.textSecondary }]}>
-              {durationSec} seconds · breathe in {inhaleSec}, out {exhaleSec}
-            </ThemedText>
+            <View style={styles.idleControls}>
+              <View style={styles.durations}>
+                {durationOptions.map((opt) => {
+                  const sel = opt === activeSec;
+                  return (
+                    <Pressable
+                      key={opt}
+                      onPress={() => setSelectedSec(opt)}
+                      style={[
+                        styles.durPill,
+                        {
+                          borderColor: sel ? theme.primary : theme.border,
+                          backgroundColor: sel ? theme.primary : theme.backgroundDefault,
+                        },
+                      ]}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: sel }}
+                      accessibilityLabel={secLabel(opt)}
+                    >
+                      <ThemedText
+                        style={[styles.durPillText, { color: sel ? "#fff" : theme.textSecondary }]}
+                      >
+                        {secLabel(opt)}
+                      </ThemedText>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <ThemedText style={[styles.hint, { color: theme.textSecondary }]}>
+                Breathe in {inhaleSec}, out {exhaleSec}
+              </ThemedText>
+            </View>
           ) : null}
         </View>
 
@@ -206,6 +239,17 @@ const styles = StyleSheet.create({
   phaseLabel: { fontSize: 24, fontWeight: "700", textAlign: "center" },
   countdown: { fontSize: 18, fontWeight: "600" },
   hint: { fontSize: 14, textAlign: "center" },
+  idleControls: { alignItems: "center", gap: 12 },
+  durations: { flexDirection: "row", gap: 8, flexWrap: "wrap", justifyContent: "center" },
+  durPill: {
+    paddingHorizontal: 16,
+    height: 40,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1.5,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  durPillText: { fontSize: 14, fontWeight: "600" },
   footer: { paddingBottom: Spacing.lg },
   stop: { alignItems: "center", paddingVertical: 14 },
   stopText: { fontSize: 16, fontWeight: "600" },
