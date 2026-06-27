@@ -8,7 +8,7 @@ import {
   isUnlocked,
   clearToolkit,
 } from "@/logic/toolkit";
-import { getLessonTool, getToolById } from "@/data/tools";
+import { getLessonTool, getToolById, getToolStatuses } from "@/data/tools";
 
 const TOOLKIT_KEY = "charisma30_toolkit";
 
@@ -65,8 +65,57 @@ describe("tool catalog", () => {
     expect(getLessonTool(30)).toBeNull();
   });
 
+  it("Day 5 grants Grounding Reset (grounding type, 4 techniques)", () => {
+    const t = getLessonTool(5);
+    expect(t?.id).toBe("grounding_reset");
+    expect(t?.type).toBe("grounding");
+    if (t?.type === "grounding") {
+      expect(t.config.techniques.map((x) => x.id)).toEqual([
+        "senses",
+        "tension",
+        "name",
+        "stop",
+      ]);
+      // Every technique has at least one step.
+      expect(t.config.techniques.every((x) => x.steps.length > 0)).toBe(true);
+    }
+  });
+
   it("getToolById resolves a known tool and null otherwise", () => {
     expect(getToolById("presence_reset")?.name).toBe("Presence Reset");
+    expect(getToolById("grounding_reset")?.name).toBe("Grounding Reset");
     expect(getToolById("nope")).toBeNull();
+  });
+});
+
+describe("getToolStatuses (discovery)", () => {
+  it("at Day 0 both tools are locked, sorted by unlock day", () => {
+    const s = getToolStatuses([]);
+    expect(s.map((x) => x.tool.id)).toEqual(["presence_reset", "grounding_reset"]);
+    expect(s.map((x) => x.unlockDay)).toEqual([1, 5]);
+    expect(s.every((x) => !x.unlocked)).toBe(true);
+  });
+
+  it("completing Day 1 unlocks Presence Reset only", () => {
+    const s = getToolStatuses([1]);
+    const byId = Object.fromEntries(s.map((x) => [x.tool.id, x.unlocked]));
+    expect(byId.presence_reset).toBe(true);
+    expect(byId.grounding_reset).toBe(false);
+  });
+
+  it("completing Day 5 unlocks Grounding Reset", () => {
+    const byId = Object.fromEntries(
+      getToolStatuses([1, 5]).map((x) => [x.tool.id, x.unlocked]),
+    );
+    expect(byId.presence_reset).toBe(true);
+    expect(byId.grounding_reset).toBe(true);
+  });
+
+  it("a stored toolkit id unlocks even if the day isn't in completedDays", () => {
+    const byId = Object.fromEntries(
+      getToolStatuses([], ["grounding_reset"]).map((x) => [x.tool.id, x.unlocked]),
+    );
+    expect(byId.grounding_reset).toBe(true);
+    expect(byId.presence_reset).toBe(false);
   });
 });

@@ -16,6 +16,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, AccessibleAmber } from "@/constants/theme";
 
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
+import { getLessonTool } from "@/data/tools";
 import { trainingStages } from "@/data/trainingStages";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -444,6 +445,10 @@ export default function ProgressScreen() {
                   const isCurrent = !completed && !locked && lesson.day === currentDay;
                   const moduleName = moduleNameForDay(lesson.day);
                   const moduleColor = moduleColorForDay(lesson.day);
+                  // Tools (§11) unlock on their source day — surface a static
+                  // badge so users see what a day grants and when.
+                  const dayTool = getLessonTool(lesson.day);
+                  const toolColor = completed ? theme.primary : theme.textSecondary;
 
                   return (
                     <Pressable
@@ -525,6 +530,24 @@ export default function ProgressScreen() {
                             {moduleName}
                           </ThemedText>
                         </View>
+
+                        {dayTool ? (
+                          <View style={styles.toolBadge}>
+                            <Feather
+                              name={dayTool.icon as keyof typeof Feather.glyphMap}
+                              size={11}
+                              color={toolColor}
+                            />
+                            <ThemedText
+                              style={[styles.toolBadgeText, { color: toolColor }]}
+                              numberOfLines={1}
+                            >
+                              {completed
+                                ? `${dayTool.name} unlocked`
+                                : `Unlocks ${dayTool.name}`}
+                            </ThemedText>
+                          </View>
+                        ) : null}
                       </View>
 
                       <Feather
@@ -715,6 +738,13 @@ const styles = StyleSheet.create({
   lessonMeta: { fontSize: 12 },
   lessonMetaDot: { fontSize: 12 },
   lessonMetaModule: { fontSize: 12, fontWeight: "600" },
+  toolBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    marginTop: 3,
+  },
+  toolBadgeText: { fontSize: 11, fontWeight: "600", flexShrink: 1 },
 
   // Empty
   emptyBlock: {

@@ -16,6 +16,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { Tool } from "@/data/tools";
+import { GroundingRunner } from "./GroundingPlayer";
 
 type Phase = "idle" | "in" | "out" | "done";
 
@@ -27,10 +28,19 @@ interface ToolRunnerModalProps {
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
+// Dispatcher (no hooks — safe to switch tool types). Routes each tool to the
+// player for its type; each player owns its own hooks so swapping is clean.
+export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps) {
+  if (tool?.type === "grounding") {
+    return <GroundingRunner tool={tool} visible={visible} onClose={onClose} />;
+  }
+  return <BreathingRunner tool={tool} visible={visible} onClose={onClose} />;
+}
+
 // Phase 2c — the Presence Reset runner: a guided breathing pacer driven by the
 // tool's config (in N / out M, total duration). The orb scales over each phase;
 // a recursive timeout alternates phases and a 1s interval runs the countdown.
-export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps) {
+function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>("idle");
