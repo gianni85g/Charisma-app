@@ -34,6 +34,7 @@ import { LevelUpModal } from "@/components/LevelUpModal";
 import { CelebrationModal } from "@/components/CelebrationModal";
 import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import { JourneyCompleteCard } from "@/components/JourneyCompleteCard";
+import { ToolkitStrip } from "@/components/ToolkitStrip";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
 import { ThirtyDayArc } from "@/components/ThirtyDayArc";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -381,6 +382,9 @@ export default function HomeScreen() {
                 </ThemedText>
               </View>
             ) : null}
+
+            {/* YOUR TOOLKIT (§11) — hidden until a tool is unlocked */}
+            <ToolkitStrip />
 
             {/* BROWSE PRACTICE LIBRARY LINK */}
             <Pressable
