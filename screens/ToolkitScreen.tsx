@@ -1,8 +1,9 @@
 import { useCallback, useState } from "react";
-import { View, StyleSheet, Pressable, ScrollView } from "react-native";
+import { View, StyleSheet, Pressable } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 
 import { ThemedText } from "@/components/ThemedText";
+import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -36,7 +37,7 @@ export default function ToolkitScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScreenScrollView contentContainerStyle={styles.content}>
         {tools.length > 0 ? (
           tools.map((t) => (
             <Pressable
@@ -73,7 +74,7 @@ export default function ToolkitScreen() {
             </ThemedText>
           </View>
         ) : null}
-      </ScrollView>
+      </ScreenScrollView>
 
       <ToolRunnerModal
         tool={open}
@@ -86,7 +87,9 @@ export default function ToolkitScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: { padding: Spacing.md, gap: 10, paddingBottom: Spacing.xxl },
+  // paddingTop is supplied by ScreenScrollView (= header height) — do not set a
+  // `padding` shorthand here or it overrides that inset and hides the first card.
+  content: { paddingHorizontal: Spacing.md, gap: 10, paddingBottom: Spacing.xxl },
   row: {
     flexDirection: "row",
     alignItems: "center",

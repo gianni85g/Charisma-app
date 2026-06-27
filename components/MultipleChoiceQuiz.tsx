@@ -6,7 +6,7 @@ import {
   ScrollView,
 } from "react-native";
 import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
@@ -43,7 +43,6 @@ export function MultipleChoiceQuiz({
   onComplete,
 }: MultipleChoiceQuizProps) {
   const { theme } = useTheme();
-  const insets = useSafeAreaInsets();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shuffledOptions, setShuffledOptions] = useState(() =>
@@ -198,9 +197,10 @@ export function MultipleChoiceQuiz({
       style={[styles.container, { backgroundColor: theme.backgroundDefault }]}
     >
       <ScrollView
+        style={styles.scroll}
         contentContainerStyle={{
           padding: Spacing.md,
-          paddingBottom: 160, // Extra space so button never overlaps
+          paddingBottom: Spacing.lg,
         }}
         showsVerticalScrollIndicator={false}
       >
@@ -303,14 +303,9 @@ export function MultipleChoiceQuiz({
         </View>
       </ScrollView>
 
-      {/* FIXED NEXT BUTTON (SAFE-AREA AWARE) */}
+      {/* NEXT BUTTON — in normal flow below the scroll, so it never overlaps */}
       {hasAnswered && (
-        <View
-          style={[
-            styles.bottomButtonContainer,
-            { bottom: insets.bottom + 20 }, // ← CRITICAL FIX
-          ]}
-        >
+        <View style={styles.footer}>
           <Pressable
             style={[styles.nextButton, { backgroundColor: theme.primary }]}
             onPress={handleNext}
@@ -393,10 +388,13 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
 
-  bottomButtonContainer: {
-    position: "absolute",
-    left: 20,
-    right: 20,
+  scroll: {
+    flex: 1,
+  },
+  footer: {
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.md,
   },
   nextButton: {
     flexDirection: "row",
