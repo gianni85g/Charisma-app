@@ -5,6 +5,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Button } from "./Button";
+import { getColorWithAlpha } from "@/utils/color";
 import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
 
 interface CompletionModalProps {
@@ -15,6 +16,10 @@ interface CompletionModalProps {
   nextLesson?: { day: number; title: string } | null;
   isFinalDay?: boolean;
   charismaTitle?: string;
+  // Bonus tool unlocked alongside the habit (§11). Optional — only set when the
+  // lesson grants a tool. Surfaces "added to your Toolkit" + a View Toolkit CTA.
+  toolNote?: string;
+  onViewToolkit?: () => void;
   onContinue: () => void;
 }
 
@@ -26,6 +31,8 @@ export function CompletionModal({
   nextLesson,
   isFinalDay,
   charismaTitle,
+  toolNote,
+  onViewToolkit,
   onContinue,
 }: CompletionModalProps) {
   const { theme } = useTheme();
@@ -151,7 +158,35 @@ export function CompletionModal({
                 </View>
               ) : null}
 
+              {toolNote ? (
+                <View
+                  style={[
+                    styles.toolNote,
+                    { backgroundColor: getColorWithAlpha(theme.primary, 0.1) },
+                  ]}
+                >
+                  <Feather name="wind" size={14} color={theme.primary} />
+                  <ThemedText style={[styles.toolNoteText, { color: theme.primary }]}>
+                    {toolNote}
+                  </ThemedText>
+                </View>
+              ) : null}
+
               <View style={styles.buttonContainer}>
+                {onViewToolkit ? (
+                  <Pressable
+                    style={[styles.secondaryButton, { borderColor: theme.border }]}
+                    onPress={onViewToolkit}
+                    accessibilityRole="button"
+                    accessibilityLabel="View Toolkit"
+                  >
+                    <ThemedText
+                      style={[styles.secondaryButtonText, { color: theme.text }]}
+                    >
+                      View Toolkit
+                    </ThemedText>
+                  </Pressable>
+                ) : null}
                 <Button title="Continue" onPress={onContinue} />
               </View>
             </>
@@ -251,6 +286,15 @@ const styles = StyleSheet.create({
     width: "100%",
     gap: Spacing.md,
   },
+  toolNote: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: BorderRadius.medium,
+  },
+  toolNoteText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
   secondaryButton: {
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.lg,

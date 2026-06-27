@@ -1,17 +1,17 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import RemindersScreen from "@/screens/RemindersScreen";
+import ToolkitScreen from "@/screens/ToolkitScreen";
 import { useTheme } from "@/hooks/useTheme";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
 
-export type NotificationsStackParamList = {
-  Reminders: undefined;
+export type ToolkitStackParamList = {
+  Toolkit: undefined;
 };
 
-const Stack = createNativeStackNavigator<NotificationsStackParamList>();
+const Stack = createNativeStackNavigator<ToolkitStackParamList>();
 
-export default function NotificationsStackNavigator() {
+export default function ToolkitStackNavigator() {
   const { theme, isDark } = useTheme();
 
   return (
@@ -24,9 +24,9 @@ export default function NotificationsStackNavigator() {
       }}
     >
       <Stack.Screen
-        name="Reminders"
-        component={RemindersScreen}
-        options={{ title: "Notifications" }}
+        name="Toolkit"
+        component={ToolkitScreen}
+        options={{ title: "Your Toolkit" }}
       />
     </Stack.Navigator>
   );

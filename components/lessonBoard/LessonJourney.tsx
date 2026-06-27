@@ -28,7 +28,6 @@ import { CardsPanel } from "./CardsPanel";
 import { QuizPanel } from "./QuizPanel";
 import { WatchPanel } from "./WatchPanel";
 import { UnlockPanel } from "./UnlockPanel";
-import { ToolUnlockPanel } from "./ToolUnlockPanel";
 import {
   isLearnDone,
   isCoreDone,
@@ -229,6 +228,14 @@ export function LessonJourney({
     hasNavigatedRef.current = true;
     setShowCompletion(false);
     navigation.navigate("Home");
+  };
+
+  // "View Toolkit" from the completion modal — switch to the Toolkit tab.
+  const viewToolkit = () => {
+    if (hasNavigatedRef.current) return;
+    hasNavigatedRef.current = true;
+    setShowCompletion(false);
+    navigation.getParent()?.navigate("ToolkitTab" as never);
   };
 
   const sheetTitle = (o: OpenState): string => {
@@ -441,24 +448,16 @@ export function LessonJourney({
             </View>
           ) : null}
 
-          {/* UNLOCK — a Charisma Tool where the lesson has one, else the mission */}
+          {/* UNLOCK — the day's mission/habit. A bonus Charisma Tool (where the
+              lesson has one) is unlocked alongside it on claim and revealed at
+              completion; the mission stays the primary reward. */}
           {!coreDone ? (
             <View style={[styles.lockedCard, { borderColor: theme.border }]}>
               <Feather name="lock" size={18} color={theme.textSecondary} />
               <ThemedText style={[styles.lockedText, { color: theme.textSecondary }]}>
-                Finish the steps, flashcards, quiz, and video to unlock today's reward.
+                Finish the steps, flashcards, quiz, and video to unlock today's mission.
               </ThemedText>
             </View>
-          ) : tool ? (
-            <ToolUnlockPanel
-              tool={tool}
-              accent={mod.accent}
-              claimed={effectiveBoard.rewardClaimed}
-              claiming={isClaiming}
-              disabled={!readyToClaim}
-              disabledHint="Set your after-rating above to claim."
-              onClaim={handleClaim}
-            />
           ) : (
             <UnlockPanel
               habits={getLessonHabits(lesson.day)}
@@ -527,6 +526,8 @@ export function LessonJourney({
         nextLesson={nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null}
         isFinalDay={lesson.day === 30}
         charismaTitle={getCharismaTitle(charismaLevel)}
+        toolNote={tool ? `${tool.name} was added to your Toolkit.` : undefined}
+        onViewToolkit={tool ? viewToolkit : undefined}
         onContinue={goHome}
       />
     </>

@@ -22,8 +22,9 @@ interface Props {
   onToggle: () => void;
   onLessonPress: () => void;
   // When this habit's practice is the same activity as a kept tool, the card
-  // offers to launch it. Habit completion stays a separate manual tap.
-  toolLink?: { label: string; cta: string; helper: string; onStart: () => void };
+  // shows a subtle link to launch it. Stays a habit card, not a tool card;
+  // habit completion is a separate tap.
+  toolLink?: { cta: string; onStart: () => void };
 }
 
 export function DailyHabitCard({
@@ -103,32 +104,18 @@ export function DailyHabitCard({
         </Pressable>
 
         {toolLink ? (
-          <View style={styles.toolBlock}>
-            <ThemedText style={[styles.toolLabel, { color: theme.primary }]}>
-              {toolLink.label}
+          <Pressable
+            onPress={toolLink.onStart}
+            hitSlop={6}
+            style={styles.toolLink}
+            accessibilityRole="button"
+            accessibilityLabel={toolLink.cta}
+          >
+            <Feather name="wind" size={12} color={theme.primary} />
+            <ThemedText style={[styles.toolLinkText, { color: theme.primary }]}>
+              {toolLink.cta}
             </ThemedText>
-            <Pressable
-              onPress={toolLink.onStart}
-              hitSlop={6}
-              style={[
-                styles.toolCta,
-                {
-                  borderColor: getColorWithAlpha(theme.primary, 0.4),
-                  backgroundColor: getColorWithAlpha(theme.primary, 0.08),
-                },
-              ]}
-              accessibilityRole="button"
-              accessibilityLabel={toolLink.cta}
-            >
-              <Feather name="wind" size={13} color={theme.primary} />
-              <ThemedText style={[styles.toolCtaText, { color: theme.primary }]}>
-                {toolLink.cta}
-              </ThemedText>
-            </Pressable>
-            <ThemedText style={[styles.toolHelper, { color: theme.textSecondary }]}>
-              {toolLink.helper}
-            </ThemedText>
-          </View>
+          </Pressable>
         ) : null}
       </View>
 
@@ -217,25 +204,14 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     flexShrink: 1,
   },
-  toolBlock: { marginTop: 8, gap: 6 },
-  toolLabel: {
-    fontSize: 11,
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-  },
-  toolCta: {
+  toolLink: {
     flexDirection: "row",
     alignItems: "center",
     alignSelf: "flex-start",
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 999,
-    borderWidth: 1,
+    gap: 4,
+    marginTop: 6,
   },
-  toolCtaText: { fontSize: 13, fontWeight: "600" },
-  toolHelper: { fontSize: 12, lineHeight: 17 },
+  toolLinkText: { fontSize: 12, fontWeight: "500" },
   pointsPill: {
     alignSelf: "stretch",
     paddingHorizontal: 7,

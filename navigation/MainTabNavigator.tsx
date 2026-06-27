@@ -8,14 +8,14 @@ import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 import HomeStackNavigator from "@/navigation/HomeStackNavigator";
 import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
 import ProgressStackNavigator from "@/navigation/ProgressStackNavigator";
-import NotificationsStackNavigator from "@/navigation/NotificationsStackNavigator";
+import ToolkitStackNavigator from "@/navigation/ToolkitStackNavigator";
 import { useTheme } from "@/hooks/useTheme";
 
 export type MainTabParamList = {
   HomeTab: undefined;
+  ToolkitTab: undefined;
   ProgressTab: undefined;
   ProfileTab: undefined;
-  NotificationsTab: undefined;
 };
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -82,6 +82,20 @@ export default function MainTabNavigator() {
       />
 
       {/* ---------------------------------------------
+          TOOLKIT TAB
+      ---------------------------------------------- */}
+      <Tab.Screen
+        name="ToolkitTab"
+        component={ToolkitStackNavigator}
+        options={{
+          title: "Toolkit",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="box" size={size} color={color} />
+          ),
+        }}
+      />
+
+      {/* ---------------------------------------------
           PROGRESS TAB
       ---------------------------------------------- */}
       <Tab.Screen
@@ -105,20 +119,6 @@ export default function MainTabNavigator() {
           title: "Profile",
           tabBarIcon: ({ color, size }) => (
             <Feather name="user" size={size} color={color} />
-          ),
-        }}
-      />
-
-      {/* ---------------------------------------------
-          NOTIFICATIONS TAB
-      ---------------------------------------------- */}
-      <Tab.Screen
-        name="NotificationsTab"
-        component={NotificationsStackNavigator}
-        options={{
-          title: "Notifications",
-          tabBarIcon: ({ color, size }) => (
-            <Feather name="bell" size={size} color={color} />
           ),
         }}
       />

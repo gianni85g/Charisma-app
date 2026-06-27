@@ -34,7 +34,6 @@ import { LevelUpModal } from "@/components/LevelUpModal";
 import { CelebrationModal } from "@/components/CelebrationModal";
 import { CurrentLessonCard } from "@/components/CurrentLessonCard";
 import { JourneyCompleteCard } from "@/components/JourneyCompleteCard";
-import { ToolkitStrip } from "@/components/ToolkitStrip";
 import { ToolRunnerModal } from "@/components/tools/ToolRunnerModal";
 import { getToolForHabit, Tool } from "@/data/tools";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
@@ -363,10 +362,7 @@ export default function HomeScreen() {
                       toolLink={
                         habitTool
                           ? {
-                              label: "Tool-powered habit",
-                              cta: `Start with ${habitTool.name}`,
-                              helper:
-                                "This habit uses your saved breathing tool. You can also open it anytime from Your Toolkit.",
+                              cta: `Open ${habitTool.name}`,
                               onStart: () => setOpenTool(habitTool),
                             }
                           : undefined
@@ -397,9 +393,6 @@ export default function HomeScreen() {
                 </ThemedText>
               </View>
             ) : null}
-
-            {/* YOUR TOOLKIT (§11) — hidden until a tool is unlocked */}
-            <ToolkitStrip />
 
             {/* BROWSE PRACTICE LIBRARY LINK */}
             <Pressable
