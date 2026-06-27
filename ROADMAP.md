@@ -8,6 +8,7 @@
 > Updated 2026-06-14 (planning): split §7.1 onboarding into align-refresh (pre-launch) vs full First Rep (post-launch); added §14 Lesson Content QA and §15 Lesson Screen polish (pre-launch nice-to-haves); recorded the FR/IT localization readiness assessment in §7.3. Planning only — no implementation.
 > Updated 2026-06-20: feedback-driven revision from the 5-response user survey (`Charisma APP - Feedback Survey`, avg 2.8/5). Added **§7.9 Lesson Density & Practice-First Rebalance (P1)** — the top theme ("too theoretical / too much text", 4/5); raised **§7.8 Visual Identity P3 → P2** (5/5 flagged the design as dull/flat/dated); reopened the **§8 Reflection journaling** item as user-validated; and **promoted §15 from light polish to a full Lesson Screen Redesign** at the owner's direction. Stability scored clean (0 crashes / 0 slowdowns across all 5), validating the §2 bug work. The journey-clarity cluster (§7.1 / §7.4 / §7.6) was confirmed (4/5 "can't see how the pieces connect"); §7.7 favorites, §7.3 IT localization, and §7.2 in-app playback were each explicitly requested. Planning only — no implementation.
 > Updated 2026-06-26: **§15 Lesson Screen Redesign SHIPPED — the lesson screen is now the "Lesson Journey"** (a guided vertical layout: hero → before-rating → visible step rows → reinforce → watch → after-rating → mission unlock). Built incrementally (1a–1d) reusing lesson-step persistence, inline flashcards/quiz/video, the habit unlock, and `completeDay`; includes a before/after 1–5 self-rating (after-rating required before claim) and single-tap step completion. Then flipped to default and **removed the `LESSON_BOARD_UI` flag + the legacy `LessonScreen`/`StepModal`/`StepCard`** (commits `75af727`→`44505b7`). **Next: Lesson Journey Phase 2 — the reusable Charisma Tools unlock (§11), now moving from discovery into implementation.** **§7.9 (Lesson Density) deferred to later in the roadmap** by owner sequencing — the journey ships first, Phase 2 (Tools) next, then the content rebalance.
+> Updated 2026-06-26: **§11 Charisma Tools Phase 2 MVP shipped** — the reusable **Presence Reset** tool: lesson-determined unlock (a tool where the lesson has one, else the mission — no user choice), toolkit persistence + reset, a Home "Your toolkit" strip, the breathing runner (configurable 1/3/5 min), and a **habit↔tool link** (the Day-1 breathing habit offers "Start with Presence Reset"). Middle path: habit and tool stay **separate systems** (`completeDay`/scoring/streaks/habit-activation untouched), connected only in the UX. Commits `018bd00`→`9129af1`. Phase 3 (more, composable tools — Story Builder, Hard-Conversation Planner, Voice Warm-up, …) captured in §11.
 
 ---
 
@@ -448,9 +449,25 @@
 
 ---
 
-## 11. Charisma Tools — now Lesson Journey Phase 2
+## 11. Charisma Tools — Phase 2 MVP shipped (Presence Reset)
 
-> **Status:** Discovery → **implementation starting 2026-06-26 as Lesson Journey Phase 2.** §15 shipped the journey with a **mission/habit** unlock; Phase 2 adds the **reusable Charisma Tool** as the alternative reward (the mission-or-tool choice at the Unlock step) plus a kept-tools surface (the Toolkit). The Vision / Principles / Categories / Unlock-philosophy below are the design reference for that build — start with the flagship **Presence Reset** and the smallest end-to-end slice (one tool: definition → toolkit storage → runner → Unlock choice), then widen. Originally captured 2026-06-13 as discovery; §12 Measurement Phase 0 capture has shipped. Distinct from §7.1 (onboarding) and §7.7 (Favorites / Saved content) — see boundaries below.
+> **Status:** **Phase 2 MVP SHIPPED 2026-06-26 — the Presence Reset tool.** Built as Lesson Journey Phase 2: tool catalog + toolkit persistence (`data/tools/`, `logic/toolkit.ts`, key `charisma30_toolkit`, cleared on reset) → Day-1 **lesson-determined unlock** (a tool where the lesson has one, otherwise the mission/habit — **not** a user choice) → a breathing **runner** (`components/tools/ToolRunnerModal.tsx`, configurable **1 / 3 / 5 min**) → a Home **"Your toolkit"** strip (`components/ToolkitStrip.tsx`). Decision: **habit and tool are separate systems, connected only in the UX** — the Day-1 breathing habit (`day1_morning_breath`) offers "Start with Presence Reset" (`getToolForHabit`), but `completeDay`, scoring, streaks, and habit activation are **untouched** (tools are purely additive). Commits 2a `018bd00` → 2b `de87763` → 2c `c999a9a` → follow-up `9129af1`. **Device QA pending** for the runner animation. The Vision / Principles / Categories / Unlock-philosophy below remain the design reference for Phase 3. Distinct from §7.1 (onboarding) and §7.7 (Favorites / Saved content) — see boundaries below.
+
+### Phase 3 candidates — more tools (brainstorm captured 2026-06-26)
+
+Beyond Presence Reset, lesson-mapped tool ideas that pass the Day-200 test (pull, not push) and lean **composable** (the user fills/keeps them). Quality over quantity — ~8 across the 30 days, not one-per-lesson:
+
+- **Story Builder** — Day 17 (Short Storytelling). Builder/canvas: shape a reusable story (moment → tension → turn → point), name + save; build a small anecdote library. ⭐ flagship composable.
+- **Hard-Conversation Planner** — Day 28 (Respectful Disagreement). Prep canvas per situation (what I want · their view · my opening line · my non-negotiable · how I'll stay calm), saved + reopenable.
+- **Voice Warm-up** — Day 11 (Voice Variety). A second *runner* type (like the breathing pacer) — a 60–90s vocal warm-up before a call/presentation.
+- **Opener Deck** — Day 14 (Conversation Flow). Curate + generate openers for a chosen context.
+- **Boundary Lines** — Day 27 (Calm Boundaries). Compose & save your own calm interruption/boundary phrases.
+- **Question Bank** — Day 8 / 21 (Deep Listening / Empathy Loop). Curate go-to deepening questions.
+- **Point-First** — Day 16 (Get to the Point). Canvas: turn a rambling thought into headline + 2 supports + ask.
+
+**Architecture this needs (beyond the breathing MVP):** (1) new `Tool.type`s — `"warmup"` (runner variant), `"builder"` (saved canvas entries), `"bank"`/`"generator"` (curated list); the runner dispatches by type. (2) **Per-tool user-content storage** — composable tools persist what the user creates (stories, plans, lines): a new per-tool store (e.g. `charisma30_tool_<id>`) added to `resetProgress`. Today `logic/toolkit.ts` only stores *which* tools are unlocked.
+
+**Recommended first build:** **Story Builder** (establishes the canvas + per-tool content-store pattern), then Hard-Conversation Planner (reuses it) and Voice Warm-up (reuses the runner). The rest become content/config.
 
 ### Vision
 
