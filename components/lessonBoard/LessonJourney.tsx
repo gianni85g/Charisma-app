@@ -526,6 +526,11 @@ export function LessonJourney({
         nextLesson={nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null}
         isFinalDay={lesson.day === 30}
         charismaTitle={getCharismaTitle(charismaLevel)}
+        lift={
+          effectiveBoard.beforeRating != null && effectiveBoard.afterRating != null
+            ? { before: effectiveBoard.beforeRating, after: effectiveBoard.afterRating }
+            : undefined
+        }
         toolNote={tool ? `${tool.name} was added to your Toolkit.` : undefined}
         onViewToolkit={tool ? viewToolkit : undefined}
         onContinue={goHome}

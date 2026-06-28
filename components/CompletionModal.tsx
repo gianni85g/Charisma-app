@@ -16,6 +16,9 @@ interface CompletionModalProps {
   nextLesson?: { day: number; title: string } | null;
   isFinalDay?: boolean;
   charismaTitle?: string;
+  // The day's self-rated lift (before → after, §7.5). Shown only on a real lift
+  // (after > before); omitted on flat/down days so the celebration stays positive.
+  lift?: { before: number; after: number };
   // Bonus tool unlocked alongside the habit (§11). Optional — only set when the
   // lesson grants a tool. Surfaces "added to your Toolkit" + a View Toolkit CTA.
   toolNote?: string;
@@ -31,6 +34,7 @@ export function CompletionModal({
   nextLesson,
   isFinalDay,
   charismaTitle,
+  lift,
   toolNote,
   onViewToolkit,
   onContinue,
@@ -141,6 +145,20 @@ export function CompletionModal({
                   "{quote}"
                 </ThemedText>
               )}
+
+              {lift && lift.after > lift.before ? (
+                <View
+                  style={[
+                    styles.liftChip,
+                    { backgroundColor: getColorWithAlpha(theme.success, 0.12) },
+                  ]}
+                >
+                  <Feather name="trending-up" size={14} color={theme.success} />
+                  <ThemedText style={[styles.liftText, { color: theme.success }]}>
+                    You felt {lift.before} → {lift.after} today · +{lift.after - lift.before}
+                  </ThemedText>
+                </View>
+              ) : null}
 
               {nextLesson ? (
                 <View style={[styles.teaser, { borderColor: theme.border }]}>
@@ -295,6 +313,15 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium,
   },
   toolNoteText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
+  liftChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: BorderRadius.medium,
+  },
+  liftText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
   secondaryButton: {
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.lg,
