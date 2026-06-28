@@ -1,5 +1,6 @@
-import { View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet, Pressable, useWindowDimensions } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
@@ -38,6 +39,11 @@ import { ToolRunnerModal } from "@/components/tools/ToolRunnerModal";
 import { getToolForHabit, Tool } from "@/data/tools";
 import { DailyHabitCard } from "@/components/DailyHabitCard";
 import { ThirtyDayArc } from "@/components/ThirtyDayArc";
+import {
+  CoachMarkOverlay,
+  type CoachMarkTargetRect,
+} from "@/components/CoachMarkOverlay";
+import { computeTabRect } from "@/utils/coachMark";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
@@ -50,6 +56,48 @@ const BONUS_TEXT_COLOR = AccessibleEmerald;
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
+// Guided Home tour (ROADMAP §16, Phase 2). Step metadata lives at module scope
+// (copy + which target each step points at); the live target rects are resolved
+// at runtime from refs (lesson/practice) or tab geometry. Tab indices follow the
+// bottom-tab order in MainTabNavigator: Home 0 · Toolkit 1 · Progress 2 · Profile 3.
+type TourStep =
+  | { target: "lesson" | "practice"; title: string; message: string }
+  | { target: "tab"; tabIndex: number; title: string; message: string };
+
+const TOUR_STEPS: TourStep[] = [
+  {
+    target: "lesson",
+    title: "Today's lesson",
+    message: "Start here each day — a short lesson, about 5 minutes.",
+  },
+  {
+    target: "practice",
+    title: "Daily practice",
+    message: "A small action that turns the lesson into a habit.",
+  },
+  {
+    target: "tab",
+    tabIndex: 1,
+    title: "Your Toolkit",
+    message: "Tools you unlock stay here. Open them anytime.",
+  },
+  {
+    target: "tab",
+    tabIndex: 2,
+    title: "Progress",
+    message: "Track your 30-day journey and see your growth.",
+  },
+  {
+    target: "tab",
+    tabIndex: 3,
+    title: "Profile",
+    message:
+      "Create your avatar and set a daily reminder so practice becomes a habit.",
+  },
+];
+
+const TAB_COUNT = 4;
+
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
@@ -58,6 +106,17 @@ export default function HomeScreen() {
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
+  const insets = useSafeAreaInsets();
+  const { width: winW, height: winH } = useWindowDimensions();
+
+  // Guided Home tour (Phase 2). Refs feed `measureInWindow` for the on-screen
+  // targets; tab targets are computed from geometry. Trigger is dev-only for now
+  // (no one-time `tourSeen` storage / replay yet — Phase 3).
+  const lessonCardRef = useRef<View>(null);
+  const practiceRef = useRef<View>(null);
+  const [tourActive, setTourActive] = useState(false);
+  const [tourStep, setTourStep] = useState(0);
+  const [tourRect, setTourRect] = useState<CoachMarkTargetRect | null>(null);
 
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [scoreDelta, setScoreDelta] = useState<number | null>(null);
@@ -184,6 +243,50 @@ export default function HomeScreen() {
     }
   };
 
+  // Resolve the highlighted rect for the active tour step: measure the Home
+  // refs (lesson/practice) in window coords, or compute the tab cell from
+  // geometry. Re-runs on step change and on dimension/inset changes.
+  useEffect(() => {
+    if (!tourActive) return;
+    const step = TOUR_STEPS[tourStep];
+
+    if (step.target === "tab") {
+      setTourRect(
+        computeTabRect({
+          index: step.tabIndex,
+          tabCount: TAB_COUNT,
+          screen: { width: winW, height: winH },
+          tabBarHeight,
+          bottomInset: insets.bottom,
+        }),
+      );
+      return;
+    }
+
+    const node = (step.target === "lesson" ? lessonCardRef : practiceRef)
+      .current;
+    if (!node) {
+      setTourRect(null); // target not mounted (e.g. day-30 capstone) → full dim
+      return;
+    }
+    node.measureInWindow((x, y, width, height) => {
+      setTourRect(width > 0 && height > 0 ? { x, y, width, height } : null);
+    });
+  }, [tourActive, tourStep, winW, winH, tabBarHeight, insets.bottom]);
+
+  const startTour = () => {
+    setTourStep(0);
+    setTourActive(true);
+  };
+  const endTour = () => {
+    setTourActive(false);
+    setTourStep(0);
+    setTourRect(null);
+  };
+  const tourNext = () =>
+    setTourStep((s) => Math.min(s + 1, TOUR_STEPS.length - 1));
+  const tourBack = () => setTourStep((s) => Math.max(s - 1, 0));
+
   return (
     <>
       {/* LEVEL UP MODAL */}
@@ -230,6 +333,16 @@ export default function HomeScreen() {
                 Author Mode - Tap to browse all lessons
               </ThemedText>
               <Feather name="chevron-right" size={18} color="#D97706" />
+            </Pressable>
+          )}
+
+          {/* DEV-ONLY: trigger the guided tour (Phase 2 — no one-time storage yet) */}
+          {__DEV__ && (
+            <Pressable onPress={startTour} style={styles.devTourBtn}>
+              <Feather name="play-circle" size={16} color={theme.primary} />
+              <ThemedText style={[styles.devTourText, { color: theme.primary }]}>
+                Start tour (dev)
+              </ThemedText>
             </Pressable>
           )}
 
@@ -292,7 +405,7 @@ export default function HomeScreen() {
               />
             </View>
           ) : displayLesson && isUnlocked !== null ? (
-            <View style={{ marginTop: Spacing.md }}>
+            <View ref={lessonCardRef} style={{ marginTop: Spacing.md }}>
               <CurrentLessonCard
                 lesson={displayLesson}
                 isCompleted={isCompletedToday}
@@ -323,7 +436,7 @@ export default function HomeScreen() {
           </View>
 
           {/* DAILY PRACTICE SECTION */}
-          <View style={styles.practiceSection}>
+          <View ref={practiceRef} style={styles.practiceSection}>
             <View style={styles.practiceHeader}>
               <ThemedText style={[styles.practiceLabel, { color: theme.textSecondary }]}>
                 DAILY PRACTICE
@@ -412,6 +525,20 @@ export default function HomeScreen() {
         tool={openTool}
         visible={openTool !== null}
         onClose={() => setOpenTool(null)}
+      />
+
+      {/* GUIDED HOME TOUR (Phase 2) */}
+      <CoachMarkOverlay
+        visible={tourActive}
+        stepIndex={tourStep}
+        stepCount={TOUR_STEPS.length}
+        title={TOUR_STEPS[tourStep].title}
+        message={TOUR_STEPS[tourStep].message}
+        targetRect={tourRect}
+        onNext={tourNext}
+        onBack={tourBack}
+        onSkip={endTour}
+        onDone={endTour}
       />
     </>
   );
@@ -548,5 +675,17 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#92400E",
     flex: 1,
+  },
+  devTourBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: Spacing.sm,
+    marginBottom: Spacing.sm,
+  },
+  devTourText: {
+    fontSize: 13,
+    fontWeight: "600",
   },
 });

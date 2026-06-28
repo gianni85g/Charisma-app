@@ -67,3 +67,32 @@ export function computeCoachMarkLayout(params: {
     tooltipRegion: chooseTooltipRegion(target, screen.height),
   };
 }
+
+/** Computes the on-screen rect of a bottom-tab icon cell from layout geometry,
+ *  so the tour can spotlight a tab without reaching into the navigator's
+ *  internals. Tabs are evenly spaced; the cell is centred in its column and
+ *  spans the visible bar height (tab bar minus the bottom safe-area inset).
+ *  `index` is 0-based in tab order (Home 0 · Toolkit 1 · Progress 2 · Profile 3). */
+export function computeTabRect(params: {
+  index: number;
+  tabCount: number;
+  screen: CoachMarkScreen;
+  tabBarHeight: number;
+  bottomInset: number;
+  maxWidth?: number;
+}): CoachMarkRect {
+  const {
+    index,
+    tabCount,
+    screen,
+    tabBarHeight,
+    bottomInset,
+    maxWidth = 72,
+  } = params;
+  const columnWidth = screen.width / tabCount;
+  const width = Math.max(0, Math.min(columnWidth - 12, maxWidth));
+  const x = index * columnWidth + (columnWidth - width) / 2;
+  const y = screen.height - tabBarHeight;
+  const height = Math.max(0, tabBarHeight - bottomInset);
+  return { x, y, width, height };
+}

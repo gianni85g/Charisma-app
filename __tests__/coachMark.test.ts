@@ -2,6 +2,7 @@ import {
   padRect,
   chooseTooltipRegion,
   computeCoachMarkLayout,
+  computeTabRect,
 } from "@/utils/coachMark";
 
 const SCREEN = { width: 390, height: 844 }; // iPhone-ish
@@ -82,5 +83,44 @@ describe("computeCoachMarkLayout", () => {
     });
     expect(out.highlight).toEqual({ x: 96, y: 696, width: 68, height: 58 });
     expect(out.tooltipRegion).toBe("top");
+  });
+});
+
+describe("computeTabRect", () => {
+  const TAB_BAR = { tabBarHeight: 83, bottomInset: 34 }; // iPhone-ish tab bar
+
+  it("centres the cell in its column and spans the visible bar height", () => {
+    const out = computeTabRect({
+      index: 1, // Toolkit
+      tabCount: 4,
+      screen: SCREEN,
+      ...TAB_BAR,
+    });
+    const columnWidth = SCREEN.width / 4; // 97.5
+    const centerX = out.x + out.width / 2;
+    expect(centerX).toBeCloseTo((1 + 0.5) * columnWidth, 5); // column centre
+    expect(out.y).toBe(SCREEN.height - TAB_BAR.tabBarHeight); // 761
+    expect(out.height).toBe(TAB_BAR.tabBarHeight - TAB_BAR.bottomInset); // 49
+  });
+
+  it("caps the cell width at maxWidth and stays inside the column", () => {
+    const out = computeTabRect({
+      index: 3, // Profile
+      tabCount: 4,
+      screen: SCREEN,
+      ...TAB_BAR,
+    });
+    expect(out.width).toBe(72); // capped (column is 97.5 wide)
+    expect(out.x).toBeGreaterThanOrEqual(3 * (SCREEN.width / 4));
+    expect(out.x + out.width).toBeLessThanOrEqual(SCREEN.width);
+  });
+
+  it("aligns each tab centre to its column centre across all 4 tabs", () => {
+    const columnWidth = SCREEN.width / 4;
+    [0, 1, 2, 3].forEach((index) => {
+      const out = computeTabRect({ index, tabCount: 4, screen: SCREEN, ...TAB_BAR });
+      const centerX = out.x + out.width / 2;
+      expect(centerX).toBeCloseTo((index + 0.5) * columnWidth, 5);
+    });
   });
 });
