@@ -173,6 +173,12 @@ interface AppContextType {
   tourSeen: boolean | null;
   markTourSeen: () => void;
 
+  // Transient (session-only, not persisted) request to replay the guided Home
+  // tour — set from the How it works guide, consumed by HomeScreen.
+  tourReplayRequested: boolean;
+  requestTourReplay: () => void;
+  clearTourReplay: () => void;
+
   resetProgress: () => void;
 
   reminderSettings: ReminderSettings;
@@ -221,6 +227,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // null until the stored flag is read on boot (prevents the tour flashing for
   // a returning user before the "true" value loads).
   const [tourSeen, setTourSeen] = useState<boolean | null>(null);
+  // Transient: a request (e.g. from the How it works guide) to replay the tour.
+  const [tourReplayRequested, setTourReplayRequested] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   const [todayKey, setTodayKey] = useState(getTodayString());
@@ -618,10 +626,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const requestTourReplay = () => setTourReplayRequested(true);
+  const clearTourReplay = () => setTourReplayRequested(false);
+
   const resetProgress = async () => {
     setUserProgress(initialProgress);
     setHasCompletedOnboarding(false);
     setTourSeen(false); // known-not-seen so the tour runs again after re-onboarding
+    setTourReplayRequested(false); // drop any pending replay so reset can't fire a surprise tour
 
     await saveActiveHabits([]);
     await enqueueScoreTask(async () => {
@@ -776,6 +788,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         hasCompletedOnboarding,
         tourSeen,
         markTourSeen,
+        tourReplayRequested,
+        requestTourReplay,
+        clearTourReplay,
         resetProgress,
         reminderSettings,
         reminderPermissionDenied,

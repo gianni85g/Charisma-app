@@ -102,7 +102,7 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, habitsLoaded, charismaScore, charismaLevel, toggleHabit, todayKey, currentStreak, hasCompletedOnboarding, tourSeen, markTourSeen } = useApp();
+  const { userProgress, lessons, habitsToday, habitsLoaded, charismaScore, charismaLevel, toggleHabit, todayKey, currentStreak, hasCompletedOnboarding, tourSeen, markTourSeen, tourReplayRequested, clearTourReplay } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
@@ -325,6 +325,21 @@ export default function HomeScreen() {
     habitsLoaded,
     completedDays.length,
   ]);
+
+  // Replay path (Phase 3b): the How it works guide requests a replay and
+  // switches to this tab. Run the same tour once the targets are measurable,
+  // regardless of tourSeen, then clear the one-shot request. Unlike auto-run,
+  // replay is allowed at day 30 too — the lesson card (step 1) may be absent,
+  // in which case that step just dims with no spotlight — so an explicit replay
+  // is never a silent no-op and the flag never lingers unconsumed.
+  useEffect(() => {
+    if (!tourReplayRequested) return;
+    const targetsReady = isFocused && isUnlocked !== null && habitsLoaded;
+    if (!targetsReady) return;
+    clearTourReplay();
+    setTourStep(0);
+    setTourActive(true);
+  }, [tourReplayRequested, isFocused, isUnlocked, habitsLoaded]);
 
   return (
     <>
