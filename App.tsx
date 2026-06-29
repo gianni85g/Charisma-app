@@ -13,16 +13,17 @@ import { StatusBar } from "expo-status-bar";
 import RootNavigator from "@/navigation/RootNavigator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AppProvider } from "@/context/AppContext";
-import { useColorScheme } from "@/hooks/useColorScheme";
+import { ThemeModeProvider, useThemeMode } from "@/context/ThemeModeContext";
 import { Colors } from "@/constants/theme";
 
-export default function App() {
-  const isDark = useColorScheme() === "dark";
+// Inner tree: reads the resolved scheme from ThemeModeContext so the
+// NavigationContainer background (no white flashes behind screens) and the
+// StatusBar follow the in-app Light/Dark/System preference (ROADMAP §17).
+function AppContent() {
+  const { scheme } = useThemeMode();
+  const isDark = scheme === "dark";
   const palette = isDark ? Colors.dark : Colors.light;
   const base = isDark ? DarkTheme : DefaultTheme;
-  // Drive React Navigation's container theme from the brand palette so the
-  // background behind screens (and at navigator boundaries) is brand navy in
-  // dark mode instead of the library's default white (ROADMAP §17).
   const navTheme = {
     ...base,
     colors: {
@@ -37,20 +38,28 @@ export default function App() {
   };
 
   return (
-  <ErrorBoundary>
     <SafeAreaProvider>
-        <GestureHandlerRootView style={styles.root}>
-          <KeyboardProvider>
-            <AppProvider>
-              <NavigationContainer theme={navTheme}>
-                <RootNavigator />
-              </NavigationContainer>
-            </AppProvider>
-            <StatusBar style={isDark ? "light" : "dark"} />
-          </KeyboardProvider>
-        </GestureHandlerRootView>
-      </SafeAreaProvider>
-  </ErrorBoundary>
+      <GestureHandlerRootView style={styles.root}>
+        <KeyboardProvider>
+          <AppProvider>
+            <NavigationContainer theme={navTheme}>
+              <RootNavigator />
+            </NavigationContainer>
+          </AppProvider>
+          <StatusBar style={isDark ? "light" : "dark"} />
+        </KeyboardProvider>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeModeProvider>
+      <ErrorBoundary>
+        <AppContent />
+      </ErrorBoundary>
+    </ThemeModeProvider>
   );
 }
 

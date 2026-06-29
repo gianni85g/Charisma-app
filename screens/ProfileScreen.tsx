@@ -16,6 +16,7 @@ import Constants from "expo-constants";
 import * as StoreReview from "expo-store-review";
 
 import { useApp } from "@/context/AppContext";
+import { useThemeMode, type ThemeMode } from "@/context/ThemeModeContext";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
@@ -107,7 +108,18 @@ export default function ProfileScreen() {
     charismaLevel,
   } = useApp();
   const { theme, isDark } = useTheme();
+  const { mode: themeMode, setMode: setThemeMode } = useThemeMode();
   const navigation = useNavigation();
+
+  const APPEARANCE_OPTIONS: {
+    mode: ThemeMode;
+    label: string;
+    icon: keyof typeof Feather.glyphMap;
+  }[] = [
+    { mode: "system", label: "System", icon: "smartphone" },
+    { mode: "light", label: "Light", icon: "sun" },
+    { mode: "dark", label: "Dark", icon: "moon" },
+  ];
 
   const [showResetModal, setShowResetModal] = useState(false);
   const [showNameModal, setShowNameModal] = useState(false);
@@ -205,6 +217,48 @@ export default function ProfileScreen() {
                 Day {currentDay} of 30
               </ThemedText>
             </View>
+          </View>
+        </View>
+
+        {/* APPEARANCE */}
+        <View style={styles.section}>
+          <SectionLabel text="Appearance" />
+          <View
+            style={[
+              styles.segment,
+              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+            ]}
+          >
+            {APPEARANCE_OPTIONS.map((opt) => {
+              const active = themeMode === opt.mode;
+              return (
+                <Pressable
+                  key={opt.mode}
+                  onPress={() => setThemeMode(opt.mode)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={`${opt.label} appearance`}
+                  style={[
+                    styles.segmentBtn,
+                    active && { backgroundColor: getColorWithAlpha(theme.primary, 0.14) },
+                  ]}
+                >
+                  <Feather
+                    name={opt.icon}
+                    size={16}
+                    color={active ? theme.primary : theme.textSecondary}
+                  />
+                  <ThemedText
+                    style={[
+                      styles.segmentText,
+                      { color: active ? theme.primary : theme.textSecondary },
+                    ]}
+                  >
+                    {opt.label}
+                  </ThemedText>
+                </Pressable>
+              );
+            })}
           </View>
         </View>
 
@@ -475,6 +529,27 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     letterSpacing: 1.4,
     marginBottom: 2,
+  },
+
+  segment: {
+    flexDirection: "row",
+    borderRadius: BorderRadius.large,
+    borderWidth: 1,
+    padding: 4,
+    gap: 4,
+  },
+  segmentBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 10,
+    borderRadius: BorderRadius.medium,
+  },
+  segmentText: {
+    fontSize: 14,
+    fontWeight: "600",
   },
 
   item: {
