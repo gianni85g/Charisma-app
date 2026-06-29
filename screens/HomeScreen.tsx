@@ -43,7 +43,7 @@ import {
   CoachMarkOverlay,
   type CoachMarkTargetRect,
 } from "@/components/CoachMarkOverlay";
-import { computeTabRect } from "@/utils/coachMark";
+import { computeTabRect, shouldAutoStartTour } from "@/utils/coachMark";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
@@ -102,21 +102,24 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, habitsLoaded, charismaScore, charismaLevel, toggleHabit, todayKey, currentStreak } = useApp();
+  const { userProgress, lessons, habitsToday, habitsLoaded, charismaScore, charismaLevel, toggleHabit, todayKey, currentStreak, hasCompletedOnboarding, tourSeen, markTourSeen } = useApp();
   const { theme } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
   const { width: winW, height: winH } = useWindowDimensions();
 
-  // Guided Home tour (Phase 2). Refs feed `measureInWindow` for the on-screen
-  // targets; tab targets are computed from geometry. Trigger is dev-only for now
-  // (no one-time `tourSeen` storage / replay yet — Phase 3).
+  // Guided Home tour. Refs feed `measureInWindow` for the on-screen targets;
+  // tab targets are computed from geometry. Auto-runs once for new users after
+  // onboarding via the persisted `tourSeen` flag (Phase 3a); the __DEV__ button
+  // below also triggers it manually. (Replay entry from a guide — Phase 3b.)
   const lessonCardRef = useRef<View>(null);
   const practiceRef = useRef<View>(null);
   const [tourActive, setTourActive] = useState(false);
   const [tourStep, setTourStep] = useState(0);
   const [tourRect, setTourRect] = useState<CoachMarkTargetRect | null>(null);
+  // Guards the one-time auto-start so it can't re-fire within a session.
+  const hasAutoStartedTourRef = useRef(false);
 
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [scoreDelta, setScoreDelta] = useState<number | null>(null);
@@ -278,14 +281,50 @@ export default function HomeScreen() {
     setTourStep(0);
     setTourActive(true);
   };
+  // Skip and Done both end the tour and persist that it has been seen so it
+  // never auto-runs again (Phase 3a).
   const endTour = () => {
     setTourActive(false);
     setTourStep(0);
     setTourRect(null);
+    markTourSeen();
   };
   const tourNext = () =>
     setTourStep((s) => Math.min(s + 1, TOUR_STEPS.length - 1));
   const tourBack = () => setTourStep((s) => Math.max(s - 1, 0));
+
+  // Auto-start the guided tour once for a new user: onboarding done, tour not
+  // yet seen (flag loaded), and the Home targets are mountable/measurable
+  // (focused, lesson card rendered, habits settled). The ref + markTourSeen on
+  // exit ensure it runs only once.
+  useEffect(() => {
+    // completedDays < 30 ensures the lesson card (step-1 target) is rendered —
+    // at day 30 it's replaced by the capstone, so step 1 would have no target.
+    const targetsReady =
+      isFocused &&
+      isUnlocked !== null &&
+      habitsLoaded &&
+      completedDays.length < 30;
+    if (
+      shouldAutoStartTour({
+        onboardingComplete: hasCompletedOnboarding,
+        tourSeen,
+        targetsReady,
+        alreadyStarted: hasAutoStartedTourRef.current,
+      })
+    ) {
+      hasAutoStartedTourRef.current = true;
+      setTourStep(0);
+      setTourActive(true);
+    }
+  }, [
+    isFocused,
+    hasCompletedOnboarding,
+    tourSeen,
+    isUnlocked,
+    habitsLoaded,
+    completedDays.length,
+  ]);
 
   return (
     <>

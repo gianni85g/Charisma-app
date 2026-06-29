@@ -44,6 +44,7 @@ import { activateLessonHabits } from "@/logic/habits/habitActivation";
 import type { ActiveHabit } from "@/data/habits/types";
 
 import { parseLocalDate, formatLocalDate } from "@/utils/date";
+import { resolveInitialTourSeen } from "@/utils/coachMark";
 import { advanceDayForDate } from "@/logic/dayRollover";
 import { clearAllLessonStepKeys } from "@/logic/lessonSteps";
 import { clearAllLessonBoardKeys } from "@/logic/lessonBoard";
@@ -167,6 +168,11 @@ interface AppContextType {
   completeOnboarding: () => void;
   hasCompletedOnboarding: boolean;
 
+  // Guided Home tour (ROADMAP §16). null until the stored flag loads, then
+  // false (not yet seen) / true (seen). markTourSeen persists "true".
+  tourSeen: boolean | null;
+  markTourSeen: () => void;
+
   resetProgress: () => void;
 
   reminderSettings: ReminderSettings;
@@ -186,6 +192,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const PROGRESS_KEY = "charisma30_userProgress";
 const ONBOARDING_KEY = "charisma30_onboarding";
+const TOUR_SEEN_KEY = "charisma30_tourSeen";
 // One-time §5.2 migration marker — merge of the legacy
 // "charisma30_completedLessons" record into userProgress.completedDays.
 const COMPLETED_LESSONS_MIGRATED_KEY =
@@ -211,6 +218,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     useState<UserProgress>(initialProgress);
   const [hasCompletedOnboarding, setHasCompletedOnboarding] =
     useState(false);
+  // null until the stored flag is read on boot (prevents the tour flashing for
+  // a returning user before the "true" value loads).
+  const [tourSeen, setTourSeen] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const [todayKey, setTodayKey] = useState(getTodayString());
@@ -255,6 +265,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     recordOpen();
     loadUserProgress();
     loadOnboardingState();
+    loadTourSeenState();
     enqueueScoreTask(refreshScoreFromStorage);
     reloadHabits().then(() => {
       runDailyEvaluation();
@@ -401,6 +412,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const loadOnboardingState = async () => {
     const stored = await AsyncStorage.getItem(ONBOARDING_KEY);
     if (stored === "true") setHasCompletedOnboarding(true);
+  };
+
+  const loadTourSeenState = async () => {
+    const [storedTour, storedOnboarding] = await Promise.all([
+      AsyncStorage.getItem(TOUR_SEEN_KEY),
+      AsyncStorage.getItem(ONBOARDING_KEY),
+    ]);
+    const seen = resolveInitialTourSeen(storedTour, storedOnboarding);
+    setTourSeen(seen); // null → concrete boolean once loaded
+    // Back-fill upgrading users (onboarded, no flag) so the derived value is
+    // canonical and the tour is never re-evaluated as "new" on later boots.
+    if (seen && storedTour !== "true") {
+      try {
+        await AsyncStorage.setItem(TOUR_SEEN_KEY, "true");
+      } catch {
+        // best-effort; the derived value still suppresses the tour this session
+      }
+    }
   };
 
   useEffect(() => {
@@ -580,9 +609,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
     recordEvent("onboarding_complete");
   };
 
+  const markTourSeen = async () => {
+    setTourSeen(true); // in-memory wins this session even if the write fails
+    try {
+      await AsyncStorage.setItem(TOUR_SEEN_KEY, "true");
+    } catch {
+      // best-effort fire-and-forget; worst case the tour re-runs next launch
+    }
+  };
+
   const resetProgress = async () => {
     setUserProgress(initialProgress);
     setHasCompletedOnboarding(false);
+    setTourSeen(false); // known-not-seen so the tour runs again after re-onboarding
 
     await saveActiveHabits([]);
     await enqueueScoreTask(async () => {
@@ -598,6 +637,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await AsyncStorage.multiRemove([
       PROGRESS_KEY,
       ONBOARDING_KEY,
+      TOUR_SEEN_KEY,
       COMPLETED_LESSONS_MIGRATED_KEY,
       "charisma30_highestSeenLevel",
     ]);
@@ -734,6 +774,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setSelectedAvatar,
         completeOnboarding,
         hasCompletedOnboarding,
+        tourSeen,
+        markTourSeen,
         resetProgress,
         reminderSettings,
         reminderPermissionDenied,

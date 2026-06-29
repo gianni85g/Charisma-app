@@ -3,6 +3,8 @@ import {
   chooseTooltipRegion,
   computeCoachMarkLayout,
   computeTabRect,
+  shouldAutoStartTour,
+  resolveInitialTourSeen,
 } from "@/utils/coachMark";
 
 const SCREEN = { width: 390, height: 844 }; // iPhone-ish
@@ -122,5 +124,57 @@ describe("computeTabRect", () => {
       const centerX = out.x + out.width / 2;
       expect(centerX).toBeCloseTo((index + 0.5) * columnWidth, 5);
     });
+  });
+});
+
+describe("shouldAutoStartTour", () => {
+  const READY = {
+    onboardingComplete: true,
+    tourSeen: false as boolean | null,
+    targetsReady: true,
+    alreadyStarted: false,
+  };
+
+  it("starts when onboarded, unseen, ready, and not already started", () => {
+    expect(shouldAutoStartTour(READY)).toBe(true);
+  });
+
+  it("does not start before onboarding is complete", () => {
+    expect(shouldAutoStartTour({ ...READY, onboardingComplete: false })).toBe(false);
+  });
+
+  it("does not start while the seen-flag is still loading (null)", () => {
+    expect(shouldAutoStartTour({ ...READY, tourSeen: null })).toBe(false);
+  });
+
+  it("does not start when the tour was already seen", () => {
+    expect(shouldAutoStartTour({ ...READY, tourSeen: true })).toBe(false);
+  });
+
+  it("does not start until the Home targets are ready", () => {
+    expect(shouldAutoStartTour({ ...READY, targetsReady: false })).toBe(false);
+  });
+
+  it("does not re-start once it has already started this session", () => {
+    expect(shouldAutoStartTour({ ...READY, alreadyStarted: true })).toBe(false);
+  });
+});
+
+describe("resolveInitialTourSeen", () => {
+  it("is not-seen for a brand-new install (no tour flag, not onboarded)", () => {
+    expect(resolveInitialTourSeen(null, null)).toBe(false);
+  });
+
+  it("is seen once the flag has been persisted", () => {
+    expect(resolveInitialTourSeen("true", "true")).toBe(true);
+    expect(resolveInitialTourSeen("true", null)).toBe(true);
+  });
+
+  it("back-fills as seen for an upgrading user (onboarded, no tour flag)", () => {
+    expect(resolveInitialTourSeen(null, "true")).toBe(true);
+  });
+
+  it("stays not-seen for a new user mid-onboarding (not yet onboarded)", () => {
+    expect(resolveInitialTourSeen(null, "false")).toBe(false);
   });
 });

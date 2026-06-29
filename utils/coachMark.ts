@@ -68,6 +68,40 @@ export function computeCoachMarkLayout(params: {
   };
 }
 
+/** Resolves the boot value of the `tourSeen` flag from the two stored strings.
+ *  The tour is for NEW users, so an install that is already onboarded but has no
+ *  tour flag is an upgrading user (the feature didn't exist when they onboarded)
+ *  — treat it as already seen so the tour doesn't ambush them. A not-yet-onboarded
+ *  install is a genuinely new user → not seen (the tour runs after onboarding).
+ *  Known edge: a new user who quits before finishing the tour is also treated as
+ *  seen on next boot (onboarded + no flag), so it won't replay — acceptable. */
+export function resolveInitialTourSeen(
+  storedTourSeen: string | null,
+  storedOnboarding: string | null,
+): boolean {
+  if (storedTourSeen === "true") return true;
+  if (storedOnboarding === "true") return true; // upgrading user → don't ambush
+  return false;
+}
+
+/** Whether the guided Home tour should auto-start (ROADMAP §16, Phase 3a).
+ *  Pure so the gating logic is unit-testable. `tourSeen` is null while the
+ *  stored flag is still loading — only a concrete `false` (loaded, not seen)
+ *  qualifies. `targetsReady` means Home is focused with its tour targets
+ *  measurable; `alreadyStarted` guards against re-triggering in a session. */
+export function shouldAutoStartTour(params: {
+  onboardingComplete: boolean;
+  tourSeen: boolean | null;
+  targetsReady: boolean;
+  alreadyStarted: boolean;
+}): boolean {
+  const { onboardingComplete, tourSeen, targetsReady, alreadyStarted } = params;
+  if (alreadyStarted) return false;
+  if (!onboardingComplete) return false;
+  if (tourSeen !== false) return false; // null = loading, true = already seen
+  return targetsReady;
+}
+
 /** Computes the on-screen rect of a bottom-tab icon cell from layout geometry,
  *  so the tour can spotlight a tab without reaching into the navigator's
  *  internals. Tabs are evenly spaced; the cell is centred in its column and
