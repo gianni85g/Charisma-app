@@ -56,9 +56,16 @@ export default function HomeStackNavigator() {
         options={{
           headerTitle: () => (
             <HeaderTitle
-              logoSource={require("@/assets/images/header-logo.png")}
+              // Brand figura glyph, theme-aware: navy figure on the light
+              // header, white figure on the dark (navy) header. Both transparent
+              // so they sit cleanly on the blurred header. (ROADMAP §17.)
+              logoSource={
+                isDark
+                  ? require("@/assets/images/brand/figura/figura-android-adaptive-fg-432-trasparente.png")
+                  : require("@/assets/images/brand/figura/figura-master-1024-trasparente.png")
+              }
               logoHeight={40}
-              logoAspectRatio={767 / 710}
+              logoAspectRatio={1}
             />
           ),
         }}
