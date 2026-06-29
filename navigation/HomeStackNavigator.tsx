@@ -59,12 +59,15 @@ export default function HomeStackNavigator() {
               // Brand figura glyph, theme-aware: navy figure on the light
               // header, white figure on the dark (navy) header. Both transparent
               // so they sit cleanly on the blurred header. (ROADMAP §17.)
+              // The dark asset is the Android adaptive-fg, which carries ~62%
+              // safe-zone padding, so it's given a taller box to render the
+              // figure at the same visual size as the light glyph.
               logoSource={
                 isDark
                   ? require("@/assets/images/brand/figura/figura-android-adaptive-fg-432-trasparente.png")
                   : require("@/assets/images/brand/figura/figura-master-1024-trasparente.png")
               }
-              logoHeight={40}
+              logoHeight={isDark ? 66 : 48}
               logoAspectRatio={1}
             />
           ),

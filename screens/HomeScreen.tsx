@@ -287,10 +287,6 @@ export default function HomeScreen() {
     return () => clearTimeout(timer);
   }, [tourActive, tourStep, winW, winH, tabBarHeight, insets.bottom, headerHeight]);
 
-  const startTour = () => {
-    setTourStep(0);
-    setTourActive(true);
-  };
   // Skip and Done both end the tour and persist that it has been seen so it
   // never auto-runs again (Phase 3a).
   const endTour = () => {
@@ -403,16 +399,6 @@ export default function HomeScreen() {
                 Author Mode - Tap to browse all lessons
               </ThemedText>
               <Feather name="chevron-right" size={18} color={theme.onWarningTint} />
-            </Pressable>
-          )}
-
-          {/* DEV-ONLY: trigger the guided tour (Phase 2 — no one-time storage yet) */}
-          {__DEV__ && (
-            <Pressable onPress={startTour} style={styles.devTourBtn}>
-              <Feather name="play-circle" size={16} color={theme.primary} />
-              <ThemedText style={[styles.devTourText, { color: theme.primary }]}>
-                Start tour (dev)
-              </ThemedText>
             </Pressable>
           )}
 
@@ -749,17 +735,5 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#92400E",
     flex: 1,
-  },
-  devTourBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-    paddingVertical: Spacing.sm,
-    marginBottom: Spacing.sm,
-  },
-  devTourText: {
-    fontSize: 13,
-    fontWeight: "600",
   },
 });
