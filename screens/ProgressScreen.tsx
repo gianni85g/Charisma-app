@@ -13,7 +13,8 @@ import {
 
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
+import { Spacing, BorderRadius } from "@/constants/theme";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 import { getLessonTool } from "@/data/tools";
@@ -39,15 +40,15 @@ function moduleNameForDay(day: number): "Presence" | "Expression" | "Connection"
   return "Connection";
 }
 
-function moduleColorForDay(day: number): string {
-  const idx = day <= 10 ? 0 : day <= 20 ? 1 : 2;
-  return trainingStages[idx]?.color ?? BrandColors.expression;
+function moduleColorForDay(day: number, isDark: boolean): string {
+  // Theme-aware module accent (lightened on navy) — used as foreground text.
+  return getModuleVisual(day, isDark).accent;
 }
 
 export default function ProgressScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { userProgress, lessons, currentStreak, charismaScore, charismaLevel } = useApp();
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
 
   const completedDays = userProgress.completedDays ?? [];
   const currentDay = Math.min(completedDays.length + 1, 30);
@@ -444,7 +445,7 @@ export default function ProgressScreen() {
                   const locked = !completed && !!lockStates[lesson.day];
                   const isCurrent = !completed && !locked && lesson.day === currentDay;
                   const moduleName = moduleNameForDay(lesson.day);
-                  const moduleColor = moduleColorForDay(lesson.day);
+                  const moduleColor = moduleColorForDay(lesson.day, isDark);
                   // Tools (§11) unlock on their source day — surface a static
                   // badge so users see what a day grants and when.
                   const dayTool = getLessonTool(lesson.day);
