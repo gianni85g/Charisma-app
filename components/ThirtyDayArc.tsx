@@ -6,6 +6,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { trainingStages } from "@/data/trainingStages";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 import { getColorWithAlpha } from "@/utils/color";
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 
@@ -24,7 +25,7 @@ export function ThirtyDayArc({
   currentDay,
   onPress,
 }: ThirtyDayArcProps) {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
 
   const title = getCharismaTitle(level);
   const {
@@ -63,6 +64,9 @@ export function ThirtyDayArc({
           const isLocked = !isPast && !isActive;
           const dayInModule = currentDay - stage.startDay + 1;
           const moduleLength = stage.endDay - stage.startDay + 1;
+          // Foreground-safe accent (lightened on navy); the icon dot keeps the
+          // full-saturation stage.color since white sits on it.
+          const stageAccent = getModuleVisual(stage.startDay, isDark).accent;
 
           const rightText = isPast
             ? "Complete"
@@ -111,7 +115,7 @@ export function ThirtyDayArc({
                 style={[
                   styles.stageStatus,
                   {
-                    color: isLocked ? theme.textSecondary : stage.color,
+                    color: isLocked ? theme.textSecondary : stageAccent,
                     fontWeight: isActive ? "700" : "600",
                   },
                 ]}

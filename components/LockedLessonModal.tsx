@@ -32,10 +32,12 @@ export function LockedLessonModal({
   onClose: () => void;
   preview?: LockedLessonPreview | null;
 }) {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
 
   const showTeaser = mode === "tomorrow" && !!preview;
-  const accent = preview ? getModuleVisual(preview.day).accent : theme.primary;
+  const accent = preview
+    ? getModuleVisual(preview.day, isDark).accent
+    : theme.primary;
 
   return (
     <Modal

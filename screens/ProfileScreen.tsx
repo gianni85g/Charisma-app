@@ -106,7 +106,7 @@ export default function ProfileScreen() {
     reminderSettings,
     charismaLevel,
   } = useApp();
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
   const navigation = useNavigation();
 
   const [showResetModal, setShowResetModal] = useState(false);
@@ -120,7 +120,7 @@ export default function ProfileScreen() {
   const completedCount = userProgress.completedDays?.length ?? 0;
   const currentDay = Math.min(completedCount + 1, 30);
   const charismaTitle = getCharismaTitle(charismaLevel);
-  const stage = getModuleVisual(currentDay);
+  const stage = getModuleVisual(currentDay, isDark);
 
   const safeAvatarIndex = Math.max(0, Math.min((userProgress.selectedAvatar ?? 1) - 1, AVATARS.length - 1));
 

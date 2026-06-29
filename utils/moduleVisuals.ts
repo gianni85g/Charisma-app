@@ -2,9 +2,11 @@ import { getColorWithAlpha } from "@/utils/color";
 import { BrandColors } from "@/constants/theme";
 
 // Module accents are realigned to the logo arcs (ROADMAP §17): Presence = teal,
-// Expression = purple, Connection = orange. These are the light-mode (exact
-// brand) values; Phase C makes this theme-aware to use the lightened *Dark
-// variants on the navy dark theme.
+// Expression = purple, Connection = orange. `accent`/`tint` are the light-mode
+// (exact brand) values; `accentDark` is the lightened variant for legible
+// foreground on the navy dark theme. `gradient` stays full-saturation in both
+// modes (white text sits on it, so it must stay deep). Pass `isDark` to
+// getModuleVisual to receive the theme-correct accent + tint.
 export type ModuleDecorationKind = "mountain" | "wave" | "ring";
 
 export interface ModuleVisual {
@@ -16,6 +18,7 @@ export interface ModuleVisual {
   icon: string;
   gradient: [string, string];
   accent: string;
+  accentDark: string;
   tint: string;
   decoration: ModuleDecorationKind;
 }
@@ -29,6 +32,7 @@ const PRESENCE: ModuleVisual = {
   icon: "feather",
   gradient: [BrandColors.presence, "#0D8B86"],
   accent: BrandColors.presence,
+  accentDark: BrandColors.presenceDark,
   tint: getColorWithAlpha(BrandColors.presence, 0.06),
   decoration: "mountain",
 };
@@ -42,6 +46,7 @@ const EXPRESSION: ModuleVisual = {
   icon: "mic",
   gradient: [BrandColors.expression, "#6D28D9"],
   accent: BrandColors.expression,
+  accentDark: BrandColors.expressionDark,
   tint: getColorWithAlpha(BrandColors.expression, 0.06),
   decoration: "wave",
 };
@@ -55,14 +60,24 @@ const CONNECTION: ModuleVisual = {
   icon: "users",
   gradient: [BrandColors.connection, "#C2410C"],
   accent: BrandColors.connection,
+  accentDark: BrandColors.connectionDark,
   tint: getColorWithAlpha(BrandColors.connection, 0.06),
   decoration: "ring",
 };
 
-export const MODULES: ModuleVisual[] = [PRESENCE, EXPRESSION, CONNECTION];
+const ALL = [PRESENCE, EXPRESSION, CONNECTION];
 
-export function getModuleVisual(day: number): ModuleVisual {
-  if (day <= 10) return PRESENCE;
-  if (day <= 20) return EXPRESSION;
-  return CONNECTION;
+export const MODULES: ModuleVisual[] = ALL;
+
+// Returns the module for a day. When isDark, `accent` is swapped to the
+// lightened variant and `tint` is recomputed at a higher alpha so accent
+// foreground/tints stay legible on navy; `gradient` is left full-saturation.
+export function getModuleVisual(day: number, isDark = false): ModuleVisual {
+  const base = day <= 10 ? PRESENCE : day <= 20 ? EXPRESSION : CONNECTION;
+  if (!isDark) return base;
+  return {
+    ...base,
+    accent: base.accentDark,
+    tint: getColorWithAlpha(base.accentDark, 0.16),
+  };
 }
