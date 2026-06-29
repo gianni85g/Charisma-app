@@ -225,6 +225,14 @@ export default function ProfileScreen() {
         <View style={styles.section}>
           <SectionLabel text="Info" />
           <ProfileCardItem
+            icon="help-circle"
+            iconColor={theme.primary}
+            iconBgColor={theme.primary + "15"}
+            title="How Charisma works"
+            subtitle="A quick guide — replay the tour anytime"
+            onPress={() => navigation.navigate("HowItWorks" as never)}
+          />
+          <ProfileCardItem
             icon="info"
             title="About the app"
             subtitle="What this program is and how it works"

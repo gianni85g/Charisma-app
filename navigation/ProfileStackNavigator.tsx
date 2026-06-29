@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import ProfileScreen from "@/screens/ProfileScreen";
 import AboutScreen from "@/screens/AboutScreen";
+import HowItWorksScreen from "@/screens/HowItWorksScreen";
 import TermsOfServiceScreen from "@/screens/TermsOfServiceScreen";
 import PrivacyPolicyScreen from "@/screens/PrivacyPolicyScreen";
 import RemindersScreen from "@/screens/RemindersScreen";
@@ -13,6 +14,7 @@ import { getCommonScreenOptions } from "@/navigation/screenOptions";
 export type ProfileStackParamList = {
   Profile: undefined;
   About: undefined;
+  HowItWorks: undefined;
   Terms: undefined;
   Privacy: undefined;
   Reminders: undefined;
@@ -45,6 +47,13 @@ export default function ProfileStackNavigator() {
         name="About"
         component={AboutScreen}
         options={{ title: "About Charisma" }}
+      />
+
+      {/* How it works (guide + replay tour) */}
+      <Stack.Screen
+        name="HowItWorks"
+        component={HowItWorksScreen}
+        options={{ title: "How it works" }}
       />
 
       {/* Terms of Service */}
