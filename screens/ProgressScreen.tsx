@@ -13,7 +13,7 @@ import {
 
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, AccessibleAmber } from "@/constants/theme";
+import { Spacing, BorderRadius, AccessibleAmber, BrandColors } from "@/constants/theme";
 
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 import { getLessonTool } from "@/data/tools";
@@ -41,7 +41,7 @@ function moduleNameForDay(day: number): "Presence" | "Expression" | "Connection"
 
 function moduleColorForDay(day: number): string {
   const idx = day <= 10 ? 0 : day <= 20 ? 1 : 2;
-  return trainingStages[idx]?.color ?? "#4F46E5";
+  return trainingStages[idx]?.color ?? BrandColors.expression;
 }
 
 export default function ProgressScreen() {
