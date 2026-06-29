@@ -1,7 +1,7 @@
 import { View, StyleSheet, Image, ImageSourcePropType } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
-import { Spacing, BorderRadius } from "@/constants/theme";
+import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -95,9 +95,9 @@ export function Callout({ title, text, variant = "insight" }: CalloutProps) {
 
   const variantConfig = {
     check: { icon: "help-circle" as const, color: theme.primary },
-    win: { icon: "award" as const, color: "#10B981" },
-    insight: { icon: "zap" as const, color: "#F59E0B" },
-    example: { icon: "message-square" as const, color: "#6366F1" },
+    win: { icon: "award" as const, color: theme.success },
+    insight: { icon: "zap" as const, color: theme.warning },
+    example: { icon: "message-square" as const, color: BrandColors.expression },
   };
 
   const config = variantConfig[variant];

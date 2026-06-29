@@ -13,7 +13,7 @@ import {
 
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, AccessibleAmber, BrandColors } from "@/constants/theme";
+import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
 
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 import { getLessonTool } from "@/data/tools";
@@ -208,7 +208,7 @@ export default function ProgressScreen() {
 
               <View style={styles.streakGroup}>
                 <View style={styles.streakItem}>
-                  <Feather name="zap" size={12} color={AccessibleAmber} />
+                  <Feather name="zap" size={12} color={theme.onWarningTint} />
                   <ThemedText style={styles.streakItemValue}>
                     {currentStreak}
                   </ThemedText>

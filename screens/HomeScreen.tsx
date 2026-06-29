@@ -8,12 +8,7 @@ import { useApp, type TodayHabit } from "@/context/AppContext";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { MainTabParamList } from "@/navigation/MainTabNavigator";
-import {
-  Spacing,
-  BorderRadius,
-  AccessibleAmber,
-  AccessibleEmerald,
-} from "@/constants/theme";
+import { Spacing, BorderRadius } from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
@@ -49,10 +44,6 @@ import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 
-// Local aliases for the shared accessible-on-tint tokens (constants/theme.ts).
-// The theme warning/success tokens fail 4.5:1 as text on their own light fills.
-const STREAK_TEXT_COLOR = AccessibleAmber;
-const BONUS_TEXT_COLOR = AccessibleEmerald;
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -399,13 +390,19 @@ export default function HomeScreen() {
           {AUTHOR_MODE && (
             <Pressable
               onPress={() => navigation.navigate("DevLessonBrowser")}
-              style={styles.authorModeBanner}
+              style={[
+                styles.authorModeBanner,
+                {
+                  backgroundColor: getColorWithAlpha(theme.warning, 0.12),
+                  borderColor: getColorWithAlpha(theme.warning, 0.4),
+                },
+              ]}
             >
-              <Feather name="code" size={18} color="#D97706" />
-              <ThemedText style={styles.authorModeText}>
+              <Feather name="code" size={18} color={theme.onWarningTint} />
+              <ThemedText style={[styles.authorModeText, { color: theme.onWarningTint }]}>
                 Author Mode - Tap to browse all lessons
               </ThemedText>
-              <Feather name="chevron-right" size={18} color="#D97706" />
+              <Feather name="chevron-right" size={18} color={theme.onWarningTint} />
             </Pressable>
           )}
 
@@ -437,8 +434,8 @@ export default function HomeScreen() {
                 accessible
                 accessibilityLabel={`${currentStreak} day streak`}
               >
-                <Feather name="zap" size={13} color={STREAK_TEXT_COLOR} />
-                <ThemedText style={styles.streakChipText}>
+                <Feather name="zap" size={13} color={theme.onWarningTint} />
+                <ThemedText style={[styles.streakChipText, { color: theme.onWarningTint }]}>
                   {currentStreak}
                 </ThemedText>
               </View>
@@ -579,8 +576,8 @@ export default function HomeScreen() {
                   { backgroundColor: getColorWithAlpha(theme.success, 0.1) },
                 ]}
               >
-                <Feather name="gift" size={15} color={BONUS_TEXT_COLOR} />
-                <ThemedText style={styles.bonusBannerText}>
+                <Feather name="gift" size={15} color={theme.onSuccessTint} />
+                <ThemedText style={[styles.bonusBannerText, { color: theme.onSuccessTint }]}>
                   {bonusText}
                 </ThemedText>
               </View>
@@ -653,7 +650,6 @@ const styles = StyleSheet.create({
   streakChipText: {
     fontSize: 13,
     fontWeight: "700",
-    color: STREAK_TEXT_COLOR,
   },
   greeting: {
     fontSize: 21,
@@ -734,7 +730,6 @@ const styles = StyleSheet.create({
   bonusBannerText: {
     fontSize: 13,
     fontWeight: "700",
-    color: BONUS_TEXT_COLOR,
     flexShrink: 1,
   },
   authorModeBanner: {

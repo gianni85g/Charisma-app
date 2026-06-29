@@ -36,6 +36,8 @@ export const Colors = {
     tabIconDefault: "#6B7280",
     tabIconSelected: primary,
     link: primary,
+    onWarningTint: "#B45309", // accessible amber text/icon ON a warning tint
+    onSuccessTint: "#047857", // accessible emerald text/icon ON a success tint
     background: "#FFFFFF",
     backgroundRoot: "#FFFFFF",
     backgroundDefault: "#F9FAFB",
@@ -56,6 +58,8 @@ export const Colors = {
     tabIconDefault: "#64748B", // slate-500
     tabIconSelected: BrandColors.expressionDark,
     link: BrandColors.expressionDark,
+    onWarningTint: "#FBBF24", // lighter amber — legible on a warning tint over navy
+    onSuccessTint: "#34D399", // lighter emerald — legible on a success tint over navy
     background: BrandColors.navy,   // #13213F — brand navy page
     backgroundRoot: BrandColors.navy,
     backgroundDefault: "#1C2C50",   // navy card surface

@@ -5,6 +5,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
+import { getColorWithAlpha } from "@/utils/color";
 import { useNavigation } from "@react-navigation/native";
 import Constants from "expo-constants";
 import Svg, { Path } from "react-native-svg";
@@ -104,16 +105,16 @@ export default function AboutScreen() {
       onPress: sendFeedback,
     },
     {
-      customIcon: <XIcon size={16} color="#1A1A2E" />,
-      iconColor: "#1A1A2E",
-      iconBg: "#F1F5F9",
+      customIcon: <XIcon size={16} color={theme.text} />,
+      iconColor: theme.text,
+      iconBg: theme.backgroundTertiary,
       label: "Follow on X",
       onPress: followOnX,
     },
     {
       icon: "share-2",
-      iconColor: "#10B981",
-      iconBg: "#ECFDF5",
+      iconColor: theme.success,
+      iconBg: getColorWithAlpha(theme.success, 0.12),
       label: "Share App",
       onPress: shareApp,
     },
@@ -122,15 +123,15 @@ export default function AboutScreen() {
   const legalItems: RowItem[] = [
     {
       icon: "file-text",
-      iconColor: "#64748B",
-      iconBg: "#F1F5F9",
+      iconColor: theme.textSecondary,
+      iconBg: theme.backgroundTertiary,
       label: "Terms of Service",
       onPress: () => navigation.navigate("Terms" as never),
     },
     {
       icon: "shield",
-      iconColor: "#64748B",
-      iconBg: "#F1F5F9",
+      iconColor: theme.textSecondary,
+      iconBg: theme.backgroundTertiary,
       label: "Privacy Policy",
       onPress: () => navigation.navigate("Privacy" as never),
     },

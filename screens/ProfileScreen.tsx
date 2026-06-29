@@ -17,7 +17,7 @@ import * as StoreReview from "expo-store-review";
 
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius } from "@/constants/theme";
+import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
 import { summarizeReminders } from "@/logic/reminders/reminderService";
 import { getCharismaTitle } from "@/logic/charismaPoints";
@@ -245,8 +245,8 @@ export default function ProfileScreen() {
           <SectionLabel text="Feedback" />
           <ProfileCardItem
             icon="star"
-            iconColor="#F59E0B"
-            iconBgColor="#FEF3C7"
+            iconColor={theme.warning}
+            iconBgColor={getColorWithAlpha(theme.warning, 0.12)}
             title="Rate Charisma APP"
             subtitle="It helps the app grow"
             onPress={handleRateApp}
@@ -258,8 +258,8 @@ export default function ProfileScreen() {
           <SectionLabel text="Support" />
           <ProfileCardItem
             icon="coffee"
-            iconColor="#E45735"
-            iconBgColor="#FEE2E2"
+            iconColor={BrandColors.connection}
+            iconBgColor={getColorWithAlpha(BrandColors.connection, 0.12)}
             title="Buy me a coffee"
             subtitle="Support the project and keep Charisma growing"
             trailingIcon="external-link"

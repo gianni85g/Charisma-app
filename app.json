@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/brand/archi/archi-ios-1024-navy.png",
     "scheme": "charisma30",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "runtimeVersion": {
       "policy": "sdkVersion"

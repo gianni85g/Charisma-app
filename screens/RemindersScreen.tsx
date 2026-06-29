@@ -16,6 +16,7 @@ import { Feather } from "@expo/vector-icons";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { getColorWithAlpha } from "@/utils/color";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import {
@@ -253,11 +254,14 @@ export default function RemindersScreen() {
           <View
             style={[
               styles.warningCard,
-              { backgroundColor: "#FEF3C7", borderColor: "#FDE68A" },
+              {
+                backgroundColor: getColorWithAlpha(theme.warning, 0.12),
+                borderColor: getColorWithAlpha(theme.warning, 0.3),
+              },
             ]}
           >
-            <Feather name="alert-circle" size={18} color="#B45309" />
-            <ThemedText style={[styles.warningText, { color: "#92400E" }]}>
+            <Feather name="alert-circle" size={18} color={theme.onWarningTint} />
+            <ThemedText style={[styles.warningText, { color: theme.onWarningTint }]}>
               Notifications are blocked. Enable them in your device settings to
               receive reminders.
             </ThemedText>
