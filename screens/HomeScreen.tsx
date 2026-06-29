@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, useWindowDimensions } from "react-native";
+import { View, StyleSheet, Pressable, useWindowDimensions, ScrollView } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -73,7 +73,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     target: "practice",
     title: "Daily practice",
-    message: "A small action that turns the lesson into a habit.",
+    message: "After the lesson, use a small real-life practice to make the concept stick.",
   },
   {
     target: "tab",
@@ -113,8 +113,12 @@ export default function HomeScreen() {
   // tab targets are computed from geometry. Auto-runs once for new users after
   // onboarding via the persisted `tourSeen` flag (Phase 3a); the __DEV__ button
   // below also triggers it manually. (Replay entry from a guide — Phase 3b.)
+  const scrollRef = useRef<ScrollView>(null);
   const lessonCardRef = useRef<View>(null);
   const practiceRef = useRef<View>(null);
+  // Y offset of the practice section within the scroll content (from onLayout),
+  // used to scroll it into view before measuring its tour highlight.
+  const practiceLayoutYRef = useRef(0);
   const [tourActive, setTourActive] = useState(false);
   const [tourStep, setTourStep] = useState(0);
   const [tourRect, setTourRect] = useState<CoachMarkTargetRect | null>(null);
@@ -254,6 +258,7 @@ export default function HomeScreen() {
     const step = TOUR_STEPS[tourStep];
 
     if (step.target === "tab") {
+      // Tab cells are fixed at the bottom — computed from geometry, no scroll.
       setTourRect(
         computeTabRect({
           index: step.tabIndex,
@@ -266,16 +271,30 @@ export default function HomeScreen() {
       return;
     }
 
-    const node = (step.target === "lesson" ? lessonCardRef : practiceRef)
-      .current;
-    if (!node) {
-      setTourRect(null); // target not mounted (e.g. day-30 capstone) → full dim
-      return;
-    }
-    node.measureInWindow((x, y, width, height) => {
-      setTourRect(width > 0 && height > 0 ? { x, y, width, height } : null);
-    });
-  }, [tourActive, tourStep, winW, winH, tabBarHeight, insets.bottom]);
+    // Measured content steps (lesson / practice) can be off-screen — the
+    // practice section is below the fold, and the lesson card scrolls away once
+    // we've scrolled down. Scroll the target into view first, clear the stale
+    // highlight during the scroll, then measure once it settles.
+    const node = step.target === "lesson" ? lessonCardRef : practiceRef;
+    const targetY =
+      step.target === "practice"
+        ? Math.max(0, practiceLayoutYRef.current - headerHeight - Spacing.md)
+        : 0; // the lesson card lives at the top of the scroll content
+
+    setTourRect(null);
+    scrollRef.current?.scrollTo({ y: targetY, animated: true });
+    const timer = setTimeout(() => {
+      const target = node.current;
+      if (!target) {
+        setTourRect(null); // not mounted (e.g. day-30 capstone) → full dim
+        return;
+      }
+      target.measureInWindow((x, y, width, height) => {
+        setTourRect(width > 0 && height > 0 ? { x, y, width, height } : null);
+      });
+    }, 400); // a margin over the scroll animation so the rect is accurate
+    return () => clearTimeout(timer);
+  }, [tourActive, tourStep, winW, winH, tabBarHeight, insets.bottom, headerHeight]);
 
   const startTour = () => {
     setTourStep(0);
@@ -374,7 +393,7 @@ export default function HomeScreen() {
       />
 
       {/* MAIN SCROLL */}
-      <ScreenScrollView noTopPadding contentContainerStyle={{ paddingBottom: tabBarHeight + Spacing.xl }}>
+      <ScreenScrollView ref={scrollRef} noTopPadding contentContainerStyle={{ paddingBottom: tabBarHeight + Spacing.xl }}>
         <View style={[styles.container, { paddingTop: headerHeight + 8 }]}>
           {/* AUTHOR MODE BANNER */}
           {AUTHOR_MODE && (
@@ -490,7 +509,13 @@ export default function HomeScreen() {
           </View>
 
           {/* DAILY PRACTICE SECTION */}
-          <View ref={practiceRef} style={styles.practiceSection}>
+          <View
+            ref={practiceRef}
+            onLayout={(e) => {
+              practiceLayoutYRef.current = e.nativeEvent.layout.y;
+            }}
+            style={styles.practiceSection}
+          >
             <View style={styles.practiceHeader}>
               <ThemedText style={[styles.practiceLabel, { color: theme.textSecondary }]}>
                 DAILY PRACTICE

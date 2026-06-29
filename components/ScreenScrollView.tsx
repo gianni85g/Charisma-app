@@ -15,33 +15,33 @@ interface ScreenScrollViewProps extends ScrollViewProps {
   noTopPadding?: boolean;
 }
 
-export function ScreenScrollView({
-  children,
-  contentContainerStyle,
-  noTopPadding,
-  style,
-  ...rest
-}: ScreenScrollViewProps) {
-  const headerHeight = useHeaderHeight();
+export const ScreenScrollView = React.forwardRef<ScrollView, ScreenScrollViewProps>(
+  function ScreenScrollView(
+    { children, contentContainerStyle, noTopPadding, style, ...rest },
+    ref,
+  ) {
+    const headerHeight = useHeaderHeight();
 
-  return (
-    <View style={styles.root}>
-      <ScrollView
-        contentInsetAdjustmentBehavior="never"
-        showsVerticalScrollIndicator={false}
-        style={style}
-        contentContainerStyle={[
-          { paddingTop: noTopPadding ? 0 : headerHeight },
-          styles.content,
-          contentContainerStyle,
-        ]}
-        {...rest}
-      >
-        {children}
-      </ScrollView>
-    </View>
-  );
-}
+    return (
+      <View style={styles.root}>
+        <ScrollView
+          ref={ref}
+          contentInsetAdjustmentBehavior="never"
+          showsVerticalScrollIndicator={false}
+          style={style}
+          contentContainerStyle={[
+            { paddingTop: noTopPadding ? 0 : headerHeight },
+            styles.content,
+            contentContainerStyle,
+          ]}
+          {...rest}
+        >
+          {children}
+        </ScrollView>
+      </View>
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   root: {
