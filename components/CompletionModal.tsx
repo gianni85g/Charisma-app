@@ -2,6 +2,7 @@ import { Modal, View, StyleSheet, Pressable } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Button } from "./Button";
@@ -40,6 +41,7 @@ export function CompletionModal({
   onContinue,
 }: CompletionModalProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const insets = useSafeAreaInsets();
   const quote =
     QUOTES_ARCHIVE[Math.floor(Math.random() * QUOTES_ARCHIVE.length)];
@@ -71,10 +73,10 @@ export function CompletionModal({
               <View
                 style={[
                   styles.iconContainer,
-                  { backgroundColor: theme.primary + "20" },
+                  { backgroundColor: accent + "20" },
                 ]}
               >
-                <Feather name="award" size={48} color={theme.primary} />
+                <Feather name="award" size={48} color={accent} />
               </View>
 
               <ThemedText type="h1" style={styles.title}>
@@ -87,7 +89,7 @@ export function CompletionModal({
 
               {charismaTitle ? (
                 <ThemedText
-                  style={[styles.skillMessage, { color: theme.primary }]}
+                  style={[styles.skillMessage, { color: accent }]}
                 >
                   You are now {charismaTitle}
                 </ThemedText>
@@ -123,7 +125,7 @@ export function CompletionModal({
 
               {skillName ? (
                 <ThemedText
-                  style={[styles.skillMessage, { color: theme.primary }]}
+                  style={[styles.skillMessage, { color: accent }]}
                 >
                   You trained: {skillName}
                 </ThemedText>
@@ -180,11 +182,11 @@ export function CompletionModal({
                 <View
                   style={[
                     styles.toolNote,
-                    { backgroundColor: getColorWithAlpha(theme.primary, 0.1) },
+                    { backgroundColor: getColorWithAlpha(accent, 0.1) },
                   ]}
                 >
-                  <Feather name="wind" size={14} color={theme.primary} />
-                  <ThemedText style={[styles.toolNoteText, { color: theme.primary }]}>
+                  <Feather name="wind" size={14} color={accent} />
+                  <ThemedText style={[styles.toolNoteText, { color: accent }]}>
                     {toolNote}
                   </ThemedText>
                 </View>

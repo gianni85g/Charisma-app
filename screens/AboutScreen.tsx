@@ -4,6 +4,7 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { useNavigation } from "@react-navigation/native";
@@ -76,6 +77,7 @@ function GroupedCard({
 
 export default function AboutScreen() {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const navigation = useNavigation();
 
   const appVersion =
@@ -99,8 +101,8 @@ export default function AboutScreen() {
   const communityItems: RowItem[] = [
     {
       icon: "mail",
-      iconColor: theme.primary,
-      iconBg: `${theme.primary}14`,
+      iconColor: accent,
+      iconBg: `${accent}14`,
       label: "Send Feedback",
       onPress: sendFeedback,
     },

@@ -8,6 +8,7 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { getMetrics, type MetricsState } from "@/logic/metrics";
@@ -36,6 +37,7 @@ export default function DevLessonBrowserScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { lessons } = useApp();
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   const [metrics, setMetrics] = useState<MetricsState | null>(null);
   const loadMetrics = useCallback(async () => {
@@ -83,7 +85,7 @@ export default function DevLessonBrowserScreen() {
                     styles.metricValue,
                     {
                       color: metrics.events[f.key]
-                        ? theme.primary
+                        ? accent
                         : theme.textSecondary,
                     },
                   ]}
@@ -130,7 +132,7 @@ export default function DevLessonBrowserScreen() {
                 onPress={() => navigation.navigate("Lesson", { day: lesson.day })}
               >
                 <View style={styles.lessonHeader}>
-                  <View style={[styles.dayBadge, { backgroundColor: theme.primary }]}>
+                  <View style={[styles.dayBadge, { backgroundColor: accent }]}>
                     <ThemedText style={styles.dayBadgeText}>{lesson.day}</ThemedText>
                   </View>
                   <View style={styles.contentIndicators}>

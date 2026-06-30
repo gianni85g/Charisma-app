@@ -11,6 +11,7 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Feather } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useHeaderHeight } from "@react-navigation/elements";
@@ -66,6 +67,7 @@ function FilterChipRow<T extends string>({
   onSelect,
 }: FilterChipRowProps<T>) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   return (
     <ScrollView
       horizontal
@@ -82,18 +84,18 @@ function FilterChipRow<T extends string>({
               styles.chip,
               {
                 backgroundColor: active
-                  ? theme.primary
-                  : getColorWithAlpha(theme.primary, 0.08),
+                  ? accent
+                  : getColorWithAlpha(accent, 0.08),
                 borderColor: active
-                  ? theme.primary
-                  : getColorWithAlpha(theme.primary, 0.18),
+                  ? accent
+                  : getColorWithAlpha(accent, 0.18),
               },
             ]}
           >
             <ThemedText
               style={[
                 styles.chipText,
-                { color: active ? "#FFFFFF" : theme.primary },
+                { color: active ? "#FFFFFF" : accent },
               ]}
             >
               {opt}
@@ -107,6 +109,7 @@ function FilterChipRow<T extends string>({
 
 export default function TodayTasksScreen() {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const navigation = useNavigation<NavigationProp>();
   const headerHeight = useHeaderHeight();
 
@@ -171,7 +174,7 @@ export default function TodayTasksScreen() {
           ]}
         >
           <View style={styles.headerBlock}>
-            <ThemedText style={[styles.headerLabel, { color: theme.primary }]}>
+            <ThemedText style={[styles.headerLabel, { color: theme.textSecondary }]}>
               YOUR COLLECTION
             </ThemedText>
             <ThemedText style={[styles.title, { color: theme.text }]}>
@@ -224,7 +227,7 @@ export default function TodayTasksScreen() {
               {filtersActive && habitsMore.length > 0 ? (
                 <Pressable onPress={clearFilters} style={styles.clearButton}>
                   <ThemedText
-                    style={[styles.clearButtonText, { color: theme.primary }]}
+                    style={[styles.clearButtonText, { color: accent }]}
                   >
                     Clear filters
                   </ThemedText>
@@ -236,7 +239,7 @@ export default function TodayTasksScreen() {
               {filtered.map((habit) => {
                 const lessonTitle = getLessonTitle(habit.day);
                 const palette = {
-                  primary: theme.primary,
+                  primary: accent,
                   success: theme.success,
                   warning: theme.warning,
                 };
@@ -345,10 +348,10 @@ export default function TodayTasksScreen() {
                     styles.durationButton,
                     {
                       borderColor:
-                        selectedDuration === d ? theme.primary : theme.border,
+                        selectedDuration === d ? accent : theme.border,
                       backgroundColor:
                         selectedDuration === d
-                          ? theme.primary + "15"
+                          ? accent + "15"
                           : theme.background,
                     },
                   ]}
@@ -357,7 +360,7 @@ export default function TodayTasksScreen() {
                   <ThemedText
                     style={{
                       color:
-                        selectedDuration === d ? theme.primary : theme.text,
+                        selectedDuration === d ? accent : theme.text,
                       fontWeight: selectedDuration === d ? "700" : "500",
                       fontSize: 13,
                     }}
@@ -377,7 +380,7 @@ export default function TodayTasksScreen() {
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, { backgroundColor: theme.primary, borderColor: theme.primary }]}
+                style={[styles.modalButton, { backgroundColor: accent, borderColor: accent }]}
                 onPress={confirmAddHabit}
               >
                 <ThemedText style={{ color: "#FFF", fontWeight: "600" }}>Add</ThemedText>

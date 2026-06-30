@@ -10,6 +10,7 @@ import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
 
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 import { getFlashcardsForLesson } from "@/data/flashcards";
 import { getQuizForLesson } from "@/data/quizzes";
@@ -24,6 +25,7 @@ type Tab = "flashcards" | "quiz";
 
 export default function FlashcardsQuizScreen() {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const route = useRoute<RouteProp<RouteParams, "FlashcardsQuiz">>();
   const { day } = route.params;
 
@@ -61,7 +63,7 @@ export default function FlashcardsQuizScreen() {
           <ThemedText
             style={[
               styles.segmentText,
-              { color: activeTab === "flashcards" ? theme.primary : theme.textSecondary },
+              { color: activeTab === "flashcards" ? accent : theme.textSecondary },
             ]}
           >
             Flashcards
@@ -81,7 +83,7 @@ export default function FlashcardsQuizScreen() {
           <ThemedText
             style={[
               styles.segmentText,
-              { color: activeTab === "quiz" ? theme.primary : theme.textSecondary },
+              { color: activeTab === "quiz" ? accent : theme.textSecondary },
             ]}
           >
             Quiz

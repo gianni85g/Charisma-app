@@ -3,6 +3,7 @@ import { Feather } from "@expo/vector-icons";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 interface CelebrationModalProps {
   visible: boolean;
@@ -11,6 +12,7 @@ interface CelebrationModalProps {
 
 export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   return (
     <Modal
@@ -43,7 +45,7 @@ export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
 
           <Pressable
             onPress={onClose}
-            style={[styles.modalButton, { backgroundColor: theme.primary }]}
+            style={[styles.modalButton, { backgroundColor: accent }]}
           >
             <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
           </Pressable>

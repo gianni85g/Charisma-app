@@ -16,6 +16,7 @@ import { Feather } from "@expo/vector-icons";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { getColorWithAlpha } from "@/utils/color";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -34,6 +35,7 @@ interface ReminderRowProps {
 
 function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const { reminderSettings, updateReminder } = useApp();
   const config = reminderSettings[kind];
 
@@ -106,7 +108,7 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
             { backgroundColor: theme.backgroundSecondary },
           ]}
         >
-          <Feather name={icon} size={18} color={theme.primary} />
+          <Feather name={icon} size={18} color={accent} />
         </View>
         <View style={styles.cardTitles}>
           <ThemedText style={styles.cardTitle}>{title}</ThemedText>
@@ -117,7 +119,7 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
         <Switch
           value={config.enabled}
           onValueChange={handleToggle}
-          trackColor={{ false: theme.border, true: theme.primary }}
+          trackColor={{ false: theme.border, true: accent }}
           thumbColor={Platform.OS === "android" ? "#FFFFFF" : undefined}
         />
       </View>
@@ -189,7 +191,7 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
                 </Pressable>
                 <Pressable
                   onPress={confirmIosTime}
-                  style={[styles.modalBtn, { backgroundColor: theme.primary }]}
+                  style={[styles.modalBtn, { backgroundColor: accent }]}
                 >
                   <ThemedText style={styles.primaryBtnText}>Set</ThemedText>
                 </Pressable>
@@ -219,7 +221,7 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
               <View style={styles.modalButtons}>
                 <Pressable
                   onPress={() => setPickerOpen(false)}
-                  style={[styles.modalBtn, { backgroundColor: theme.primary }]}
+                  style={[styles.modalBtn, { backgroundColor: accent }]}
                 >
                   <ThemedText style={styles.primaryBtnText}>OK</ThemedText>
                 </Pressable>
@@ -234,6 +236,7 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
 
 export default function RemindersScreen() {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const { reminderSettings, reminderPermissionDenied } = useApp();
 
   const anyOn =

@@ -13,6 +13,7 @@ import { Button } from "@/components/Button";
 import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { GroundingTool } from "@/data/tools";
@@ -35,6 +36,7 @@ const secLabel = (s: number) => (s % 60 === 0 ? `${s / 60} min` : `${s}s`);
 // each player owns its own hooks (the dispatcher in ToolRunnerModal swaps them).
 export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const insets = useSafeAreaInsets();
 
   const { durationSec, durationOptions, techniques } = tool.config;
@@ -137,9 +139,9 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                     style={[
                       styles.techCard,
                       {
-                        borderColor: sel ? theme.primary : theme.border,
+                        borderColor: sel ? accent : theme.border,
                         backgroundColor: sel
-                          ? getColorWithAlpha(theme.primary, 0.08)
+                          ? getColorWithAlpha(accent, 0.08)
                           : theme.backgroundDefault,
                       },
                     ]}
@@ -152,7 +154,7 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                         styles.techIcon,
                         {
                           backgroundColor: getColorWithAlpha(
-                            sel ? theme.primary : theme.textSecondary,
+                            sel ? accent : theme.textSecondary,
                             0.12,
                           ),
                         },
@@ -161,7 +163,7 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                       <Feather
                         name={t.icon as FeatherName}
                         size={18}
-                        color={sel ? theme.primary : theme.textSecondary}
+                        color={sel ? accent : theme.textSecondary}
                       />
                     </View>
                     <View style={styles.techText}>
@@ -170,7 +172,7 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                         {t.blurb}
                       </ThemedText>
                     </View>
-                    {sel ? <Feather name="check" size={18} color={theme.primary} /> : null}
+                    {sel ? <Feather name="check" size={18} color={accent} /> : null}
                   </Pressable>
                 );
               })}
@@ -186,8 +188,8 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                     style={[
                       styles.durPill,
                       {
-                        borderColor: sel ? theme.primary : theme.border,
-                        backgroundColor: sel ? theme.primary : theme.backgroundDefault,
+                        borderColor: sel ? accent : theme.border,
+                        backgroundColor: sel ? accent : theme.backgroundDefault,
                       },
                     ]}
                     accessibilityRole="button"
@@ -221,10 +223,10 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
 
             <View style={styles.progressBlock}>
               <View
-                style={[styles.progressTrack, { backgroundColor: getColorWithAlpha(theme.primary, 0.15) }]}
+                style={[styles.progressTrack, { backgroundColor: getColorWithAlpha(accent, 0.15) }]}
               >
                 <Animated.View
-                  style={[styles.progressFill, { backgroundColor: theme.primary }, progressStyle]}
+                  style={[styles.progressFill, { backgroundColor: accent }, progressStyle]}
                 />
               </View>
               <ThemedText style={[styles.stepCount, { color: theme.textSecondary }]}>
@@ -238,9 +240,9 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
         {mode === "done" ? (
           <View style={styles.center}>
             <View
-              style={[styles.doneIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.12) }]}
+              style={[styles.doneIcon, { backgroundColor: getColorWithAlpha(accent, 0.12) }]}
             >
-              <Feather name="check" size={40} color={theme.primary} />
+              <Feather name="check" size={40} color={accent} />
             </View>
             <ThemedText style={styles.prompt}>Nice — you're grounded</ThemedText>
           </View>

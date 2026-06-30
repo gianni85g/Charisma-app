@@ -110,7 +110,7 @@ export default function OnboardingScreen() {
         <View style={styles.footer}>
           <View style={styles.dots}>
             {SLIDES.map((_, index) => {
-              const accent = MODULES[index]?.accent ?? theme.primary;
+              const accent = MODULES[index]?.accent ?? theme.textSecondary;
               return (
                 <Pressable
                   key={index}

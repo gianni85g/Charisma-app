@@ -11,6 +11,7 @@ import Animated, {
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Feather } from "@expo/vector-icons";
 import type { Flashcard } from "@/data/flashcards/flashcards_day1";
 
@@ -21,6 +22,7 @@ interface FlashcardViewerProps {
 
 export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   
@@ -128,7 +130,7 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
             style={[
               styles.progressFill,
               {
-                backgroundColor: theme.primary,
+                backgroundColor: accent,
                 width: `${((currentIndex + 1) / flashcards.length) * 100}%`,
               },
             ]}
@@ -162,7 +164,7 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
             style={[
               styles.card,
               styles.cardBack,
-              { backgroundColor: theme.primary },
+              { backgroundColor: accent },
               backAnimatedStyle,
             ]}
           >
@@ -194,7 +196,7 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
         </Pressable>
 
         <Pressable
-          style={[styles.nextButton, { backgroundColor: theme.primary }]}
+          style={[styles.nextButton, { backgroundColor: accent }]}
           onPress={handleNext}
         >
           <ThemedText style={[styles.nextButtonText, { color: theme.buttonText }]}>

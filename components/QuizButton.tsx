@@ -3,6 +3,7 @@ import { Pressable, View, StyleSheet } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { BorderRadius, Spacing } from "@/constants/theme";
 
 interface QuizButtonProps {
@@ -11,6 +12,7 @@ interface QuizButtonProps {
 
 export function QuizButton({ onPress }: QuizButtonProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   return (
     <Pressable
@@ -28,10 +30,10 @@ export function QuizButton({ onPress }: QuizButtonProps) {
         <View
           style={[
             styles.iconWrapper,
-            { backgroundColor: theme.primary + "15" },
+            { backgroundColor: accent + "15" },
           ]}
         >
-          <Feather name="check-circle" size={20} color={theme.primary} />
+          <Feather name="check-circle" size={20} color={accent} />
         </View>
 
         <View style={styles.textBlock}>

@@ -3,6 +3,7 @@ import { Feather } from "@expo/vector-icons";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 interface LevelUpModalProps {
   visible: boolean;
@@ -16,6 +17,7 @@ export function LevelUpModal({
   onClose,
 }: LevelUpModalProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   return (
     <Modal
@@ -30,7 +32,7 @@ export function LevelUpModal({
           style={[styles.modalBox, { backgroundColor: theme.backgroundDefault }]}
         >
           <Animated.View entering={ZoomIn.delay(80)}>
-            <Feather name="star" size={52} color={theme.primary} />
+            <Feather name="star" size={52} color={accent} />
           </Animated.View>
 
           <ThemedText type="h1" style={styles.modalTitle}>
@@ -46,7 +48,7 @@ export function LevelUpModal({
 
           <Pressable
             onPress={onClose}
-            style={[styles.modalButton, { backgroundColor: theme.primary }]}
+            style={[styles.modalButton, { backgroundColor: accent }]}
           >
             <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
           </Pressable>

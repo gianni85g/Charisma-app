@@ -13,6 +13,7 @@ import { Button } from "@/components/Button";
 import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { Tool } from "@/data/tools";
@@ -42,6 +43,7 @@ export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps
 // a recursive timeout alternates phases and a 1s interval runs the countdown.
 function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const insets = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>("idle");
   const [remaining, setRemaining] = useState(0);
@@ -162,11 +164,11 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
             <Animated.View
               style={[
                 styles.orb,
-                { backgroundColor: getColorWithAlpha(theme.primary, 0.18) },
+                { backgroundColor: getColorWithAlpha(accent, 0.18) },
                 animatedStyle,
               ]}
             >
-              <Animated.View style={[styles.orbInner, { backgroundColor: theme.primary }]} />
+              <Animated.View style={[styles.orbInner, { backgroundColor: accent }]} />
             </Animated.View>
           </View>
 
@@ -188,8 +190,8 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
                       style={[
                         styles.durPill,
                         {
-                          borderColor: sel ? theme.primary : theme.border,
-                          backgroundColor: sel ? theme.primary : theme.backgroundDefault,
+                          borderColor: sel ? accent : theme.border,
+                          backgroundColor: sel ? accent : theme.backgroundDefault,
                         },
                       ]}
                       accessibilityRole="button"

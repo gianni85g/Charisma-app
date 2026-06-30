@@ -18,6 +18,7 @@ import * as StoreReview from "expo-store-review";
 import { useApp } from "@/context/AppContext";
 import { useThemeMode, type ThemeMode } from "@/context/ThemeModeContext";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
 import { summarizeReminders } from "@/logic/reminders/reminderService";
@@ -46,6 +47,7 @@ interface ProfileCardItemProps {
 
 function SectionLabel({ text }: { text: string }) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   return (
     <ThemedText style={[styles.sectionLabel, { color: theme.textSecondary }]}>
       {text.toUpperCase()}
@@ -64,6 +66,7 @@ function ProfileCardItem({
   onPress,
 }: ProfileCardItemProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   return (
     <Pressable
@@ -108,6 +111,7 @@ export default function ProfileScreen() {
     charismaLevel,
   } = useApp();
   const { theme, isDark } = useTheme();
+  const accent = useCurrentAccent();
   const { mode: themeMode, setMode: setThemeMode } = useThemeMode();
   const navigation = useNavigation();
 
@@ -240,18 +244,18 @@ export default function ProfileScreen() {
                   accessibilityLabel={`${opt.label} appearance`}
                   style={[
                     styles.segmentBtn,
-                    active && { backgroundColor: getColorWithAlpha(theme.primary, 0.14) },
+                    active && { backgroundColor: getColorWithAlpha(accent, 0.14) },
                   ]}
                 >
                   <Feather
                     name={opt.icon}
                     size={16}
-                    color={active ? theme.primary : theme.textSecondary}
+                    color={active ? accent : theme.textSecondary}
                   />
                   <ThemedText
                     style={[
                       styles.segmentText,
-                      { color: active ? theme.primary : theme.textSecondary },
+                      { color: active ? accent : theme.textSecondary },
                     ]}
                   >
                     {opt.label}
@@ -267,8 +271,8 @@ export default function ProfileScreen() {
           <SectionLabel text="Reminders" />
           <ProfileCardItem
             icon="bell"
-            iconColor={theme.primary}
-            iconBgColor={theme.primary + "15"}
+            iconColor={accent}
+            iconBgColor={accent + "15"}
             title="Daily reminders"
             subtitle={summarizeReminders(reminderSettings)}
             onPress={() => navigation.navigate("Reminders" as never)}
@@ -280,8 +284,8 @@ export default function ProfileScreen() {
           <SectionLabel text="Info" />
           <ProfileCardItem
             icon="help-circle"
-            iconColor={theme.primary}
-            iconBgColor={theme.primary + "15"}
+            iconColor={accent}
+            iconBgColor={accent + "15"}
             title="How Charisma works"
             subtitle="A quick guide — replay the tour anytime"
             onPress={() => navigation.navigate("HowItWorks" as never)}
@@ -400,7 +404,7 @@ export default function ProfileScreen() {
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, { backgroundColor: theme.primary }]}
+                style={[styles.modalButton, { backgroundColor: accent }]}
                 onPress={handleConfirmName}
               >
                 <ThemedText style={[styles.primaryButtonText, { color: "#fff" }]}>Save</ThemedText>
@@ -429,7 +433,7 @@ export default function ProfileScreen() {
                       source={img}
                       style={[
                         styles.avatarOption,
-                        selected && { borderColor: theme.primary, borderWidth: 2 },
+                        selected && { borderColor: accent, borderWidth: 2 },
                       ]}
                     />
                   </Pressable>
@@ -438,7 +442,7 @@ export default function ProfileScreen() {
             </View>
 
             <Pressable onPress={() => setShowAvatarModal(false)} style={{ paddingVertical: 6 }}>
-              <ThemedText style={[styles.linkText, { color: theme.primary }]}>Close</ThemedText>
+              <ThemedText style={[styles.linkText, { color: theme.text }]}>Close</ThemedText>
             </Pressable>
           </View>
         </View>

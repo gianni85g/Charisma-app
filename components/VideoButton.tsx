@@ -3,6 +3,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { getColorWithAlpha } from "@/utils/color";
 
 interface VideoButtonProps {
@@ -12,6 +13,7 @@ interface VideoButtonProps {
 
 export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButtonProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   const handlePress = async () => {
     try {
@@ -27,18 +29,18 @@ export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButton
         styles.button,
         {
           backgroundColor: pressed
-            ? getColorWithAlpha(theme.primary, 0.08)
-            : getColorWithAlpha(theme.primary, 0.04),
-          borderColor: getColorWithAlpha(theme.primary, 0.2),
+            ? getColorWithAlpha(accent, 0.08)
+            : getColorWithAlpha(accent, 0.04),
+          borderColor: getColorWithAlpha(accent, 0.2),
         },
       ]}
       onPress={handlePress}
     >
-      <Feather name="play-circle" size={18} color={theme.primary} />
-      <ThemedText style={[styles.label, { color: theme.primary }]}>
+      <Feather name="play-circle" size={18} color={accent} />
+      <ThemedText style={[styles.label, { color: accent }]}>
         {label}
       </ThemedText>
-      <Feather name="external-link" size={14} color={getColorWithAlpha(theme.primary, 0.5)} />
+      <Feather name="external-link" size={14} color={getColorWithAlpha(accent, 0.5)} />
     </Pressable>
   );
 }

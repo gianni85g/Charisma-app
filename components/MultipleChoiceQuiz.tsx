@@ -10,6 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Feather } from "@expo/vector-icons";
 import type { QuizQuestion } from "@/data/quizzes/quiz_day1";
 
@@ -43,6 +44,7 @@ export function MultipleChoiceQuiz({
   onComplete,
 }: MultipleChoiceQuizProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shuffledOptions, setShuffledOptions] = useState(() =>
@@ -143,8 +145,8 @@ export function MultipleChoiceQuiz({
         ]}
       >
         <Animated.View entering={FadeIn.duration(300)} style={styles.resultContainer}>
-          <View style={[styles.scoreCircle, { borderColor: theme.primary }]}>
-            <ThemedText style={[styles.scoreNumber, { color: theme.primary }]}>
+          <View style={[styles.scoreCircle, { borderColor: accent }]}>
+            <ThemedText style={[styles.scoreNumber, { color: accent }]}>
               {score}
             </ThemedText>
             <ThemedText style={[styles.scoreTotal, { color: theme.textSecondary }]}>
@@ -161,7 +163,7 @@ export function MultipleChoiceQuiz({
           </ThemedText>
 
           <Pressable
-            style={[styles.restartButton, { backgroundColor: theme.primary }]}
+            style={[styles.restartButton, { backgroundColor: accent }]}
             onPress={handleRestart}
           >
             <Feather name="refresh-cw" size={18} color="#FFF" />
@@ -215,7 +217,7 @@ export function MultipleChoiceQuiz({
               style={[
                 styles.progressFill,
                 {
-                  backgroundColor: theme.primary,
+                  backgroundColor: accent,
                   width: `${((currentIndex + 1) / questions.length) * 100}%`,
                 },
               ]}
@@ -267,7 +269,7 @@ export function MultipleChoiceQuiz({
                             ? theme.success
                             : hasAnswered && state === "incorrect"
                             ? theme.error
-                            : theme.primary + "15",
+                            : accent + "15",
                       },
                     ]}
                   >
@@ -278,7 +280,7 @@ export function MultipleChoiceQuiz({
                           color:
                             hasAnswered && (state === "correct" || state === "incorrect")
                               ? "#FFF"
-                              : theme.primary,
+                              : accent,
                         },
                       ]}
                     >
@@ -307,7 +309,7 @@ export function MultipleChoiceQuiz({
       {hasAnswered && (
         <View style={styles.footer}>
           <Pressable
-            style={[styles.nextButton, { backgroundColor: theme.primary }]}
+            style={[styles.nextButton, { backgroundColor: accent }]}
             onPress={handleNext}
           >
             <ThemedText style={styles.nextButtonText}>

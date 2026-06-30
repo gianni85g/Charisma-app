@@ -37,7 +37,7 @@ export function LockedLessonModal({
   const showTeaser = mode === "tomorrow" && !!preview;
   const accent = preview
     ? getModuleVisual(preview.day, isDark).accent
-    : theme.primary;
+    : theme.text;
 
   return (
     <Modal
