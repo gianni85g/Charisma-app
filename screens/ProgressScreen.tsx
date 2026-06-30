@@ -15,6 +15,7 @@ import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 import { getLessonTool } from "@/data/tools";
@@ -49,6 +50,7 @@ export default function ProgressScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { userProgress, lessons, currentStreak, charismaScore, charismaLevel } = useApp();
   const { theme, isDark } = useTheme();
+  const accent = useCurrentAccent(); // phase accent for header/level/chip chrome
 
   const completedDays = userProgress.completedDays ?? [];
   const currentDay = Math.min(completedDays.length + 1, 30);
@@ -180,7 +182,7 @@ export default function ProgressScreen() {
         <View style={styles.container}>
           {/* HEADER */}
           <View>
-            <ThemedText style={[styles.kicker, { color: theme.primary }]}>
+            <ThemedText style={[styles.kicker, { color: accent }]}>
               PROGRESS
             </ThemedText>
             <ThemedText type="h1" style={styles.title}>Your Charisma Journey</ThemedText>
@@ -223,9 +225,9 @@ export default function ProgressScreen() {
                   style={[styles.streakDivider, { backgroundColor: theme.border }]}
                 />
                 <View style={styles.streakItem}>
-                  <Feather name="trending-up" size={12} color={theme.primary} />
+                  <Feather name="trending-up" size={12} color={accent} />
                   <ThemedText
-                    style={[styles.streakItemValue, { color: theme.primary }]}
+                    style={[styles.streakItemValue, { color: accent }]}
                   >
                     {userProgress.longestStreak}
                   </ThemedText>
@@ -245,7 +247,7 @@ export default function ProgressScreen() {
                   styles.progressFill,
                   {
                     width: `${(currentDay / 30) * 100}%`,
-                    backgroundColor: theme.primary,
+                    backgroundColor: accent,
                   },
                 ]}
               />
@@ -302,7 +304,7 @@ export default function ProgressScreen() {
             ]}
           >
             <View style={styles.levelRow}>
-              <ThemedText style={[styles.levelNumber, { color: theme.primary }]}>
+              <ThemedText style={[styles.levelNumber, { color: accent }]}>
                 Lv.{level}
               </ThemedText>
               <ThemedText style={styles.levelTitle}>
@@ -320,7 +322,7 @@ export default function ProgressScreen() {
               <View
                 style={[
                   styles.progressFill,
-                  { width: `${levelPct * 100}%`, backgroundColor: theme.primary },
+                  { width: `${levelPct * 100}%`, backgroundColor: accent },
                 ]}
               />
             </View>
@@ -367,10 +369,10 @@ export default function ProgressScreen() {
                       styles.chip,
                       {
                         backgroundColor: active
-                          ? theme.primary
+                          ? accent
                           : getColorWithAlpha(theme.textSecondary, 0.08),
                         borderColor: active
-                          ? theme.primary
+                          ? accent
                           : "transparent",
                       },
                     ]}
@@ -403,10 +405,10 @@ export default function ProgressScreen() {
                     styles.chipSubtle,
                     {
                       backgroundColor: s.on
-                        ? getColorWithAlpha(theme.primary, 0.08)
+                        ? getColorWithAlpha(accent, 0.08)
                         : "transparent",
                       borderColor: s.on
-                        ? getColorWithAlpha(theme.primary, 0.4)
+                        ? getColorWithAlpha(accent, 0.4)
                         : theme.border,
                     },
                   ]}
@@ -415,7 +417,7 @@ export default function ProgressScreen() {
                     style={[
                       styles.chipSubtleText,
                       {
-                        color: s.on ? theme.primary : theme.textSecondary,
+                        color: s.on ? accent : theme.textSecondary,
                         fontWeight: s.on ? "600" : "500",
                       },
                     ]}
@@ -449,7 +451,7 @@ export default function ProgressScreen() {
                   // Tools (§11) unlock on their source day — surface a static
                   // badge so users see what a day grants and when.
                   const dayTool = getLessonTool(lesson.day);
-                  const toolColor = completed ? theme.primary : theme.textSecondary;
+                  const toolColor = completed ? moduleColor : theme.textSecondary;
 
                   return (
                     <Pressable
@@ -464,7 +466,7 @@ export default function ProgressScreen() {
                               ? 0
                               : StyleSheet.hairlineWidth,
                           backgroundColor: isCurrent
-                            ? getColorWithAlpha(theme.primary, 0.06)
+                            ? getColorWithAlpha(moduleColor, 0.06)
                             : "transparent",
                           opacity: locked ? 0.55 : 1,
                         },
@@ -476,9 +478,9 @@ export default function ProgressScreen() {
                           styles.lessonStatusIcon,
                           {
                             backgroundColor: completed
-                              ? theme.primary
+                              ? moduleColor
                               : isCurrent
-                              ? getColorWithAlpha(theme.primary, 0.15)
+                              ? getColorWithAlpha(moduleColor, 0.15)
                               : getColorWithAlpha(theme.textSecondary, 0.1),
                           },
                         ]}
@@ -488,7 +490,7 @@ export default function ProgressScreen() {
                         ) : locked ? (
                           <Feather name="lock" size={12} color={theme.textSecondary} />
                         ) : isCurrent ? (
-                          <Feather name="play" size={12} color={theme.primary} />
+                          <Feather name="play" size={12} color={moduleColor} />
                         ) : (
                           <ThemedText
                             style={[

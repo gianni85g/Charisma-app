@@ -8,6 +8,8 @@ interface HeaderTitleProps {
   logoSource?: ImageSourcePropType;
   logoHeight?: number;
   logoAspectRatio?: number;
+  /** Rounds the logo's corners — used for the dark-mode navy-tile badge. */
+  logoBorderRadius?: number;
 }
 
 export function HeaderTitle({
@@ -16,6 +18,7 @@ export function HeaderTitle({
   logoSource,
   logoHeight = 40,
   logoAspectRatio = 1,
+  logoBorderRadius = 0,
 }: HeaderTitleProps) {
   if (logoSource) {
     return (
@@ -23,7 +26,11 @@ export function HeaderTitle({
         <Image
           source={logoSource}
           resizeMode="contain"
-          style={{ height: logoHeight, aspectRatio: logoAspectRatio }}
+          style={{
+            height: logoHeight,
+            aspectRatio: logoAspectRatio,
+            borderRadius: logoBorderRadius,
+          }}
           accessibilityIgnoresInvertColors
         />
       </View>

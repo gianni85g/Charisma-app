@@ -56,19 +56,20 @@ export default function HomeStackNavigator() {
         options={{
           headerTitle: () => (
             <HeaderTitle
-              // Brand figura glyph, theme-aware: navy figure on the light
-              // header, white figure on the dark (navy) header. Both transparent
-              // so they sit cleanly on the blurred header. (ROADMAP §17.)
-              // The dark asset is the Android adaptive-fg, which carries ~62%
-              // safe-zone padding, so it's given a taller box to render the
-              // figure at the same visual size as the light glyph.
+              // Colored brand "archi" mark (tri-color arcs + figure), theme-aware.
+              // Light: transparent variant with the navy figure. Dark: the navy
+              // app-icon tile (colored arcs + WHITE figure) shown as a rounded
+              // badge — the only colored variant whose figure is visible on navy
+              // (the transparent variants carry a navy figure that vanishes on
+              // the dark header). (ROADMAP §17.)
               logoSource={
                 isDark
-                  ? require("@/assets/images/brand/figura/figura-android-adaptive-fg-432-trasparente.png")
-                  : require("@/assets/images/brand/figura/figura-master-1024-trasparente.png")
+                  ? require("@/assets/images/brand/archi/archi-1024-navy.png")
+                  : require("@/assets/images/brand/archi/archi-master-1024-trasparente.png")
               }
-              logoHeight={isDark ? 66 : 48}
+              logoHeight={48}
               logoAspectRatio={1}
+              logoBorderRadius={isDark ? 10 : 0}
             />
           ),
         }}

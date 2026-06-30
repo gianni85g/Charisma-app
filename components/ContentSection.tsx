@@ -2,6 +2,7 @@ import { View, StyleSheet, Image, ImageSourcePropType } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { useTheme } from "@/hooks/useTheme";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -44,11 +45,12 @@ interface BulletListProps {
 
 export function BulletList({ items }: BulletListProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   return (
     <View style={styles.list}>
       {items.map((item, index) => (
         <View key={index} style={styles.bulletItem}>
-          <View style={[styles.bullet, { backgroundColor: theme.primary }]} />
+          <View style={[styles.bullet, { backgroundColor: accent }]} />
           <ThemedText style={[styles.bulletText, { color: theme.text }]}>
             {item}
           </ThemedText>
@@ -64,14 +66,15 @@ interface NumberedListProps {
 
 export function NumberedList({ items }: NumberedListProps) {
   const { theme } = useTheme();
-  const badgeBackground = getColorWithAlpha(theme.primary, 0.12);
+  const accent = useCurrentAccent();
+  const badgeBackground = getColorWithAlpha(accent, 0.12);
   
   return (
     <View style={styles.list}>
       {items.map((item, index) => (
         <View key={index} style={styles.numberedItem}>
           <View style={[styles.numberBadge, { backgroundColor: badgeBackground }]}>
-            <ThemedText style={[styles.numberText, { color: theme.primary }]}>
+            <ThemedText style={[styles.numberText, { color: accent }]}>
               {index + 1}
             </ThemedText>
           </View>
@@ -92,9 +95,10 @@ interface CalloutProps {
 
 export function Callout({ title, text, variant = "insight" }: CalloutProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   const variantConfig = {
-    check: { icon: "help-circle" as const, color: theme.primary },
+    check: { icon: "help-circle" as const, color: accent },
     win: { icon: "award" as const, color: theme.success },
     insight: { icon: "zap" as const, color: theme.warning },
     example: { icon: "message-square" as const, color: BrandColors.expression },

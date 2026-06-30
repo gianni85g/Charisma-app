@@ -94,7 +94,7 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { userProgress, lessons, habitsToday, habitsLoaded, charismaScore, charismaLevel, toggleHabit, todayKey, currentStreak, hasCompletedOnboarding, tourSeen, markTourSeen, tourReplayRequested, clearTourReplay } = useApp();
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
@@ -128,6 +128,9 @@ export default function HomeScreen() {
 
   const completedDays = userProgress.completedDays || [];
   const nextDay = userProgress.currentDay || 1;
+  // Today's module accent (teal/purple/orange) — used for module-scoped content
+  // like the day kicker, so the global UI doesn't lean on the purple primary.
+  const moduleAccent = getModuleVisual(nextDay, isDark).accent;
 
   const currentLesson = lessons?.find((l) => l.day === nextDay);
   const isCompletedToday = completedDays.includes(nextDay);
@@ -381,7 +384,7 @@ export default function HomeScreen() {
 
       {/* MAIN SCROLL */}
       <ScreenScrollView ref={scrollRef} noTopPadding contentContainerStyle={{ paddingBottom: tabBarHeight + Spacing.xl }}>
-        <View style={[styles.container, { paddingTop: headerHeight + 8 }]}>
+        <View style={[styles.container, { paddingTop: headerHeight + Spacing.lg }]}>
           {/* AUTHOR MODE BANNER */}
           {AUTHOR_MODE && (
             <Pressable
@@ -406,7 +409,7 @@ export default function HomeScreen() {
           <View>
             <View style={styles.headerTopRow}>
               <ThemedText
-                style={[styles.dayLabel, { color: theme.primary }]}
+                style={[styles.dayLabel, { color: moduleAccent }]}
                 numberOfLines={1}
               >
                 DAY {nextDay} OF 30 ·{" "}
@@ -435,7 +438,7 @@ export default function HomeScreen() {
                 <View
                   style={[
                     styles.quoteBar,
-                    { backgroundColor: getColorWithAlpha(theme.primary, 0.3) },
+                    { backgroundColor: getColorWithAlpha(moduleAccent, 0.35) },
                   ]}
                 />
                 <ThemedText
@@ -505,7 +508,7 @@ export default function HomeScreen() {
               </ThemedText>
               {totalTasksToday > 0 ? (
                 <ThemedText
-                  style={[styles.practiceCount, { color: theme.primary }]}
+                  style={[styles.practiceCount, { color: theme.textSecondary }]}
                 >
                   {tasksCompletedToday} of {totalTasksToday}
                 </ThemedText>
@@ -574,10 +577,10 @@ export default function HomeScreen() {
               onPress={() => navigation.navigate("TodayTasks")}
               style={styles.viewPracticesLink}
             >
-              <ThemedText style={[styles.viewPracticesText, { color: theme.primary }]}>
+              <ThemedText style={[styles.viewPracticesText, { color: theme.text }]}>
                 Browse Practice Library
               </ThemedText>
-              <Feather name="chevron-right" size={16} color={theme.primary} />
+              <Feather name="chevron-right" size={16} color={theme.textSecondary} />
             </Pressable>
           </View>
         </View>

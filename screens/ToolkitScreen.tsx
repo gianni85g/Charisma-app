@@ -9,6 +9,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 import { loadToolkit } from "@/logic/toolkit";
 import { getToolStatuses, Tool } from "@/data/tools";
 import { ToolRunnerModal } from "@/components/tools/ToolRunnerModal";
@@ -22,7 +23,7 @@ type FeatherName = keyof typeof Feather.glyphMap;
 // Status is derived from completed days (getToolStatuses); the stored toolkit ids
 // are OR'd in so a tool just unlocked in a lesson appears on return.
 export default function ToolkitScreen() {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
   const { userProgress } = useApp();
   const completedDays = userProgress.completedDays ?? [];
 
@@ -66,9 +67,21 @@ export default function ToolkitScreen() {
                 accessibilityLabel={`Open ${tool.name}`}
               >
                 <View
-                  style={[styles.icon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}
+                  style={[
+                    styles.icon,
+                    {
+                      backgroundColor: getColorWithAlpha(
+                        getModuleVisual(tool.unlockedByDay, isDark).accent,
+                        0.1,
+                      ),
+                    },
+                  ]}
                 >
-                  <Feather name={tool.icon as FeatherName} size={20} color={theme.primary} />
+                  <Feather
+                    name={tool.icon as FeatherName}
+                    size={20}
+                    color={getModuleVisual(tool.unlockedByDay, isDark).accent}
+                  />
                 </View>
                 <View style={styles.rowText}>
                   <ThemedText style={styles.name}>{tool.name}</ThemedText>
@@ -76,7 +89,11 @@ export default function ToolkitScreen() {
                     {tool.description}
                   </ThemedText>
                 </View>
-                <Feather name="play-circle" size={22} color={theme.primary} />
+                <Feather
+                  name="play-circle"
+                  size={22}
+                  color={getModuleVisual(tool.unlockedByDay, isDark).accent}
+                />
               </Pressable>
             ))}
           </View>

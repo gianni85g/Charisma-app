@@ -9,6 +9,7 @@ import Animated, {
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { BorderRadius, Spacing } from "@/constants/theme";
 
 interface ButtonProps {
@@ -17,6 +18,8 @@ interface ButtonProps {
   title?: string;
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
+  /** Override the fill — defaults to the current phase accent (module color). */
+  color?: string;
 }
 
 const springConfig: WithSpringConfig = {
@@ -35,8 +38,10 @@ export function Button({
   title,
   style,
   disabled = false,
+  color,
 }: ButtonProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -64,7 +69,7 @@ export function Button({
       style={[
         styles.button,
         {
-          backgroundColor: theme.link,
+          backgroundColor: color ?? accent,
           opacity: disabled ? 0.5 : 1,
         },
         style,

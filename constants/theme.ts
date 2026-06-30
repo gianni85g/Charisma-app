@@ -34,7 +34,7 @@ export const Colors = {
     textSecondary: "#6B7280",
     buttonText: "#FFFFFF",
     tabIconDefault: "#6B7280",
-    tabIconSelected: primary,
+    tabIconSelected: BrandColors.navy, // nav-active = brand ink, not purple (purple is reserved for the Expression module)
     link: primary,
     onWarningTint: "#B45309", // accessible amber text/icon ON a warning tint
     onSuccessTint: "#047857", // accessible emerald text/icon ON a success tint
@@ -56,7 +56,7 @@ export const Colors = {
     textSecondary: "#93A4C0", // muted slate on navy
     buttonText: "#FFFFFF",
     tabIconDefault: "#64748B", // slate-500
-    tabIconSelected: BrandColors.expressionDark,
+    tabIconSelected: "#F1F5F9", // nav-active = near-white ink on navy (not purple)
     link: BrandColors.expressionDark,
     onWarningTint: "#FBBF24", // lighter amber — legible on a warning tint over navy
     onSuccessTint: "#34D399", // lighter emerald — legible on a success tint over navy

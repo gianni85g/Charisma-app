@@ -26,6 +26,8 @@ export function ThirtyDayArc({
   onPress,
 }: ThirtyDayArcProps) {
   const { theme, isDark } = useTheme();
+  // Current phase accent — the level/progress bar wears the module color.
+  const currentAccent = getModuleVisual(currentDay, isDark).accent;
 
   const title = getCharismaTitle(level);
   const {
@@ -137,20 +139,20 @@ export function ThirtyDayArc({
         <View
           style={[
             styles.levelTrack,
-            { backgroundColor: getColorWithAlpha(theme.primary, 0.1) },
+            { backgroundColor: getColorWithAlpha(currentAccent, 0.14) },
           ]}
         >
           <View
             style={[
               styles.levelFill,
               {
-                backgroundColor: theme.primary,
+                backgroundColor: currentAccent,
                 width: `${levelFraction * 100}%`,
               },
             ]}
           />
         </View>
-        <ThemedText style={[styles.levelCaption, { color: theme.primary }]}>
+        <ThemedText style={[styles.levelCaption, { color: theme.textSecondary }]}>
           {levelCaption}
         </ThemedText>
         {scoreDelta !== null ? (
