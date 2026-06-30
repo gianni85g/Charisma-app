@@ -1,10 +1,4 @@
-import {
-  View,
-  StyleSheet,
-  Pressable,
-  Modal,
-  ScrollView,
-} from "react-native";
+import { View, StyleSheet, Pressable, Modal, ScrollView } from "react-native";
 
 import { useMemo, useState } from "react";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -29,7 +23,10 @@ import type { PracticeCategory } from "@/data/habits/types";
 
 import { useApp } from "@/context/AppContext";
 
-type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "TodayTasks">;
+type NavigationProp = NativeStackNavigationProp<
+  HomeStackParamList,
+  "TodayTasks"
+>;
 
 interface HabitItem {
   id: string;
@@ -49,7 +46,9 @@ const MODULE_FILTERS: ModuleFilter[] = [
   "Connection",
 ];
 
-function moduleNameForDay(day: number): "Presence" | "Expression" | "Connection" {
+function moduleNameForDay(
+  day: number,
+): "Presence" | "Expression" | "Connection" {
   if (day <= 10) return "Presence";
   if (day <= 20) return "Expression";
   return "Connection";
@@ -86,17 +85,12 @@ function FilterChipRow<T extends string>({
                 backgroundColor: active
                   ? accent
                   : getColorWithAlpha(accent, 0.08),
-                borderColor: active
-                  ? accent
-                  : getColorWithAlpha(accent, 0.18),
+                borderColor: active ? accent : getColorWithAlpha(accent, 0.18),
               },
             ]}
           >
             <ThemedText
-              style={[
-                styles.chipText,
-                { color: active ? "#FFFFFF" : accent },
-              ]}
+              style={[styles.chipText, { color: active ? "#FFFFFF" : accent }]}
             >
               {opt}
             </ThemedText>
@@ -167,20 +161,19 @@ export default function TodayTasksScreen() {
   return (
     <>
       <ScreenScrollView noTopPadding>
-        <View
-          style={[
-            styles.container,
-            { paddingTop: headerHeight + 12 },
-          ]}
-        >
+        <View style={[styles.container, { paddingTop: headerHeight + 12 }]}>
           <View style={styles.headerBlock}>
-            <ThemedText style={[styles.headerLabel, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.headerLabel, { color: theme.textSecondary }]}
+            >
               YOUR COLLECTION
             </ThemedText>
             <ThemedText style={[styles.title, { color: theme.text }]}>
               Practice Library
             </ThemedText>
-            <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.subtitle, { color: theme.textSecondary }]}
+            >
               Browse your unlocked practices and add them to your daily routine
               whenever you're ready.
             </ThemedText>
@@ -264,7 +257,11 @@ export default function TodayTasksScreen() {
                           { backgroundColor: icon.background },
                         ]}
                       >
-                        <Feather name={icon.name} size={18} color={icon.color} />
+                        <Feather
+                          name={icon.name}
+                          size={18}
+                          color={icon.color}
+                        />
                       </View>
                       <View style={styles.cardContent}>
                         <ThemedText
@@ -335,7 +332,9 @@ export default function TodayTasksScreen() {
 
       <Modal transparent visible={!!habitToAdd} animationType="fade">
         <View style={styles.modalBackdrop}>
-          <View style={[styles.modalBox, { backgroundColor: theme.background }]}>
+          <View
+            style={[styles.modalBox, { backgroundColor: theme.background }]}
+          >
             <ThemedText style={[styles.modalTitle, { color: theme.text }]}>
               How many days do you want to practice this?
             </ThemedText>
@@ -359,8 +358,7 @@ export default function TodayTasksScreen() {
                 >
                   <ThemedText
                     style={{
-                      color:
-                        selectedDuration === d ? accent : theme.text,
+                      color: selectedDuration === d ? accent : theme.text,
                       fontWeight: selectedDuration === d ? "700" : "500",
                       fontSize: 13,
                     }}
@@ -376,14 +374,21 @@ export default function TodayTasksScreen() {
                 style={[styles.modalButton, { borderColor: theme.border }]}
                 onPress={() => setHabitToAdd(null)}
               >
-                <ThemedText style={{ color: theme.text, fontWeight: "500" }}>Cancel</ThemedText>
+                <ThemedText style={{ color: theme.text, fontWeight: "500" }}>
+                  Cancel
+                </ThemedText>
               </Pressable>
 
               <Pressable
-                style={[styles.modalButton, { backgroundColor: accent, borderColor: accent }]}
+                style={[
+                  styles.modalButton,
+                  { backgroundColor: accent, borderColor: accent },
+                ]}
                 onPress={confirmAddHabit}
               >
-                <ThemedText style={{ color: "#FFF", fontWeight: "600" }}>Add</ThemedText>
+                <ThemedText style={{ color: "#FFF", fontWeight: "600" }}>
+                  Add
+                </ThemedText>
               </Pressable>
             </View>
           </View>

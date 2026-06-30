@@ -14,10 +14,7 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { getColorWithAlpha } from "@/utils/color";
-import {
-  computeCoachMarkLayout,
-  type CoachMarkRect,
-} from "@/utils/coachMark";
+import { computeCoachMarkLayout, type CoachMarkRect } from "@/utils/coachMark";
 
 /*
   Reusable spotlight overlay (ROADMAP §16, Phase 1).
@@ -180,7 +177,9 @@ export function CoachMarkOverlay({
                 />
               ))}
             </View>
-            <ThemedText style={[styles.counter, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.counter, { color: theme.textSecondary }]}
+            >
               Step {stepIndex + 1} of {stepCount}
             </ThemedText>
           </View>

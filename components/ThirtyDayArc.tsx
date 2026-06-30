@@ -152,7 +152,9 @@ export function ThirtyDayArc({
             ]}
           />
         </View>
-        <ThemedText style={[styles.levelCaption, { color: theme.textSecondary }]}>
+        <ThemedText
+          style={[styles.levelCaption, { color: theme.textSecondary }]}
+        >
           {levelCaption}
         </ThemedText>
         {scoreDelta !== null ? (

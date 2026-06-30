@@ -12,7 +12,6 @@ import {
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
 
@@ -92,8 +91,7 @@ export function DrillInSheet({
 
   if (!render) return null;
 
-  const fallbackAccent = useCurrentAccent();
-  const accentColor = accent || fallbackAccent;
+  const accentColor = accent || theme.text;
 
   return (
     <Modal visible transparent animationType="none" statusBarTranslucent>
@@ -134,7 +132,9 @@ export function DrillInSheet({
               <ThemedText style={styles.title}>{title}</ThemedText>
             </View>
             {progress ? (
-              <ThemedText style={[styles.progress, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.progress, { color: theme.textSecondary }]}
+              >
                 {progress}
               </ThemedText>
             ) : null}

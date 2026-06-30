@@ -47,7 +47,6 @@ interface ProfileCardItemProps {
 
 function SectionLabel({ text }: { text: string }) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
   return (
     <ThemedText style={[styles.sectionLabel, { color: theme.textSecondary }]}>
       {text.toUpperCase()}
@@ -66,7 +65,6 @@ function ProfileCardItem({
   onPress,
 }: ProfileCardItemProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
 
   return (
     <Pressable
@@ -86,11 +84,18 @@ function ProfileCardItem({
       </View>
 
       <View style={styles.itemContent}>
-        <ThemedText style={[styles.itemTitle, titleColor ? { color: titleColor } : undefined]}>
+        <ThemedText
+          style={[
+            styles.itemTitle,
+            titleColor ? { color: titleColor } : undefined,
+          ]}
+        >
           {title}
         </ThemedText>
         {subtitle ? (
-          <ThemedText style={[styles.itemSubtitle, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.itemSubtitle, { color: theme.textSecondary }]}
+          >
             {subtitle}
           </ThemedText>
         ) : null}
@@ -131,14 +136,19 @@ export default function ProfileScreen() {
   const [tempName, setTempName] = useState(userProgress.userName ?? "");
 
   const appVersion =
-    Constants.expoConfig?.version ?? (Constants as any).manifest?.version ?? "1.0.0";
+    Constants.expoConfig?.version ??
+    (Constants as any).manifest?.version ??
+    "1.0.0";
 
   const completedCount = userProgress.completedDays?.length ?? 0;
   const currentDay = Math.min(completedCount + 1, 30);
   const charismaTitle = getCharismaTitle(charismaLevel);
   const stage = getModuleVisual(currentDay, isDark);
 
-  const safeAvatarIndex = Math.max(0, Math.min((userProgress.selectedAvatar ?? 1) - 1, AVATARS.length - 1));
+  const safeAvatarIndex = Math.max(
+    0,
+    Math.min((userProgress.selectedAvatar ?? 1) - 1, AVATARS.length - 1),
+  );
 
   const handleConfirmName = () => {
     setUserName(tempName.trim());
@@ -174,22 +184,35 @@ export default function ProfileScreen() {
         <View
           style={[
             styles.profileCard,
-            { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+            {
+              backgroundColor: theme.backgroundDefault,
+              borderColor: theme.border,
+            },
           ]}
         >
           <Pressable
             onPress={() => setShowAvatarModal(true)}
-            style={({ pressed }) => [styles.avatarPressable, pressed && { opacity: 0.85 }]}
+            style={({ pressed }) => [
+              styles.avatarPressable,
+              pressed && { opacity: 0.85 },
+            ]}
           >
             <Image source={AVATARS[safeAvatarIndex]} style={styles.avatar} />
-            <View style={[styles.avatarEditPill, { backgroundColor: theme.background }]}>
+            <View
+              style={[
+                styles.avatarEditPill,
+                { backgroundColor: theme.background },
+              ]}
+            >
               <Feather name="edit-2" size={14} color={theme.textSecondary} />
             </View>
           </Pressable>
 
           <View style={styles.nameRow}>
             <ThemedText type="h2" style={styles.name}>
-              {userProgress.userName?.trim() ? userProgress.userName : "Charisma Learner"}
+              {userProgress.userName?.trim()
+                ? userProgress.userName
+                : "Charisma Learner"}
             </ThemedText>
             <Pressable
               onPress={() => setShowNameModal(true)}
@@ -217,7 +240,9 @@ export default function ProfileScreen() {
                   {stage.name}
                 </ThemedText>
               </View>
-              <ThemedText style={[styles.dayText, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.dayText, { color: theme.textSecondary }]}
+              >
                 Day {currentDay} of 30
               </ThemedText>
             </View>
@@ -230,7 +255,10 @@ export default function ProfileScreen() {
           <View
             style={[
               styles.segment,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+              {
+                backgroundColor: theme.backgroundDefault,
+                borderColor: theme.border,
+              },
             ]}
           >
             {APPEARANCE_OPTIONS.map((opt) => {
@@ -244,7 +272,9 @@ export default function ProfileScreen() {
                   accessibilityLabel={`${opt.label} appearance`}
                   style={[
                     styles.segmentBtn,
-                    active && { backgroundColor: getColorWithAlpha(accent, 0.14) },
+                    active && {
+                      backgroundColor: getColorWithAlpha(accent, 0.14),
+                    },
                   ]}
                 >
                   <Feather
@@ -347,22 +377,49 @@ export default function ProfileScreen() {
       </View>
 
       {/* RESET MODAL */}
-      <Modal visible={showResetModal} transparent animationType="fade" onRequestClose={() => setShowResetModal(false)}>
+      <Modal
+        visible={showResetModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowResetModal(false)}
+      >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
-            <Feather name="alert-triangle" size={44} color={theme.error} style={styles.modalIcon} />
+          <View
+            style={[
+              styles.modalContent,
+              { backgroundColor: theme.backgroundDefault },
+            ]}
+          >
+            <Feather
+              name="alert-triangle"
+              size={44}
+              color={theme.error}
+              style={styles.modalIcon}
+            />
 
-            <ThemedText type="h2" style={styles.modalTitle}>Reset progress?</ThemedText>
-            <ThemedText style={[styles.modalMessage, { color: theme.textSecondary }]}>
+            <ThemedText type="h2" style={styles.modalTitle}>
+              Reset progress?
+            </ThemedText>
+            <ThemedText
+              style={[styles.modalMessage, { color: theme.textSecondary }]}
+            >
               Your lessons and streak will be cleared.
             </ThemedText>
 
             <View style={styles.modalButtons}>
               <Pressable
-                style={[styles.modalButton, styles.ghostButton, { borderColor: theme.border }]}
+                style={[
+                  styles.modalButton,
+                  styles.ghostButton,
+                  { borderColor: theme.border },
+                ]}
                 onPress={() => setShowResetModal(false)}
               >
-                <ThemedText style={[styles.ghostButtonText, { color: theme.text }]}>Cancel</ThemedText>
+                <ThemedText
+                  style={[styles.ghostButtonText, { color: theme.text }]}
+                >
+                  Cancel
+                </ThemedText>
               </Pressable>
 
               <Pressable
@@ -372,7 +429,11 @@ export default function ProfileScreen() {
                   setShowResetModal(false);
                 }}
               >
-                <ThemedText style={[styles.primaryButtonText, { color: "#fff" }]}>Reset</ThemedText>
+                <ThemedText
+                  style={[styles.primaryButtonText, { color: "#fff" }]}
+                >
+                  Reset
+                </ThemedText>
               </Pressable>
             </View>
           </View>
@@ -380,15 +441,30 @@ export default function ProfileScreen() {
       </Modal>
 
       {/* NAME MODAL */}
-      <Modal visible={showNameModal} transparent animationType="fade" onRequestClose={() => setShowNameModal(false)}>
+      <Modal
+        visible={showNameModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowNameModal(false)}
+      >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
-            <ThemedText type="h2" style={styles.modalTitle}>Edit name</ThemedText>
+          <View
+            style={[
+              styles.modalContent,
+              { backgroundColor: theme.backgroundDefault },
+            ]}
+          >
+            <ThemedText type="h2" style={styles.modalTitle}>
+              Edit name
+            </ThemedText>
 
             <TextInput
               value={tempName}
               onChangeText={setTempName}
-              style={[styles.input, { borderColor: theme.border, color: theme.text }]}
+              style={[
+                styles.input,
+                { borderColor: theme.border, color: theme.text },
+              ]}
               placeholder="Your name"
               placeholderTextColor={theme.textSecondary}
               returnKeyType="done"
@@ -397,17 +473,29 @@ export default function ProfileScreen() {
 
             <View style={styles.modalButtons}>
               <Pressable
-                style={[styles.modalButton, styles.ghostButton, { borderColor: theme.border }]}
+                style={[
+                  styles.modalButton,
+                  styles.ghostButton,
+                  { borderColor: theme.border },
+                ]}
                 onPress={() => setShowNameModal(false)}
               >
-                <ThemedText style={[styles.ghostButtonText, { color: theme.text }]}>Cancel</ThemedText>
+                <ThemedText
+                  style={[styles.ghostButtonText, { color: theme.text }]}
+                >
+                  Cancel
+                </ThemedText>
               </Pressable>
 
               <Pressable
                 style={[styles.modalButton, { backgroundColor: accent }]}
                 onPress={handleConfirmName}
               >
-                <ThemedText style={[styles.primaryButtonText, { color: "#fff" }]}>Save</ThemedText>
+                <ThemedText
+                  style={[styles.primaryButtonText, { color: "#fff" }]}
+                >
+                  Save
+                </ThemedText>
               </Pressable>
             </View>
           </View>
@@ -415,10 +503,22 @@ export default function ProfileScreen() {
       </Modal>
 
       {/* AVATAR MODAL */}
-      <Modal visible={showAvatarModal} transparent animationType="fade" onRequestClose={() => setShowAvatarModal(false)}>
+      <Modal
+        visible={showAvatarModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowAvatarModal(false)}
+      >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
-            <ThemedText type="h2" style={styles.modalTitle}>Choose an avatar</ThemedText>
+          <View
+            style={[
+              styles.modalContent,
+              { backgroundColor: theme.backgroundDefault },
+            ]}
+          >
+            <ThemedText type="h2" style={styles.modalTitle}>
+              Choose an avatar
+            </ThemedText>
 
             <View style={styles.avatarRow}>
               {AVATARS.map((img, index) => {
@@ -441,8 +541,13 @@ export default function ProfileScreen() {
               })}
             </View>
 
-            <Pressable onPress={() => setShowAvatarModal(false)} style={{ paddingVertical: 6 }}>
-              <ThemedText style={[styles.linkText, { color: theme.text }]}>Close</ThemedText>
+            <Pressable
+              onPress={() => setShowAvatarModal(false)}
+              style={{ paddingVertical: 6 }}
+            >
+              <ThemedText style={[styles.linkText, { color: theme.text }]}>
+                Close
+              </ThemedText>
             </Pressable>
           </View>
         </View>

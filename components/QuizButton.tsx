@@ -27,12 +27,7 @@ export function QuizButton({ onPress }: QuizButtonProps) {
       ]}
     >
       <View style={styles.left}>
-        <View
-          style={[
-            styles.iconWrapper,
-            { backgroundColor: accent + "15" },
-          ]}
-        >
+        <View style={[styles.iconWrapper, { backgroundColor: accent + "15" }]}>
           <Feather name="check-circle" size={20} color={accent} />
         </View>
 

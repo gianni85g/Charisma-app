@@ -47,9 +47,16 @@ export default function FlashcardsQuizScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.backgroundDefault }]}>
+    <View
+      style={[styles.container, { backgroundColor: theme.backgroundDefault }]}
+    >
       {/* SEGMENTED CONTROL */}
-      <View style={[styles.segmentedControl, { backgroundColor: theme.backgroundSecondary }]}>
+      <View
+        style={[
+          styles.segmentedControl,
+          { backgroundColor: theme.backgroundSecondary },
+        ]}
+      >
         <Pressable
           style={[
             styles.segment,
@@ -63,7 +70,10 @@ export default function FlashcardsQuizScreen() {
           <ThemedText
             style={[
               styles.segmentText,
-              { color: activeTab === "flashcards" ? accent : theme.textSecondary },
+              {
+                color:
+                  activeTab === "flashcards" ? accent : theme.textSecondary,
+              },
             ]}
           >
             Flashcards
@@ -118,7 +128,9 @@ export default function FlashcardsQuizScreen() {
         </Animated.View>
       ) : (
         <View style={styles.emptyContent}>
-          <ThemedText style={[styles.emptyText, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.emptyText, { color: theme.textSecondary }]}
+          >
             Flashcards and quiz for Day {day} are coming soon.
           </ThemedText>
         </View>

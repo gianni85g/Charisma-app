@@ -82,13 +82,17 @@ export function LockedLessonModal({
                     { backgroundColor: getColorWithAlpha(accent, 0.06) },
                   ]}
                 >
-                  <ThemedText style={[styles.teaserText, { color: theme.text }]}>
+                  <ThemedText
+                    style={[styles.teaserText, { color: theme.text }]}
+                  >
                     {preview!.teaser}
                   </ThemedText>
                 </View>
               ) : null}
 
-              <ThemedText style={[styles.rhythm, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.rhythm, { color: theme.textSecondary }]}
+              >
                 One lesson a day is what makes it stick.
               </ThemedText>
 

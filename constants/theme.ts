@@ -49,10 +49,10 @@ export const Colors = {
     // Brand navy dark theme (ROADMAP §17). Accents are the lightened brand
     // variants so they don't vibrate on the navy field.
     primary: BrandColors.expressionDark, // #A78BFA — lightened brand purple
-    success: "#34D399",       // emerald-400
-    warning: "#FBBF24",       // amber-400
-    error: "#F87171",         // red-400
-    text: "#F1F5F9",          // slate-100
+    success: "#34D399", // emerald-400
+    warning: "#FBBF24", // amber-400
+    error: "#F87171", // red-400
+    text: "#F1F5F9", // slate-100
     textSecondary: "#93A4C0", // muted slate on navy
     buttonText: "#FFFFFF",
     tabIconDefault: "#64748B", // slate-500
@@ -60,12 +60,12 @@ export const Colors = {
     link: BrandColors.expressionDark,
     onWarningTint: "#FBBF24", // lighter amber — legible on a warning tint over navy
     onSuccessTint: "#34D399", // lighter emerald — legible on a success tint over navy
-    background: BrandColors.navy,   // #13213F — brand navy page
+    background: BrandColors.navy, // #13213F — brand navy page
     backgroundRoot: BrandColors.navy,
-    backgroundDefault: "#1C2C50",   // navy card surface
+    backgroundDefault: "#1C2C50", // navy card surface
     backgroundSecondary: "#1C2C50",
-    backgroundTertiary: "#24375F",  // raised navy surface
-    border: "#2A3C61",              // hairline on navy
+    backgroundTertiary: "#24375F", // raised navy surface
+    border: "#2A3C61", // hairline on navy
   },
 };
 

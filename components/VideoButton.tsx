@@ -11,7 +11,10 @@ interface VideoButtonProps {
   label?: string;
 }
 
-export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButtonProps) {
+export function VideoButton({
+  url,
+  label = "Watch Guidance Video",
+}: VideoButtonProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
 
@@ -37,10 +40,12 @@ export function VideoButton({ url, label = "Watch Guidance Video" }: VideoButton
       onPress={handlePress}
     >
       <Feather name="play-circle" size={18} color={accent} />
-      <ThemedText style={[styles.label, { color: accent }]}>
-        {label}
-      </ThemedText>
-      <Feather name="external-link" size={14} color={getColorWithAlpha(accent, 0.5)} />
+      <ThemedText style={[styles.label, { color: accent }]}>{label}</ThemedText>
+      <Feather
+        name="external-link"
+        size={14}
+        color={getColorWithAlpha(accent, 0.5)}
+      />
     </Pressable>
   );
 }

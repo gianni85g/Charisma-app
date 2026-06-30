@@ -27,12 +27,7 @@ export function FlashcardsButton({ onPress }: FlashcardsButtonProps) {
       ]}
     >
       <View style={styles.left}>
-        <View
-          style={[
-            styles.iconWrapper,
-            { backgroundColor: accent + "15" },
-          ]}
-        >
+        <View style={[styles.iconWrapper, { backgroundColor: accent + "15" }]}>
           <Feather name="layers" size={20} color={accent} />
         </View>
 

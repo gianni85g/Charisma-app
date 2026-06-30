@@ -96,7 +96,11 @@ export function DailyHabitCard({
           hitSlop={8}
           style={styles.sourceLink}
         >
-          <Feather name="arrow-up-right" size={11} color={theme.textSecondary} />
+          <Feather
+            name="arrow-up-right"
+            size={11}
+            color={theme.textSecondary}
+          />
           <ThemedText
             style={[styles.sourceText, { color: theme.text }]}
             numberOfLines={1}

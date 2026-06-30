@@ -11,7 +11,13 @@ import { useNavigation } from "@react-navigation/native";
 import Constants from "expo-constants";
 import Svg, { Path } from "react-native-svg";
 
-function XIcon({ size = 16, color = "#000" }: { size?: number; color?: string }) {
+function XIcon({
+  size = 16,
+  color = "#000",
+}: {
+  size?: number;
+  color?: string;
+}) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -52,10 +58,10 @@ function GroupedCard({
             onPress={item.onPress}
             android_ripple={{ color: "rgba(0,0,0,0.04)" }}
           >
-            <View
-              style={[styles.iconCircle, { backgroundColor: item.iconBg }]}
-            >
-              {item.customIcon ? item.customIcon : (
+            <View style={[styles.iconCircle, { backgroundColor: item.iconBg }]}>
+              {item.customIcon ? (
+                item.customIcon
+              ) : (
                 <Feather name={item.icon!} size={16} color={item.iconColor} />
               )}
             </View>
@@ -63,10 +69,7 @@ function GroupedCard({
           </Pressable>
           {idx < items.length - 1 && (
             <View
-              style={[
-                styles.rowDivider,
-                { backgroundColor: theme.border },
-              ]}
+              style={[styles.rowDivider, { backgroundColor: theme.border }]}
             />
           )}
         </React.Fragment>

@@ -57,8 +57,7 @@ const ROWS: GuideRow[] = [
 ];
 
 export default function HowItWorksScreen() {
-  const navigation =
-    useNavigation<BottomTabNavigationProp<MainTabParamList>>();
+  const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
   const { theme } = useTheme();
   const accent = useCurrentAccent();
   const { requestTourReplay } = useApp();
@@ -66,9 +65,9 @@ export default function HowItWorksScreen() {
   const handleReplay = () => {
     requestTourReplay();
     // Switch to the Home tab — HomeScreen consumes the request and runs the tour.
-    navigation.getParent<BottomTabNavigationProp<MainTabParamList>>()?.navigate(
-      "HomeTab",
-    );
+    navigation
+      .getParent<BottomTabNavigationProp<MainTabParamList>>()
+      ?.navigate("HomeTab");
   };
 
   return (
@@ -132,9 +131,11 @@ export default function HowItWorksScreen() {
           <ThemedText style={[styles.afterTitle, { color: theme.text }]}>
             After a lesson
           </ThemedText>
-          <ThemedText style={[styles.afterBody, { color: theme.textSecondary }]}>
-            You may unlock a tool, tomorrow&rsquo;s lesson opens, and your streak
-            and progress update.
+          <ThemedText
+            style={[styles.afterBody, { color: theme.textSecondary }]}
+          >
+            You may unlock a tool, tomorrow&rsquo;s lesson opens, and your
+            streak and progress update.
           </ThemedText>
         </View>
 

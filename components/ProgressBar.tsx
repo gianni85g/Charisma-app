@@ -10,7 +10,11 @@ interface ProgressBarProps {
   showLabel?: boolean;
 }
 
-export function ProgressBar({ current, total, showLabel = true }: ProgressBarProps) {
+export function ProgressBar({
+  current,
+  total,
+  showLabel = true,
+}: ProgressBarProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
   const percentage = (current / total) * 100;

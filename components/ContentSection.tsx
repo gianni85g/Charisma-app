@@ -68,12 +68,14 @@ export function NumberedList({ items }: NumberedListProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
   const badgeBackground = getColorWithAlpha(accent, 0.12);
-  
+
   return (
     <View style={styles.list}>
       {items.map((item, index) => (
         <View key={index} style={styles.numberedItem}>
-          <View style={[styles.numberBadge, { backgroundColor: badgeBackground }]}>
+          <View
+            style={[styles.numberBadge, { backgroundColor: badgeBackground }]}
+          >
             <ThemedText style={[styles.numberText, { color: accent }]}>
               {index + 1}
             </ThemedText>
@@ -109,7 +111,12 @@ export function Callout({ title, text, variant = "insight" }: CalloutProps) {
   const borderColor = getColorWithAlpha(config.color, 0.2);
 
   return (
-    <View style={[styles.calloutContainer, { backgroundColor: bgColor, borderColor }]}>
+    <View
+      style={[
+        styles.calloutContainer,
+        { backgroundColor: bgColor, borderColor },
+      ]}
+    >
       <View style={styles.calloutHeader}>
         <Feather name={config.icon} size={18} color={config.color} />
         {title ? (
@@ -136,7 +143,10 @@ export function Illustration({ source, caption }: IllustrationProps) {
     <View style={styles.illustrationContainer}>
       <Image
         source={source}
-        style={[styles.illustration, { backgroundColor: theme.backgroundSecondary }]}
+        style={[
+          styles.illustration,
+          { backgroundColor: theme.backgroundSecondary },
+        ]}
         resizeMode="contain"
       />
       {caption ? (

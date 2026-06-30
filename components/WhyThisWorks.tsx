@@ -1,4 +1,11 @@
-import { View, Pressable, StyleSheet, LayoutAnimation, Platform, UIManager } from "react-native";
+import {
+  View,
+  Pressable,
+  StyleSheet,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+} from "react-native";
 import { useState, useEffect, useRef } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
@@ -8,7 +15,10 @@ import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { getColorWithAlpha } from "@/utils/color";
 
-if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
+if (
+  Platform.OS === "android" &&
+  UIManager.setLayoutAnimationEnabledExperimental
+) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
@@ -30,7 +40,9 @@ export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
 
   const handleToggle = (index: number) => {
     if (!isFirstRender.current) {
-      LayoutAnimation.configureNext(LayoutAnimation.create(250, "easeInEaseOut", "opacity"));
+      LayoutAnimation.configureNext(
+        LayoutAnimation.create(250, "easeInEaseOut", "opacity"),
+      );
     }
     setOpenIndex((prev) => (prev === index ? null : index));
   };
@@ -70,11 +82,21 @@ export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
                 },
               ]}
             >
-              <View style={[styles.chipBadge, { borderColor: getColorWithAlpha(accent, 0.3) }]}>
-                <ThemedText style={[styles.chipBadgeText, { color: accent }]}>{i + 1}</ThemedText>
+              <View
+                style={[
+                  styles.chipBadge,
+                  { borderColor: getColorWithAlpha(accent, 0.3) },
+                ]}
+              >
+                <ThemedText style={[styles.chipBadgeText, { color: accent }]}>
+                  {i + 1}
+                </ThemedText>
               </View>
               <ThemedText
-                style={[styles.chipTitle, { color: isActive ? accent : theme.text }]}
+                style={[
+                  styles.chipTitle,
+                  { color: isActive ? accent : theme.text },
+                ]}
                 numberOfLines={2}
               >
                 {item.title.toUpperCase()}

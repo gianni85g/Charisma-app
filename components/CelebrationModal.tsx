@@ -24,7 +24,10 @@ export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
       <View style={styles.modalOverlay}>
         <Animated.View
           entering={FadeIn.duration(300)}
-          style={[styles.modalBox, { backgroundColor: theme.backgroundDefault }]}
+          style={[
+            styles.modalBox,
+            { backgroundColor: theme.backgroundDefault },
+          ]}
         >
           <Animated.View entering={ZoomIn.delay(80)}>
             <Feather name="award" size={52} color={theme.success} />
@@ -39,7 +42,9 @@ export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
             +10 Charisma
           </ThemedText>
 
-          <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.modalText, { color: theme.textSecondary }]}
+          >
             You showed up today. Keep building the habit.
           </ThemedText>
 

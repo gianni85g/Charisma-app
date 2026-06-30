@@ -13,7 +13,10 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { getMetrics, type MetricsState } from "@/logic/metrics";
 
-type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "DevLessonBrowser">;
+type NavigationProp = NativeStackNavigationProp<
+  HomeStackParamList,
+  "DevLessonBrowser"
+>;
 
 const FUNNEL: { key: string; label: string }[] = [
   { key: "first_open", label: "First open" },
@@ -50,7 +53,12 @@ export default function DevLessonBrowserScreen() {
   return (
     <ScreenScrollView>
       <View style={styles.container}>
-        <View style={[styles.warningBanner, { backgroundColor: "#FEF3C7", borderColor: "#F59E0B" }]}>
+        <View
+          style={[
+            styles.warningBanner,
+            { backgroundColor: "#FEF3C7", borderColor: "#F59E0B" },
+          ]}
+        >
           <Feather name="alert-triangle" size={20} color="#D97706" />
           <ThemedText style={styles.warningText}>
             Author Mode - Progress will not be saved
@@ -61,7 +69,10 @@ export default function DevLessonBrowserScreen() {
           <View
             style={[
               styles.metricsCard,
-              { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+              {
+                backgroundColor: theme.backgroundDefault,
+                borderColor: theme.border,
+              },
             ]}
           >
             <View style={styles.metricsHeader}>
@@ -69,10 +80,16 @@ export default function DevLessonBrowserScreen() {
                 Measurement (Phase 0)
               </ThemedText>
               <Pressable onPress={loadMetrics} hitSlop={8}>
-                <Feather name="refresh-cw" size={16} color={theme.textSecondary} />
+                <Feather
+                  name="refresh-cw"
+                  size={16}
+                  color={theme.textSecondary}
+                />
               </Pressable>
             </View>
-            <ThemedText style={[styles.metricsSub, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.metricsSub, { color: theme.textSecondary }]}
+            >
               Activation funnel
             </ThemedText>
             {FUNNEL.map((f) => (
@@ -127,25 +144,61 @@ export default function DevLessonBrowserScreen() {
                 key={lesson.day}
                 style={[
                   styles.lessonCard,
-                  { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+                  {
+                    backgroundColor: theme.backgroundDefault,
+                    borderColor: theme.border,
+                  },
                 ]}
-                onPress={() => navigation.navigate("Lesson", { day: lesson.day })}
+                onPress={() =>
+                  navigation.navigate("Lesson", { day: lesson.day })
+                }
               >
                 <View style={styles.lessonHeader}>
                   <View style={[styles.dayBadge, { backgroundColor: accent }]}>
-                    <ThemedText style={styles.dayBadgeText}>{lesson.day}</ThemedText>
+                    <ThemedText style={styles.dayBadgeText}>
+                      {lesson.day}
+                    </ThemedText>
                   </View>
                   <View style={styles.contentIndicators}>
-                    {hasSteps && <Feather name="list" size={14} color={theme.textSecondary} />}
-                    {hasFlashcards && <Feather name="layers" size={14} color={theme.textSecondary} />}
-                    {hasQuiz && <Feather name="check-circle" size={14} color={theme.textSecondary} />}
-                    {hasVideos && <Feather name="video" size={14} color={theme.textSecondary} />}
+                    {hasSteps && (
+                      <Feather
+                        name="list"
+                        size={14}
+                        color={theme.textSecondary}
+                      />
+                    )}
+                    {hasFlashcards && (
+                      <Feather
+                        name="layers"
+                        size={14}
+                        color={theme.textSecondary}
+                      />
+                    )}
+                    {hasQuiz && (
+                      <Feather
+                        name="check-circle"
+                        size={14}
+                        color={theme.textSecondary}
+                      />
+                    )}
+                    {hasVideos && (
+                      <Feather
+                        name="video"
+                        size={14}
+                        color={theme.textSecondary}
+                      />
+                    )}
                   </View>
                 </View>
                 <ThemedText style={styles.lessonTitle} numberOfLines={2}>
                   {lesson.title}
                 </ThemedText>
-                <ThemedText style={[styles.lessonDuration, { color: theme.textSecondary }]}>
+                <ThemedText
+                  style={[
+                    styles.lessonDuration,
+                    { color: theme.textSecondary },
+                  ]}
+                >
                   {lesson.estimatedDurationMinutes ?? 5} min
                 </ThemedText>
               </Pressable>

@@ -29,7 +29,10 @@ export function LevelUpModal({
       <View style={styles.modalOverlay}>
         <Animated.View
           entering={FadeIn.duration(300)}
-          style={[styles.modalBox, { backgroundColor: theme.backgroundDefault }]}
+          style={[
+            styles.modalBox,
+            { backgroundColor: theme.backgroundDefault },
+          ]}
         >
           <Animated.View entering={ZoomIn.delay(80)}>
             <Feather name="star" size={52} color={accent} />
@@ -42,7 +45,9 @@ export function LevelUpModal({
             You are now {charismaTitle}
           </ThemedText>
 
-          <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.modalText, { color: theme.textSecondary }]}
+          >
             Keep showing up — your presence is evolving.
           </ThemedText>
 
