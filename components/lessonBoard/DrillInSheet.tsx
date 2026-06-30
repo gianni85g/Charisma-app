@@ -91,7 +91,7 @@ export function DrillInSheet({
 
   if (!render) return null;
 
-  const accentColor = accent || theme.primary;
+  const accentColor = accent || theme.text;
 
   return (
     <Modal visible transparent animationType="none" statusBarTranslucent>
@@ -132,7 +132,9 @@ export function DrillInSheet({
               <ThemedText style={styles.title}>{title}</ThemedText>
             </View>
             {progress ? (
-              <ThemedText style={[styles.progress, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.progress, { color: theme.textSecondary }]}
+              >
                 {progress}
               </ThemedText>
             ) : null}

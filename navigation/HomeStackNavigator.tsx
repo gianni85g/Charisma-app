@@ -56,9 +56,20 @@ export default function HomeStackNavigator() {
         options={{
           headerTitle: () => (
             <HeaderTitle
-              logoSource={require("@/assets/images/header-logo.png")}
-              logoHeight={40}
-              logoAspectRatio={767 / 710}
+              // Colored brand "archi" mark (tri-color arcs + figure), theme-aware.
+              // Light: transparent variant with the navy figure. Dark: the navy
+              // app-icon tile (colored arcs + WHITE figure) shown as a rounded
+              // badge — the only colored variant whose figure is visible on navy
+              // (the transparent variants carry a navy figure that vanishes on
+              // the dark header). (ROADMAP §17.)
+              logoSource={
+                isDark
+                  ? require("@/assets/images/brand/archi/archi-1024-navy.png")
+                  : require("@/assets/images/brand/archi/archi-master-1024-trasparente.png")
+              }
+              logoHeight={48}
+              logoAspectRatio={1}
+              logoBorderRadius={isDark ? 10 : 0}
             />
           ),
         }}

@@ -1,13 +1,24 @@
-import { View, Pressable, StyleSheet, LayoutAnimation, Platform, UIManager } from "react-native";
+import {
+  View,
+  Pressable,
+  StyleSheet,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+} from "react-native";
 import { useState, useEffect, useRef } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { ContentBlock } from "@/data/lessons/types";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { getColorWithAlpha } from "@/utils/color";
 
-if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
+if (
+  Platform.OS === "android" &&
+  UIManager.setLayoutAnimationEnabledExperimental
+) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
@@ -23,12 +34,15 @@ interface WhyThisWorksProps {
 
 export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent(); // lesson content → current module color
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const isFirstRender = useRef(true);
 
   const handleToggle = (index: number) => {
     if (!isFirstRender.current) {
-      LayoutAnimation.configureNext(LayoutAnimation.create(250, "easeInEaseOut", "opacity"));
+      LayoutAnimation.configureNext(
+        LayoutAnimation.create(250, "easeInEaseOut", "opacity"),
+      );
     }
     setOpenIndex((prev) => (prev === index ? null : index));
   };
@@ -59,20 +73,30 @@ export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
                 styles.chip,
                 {
                   backgroundColor: isActive
-                    ? getColorWithAlpha(theme.primary, 0.1)
+                    ? getColorWithAlpha(accent, 0.1)
                     : theme.backgroundDefault,
                   borderColor: isActive
-                    ? getColorWithAlpha(theme.primary, 0.35)
+                    ? getColorWithAlpha(accent, 0.35)
                     : theme.border,
                   borderWidth: isActive ? 1.5 : 1,
                 },
               ]}
             >
-              <View style={[styles.chipBadge, { borderColor: getColorWithAlpha(theme.primary, 0.3) }]}>
-                <ThemedText style={[styles.chipBadgeText, { color: theme.primary }]}>{i + 1}</ThemedText>
+              <View
+                style={[
+                  styles.chipBadge,
+                  { borderColor: getColorWithAlpha(accent, 0.3) },
+                ]}
+              >
+                <ThemedText style={[styles.chipBadgeText, { color: accent }]}>
+                  {i + 1}
+                </ThemedText>
               </View>
               <ThemedText
-                style={[styles.chipTitle, { color: isActive ? theme.primary : theme.text }]}
+                style={[
+                  styles.chipTitle,
+                  { color: isActive ? accent : theme.text },
+                ]}
                 numberOfLines={2}
               >
                 {item.title.toUpperCase()}
@@ -88,12 +112,12 @@ export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
             styles.expandedCard,
             {
               backgroundColor: theme.backgroundDefault,
-              borderColor: getColorWithAlpha(theme.primary, 0.35),
+              borderColor: getColorWithAlpha(accent, 0.35),
             },
           ]}
         >
           <View style={styles.expandedHeader}>
-            <ThemedText style={[styles.expandedTitle, { color: theme.primary }]}>
+            <ThemedText style={[styles.expandedTitle, { color: accent }]}>
               {expandedItem.title.toUpperCase()}
             </ThemedText>
             <Pressable onPress={() => handleToggle(openIndex!)}>

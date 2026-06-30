@@ -16,6 +16,8 @@ import { Feather } from "@expo/vector-icons";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { getColorWithAlpha } from "@/utils/color";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import {
@@ -33,6 +35,7 @@ interface ReminderRowProps {
 
 function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const { reminderSettings, updateReminder } = useApp();
   const config = reminderSettings[kind];
 
@@ -49,12 +52,12 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
       Alert.alert(
         "Notifications are off",
         "To get reminders, allow notifications for Charisma30 in your device settings.",
-        [{ text: "OK" }]
+        [{ text: "OK" }],
       );
     } else if (result.ok && next && !isNotificationsSupported()) {
       Alert.alert(
         "Heads up",
-        "Reminder set, but notifications only fire on your iPhone or Android device — not in the web preview."
+        "Reminder set, but notifications only fire on your iPhone or Android device — not in the web preview.",
       );
     }
   };
@@ -66,10 +69,7 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
     setPickerOpen(true);
   };
 
-  const onAndroidChange = async (
-    event: DateTimePickerEvent,
-    date?: Date
-  ) => {
+  const onAndroidChange = async (event: DateTimePickerEvent, date?: Date) => {
     setPickerOpen(false);
     if (event.type === "set" && date) {
       await updateReminder(kind, {
@@ -105,18 +105,20 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
             { backgroundColor: theme.backgroundSecondary },
           ]}
         >
-          <Feather name={icon} size={18} color={theme.primary} />
+          <Feather name={icon} size={18} color={accent} />
         </View>
         <View style={styles.cardTitles}>
           <ThemedText style={styles.cardTitle}>{title}</ThemedText>
-          <ThemedText style={[styles.cardSubtitle, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.cardSubtitle, { color: theme.textSecondary }]}
+          >
             {subtitle}
           </ThemedText>
         </View>
         <Switch
           value={config.enabled}
           onValueChange={handleToggle}
-          trackColor={{ false: theme.border, true: theme.primary }}
+          trackColor={{ false: theme.border, true: accent }}
           thumbColor={Platform.OS === "android" ? "#FFFFFF" : undefined}
         />
       </View>
@@ -163,7 +165,10 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
         >
           <View style={styles.modalOverlay}>
             <View
-              style={[styles.modalCard, { backgroundColor: theme.backgroundDefault }]}
+              style={[
+                styles.modalCard,
+                { backgroundColor: theme.backgroundDefault },
+              ]}
             >
               <ThemedText style={styles.modalTitle}>Pick a time</ThemedText>
               <DateTimePicker
@@ -182,13 +187,15 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
                     { borderColor: theme.border },
                   ]}
                 >
-                  <ThemedText style={[styles.ghostBtnText, { color: theme.text }]}>
+                  <ThemedText
+                    style={[styles.ghostBtnText, { color: theme.text }]}
+                  >
                     Cancel
                   </ThemedText>
                 </Pressable>
                 <Pressable
                   onPress={confirmIosTime}
-                  style={[styles.modalBtn, { backgroundColor: theme.primary }]}
+                  style={[styles.modalBtn, { backgroundColor: accent }]}
                 >
                   <ThemedText style={styles.primaryBtnText}>Set</ThemedText>
                 </Pressable>
@@ -208,17 +215,22 @@ function ReminderRow({ kind, title, subtitle, icon }: ReminderRowProps) {
         >
           <View style={styles.modalOverlay}>
             <View
-              style={[styles.modalCard, { backgroundColor: theme.backgroundDefault }]}
+              style={[
+                styles.modalCard,
+                { backgroundColor: theme.backgroundDefault },
+              ]}
             >
               <ThemedText style={styles.modalTitle}>Time picker</ThemedText>
-              <ThemedText style={[styles.modalBody, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.modalBody, { color: theme.textSecondary }]}
+              >
                 The native time picker isn't available in the web preview. Open
                 Charisma30 on your phone to change the reminder time.
               </ThemedText>
               <View style={styles.modalButtons}>
                 <Pressable
                   onPress={() => setPickerOpen(false)}
-                  style={[styles.modalBtn, { backgroundColor: theme.primary }]}
+                  style={[styles.modalBtn, { backgroundColor: accent }]}
                 >
                   <ThemedText style={styles.primaryBtnText}>OK</ThemedText>
                 </Pressable>
@@ -243,7 +255,9 @@ export default function RemindersScreen() {
       <View style={styles.container}>
         <View style={styles.intro}>
           <ThemedText style={styles.heading}>Daily reminders</ThemedText>
-          <ThemedText style={[styles.introBody, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.introBody, { color: theme.textSecondary }]}
+          >
             A gentle nudge to keep your 30-day journey on track. Reminders stay
             on your device — nothing leaves your phone.
           </ThemedText>
@@ -253,11 +267,20 @@ export default function RemindersScreen() {
           <View
             style={[
               styles.warningCard,
-              { backgroundColor: "#FEF3C7", borderColor: "#FDE68A" },
+              {
+                backgroundColor: getColorWithAlpha(theme.warning, 0.12),
+                borderColor: getColorWithAlpha(theme.warning, 0.3),
+              },
             ]}
           >
-            <Feather name="alert-circle" size={18} color="#B45309" />
-            <ThemedText style={[styles.warningText, { color: "#92400E" }]}>
+            <Feather
+              name="alert-circle"
+              size={18}
+              color={theme.onWarningTint}
+            />
+            <ThemedText
+              style={[styles.warningText, { color: theme.onWarningTint }]}
+            >
               Notifications are blocked. Enable them in your device settings to
               receive reminders.
             </ThemedText>
@@ -280,7 +303,9 @@ export default function RemindersScreen() {
 
         <View style={styles.footnote}>
           <Feather name="info" size={14} color={theme.textSecondary} />
-          <ThemedText style={[styles.footnoteText, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.footnoteText, { color: theme.textSecondary }]}
+          >
             {anyOn
               ? "Reminders skip days you've already completed and refresh each time you open the app."
               : "Both reminders are off."}

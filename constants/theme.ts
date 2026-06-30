@@ -4,7 +4,22 @@ import { Platform } from "react-native";
 // On Android/web we leave fontFamily unset (undefined is a no-op in RN style arrays).
 const headingFont = Platform.select({ ios: "ui-rounded", default: undefined });
 
-const primary = "#4F46E5";
+// Charisma brand palette — source of truth: docs/brand-dark-mode-plan.md
+// (Logo/charisma-logo-sorgente.md). Light mode uses the exact brand hexes;
+// dark mode uses the lightened *Dark variants (full-saturation brand colors
+// vibrate on a navy field).
+export const BrandColors = {
+  navy: "#13213F",
+  presence: "#0EA5A0", // Calm Presence (teal)
+  expression: "#7C3AED", // Clear Communication (purple) — also the interactive primary
+  connection: "#E05A2B", // Real Connection (orange)
+  white: "#FFFFFF",
+  presenceDark: "#2DD4BF",
+  expressionDark: "#A78BFA",
+  connectionDark: "#FB7E54",
+};
+
+const primary = BrandColors.expression; // brand purple (was indigo #4F46E5)
 const success = "#10B981";
 const warning = "#F59E0B";
 const error = "#EF4444";
@@ -19,8 +34,10 @@ export const Colors = {
     textSecondary: "#6B7280",
     buttonText: "#FFFFFF",
     tabIconDefault: "#6B7280",
-    tabIconSelected: primary,
+    tabIconSelected: BrandColors.navy, // nav-active = brand ink, not purple (purple is reserved for the Expression module)
     link: primary,
+    onWarningTint: "#B45309", // accessible amber text/icon ON a warning tint
+    onSuccessTint: "#047857", // accessible emerald text/icon ON a success tint
     background: "#FFFFFF",
     backgroundRoot: "#FFFFFF",
     backgroundDefault: "#F9FAFB",
@@ -29,22 +46,26 @@ export const Colors = {
     border: "#E5E7EB",
   },
   dark: {
-    primary: "#818CF8",       // indigo-400 — legible on dark surfaces
-    success: "#34D399",       // emerald-400
-    warning: "#FBBF24",       // amber-400
-    error: "#F87171",         // red-400
-    text: "#F1F5F9",          // slate-100
-    textSecondary: "#94A3B8", // slate-400
+    // Brand navy dark theme (ROADMAP §17). Accents are the lightened brand
+    // variants so they don't vibrate on the navy field.
+    primary: BrandColors.expressionDark, // #A78BFA — lightened brand purple
+    success: "#34D399", // emerald-400
+    warning: "#FBBF24", // amber-400
+    error: "#F87171", // red-400
+    text: "#F1F5F9", // slate-100
+    textSecondary: "#93A4C0", // muted slate on navy
     buttonText: "#FFFFFF",
     tabIconDefault: "#64748B", // slate-500
-    tabIconSelected: "#818CF8",
-    link: "#818CF8",
-    background: "#0F172A",          // slate-900
-    backgroundRoot: "#0F172A",
-    backgroundDefault: "#1E293B",   // slate-800 — card surfaces
-    backgroundSecondary: "#1E293B",
-    backgroundTertiary: "#334155",  // slate-700 — raised surfaces
-    border: "#334155",              // slate-700
+    tabIconSelected: "#F1F5F9", // nav-active = near-white ink on navy (not purple)
+    link: BrandColors.expressionDark,
+    onWarningTint: "#FBBF24", // lighter amber — legible on a warning tint over navy
+    onSuccessTint: "#34D399", // lighter emerald — legible on a success tint over navy
+    background: BrandColors.navy, // #13213F — brand navy page
+    backgroundRoot: BrandColors.navy,
+    backgroundDefault: "#1C2C50", // navy card surface
+    backgroundSecondary: "#1C2C50",
+    backgroundTertiary: "#24375F", // raised navy surface
+    border: "#2A3C61", // hairline on navy
   },
 };
 

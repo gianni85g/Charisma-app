@@ -6,6 +6,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { trainingStages } from "@/data/trainingStages";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 import { getColorWithAlpha } from "@/utils/color";
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 
@@ -24,7 +25,9 @@ export function ThirtyDayArc({
   currentDay,
   onPress,
 }: ThirtyDayArcProps) {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
+  // Current phase accent — the level/progress bar wears the module color.
+  const currentAccent = getModuleVisual(currentDay, isDark).accent;
 
   const title = getCharismaTitle(level);
   const {
@@ -63,6 +66,9 @@ export function ThirtyDayArc({
           const isLocked = !isPast && !isActive;
           const dayInModule = currentDay - stage.startDay + 1;
           const moduleLength = stage.endDay - stage.startDay + 1;
+          // Foreground-safe accent (lightened on navy); the icon dot keeps the
+          // full-saturation stage.color since white sits on it.
+          const stageAccent = getModuleVisual(stage.startDay, isDark).accent;
 
           const rightText = isPast
             ? "Complete"
@@ -111,7 +117,7 @@ export function ThirtyDayArc({
                 style={[
                   styles.stageStatus,
                   {
-                    color: isLocked ? theme.textSecondary : stage.color,
+                    color: isLocked ? theme.textSecondary : stageAccent,
                     fontWeight: isActive ? "700" : "600",
                   },
                 ]}
@@ -133,20 +139,22 @@ export function ThirtyDayArc({
         <View
           style={[
             styles.levelTrack,
-            { backgroundColor: getColorWithAlpha(theme.primary, 0.1) },
+            { backgroundColor: getColorWithAlpha(currentAccent, 0.14) },
           ]}
         >
           <View
             style={[
               styles.levelFill,
               {
-                backgroundColor: theme.primary,
+                backgroundColor: currentAccent,
                 width: `${levelFraction * 100}%`,
               },
             ]}
           />
         </View>
-        <ThemedText style={[styles.levelCaption, { color: theme.primary }]}>
+        <ThemedText
+          style={[styles.levelCaption, { color: theme.textSecondary }]}
+        >
           {levelCaption}
         </ThemedText>
         {scoreDelta !== null ? (

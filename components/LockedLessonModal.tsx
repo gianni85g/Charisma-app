@@ -32,10 +32,12 @@ export function LockedLessonModal({
   onClose: () => void;
   preview?: LockedLessonPreview | null;
 }) {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
 
   const showTeaser = mode === "tomorrow" && !!preview;
-  const accent = preview ? getModuleVisual(preview.day).accent : theme.primary;
+  const accent = preview
+    ? getModuleVisual(preview.day, isDark).accent
+    : theme.text;
 
   return (
     <Modal
@@ -80,13 +82,17 @@ export function LockedLessonModal({
                     { backgroundColor: getColorWithAlpha(accent, 0.06) },
                   ]}
                 >
-                  <ThemedText style={[styles.teaserText, { color: theme.text }]}>
+                  <ThemedText
+                    style={[styles.teaserText, { color: theme.text }]}
+                  >
                     {preview!.teaser}
                   </ThemedText>
                 </View>
               ) : null}
 
-              <ThemedText style={[styles.rhythm, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.rhythm, { color: theme.textSecondary }]}
+              >
                 One lesson a day is what makes it stick.
               </ThemedText>
 

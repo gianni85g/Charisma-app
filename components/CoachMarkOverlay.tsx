@@ -12,11 +12,9 @@ import { ThemedText } from "./ThemedText";
 import { Button } from "./Button";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { getColorWithAlpha } from "@/utils/color";
-import {
-  computeCoachMarkLayout,
-  type CoachMarkRect,
-} from "@/utils/coachMark";
+import { computeCoachMarkLayout, type CoachMarkRect } from "@/utils/coachMark";
 
 /*
   Reusable spotlight overlay (ROADMAP §16, Phase 1).
@@ -71,6 +69,7 @@ export function CoachMarkOverlay({
   highlightRadius = BorderRadius.medium,
 }: CoachMarkOverlayProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const insets = useSafeAreaInsets();
   const { width: screenW, height: screenH } = useWindowDimensions();
 
@@ -141,7 +140,7 @@ export function CoachMarkOverlay({
                   left: hl.x,
                   width: hl.width,
                   height: hl.height,
-                  borderColor: theme.primary,
+                  borderColor: accent,
                   borderRadius: highlightRadius,
                 },
               ]}
@@ -171,14 +170,16 @@ export function CoachMarkOverlay({
                     {
                       backgroundColor:
                         i === stepIndex
-                          ? theme.primary
-                          : getColorWithAlpha(theme.primary, 0.25),
+                          ? accent
+                          : getColorWithAlpha(accent, 0.25),
                     },
                   ]}
                 />
               ))}
             </View>
-            <ThemedText style={[styles.counter, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.counter, { color: theme.textSecondary }]}
+            >
               Step {stepIndex + 1} of {stepCount}
             </ThemedText>
           </View>

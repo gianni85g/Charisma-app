@@ -1,7 +1,8 @@
 import { View, StyleSheet, Image, ImageSourcePropType } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
-import { Spacing, BorderRadius } from "@/constants/theme";
+import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { useTheme } from "@/hooks/useTheme";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -44,11 +45,12 @@ interface BulletListProps {
 
 export function BulletList({ items }: BulletListProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   return (
     <View style={styles.list}>
       {items.map((item, index) => (
         <View key={index} style={styles.bulletItem}>
-          <View style={[styles.bullet, { backgroundColor: theme.primary }]} />
+          <View style={[styles.bullet, { backgroundColor: accent }]} />
           <ThemedText style={[styles.bulletText, { color: theme.text }]}>
             {item}
           </ThemedText>
@@ -64,14 +66,17 @@ interface NumberedListProps {
 
 export function NumberedList({ items }: NumberedListProps) {
   const { theme } = useTheme();
-  const badgeBackground = getColorWithAlpha(theme.primary, 0.12);
-  
+  const accent = useCurrentAccent();
+  const badgeBackground = getColorWithAlpha(accent, 0.12);
+
   return (
     <View style={styles.list}>
       {items.map((item, index) => (
         <View key={index} style={styles.numberedItem}>
-          <View style={[styles.numberBadge, { backgroundColor: badgeBackground }]}>
-            <ThemedText style={[styles.numberText, { color: theme.primary }]}>
+          <View
+            style={[styles.numberBadge, { backgroundColor: badgeBackground }]}
+          >
+            <ThemedText style={[styles.numberText, { color: accent }]}>
               {index + 1}
             </ThemedText>
           </View>
@@ -92,12 +97,13 @@ interface CalloutProps {
 
 export function Callout({ title, text, variant = "insight" }: CalloutProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   const variantConfig = {
-    check: { icon: "help-circle" as const, color: theme.primary },
-    win: { icon: "award" as const, color: "#10B981" },
-    insight: { icon: "zap" as const, color: "#F59E0B" },
-    example: { icon: "message-square" as const, color: "#6366F1" },
+    check: { icon: "help-circle" as const, color: accent },
+    win: { icon: "award" as const, color: theme.success },
+    insight: { icon: "zap" as const, color: theme.warning },
+    example: { icon: "message-square" as const, color: BrandColors.expression },
   };
 
   const config = variantConfig[variant];
@@ -105,7 +111,12 @@ export function Callout({ title, text, variant = "insight" }: CalloutProps) {
   const borderColor = getColorWithAlpha(config.color, 0.2);
 
   return (
-    <View style={[styles.calloutContainer, { backgroundColor: bgColor, borderColor }]}>
+    <View
+      style={[
+        styles.calloutContainer,
+        { backgroundColor: bgColor, borderColor },
+      ]}
+    >
       <View style={styles.calloutHeader}>
         <Feather name={config.icon} size={18} color={config.color} />
         {title ? (
@@ -132,7 +143,10 @@ export function Illustration({ source, caption }: IllustrationProps) {
     <View style={styles.illustrationContainer}>
       <Image
         source={source}
-        style={[styles.illustration, { backgroundColor: theme.backgroundSecondary }]}
+        style={[
+          styles.illustration,
+          { backgroundColor: theme.backgroundSecondary },
+        ]}
         resizeMode="contain"
       />
       {caption ? (

@@ -9,6 +9,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 import { loadToolkit } from "@/logic/toolkit";
 import { getToolStatuses, Tool } from "@/data/tools";
 import { ToolRunnerModal } from "@/components/tools/ToolRunnerModal";
@@ -22,7 +23,7 @@ type FeatherName = keyof typeof Feather.glyphMap;
 // Status is derived from completed days (getToolStatuses); the stored toolkit ids
 // are OR'd in so a tool just unlocked in a lesson appears on return.
 export default function ToolkitScreen() {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
   const { userProgress } = useApp();
   const completedDays = userProgress.completedDays ?? [];
 
@@ -51,7 +52,9 @@ export default function ToolkitScreen() {
         {/* AVAILABLE — unlocked, tappable */}
         {available.length > 0 ? (
           <View style={styles.section}>
-            <ThemedText style={[styles.sectionTitle, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.sectionTitle, { color: theme.textSecondary }]}
+            >
               AVAILABLE
             </ThemedText>
             {available.map(({ tool }) => (
@@ -60,33 +63,58 @@ export default function ToolkitScreen() {
                 onPress={() => setOpen(tool)}
                 style={[
                   styles.row,
-                  { borderColor: theme.border, backgroundColor: theme.backgroundDefault },
+                  {
+                    borderColor: theme.border,
+                    backgroundColor: theme.backgroundDefault,
+                  },
                 ]}
                 accessibilityRole="button"
                 accessibilityLabel={`Open ${tool.name}`}
               >
                 <View
-                  style={[styles.icon, { backgroundColor: getColorWithAlpha(theme.primary, 0.1) }]}
+                  style={[
+                    styles.icon,
+                    {
+                      backgroundColor: getColorWithAlpha(
+                        getModuleVisual(tool.unlockedByDay, isDark).accent,
+                        0.1,
+                      ),
+                    },
+                  ]}
                 >
-                  <Feather name={tool.icon as FeatherName} size={20} color={theme.primary} />
+                  <Feather
+                    name={tool.icon as FeatherName}
+                    size={20}
+                    color={getModuleVisual(tool.unlockedByDay, isDark).accent}
+                  />
                 </View>
                 <View style={styles.rowText}>
                   <ThemedText style={styles.name}>{tool.name}</ThemedText>
-                  <ThemedText style={[styles.desc, { color: theme.textSecondary }]}>
+                  <ThemedText
+                    style={[styles.desc, { color: theme.textSecondary }]}
+                  >
                     {tool.description}
                   </ThemedText>
                 </View>
-                <Feather name="play-circle" size={22} color={theme.primary} />
+                <Feather
+                  name="play-circle"
+                  size={22}
+                  color={getModuleVisual(tool.unlockedByDay, isDark).accent}
+                />
               </Pressable>
             ))}
           </View>
         ) : (
           <View style={styles.intro}>
             <Feather name="box" size={30} color={theme.textSecondary} />
-            <ThemedText style={styles.introTitle}>Your toolkit is filling up</ThemedText>
-            <ThemedText style={[styles.introText, { color: theme.textSecondary }]}>
-              Complete lessons to unlock reusable tools. They'll collect here for you
-              to open anytime.
+            <ThemedText style={styles.introTitle}>
+              Your toolkit is filling up
+            </ThemedText>
+            <ThemedText
+              style={[styles.introText, { color: theme.textSecondary }]}
+            >
+              Complete lessons to unlock reusable tools. They'll collect here
+              for you to open anytime.
             </ThemedText>
           </View>
         )}
@@ -94,7 +122,9 @@ export default function ToolkitScreen() {
         {/* UPCOMING — locked, non-interactive, shows the unlock day */}
         {upcoming.length > 0 ? (
           <View style={styles.section}>
-            <ThemedText style={[styles.sectionTitle, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.sectionTitle, { color: theme.textSecondary }]}
+            >
               UPCOMING
             </ThemedText>
             {upcoming.map(({ tool, unlockDay }) => (
@@ -103,23 +133,39 @@ export default function ToolkitScreen() {
                 style={[
                   styles.row,
                   styles.rowLocked,
-                  { borderColor: theme.border, backgroundColor: theme.backgroundDefault },
+                  {
+                    borderColor: theme.border,
+                    backgroundColor: theme.backgroundDefault,
+                  },
                 ]}
                 accessibilityLabel={`${tool.name}, unlocks on day ${unlockDay}`}
               >
                 <View
                   style={[
                     styles.icon,
-                    { backgroundColor: getColorWithAlpha(theme.textSecondary, 0.1) },
+                    {
+                      backgroundColor: getColorWithAlpha(
+                        theme.textSecondary,
+                        0.1,
+                      ),
+                    },
                   ]}
                 >
-                  <Feather name={tool.icon as FeatherName} size={20} color={theme.textSecondary} />
+                  <Feather
+                    name={tool.icon as FeatherName}
+                    size={20}
+                    color={theme.textSecondary}
+                  />
                 </View>
                 <View style={styles.rowText}>
-                  <ThemedText style={[styles.name, { color: theme.textSecondary }]}>
+                  <ThemedText
+                    style={[styles.name, { color: theme.textSecondary }]}
+                  >
                     {tool.name}
                   </ThemedText>
-                  <ThemedText style={[styles.desc, { color: theme.textSecondary }]}>
+                  <ThemedText
+                    style={[styles.desc, { color: theme.textSecondary }]}
+                  >
                     Unlocks on Day {unlockDay}
                   </ThemedText>
                 </View>
@@ -143,7 +189,11 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   // paddingTop is supplied by ScreenScrollView (= header height) — do not set a
   // `padding` shorthand here or it overrides that inset and hides the first card.
-  content: { paddingHorizontal: Spacing.md, gap: Spacing.lg, paddingBottom: Spacing.xxl },
+  content: {
+    paddingHorizontal: Spacing.md,
+    gap: Spacing.lg,
+    paddingBottom: Spacing.xxl,
+  },
   section: { gap: 10 },
   sectionTitle: {
     fontSize: 12,

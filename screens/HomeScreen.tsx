@@ -1,4 +1,10 @@
-import { View, StyleSheet, Pressable, useWindowDimensions, ScrollView } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  useWindowDimensions,
+  ScrollView,
+} from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -8,12 +14,7 @@ import { useApp, type TodayHabit } from "@/context/AppContext";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { MainTabParamList } from "@/navigation/MainTabNavigator";
-import {
-  Spacing,
-  BorderRadius,
-  AccessibleAmber,
-  AccessibleEmerald,
-} from "@/constants/theme";
+import { Spacing, BorderRadius } from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
@@ -49,11 +50,6 @@ import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 
-// Local aliases for the shared accessible-on-tint tokens (constants/theme.ts).
-// The theme warning/success tokens fail 4.5:1 as text on their own light fills.
-const STREAK_TEXT_COLOR = AccessibleAmber;
-const BONUS_TEXT_COLOR = AccessibleEmerald;
-
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
 // Guided Home tour (ROADMAP §16, Phase 2). Step metadata lives at module scope
@@ -73,7 +69,8 @@ const TOUR_STEPS: TourStep[] = [
   {
     target: "practice",
     title: "Daily practice",
-    message: "After the lesson, use a small real-life practice to make the concept stick.",
+    message:
+      "After the lesson, use a small real-life practice to make the concept stick.",
   },
   {
     target: "tab",
@@ -102,8 +99,23 @@ type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Home">;
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { userProgress, lessons, habitsToday, habitsLoaded, charismaScore, charismaLevel, toggleHabit, todayKey, currentStreak, hasCompletedOnboarding, tourSeen, markTourSeen, tourReplayRequested, clearTourReplay } = useApp();
-  const { theme } = useTheme();
+  const {
+    userProgress,
+    lessons,
+    habitsToday,
+    habitsLoaded,
+    charismaScore,
+    charismaLevel,
+    toggleHabit,
+    todayKey,
+    currentStreak,
+    hasCompletedOnboarding,
+    tourSeen,
+    markTourSeen,
+    tourReplayRequested,
+    clearTourReplay,
+  } = useApp();
+  const { theme, isDark } = useTheme();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
@@ -137,19 +149,29 @@ export default function HomeScreen() {
 
   const completedDays = userProgress.completedDays || [];
   const nextDay = userProgress.currentDay || 1;
+  // Today's module accent (teal/purple/orange) — used for module-scoped content
+  // like the day kicker, so the global UI doesn't lean on the purple primary.
+  const moduleAccent = getModuleVisual(nextDay, isDark).accent;
 
   const currentLesson = lessons?.find((l) => l.day === nextDay);
   const isCompletedToday = completedDays.includes(nextDay);
 
-  const displayLesson = isCompletedToday && completedDays.length > 0
-    ? lessons?.find((l) => l.day === Math.max(...completedDays)) ?? currentLesson
-    : currentLesson;
+  const displayLesson =
+    isCompletedToday && completedDays.length > 0
+      ? (lessons?.find((l) => l.day === Math.max(...completedDays)) ??
+        currentLesson)
+      : currentLesson;
 
   const displayDay = displayLesson?.day ?? nextDay;
-  const nextLessonObj = displayDay < 30 ? lessons?.find((l) => l.day === displayDay + 1) ?? null : null;
+  const nextLessonObj =
+    displayDay < 30
+      ? (lessons?.find((l) => l.day === displayDay + 1) ?? null)
+      : null;
   const [isNextUnlocked, setIsNextUnlocked] = useState(false);
 
-  const tasksCompletedToday = habitsToday.filter((h) => h.completedToday).length;
+  const tasksCompletedToday = habitsToday.filter(
+    (h) => h.completedToday,
+  ).length;
   const totalTasksToday = habitsToday.length;
   const tasksRemaining = totalTasksToday - tasksCompletedToday;
   const bonusText =
@@ -236,7 +258,10 @@ export default function HomeScreen() {
     const locked = await isLessonLocked(nextDay, userProgress.currentDay);
     setIsUnlocked(!locked);
     if (nextDay < 30) {
-      const nextLocked = await isLessonLocked(nextDay + 1, userProgress.currentDay);
+      const nextLocked = await isLessonLocked(
+        nextDay + 1,
+        userProgress.currentDay,
+      );
       setIsNextUnlocked(!nextLocked);
     }
   };
@@ -294,12 +319,16 @@ export default function HomeScreen() {
       });
     }, 400); // a margin over the scroll animation so the rect is accurate
     return () => clearTimeout(timer);
-  }, [tourActive, tourStep, winW, winH, tabBarHeight, insets.bottom, headerHeight]);
+  }, [
+    tourActive,
+    tourStep,
+    winW,
+    winH,
+    tabBarHeight,
+    insets.bottom,
+    headerHeight,
+  ]);
 
-  const startTour = () => {
-    setTourStep(0);
-    setTourActive(true);
-  };
   // Skip and Done both end the tour and persist that it has been seen so it
   // never auto-runs again (Phase 3a).
   const endTour = () => {
@@ -393,29 +422,37 @@ export default function HomeScreen() {
       />
 
       {/* MAIN SCROLL */}
-      <ScreenScrollView ref={scrollRef} noTopPadding contentContainerStyle={{ paddingBottom: tabBarHeight + Spacing.xl }}>
-        <View style={[styles.container, { paddingTop: headerHeight + 8 }]}>
+      <ScreenScrollView
+        ref={scrollRef}
+        noTopPadding
+        contentContainerStyle={{ paddingBottom: tabBarHeight + Spacing.xl }}
+      >
+        <View
+          style={[styles.container, { paddingTop: headerHeight + Spacing.lg }]}
+        >
           {/* AUTHOR MODE BANNER */}
           {AUTHOR_MODE && (
             <Pressable
               onPress={() => navigation.navigate("DevLessonBrowser")}
-              style={styles.authorModeBanner}
+              style={[
+                styles.authorModeBanner,
+                {
+                  backgroundColor: getColorWithAlpha(theme.warning, 0.12),
+                  borderColor: getColorWithAlpha(theme.warning, 0.4),
+                },
+              ]}
             >
-              <Feather name="code" size={18} color="#D97706" />
-              <ThemedText style={styles.authorModeText}>
+              <Feather name="code" size={18} color={theme.onWarningTint} />
+              <ThemedText
+                style={[styles.authorModeText, { color: theme.onWarningTint }]}
+              >
                 Author Mode - Tap to browse all lessons
               </ThemedText>
-              <Feather name="chevron-right" size={18} color="#D97706" />
-            </Pressable>
-          )}
-
-          {/* DEV-ONLY: trigger the guided tour (Phase 2 — no one-time storage yet) */}
-          {__DEV__ && (
-            <Pressable onPress={startTour} style={styles.devTourBtn}>
-              <Feather name="play-circle" size={16} color={theme.primary} />
-              <ThemedText style={[styles.devTourText, { color: theme.primary }]}>
-                Start tour (dev)
-              </ThemedText>
+              <Feather
+                name="chevron-right"
+                size={18}
+                color={theme.onWarningTint}
+              />
             </Pressable>
           )}
 
@@ -423,7 +460,7 @@ export default function HomeScreen() {
           <View>
             <View style={styles.headerTopRow}>
               <ThemedText
-                style={[styles.dayLabel, { color: theme.primary }]}
+                style={[styles.dayLabel, { color: moduleAccent }]}
                 numberOfLines={1}
               >
                 DAY {nextDay} OF 30 ·{" "}
@@ -437,8 +474,13 @@ export default function HomeScreen() {
                 accessible
                 accessibilityLabel={`${currentStreak} day streak`}
               >
-                <Feather name="zap" size={13} color={STREAK_TEXT_COLOR} />
-                <ThemedText style={styles.streakChipText}>
+                <Feather name="zap" size={13} color={theme.onWarningTint} />
+                <ThemedText
+                  style={[
+                    styles.streakChipText,
+                    { color: theme.onWarningTint },
+                  ]}
+                >
                   {currentStreak}
                 </ThemedText>
               </View>
@@ -452,7 +494,7 @@ export default function HomeScreen() {
                 <View
                   style={[
                     styles.quoteBar,
-                    { backgroundColor: getColorWithAlpha(theme.primary, 0.3) },
+                    { backgroundColor: getColorWithAlpha(moduleAccent, 0.35) },
                   ]}
                 />
                 <ThemedText
@@ -487,7 +529,9 @@ export default function HomeScreen() {
                 isNextUnlocked={isNextUnlocked}
                 onStartLesson={(day) => navigation.navigate("Lesson", { day })}
                 onReviewLesson={(day) => navigation.navigate("Lesson", { day })}
-                onStartNextLesson={(day) => navigation.navigate("Lesson", { day })}
+                onStartNextLesson={(day) =>
+                  navigation.navigate("Lesson", { day })
+                }
                 onLockedPress={() => setLockedVisible(true)}
               />
             </View>
@@ -517,12 +561,14 @@ export default function HomeScreen() {
             style={styles.practiceSection}
           >
             <View style={styles.practiceHeader}>
-              <ThemedText style={[styles.practiceLabel, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.practiceLabel, { color: theme.textSecondary }]}
+              >
                 DAILY PRACTICE
               </ThemedText>
               {totalTasksToday > 0 ? (
                 <ThemedText
-                  style={[styles.practiceCount, { color: theme.primary }]}
+                  style={[styles.practiceCount, { color: theme.textSecondary }]}
                 >
                   {tasksCompletedToday} of {totalTasksToday}
                 </ThemedText>
@@ -564,7 +610,12 @@ export default function HomeScreen() {
                 })}
               </View>
             ) : habitsLoaded ? (
-              <View style={[styles.emptyHabits, { backgroundColor: theme.backgroundDefault }]}>
+              <View
+                style={[
+                  styles.emptyHabits,
+                  { backgroundColor: theme.backgroundDefault },
+                ]}
+              >
                 <ThemedText style={{ color: theme.textSecondary }}>
                   Complete a lesson to unlock daily practices.
                 </ThemedText>
@@ -579,8 +630,13 @@ export default function HomeScreen() {
                   { backgroundColor: getColorWithAlpha(theme.success, 0.1) },
                 ]}
               >
-                <Feather name="gift" size={15} color={BONUS_TEXT_COLOR} />
-                <ThemedText style={styles.bonusBannerText}>
+                <Feather name="gift" size={15} color={theme.onSuccessTint} />
+                <ThemedText
+                  style={[
+                    styles.bonusBannerText,
+                    { color: theme.onSuccessTint },
+                  ]}
+                >
                   {bonusText}
                 </ThemedText>
               </View>
@@ -591,10 +647,16 @@ export default function HomeScreen() {
               onPress={() => navigation.navigate("TodayTasks")}
               style={styles.viewPracticesLink}
             >
-              <ThemedText style={[styles.viewPracticesText, { color: theme.primary }]}>
+              <ThemedText
+                style={[styles.viewPracticesText, { color: theme.text }]}
+              >
                 Browse Practice Library
               </ThemedText>
-              <Feather name="chevron-right" size={16} color={theme.primary} />
+              <Feather
+                name="chevron-right"
+                size={16}
+                color={theme.textSecondary}
+              />
             </Pressable>
           </View>
         </View>
@@ -653,7 +715,6 @@ const styles = StyleSheet.create({
   streakChipText: {
     fontSize: 13,
     fontWeight: "700",
-    color: STREAK_TEXT_COLOR,
   },
   greeting: {
     fontSize: 21,
@@ -734,7 +795,6 @@ const styles = StyleSheet.create({
   bonusBannerText: {
     fontSize: 13,
     fontWeight: "700",
-    color: BONUS_TEXT_COLOR,
     flexShrink: 1,
   },
   authorModeBanner: {
@@ -754,17 +814,5 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#92400E",
     flex: 1,
-  },
-  devTourBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-    paddingVertical: Spacing.sm,
-    marginBottom: Spacing.sm,
-  },
-  devTourText: {
-    fontSize: 13,
-    fontWeight: "600",
   },
 });

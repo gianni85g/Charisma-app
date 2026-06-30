@@ -1,15 +1,11 @@
 import { useState } from "react";
-import {
-  View,
-  StyleSheet,
-  Pressable,
-  ScrollView,
-} from "react-native";
+import { View, StyleSheet, Pressable, ScrollView } from "react-native";
 import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Feather } from "@expo/vector-icons";
 import type { QuizQuestion } from "@/data/quizzes/quiz_day1";
 
@@ -43,10 +39,11 @@ export function MultipleChoiceQuiz({
   onComplete,
 }: MultipleChoiceQuizProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shuffledOptions, setShuffledOptions] = useState(() =>
-    shuffleOptions(questions[0])
+    shuffleOptions(questions[0]),
   );
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -101,9 +98,15 @@ export function MultipleChoiceQuiz({
   const getAnswerStyle = (state: AnswerState) => {
     switch (state) {
       case "correct":
-        return { backgroundColor: `${theme.success}20`, borderColor: theme.success };
+        return {
+          backgroundColor: `${theme.success}20`,
+          borderColor: theme.success,
+        };
       case "incorrect":
-        return { backgroundColor: `${theme.error}20`, borderColor: theme.error };
+        return {
+          backgroundColor: `${theme.error}20`,
+          borderColor: theme.error,
+        };
       case "disabled":
         return {
           backgroundColor: theme.backgroundSecondary,
@@ -137,17 +140,19 @@ export function MultipleChoiceQuiz({
   if (isComplete) {
     return (
       <SafeAreaView
-        style={[
-          styles.container,
-          { backgroundColor: theme.backgroundDefault },
-        ]}
+        style={[styles.container, { backgroundColor: theme.backgroundDefault }]}
       >
-        <Animated.View entering={FadeIn.duration(300)} style={styles.resultContainer}>
-          <View style={[styles.scoreCircle, { borderColor: theme.primary }]}>
-            <ThemedText style={[styles.scoreNumber, { color: theme.primary }]}>
+        <Animated.View
+          entering={FadeIn.duration(300)}
+          style={styles.resultContainer}
+        >
+          <View style={[styles.scoreCircle, { borderColor: accent }]}>
+            <ThemedText style={[styles.scoreNumber, { color: accent }]}>
               {score}
             </ThemedText>
-            <ThemedText style={[styles.scoreTotal, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.scoreTotal, { color: theme.textSecondary }]}
+            >
               / {questions.length}
             </ThemedText>
           </View>
@@ -156,12 +161,14 @@ export function MultipleChoiceQuiz({
             Quiz Complete!
           </ThemedText>
 
-          <ThemedText style={[styles.resultMessage, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.resultMessage, { color: theme.textSecondary }]}
+          >
             You answered {score} out of {questions.length} correctly.
           </ThemedText>
 
           <Pressable
-            style={[styles.restartButton, { backgroundColor: theme.primary }]}
+            style={[styles.restartButton, { backgroundColor: accent }]}
             onPress={handleRestart}
           >
             <Feather name="refresh-cw" size={18} color="#FFF" />
@@ -180,7 +187,9 @@ export function MultipleChoiceQuiz({
             ]}
             onPress={() => onComplete?.(score, questions.length)}
           >
-            <ThemedText style={[styles.restartButtonText, { color: theme.text }]}>
+            <ThemedText
+              style={[styles.restartButtonText, { color: theme.text }]}
+            >
               Back to Lesson
             </ThemedText>
           </Pressable>
@@ -206,16 +215,23 @@ export function MultipleChoiceQuiz({
       >
         {/* Progress Header */}
         <View style={styles.progressHeader}>
-          <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.progressText, { color: theme.textSecondary }]}
+          >
             Question {currentIndex + 1} of {questions.length}
           </ThemedText>
 
-          <View style={[styles.progressBar, { backgroundColor: theme.backgroundSecondary }]}>
+          <View
+            style={[
+              styles.progressBar,
+              { backgroundColor: theme.backgroundSecondary },
+            ]}
+          >
             <Animated.View
               style={[
                 styles.progressFill,
                 {
-                  backgroundColor: theme.primary,
+                  backgroundColor: accent,
                   width: `${((currentIndex + 1) / questions.length) * 100}%`,
                 },
               ]}
@@ -239,67 +255,78 @@ export function MultipleChoiceQuiz({
 
         {/* Options */}
         <View style={styles.optionsContainer}>
-          {shuffledOptions.map((opt: { text: string; index: number; isCorrect: boolean }, index: number) => {
-            const state = getAnswerState(index);
-            const style = getAnswerStyle(state);
-            const textColor = getAnswerTextColor(state);
+          {shuffledOptions.map(
+            (
+              opt: { text: string; index: number; isCorrect: boolean },
+              index: number,
+            ) => {
+              const state = getAnswerState(index);
+              const style = getAnswerStyle(state);
+              const textColor = getAnswerTextColor(state);
 
-            return (
-              <Animated.View key={index} entering={FadeInUp.delay(100 + index * 60)}>
-                <Pressable
-                  style={[
-                    styles.optionButton,
-                    {
-                      backgroundColor: style.backgroundColor,
-                      borderColor: style.borderColor,
-                      opacity: style.opacity ?? 1,
-                    },
-                  ]}
-                  onPress={() => handleSelectAnswer(index)}
-                  disabled={hasAnswered}
+              return (
+                <Animated.View
+                  key={index}
+                  entering={FadeInUp.delay(100 + index * 60)}
                 >
-                  <View
+                  <Pressable
                     style={[
-                      styles.optionLetter,
+                      styles.optionButton,
                       {
-                        backgroundColor:
-                          hasAnswered && state === "correct"
-                            ? theme.success
-                            : hasAnswered && state === "incorrect"
-                            ? theme.error
-                            : theme.primary + "15",
+                        backgroundColor: style.backgroundColor,
+                        borderColor: style.borderColor,
+                        opacity: style.opacity ?? 1,
                       },
                     ]}
+                    onPress={() => handleSelectAnswer(index)}
+                    disabled={hasAnswered}
                   >
-                    <ThemedText
+                    <View
                       style={[
-                        styles.optionLetterText,
+                        styles.optionLetter,
                         {
-                          color:
-                            hasAnswered && (state === "correct" || state === "incorrect")
-                              ? "#FFF"
-                              : theme.primary,
+                          backgroundColor:
+                            hasAnswered && state === "correct"
+                              ? theme.success
+                              : hasAnswered && state === "incorrect"
+                                ? theme.error
+                                : accent + "15",
                         },
                       ]}
                     >
-                      {String.fromCharCode(65 + index)}
+                      <ThemedText
+                        style={[
+                          styles.optionLetterText,
+                          {
+                            color:
+                              hasAnswered &&
+                              (state === "correct" || state === "incorrect")
+                                ? "#FFF"
+                                : accent,
+                          },
+                        ]}
+                      >
+                        {String.fromCharCode(65 + index)}
+                      </ThemedText>
+                    </View>
+
+                    <ThemedText
+                      style={[styles.optionText, { color: textColor }]}
+                    >
+                      {opt.text}
                     </ThemedText>
-                  </View>
 
-                  <ThemedText style={[styles.optionText, { color: textColor }]}>
-                    {opt.text}
-                  </ThemedText>
-
-                  {hasAnswered && state === "correct" && (
-                    <Feather name="check" size={20} color={theme.success} />
-                  )}
-                  {hasAnswered && state === "incorrect" && (
-                    <Feather name="x" size={20} color={theme.error} />
-                  )}
-                </Pressable>
-              </Animated.View>
-            );
-          })}
+                    {hasAnswered && state === "correct" && (
+                      <Feather name="check" size={20} color={theme.success} />
+                    )}
+                    {hasAnswered && state === "incorrect" && (
+                      <Feather name="x" size={20} color={theme.error} />
+                    )}
+                  </Pressable>
+                </Animated.View>
+              );
+            },
+          )}
         </View>
       </ScrollView>
 
@@ -307,7 +334,7 @@ export function MultipleChoiceQuiz({
       {hasAnswered && (
         <View style={styles.footer}>
           <Pressable
-            style={[styles.nextButton, { backgroundColor: theme.primary }]}
+            style={[styles.nextButton, { backgroundColor: accent }]}
             onPress={handleNext}
           >
             <ThemedText style={styles.nextButtonText}>

@@ -1,6 +1,7 @@
 import { View, StyleSheet } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 
 interface ProgressBarProps {
@@ -9,8 +10,13 @@ interface ProgressBarProps {
   showLabel?: boolean;
 }
 
-export function ProgressBar({ current, total, showLabel = true }: ProgressBarProps) {
+export function ProgressBar({
+  current,
+  total,
+  showLabel = true,
+}: ProgressBarProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const percentage = (current / total) * 100;
 
   return (
@@ -24,7 +30,7 @@ export function ProgressBar({ current, total, showLabel = true }: ProgressBarPro
         <View
           style={[
             styles.fill,
-            { backgroundColor: theme.primary, width: `${percentage}%` },
+            { backgroundColor: accent, width: `${percentage}%` },
           ]}
         />
       </View>

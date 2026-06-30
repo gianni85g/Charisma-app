@@ -11,6 +11,7 @@ import Animated, {
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Feather } from "@expo/vector-icons";
 import type { Flashcard } from "@/data/flashcards/flashcards_day1";
 
@@ -19,11 +20,15 @@ interface FlashcardViewerProps {
   onComplete?: () => void;
 }
 
-export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps) {
+export function FlashcardViewer({
+  flashcards,
+  onComplete,
+}: FlashcardViewerProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  
+
   const flipProgress = useSharedValue(0);
   const slideProgress = useSharedValue(0);
 
@@ -69,13 +74,10 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
       flipProgress.value,
       [0, 1],
       [0, 180],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     );
     return {
-      transform: [
-        { perspective: 1200 },
-        { rotateY: `${rotateY}deg` },
-      ],
+      transform: [{ perspective: 1200 }, { rotateY: `${rotateY}deg` }],
       backfaceVisibility: "hidden" as const,
       zIndex: flipProgress.value < 0.5 ? 1 : 0,
     };
@@ -86,13 +88,10 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
       flipProgress.value,
       [0, 1],
       [180, 360],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     );
     return {
-      transform: [
-        { perspective: 1200 },
-        { rotateY: `${rotateY}deg` },
-      ],
+      transform: [{ perspective: 1200 }, { rotateY: `${rotateY}deg` }],
       backfaceVisibility: "hidden" as const,
       zIndex: flipProgress.value >= 0.5 ? 1 : 0,
     };
@@ -103,13 +102,13 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
       slideProgress.value,
       [0, 1],
       [0, -50],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     );
     const opacity = interpolate(
       slideProgress.value,
       [0, 1],
       [1, 0],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     );
     return {
       transform: [{ translateX }],
@@ -120,7 +119,9 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
   return (
     <View style={styles.container}>
       <View style={styles.progressContainer}>
-        <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+        <ThemedText
+          style={[styles.progressText, { color: theme.textSecondary }]}
+        >
           {currentIndex + 1} / {flashcards.length}
         </ThemedText>
         <View style={[styles.progressBar, { backgroundColor: theme.border }]}>
@@ -128,7 +129,7 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
             style={[
               styles.progressFill,
               {
-                backgroundColor: theme.primary,
+                backgroundColor: accent,
                 width: `${((currentIndex + 1) / flashcards.length) * 100}%`,
               },
             ]}
@@ -145,15 +146,24 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
               frontAnimatedStyle,
             ]}
           >
-            <View style={[styles.cardLabel, { backgroundColor: theme.backgroundSecondary }]}>
-              <ThemedText style={[styles.labelText, { color: theme.textSecondary }]}>
+            <View
+              style={[
+                styles.cardLabel,
+                { backgroundColor: theme.backgroundSecondary },
+              ]}
+            >
+              <ThemedText
+                style={[styles.labelText, { color: theme.textSecondary }]}
+              >
                 Question
               </ThemedText>
             </View>
             <ThemedText style={[styles.cardText, { color: theme.text }]}>
               {currentCard.question}
             </ThemedText>
-            <ThemedText style={[styles.tapHint, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.tapHint, { color: theme.textSecondary }]}
+            >
               Tap to reveal answer
             </ThemedText>
           </Animated.View>
@@ -162,19 +172,28 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
             style={[
               styles.card,
               styles.cardBack,
-              { backgroundColor: theme.primary },
+              { backgroundColor: accent },
               backAnimatedStyle,
             ]}
           >
-            <View style={[styles.cardLabel, { backgroundColor: "rgba(255,255,255,0.2)" }]}>
-              <ThemedText style={[styles.labelText, { color: theme.buttonText }]}>
+            <View
+              style={[
+                styles.cardLabel,
+                { backgroundColor: "rgba(255,255,255,0.2)" },
+              ]}
+            >
+              <ThemedText
+                style={[styles.labelText, { color: theme.buttonText }]}
+              >
                 Answer
               </ThemedText>
             </View>
             <ThemedText style={[styles.cardText, { color: theme.buttonText }]}>
               {currentCard.answer}
             </ThemedText>
-            <ThemedText style={[styles.tapHint, { color: "rgba(255,255,255,0.7)" }]}>
+            <ThemedText
+              style={[styles.tapHint, { color: "rgba(255,255,255,0.7)" }]}
+            >
               Tap to see question
             </ThemedText>
           </Animated.View>
@@ -185,7 +204,10 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
         <Pressable
           style={[
             styles.navButton,
-            { backgroundColor: theme.backgroundSecondary, opacity: currentIndex === 0 ? 0.5 : 1 },
+            {
+              backgroundColor: theme.backgroundSecondary,
+              opacity: currentIndex === 0 ? 0.5 : 1,
+            },
           ]}
           onPress={handlePrevious}
           disabled={currentIndex === 0}
@@ -194,13 +216,19 @@ export function FlashcardViewer({ flashcards, onComplete }: FlashcardViewerProps
         </Pressable>
 
         <Pressable
-          style={[styles.nextButton, { backgroundColor: theme.primary }]}
+          style={[styles.nextButton, { backgroundColor: accent }]}
           onPress={handleNext}
         >
-          <ThemedText style={[styles.nextButtonText, { color: theme.buttonText }]}>
+          <ThemedText
+            style={[styles.nextButtonText, { color: theme.buttonText }]}
+          >
             {isLastCard ? "Done" : "Next"}
           </ThemedText>
-          <Feather name={isLastCard ? "check" : "chevron-right"} size={20} color={theme.buttonText} />
+          <Feather
+            name={isLastCard ? "check" : "chevron-right"}
+            size={20}
+            color={theme.buttonText}
+          />
         </Pressable>
       </View>
     </View>

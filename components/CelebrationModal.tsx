@@ -3,6 +3,7 @@ import { Feather } from "@expo/vector-icons";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 interface CelebrationModalProps {
   visible: boolean;
@@ -11,6 +12,7 @@ interface CelebrationModalProps {
 
 export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   return (
     <Modal
@@ -22,7 +24,10 @@ export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
       <View style={styles.modalOverlay}>
         <Animated.View
           entering={FadeIn.duration(300)}
-          style={[styles.modalBox, { backgroundColor: theme.backgroundDefault }]}
+          style={[
+            styles.modalBox,
+            { backgroundColor: theme.backgroundDefault },
+          ]}
         >
           <Animated.View entering={ZoomIn.delay(80)}>
             <Feather name="award" size={52} color={theme.success} />
@@ -37,13 +42,15 @@ export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
             +10 Charisma
           </ThemedText>
 
-          <ThemedText style={[styles.modalText, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.modalText, { color: theme.textSecondary }]}
+          >
             You showed up today. Keep building the habit.
           </ThemedText>
 
           <Pressable
             onPress={onClose}
-            style={[styles.modalButton, { backgroundColor: theme.primary }]}
+            style={[styles.modalButton, { backgroundColor: accent }]}
           >
             <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
           </Pressable>

@@ -13,6 +13,7 @@ import { Button } from "@/components/Button";
 import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { Tool } from "@/data/tools";
@@ -26,11 +27,16 @@ interface ToolRunnerModalProps {
   onClose: () => void;
 }
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const fmt = (s: number) =>
+  `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 // Dispatcher (no hooks — safe to switch tool types). Routes each tool to the
 // player for its type; each player owns its own hooks so swapping is clean.
-export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps) {
+export function ToolRunnerModal({
+  tool,
+  visible,
+  onClose,
+}: ToolRunnerModalProps) {
   if (tool?.type === "grounding") {
     return <GroundingRunner tool={tool} visible={visible} onClose={onClose} />;
   }
@@ -42,6 +48,7 @@ export function ToolRunnerModal({ tool, visible, onClose }: ToolRunnerModalProps
 // a recursive timeout alternates phases and a 1s interval runs the countdown.
 function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const insets = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>("idle");
   const [remaining, setRemaining] = useState(0);
@@ -151,9 +158,28 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
           : tool.name;
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={handleClose}>
-      <View style={[styles.root, { backgroundColor: theme.background, paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-        <Pressable style={styles.close} onPress={handleClose} accessibilityRole="button" accessibilityLabel="Close">
+    <Modal
+      visible
+      transparent
+      animationType="fade"
+      onRequestClose={handleClose}
+    >
+      <View
+        style={[
+          styles.root,
+          {
+            backgroundColor: theme.background,
+            paddingTop: insets.top,
+            paddingBottom: insets.bottom,
+          },
+        ]}
+      >
+        <Pressable
+          style={styles.close}
+          onPress={handleClose}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
+        >
           <Feather name="x" size={24} color={theme.text} />
         </Pressable>
 
@@ -162,17 +188,21 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
             <Animated.View
               style={[
                 styles.orb,
-                { backgroundColor: getColorWithAlpha(theme.primary, 0.18) },
+                { backgroundColor: getColorWithAlpha(accent, 0.18) },
                 animatedStyle,
               ]}
             >
-              <Animated.View style={[styles.orbInner, { backgroundColor: theme.primary }]} />
+              <Animated.View
+                style={[styles.orbInner, { backgroundColor: accent }]}
+              />
             </Animated.View>
           </View>
 
           <ThemedText style={styles.phaseLabel}>{phaseLabel}</ThemedText>
           {phase === "in" || phase === "out" ? (
-            <ThemedText style={[styles.countdown, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.countdown, { color: theme.textSecondary }]}
+            >
               {fmt(remaining)}
             </ThemedText>
           ) : null}
@@ -188,8 +218,10 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
                       style={[
                         styles.durPill,
                         {
-                          borderColor: sel ? theme.primary : theme.border,
-                          backgroundColor: sel ? theme.primary : theme.backgroundDefault,
+                          borderColor: sel ? accent : theme.border,
+                          backgroundColor: sel
+                            ? accent
+                            : theme.backgroundDefault,
                         },
                       ]}
                       accessibilityRole="button"
@@ -197,7 +229,10 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
                       accessibilityLabel={secLabel(opt)}
                     >
                       <ThemedText
-                        style={[styles.durPillText, { color: sel ? "#fff" : theme.textSecondary }]}
+                        style={[
+                          styles.durPillText,
+                          { color: sel ? "#fff" : theme.textSecondary },
+                        ]}
                       >
                         {secLabel(opt)}
                       </ThemedText>
@@ -218,8 +253,17 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
           ) : phase === "done" ? (
             <Button title="Done" onPress={handleClose} />
           ) : (
-            <Pressable style={styles.stop} onPress={stopToIdle} accessibilityRole="button" accessibilityLabel="Stop">
-              <ThemedText style={[styles.stopText, { color: theme.textSecondary }]}>Stop</ThemedText>
+            <Pressable
+              style={styles.stop}
+              onPress={stopToIdle}
+              accessibilityRole="button"
+              accessibilityLabel="Stop"
+            >
+              <ThemedText
+                style={[styles.stopText, { color: theme.textSecondary }]}
+              >
+                Stop
+              </ThemedText>
             </Pressable>
           )}
         </View>
@@ -231,7 +275,12 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
 const styles = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Spacing.lg },
   close: { alignSelf: "flex-end", padding: Spacing.sm },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", gap: Spacing.lg },
+  center: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.lg,
+  },
   orbWrap: {
     width: 240,
     height: 240,
@@ -250,7 +299,12 @@ const styles = StyleSheet.create({
   countdown: { fontSize: 18, fontWeight: "600" },
   hint: { fontSize: 14, textAlign: "center" },
   idleControls: { alignItems: "center", gap: 12 },
-  durations: { flexDirection: "row", gap: 8, flexWrap: "wrap", justifyContent: "center" },
+  durations: {
+    flexDirection: "row",
+    gap: 8,
+    flexWrap: "wrap",
+    justifyContent: "center",
+  },
   durPill: {
     paddingHorizontal: 16,
     height: 40,

@@ -3,6 +3,7 @@ import { View, StyleSheet, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { getModuleVisual } from "@/utils/moduleVisuals";
 import { BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { pickPracticeIcon } from "@/utils/practiceIcons";
@@ -35,11 +36,13 @@ export function DailyHabitCard({
   onLessonPress,
   toolLink,
 }: Props) {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
   const completed = habit.completedToday;
+  // The habit's own module color (action/content layer).
+  const habitAccent = getModuleVisual(habit.day, isDark).accent;
 
   const icon = pickPracticeIcon(habit.title, habit.description, {
-    primary: theme.primary,
+    primary: habitAccent,
     success: theme.success,
     warning: theme.warning,
   });
@@ -93,9 +96,13 @@ export function DailyHabitCard({
           hitSlop={8}
           style={styles.sourceLink}
         >
-          <Feather name="arrow-up-right" size={11} color={theme.primary} />
+          <Feather
+            name="arrow-up-right"
+            size={11}
+            color={theme.textSecondary}
+          />
           <ThemedText
-            style={[styles.sourceText, { color: theme.primary }]}
+            style={[styles.sourceText, { color: theme.text }]}
             numberOfLines={1}
           >
             Day {habit.day}
@@ -111,8 +118,8 @@ export function DailyHabitCard({
             accessibilityRole="button"
             accessibilityLabel={toolLink.cta}
           >
-            <Feather name="wind" size={12} color={theme.primary} />
-            <ThemedText style={[styles.toolLinkText, { color: theme.primary }]}>
+            <Feather name="wind" size={12} color={theme.textSecondary} />
+            <ThemedText style={[styles.toolLinkText, { color: theme.text }]}>
               {toolLink.cta}
             </ThemedText>
           </Pressable>
@@ -129,7 +136,7 @@ export function DailyHabitCard({
             styles.pointsPill,
             {
               backgroundColor: getColorWithAlpha(
-                completed ? theme.success : theme.primary,
+                completed ? theme.success : habitAccent,
                 0.12,
               ),
             },
@@ -138,7 +145,7 @@ export function DailyHabitCard({
           <ThemedText
             style={[
               styles.pointsText,
-              { color: completed ? theme.success : theme.primary },
+              { color: completed ? theme.success : habitAccent },
             ]}
           >
             +{points} pts

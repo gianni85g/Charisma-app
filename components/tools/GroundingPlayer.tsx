@@ -13,6 +13,7 @@ import { Button } from "@/components/Button";
 import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { GroundingTool } from "@/data/tools";
@@ -33,8 +34,13 @@ const secLabel = (s: number) => (s % 60 === 0 ? `${s / 60} min` : `${s}s`);
 // evenly across that technique's steps. Steps auto-advance on a timer, and a
 // Next button lets the user move faster. Separate from the breathing runner so
 // each player owns its own hooks (the dispatcher in ToolRunnerModal swaps them).
-export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps) {
+export function GroundingRunner({
+  tool,
+  visible,
+  onClose,
+}: GroundingRunnerProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const insets = useSafeAreaInsets();
 
   const { durationSec, durationOptions, techniques } = tool.config;
@@ -48,7 +54,9 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
   stepRef.current = stepIndex;
 
   const progress = useSharedValue(0);
-  const progressStyle = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
+  const progressStyle = useAnimatedStyle(() => ({
+    width: `${progress.value * 100}%`,
+  }));
 
   const activeSec = selectedSec ?? durationSec;
   const perStepSec = Math.max(4, Math.floor(activeSec / tech.steps.length));
@@ -103,11 +111,20 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
   const isLastStep = stepIndex + 1 >= tech.steps.length;
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={handleClose}>
+    <Modal
+      visible
+      transparent
+      animationType="fade"
+      onRequestClose={handleClose}
+    >
       <View
         style={[
           styles.root,
-          { backgroundColor: theme.background, paddingTop: insets.top, paddingBottom: insets.bottom },
+          {
+            backgroundColor: theme.background,
+            paddingTop: insets.top,
+            paddingBottom: insets.bottom,
+          },
         ]}
       >
         <Pressable
@@ -123,7 +140,9 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
         {mode === "setup" ? (
           <View style={styles.setup}>
             <ThemedText style={styles.title}>{tool.name}</ThemedText>
-            <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.subtitle, { color: theme.textSecondary }]}
+            >
               Pick a reset for when you feel anxious, tense, or overwhelmed.
             </ThemedText>
 
@@ -137,9 +156,9 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                     style={[
                       styles.techCard,
                       {
-                        borderColor: sel ? theme.primary : theme.border,
+                        borderColor: sel ? accent : theme.border,
                         backgroundColor: sel
-                          ? getColorWithAlpha(theme.primary, 0.08)
+                          ? getColorWithAlpha(accent, 0.08)
                           : theme.backgroundDefault,
                       },
                     ]}
@@ -152,7 +171,7 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                         styles.techIcon,
                         {
                           backgroundColor: getColorWithAlpha(
-                            sel ? theme.primary : theme.textSecondary,
+                            sel ? accent : theme.textSecondary,
                             0.12,
                           ),
                         },
@@ -161,16 +180,23 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                       <Feather
                         name={t.icon as FeatherName}
                         size={18}
-                        color={sel ? theme.primary : theme.textSecondary}
+                        color={sel ? accent : theme.textSecondary}
                       />
                     </View>
                     <View style={styles.techText}>
                       <ThemedText style={styles.techName}>{t.name}</ThemedText>
-                      <ThemedText style={[styles.techBlurb, { color: theme.textSecondary }]}>
+                      <ThemedText
+                        style={[
+                          styles.techBlurb,
+                          { color: theme.textSecondary },
+                        ]}
+                      >
                         {t.blurb}
                       </ThemedText>
                     </View>
-                    {sel ? <Feather name="check" size={18} color={theme.primary} /> : null}
+                    {sel ? (
+                      <Feather name="check" size={18} color={accent} />
+                    ) : null}
                   </Pressable>
                 );
               })}
@@ -186,8 +212,8 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                     style={[
                       styles.durPill,
                       {
-                        borderColor: sel ? theme.primary : theme.border,
-                        backgroundColor: sel ? theme.primary : theme.backgroundDefault,
+                        borderColor: sel ? accent : theme.border,
+                        backgroundColor: sel ? accent : theme.backgroundDefault,
                       },
                     ]}
                     accessibilityRole="button"
@@ -195,7 +221,10 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
                     accessibilityLabel={secLabel(opt)}
                   >
                     <ThemedText
-                      style={[styles.durPillText, { color: sel ? "#fff" : theme.textSecondary }]}
+                      style={[
+                        styles.durPillText,
+                        { color: sel ? "#fff" : theme.textSecondary },
+                      ]}
                     >
                       {secLabel(opt)}
                     </ThemedText>
@@ -209,7 +238,9 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
         {/* RUNNING — one guided step at a time */}
         {mode === "running" ? (
           <View style={styles.center}>
-            <ThemedText style={[styles.techLabel, { color: theme.textSecondary }]}>
+            <ThemedText
+              style={[styles.techLabel, { color: theme.textSecondary }]}
+            >
               {tech.name}
             </ThemedText>
             <ThemedText style={styles.prompt}>{step.prompt}</ThemedText>
@@ -221,13 +252,22 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
 
             <View style={styles.progressBlock}>
               <View
-                style={[styles.progressTrack, { backgroundColor: getColorWithAlpha(theme.primary, 0.15) }]}
+                style={[
+                  styles.progressTrack,
+                  { backgroundColor: getColorWithAlpha(accent, 0.15) },
+                ]}
               >
                 <Animated.View
-                  style={[styles.progressFill, { backgroundColor: theme.primary }, progressStyle]}
+                  style={[
+                    styles.progressFill,
+                    { backgroundColor: accent },
+                    progressStyle,
+                  ]}
                 />
               </View>
-              <ThemedText style={[styles.stepCount, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.stepCount, { color: theme.textSecondary }]}
+              >
                 Step {stepIndex + 1} of {tech.steps.length}
               </ThemedText>
             </View>
@@ -238,11 +278,16 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
         {mode === "done" ? (
           <View style={styles.center}>
             <View
-              style={[styles.doneIcon, { backgroundColor: getColorWithAlpha(theme.primary, 0.12) }]}
+              style={[
+                styles.doneIcon,
+                { backgroundColor: getColorWithAlpha(accent, 0.12) },
+              ]}
             >
-              <Feather name="check" size={40} color={theme.primary} />
+              <Feather name="check" size={40} color={accent} />
             </View>
-            <ThemedText style={styles.prompt}>Nice — you're grounded</ThemedText>
+            <ThemedText style={styles.prompt}>
+              Nice — you're grounded
+            </ThemedText>
           </View>
         ) : null}
 
@@ -254,14 +299,19 @@ export function GroundingRunner({ tool, visible, onClose }: GroundingRunnerProps
             <Button title="Done" onPress={handleClose} />
           ) : (
             <>
-              <Button title={isLastStep ? "Finish" : "Next"} onPress={handleAdvance} />
+              <Button
+                title={isLastStep ? "Finish" : "Next"}
+                onPress={handleAdvance}
+              />
               <Pressable
                 style={styles.stop}
                 onPress={stop}
                 accessibilityRole="button"
                 accessibilityLabel="Stop"
               >
-                <ThemedText style={[styles.stopText, { color: theme.textSecondary }]}>
+                <ThemedText
+                  style={[styles.stopText, { color: theme.textSecondary }]}
+                >
                   Stop
                 </ThemedText>
               </Pressable>
@@ -279,7 +329,12 @@ const styles = StyleSheet.create({
 
   setup: { flex: 1, justifyContent: "center", gap: Spacing.md },
   title: { fontSize: 24, fontWeight: "700", textAlign: "center" },
-  subtitle: { fontSize: 14, textAlign: "center", lineHeight: 20, marginBottom: Spacing.sm },
+  subtitle: {
+    fontSize: 14,
+    textAlign: "center",
+    lineHeight: 20,
+    marginBottom: Spacing.sm,
+  },
   techList: { gap: 10 },
   techCard: {
     flexDirection: "row",
@@ -317,12 +372,37 @@ const styles = StyleSheet.create({
   },
   durPillText: { fontSize: 14, fontWeight: "600" },
 
-  center: { flex: 1, alignItems: "center", justifyContent: "center", gap: Spacing.md },
-  techLabel: { fontSize: 13, fontWeight: "600", letterSpacing: 1, textTransform: "uppercase" },
-  prompt: { fontSize: 26, fontWeight: "700", textAlign: "center", lineHeight: 34 },
+  center: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.md,
+  },
+  techLabel: {
+    fontSize: 13,
+    fontWeight: "600",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+  },
+  prompt: {
+    fontSize: 26,
+    fontWeight: "700",
+    textAlign: "center",
+    lineHeight: 34,
+  },
   sub: { fontSize: 16, textAlign: "center", lineHeight: 22 },
-  progressBlock: { width: "100%", alignItems: "center", gap: 8, marginTop: Spacing.lg },
-  progressTrack: { width: "80%", height: 4, borderRadius: 2, overflow: "hidden" },
+  progressBlock: {
+    width: "100%",
+    alignItems: "center",
+    gap: 8,
+    marginTop: Spacing.lg,
+  },
+  progressTrack: {
+    width: "80%",
+    height: 4,
+    borderRadius: 2,
+    overflow: "hidden",
+  },
   progressFill: { height: "100%", borderRadius: 2 },
   stepCount: { fontSize: 13, fontWeight: "600" },
   doneIcon: {

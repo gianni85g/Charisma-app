@@ -10,6 +10,7 @@ import { MultipleChoiceQuiz } from "@/components/MultipleChoiceQuiz";
 
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 import { getFlashcardsForLesson } from "@/data/flashcards";
 import { getQuizForLesson } from "@/data/quizzes";
@@ -24,6 +25,7 @@ type Tab = "flashcards" | "quiz";
 
 export default function FlashcardsQuizScreen() {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const route = useRoute<RouteProp<RouteParams, "FlashcardsQuiz">>();
   const { day } = route.params;
 
@@ -45,9 +47,16 @@ export default function FlashcardsQuizScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.backgroundDefault }]}>
+    <View
+      style={[styles.container, { backgroundColor: theme.backgroundDefault }]}
+    >
       {/* SEGMENTED CONTROL */}
-      <View style={[styles.segmentedControl, { backgroundColor: theme.backgroundSecondary }]}>
+      <View
+        style={[
+          styles.segmentedControl,
+          { backgroundColor: theme.backgroundSecondary },
+        ]}
+      >
         <Pressable
           style={[
             styles.segment,
@@ -61,7 +70,10 @@ export default function FlashcardsQuizScreen() {
           <ThemedText
             style={[
               styles.segmentText,
-              { color: activeTab === "flashcards" ? theme.primary : theme.textSecondary },
+              {
+                color:
+                  activeTab === "flashcards" ? accent : theme.textSecondary,
+              },
             ]}
           >
             Flashcards
@@ -81,7 +93,7 @@ export default function FlashcardsQuizScreen() {
           <ThemedText
             style={[
               styles.segmentText,
-              { color: activeTab === "quiz" ? theme.primary : theme.textSecondary },
+              { color: activeTab === "quiz" ? accent : theme.textSecondary },
             ]}
           >
             Quiz
@@ -116,7 +128,9 @@ export default function FlashcardsQuizScreen() {
         </Animated.View>
       ) : (
         <View style={styles.emptyContent}>
-          <ThemedText style={[styles.emptyText, { color: theme.textSecondary }]}>
+          <ThemedText
+            style={[styles.emptyText, { color: theme.textSecondary }]}
+          >
             Flashcards and quiz for Day {day} are coming soon.
           </ThemedText>
         </View>

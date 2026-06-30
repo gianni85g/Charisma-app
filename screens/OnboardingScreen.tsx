@@ -1,4 +1,11 @@
-import { View, StyleSheet, Dimensions, Pressable, ScrollView, Platform } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Dimensions,
+  Pressable,
+  ScrollView,
+  Platform,
+} from "react-native";
 import { useState, useRef } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
@@ -72,11 +79,10 @@ export default function OnboardingScreen() {
         ]}
       >
         {!isLastSlide ? (
-          <Pressable
-            style={styles.skipButton}
-            onPress={handleGetStarted}
-          >
-            <ThemedText style={[styles.skipText, { color: theme.textSecondary }]}>
+          <Pressable style={styles.skipButton} onPress={handleGetStarted}>
+            <ThemedText
+              style={[styles.skipText, { color: theme.textSecondary }]}
+            >
               Skip
             </ThemedText>
           </Pressable>
@@ -95,11 +101,17 @@ export default function OnboardingScreen() {
           {SLIDES.map((slide, index) => (
             <View key={index} style={[styles.slide, { width }]}>
               <View style={styles.imageContainer}>
-                <Image source={slide.image} style={styles.image} contentFit="contain" />
+                <Image
+                  source={slide.image}
+                  style={styles.image}
+                  contentFit="contain"
+                />
               </View>
               <View style={styles.textContent}>
                 <ThemedText style={styles.title}>{slide.title}</ThemedText>
-                <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
+                <ThemedText
+                  style={[styles.description, { color: theme.textSecondary }]}
+                >
                   {slide.description}
                 </ThemedText>
               </View>
@@ -110,7 +122,7 @@ export default function OnboardingScreen() {
         <View style={styles.footer}>
           <View style={styles.dots}>
             {SLIDES.map((_, index) => {
-              const accent = MODULES[index]?.accent ?? theme.primary;
+              const accent = MODULES[index]?.accent ?? theme.textSecondary;
               return (
                 <Pressable
                   key={index}

@@ -2,6 +2,7 @@ import { View, StyleSheet, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -17,6 +18,7 @@ export function JourneyCompleteCard({
   onReview,
 }: JourneyCompleteCardProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
 
   return (
     <View
@@ -28,13 +30,13 @@ export function JourneyCompleteCard({
       <View
         style={[
           styles.iconCircle,
-          { backgroundColor: getColorWithAlpha(theme.primary, 0.1) },
+          { backgroundColor: getColorWithAlpha(accent, 0.1) },
         ]}
       >
-        <Feather name="award" size={26} color={theme.primary} />
+        <Feather name="award" size={26} color={accent} />
       </View>
 
-      <ThemedText style={[styles.kicker, { color: theme.primary }]}>
+      <ThemedText style={[styles.kicker, { color: accent }]}>
         JOURNEY COMPLETE
       </ThemedText>
       <ThemedText style={[styles.title, { color: theme.text }]}>
@@ -54,7 +56,7 @@ export function JourneyCompleteCard({
         accessibilityLabel="Revisit your journey"
         style={({ pressed }) => [
           styles.button,
-          { backgroundColor: theme.primary, opacity: pressed ? 0.9 : 1 },
+          { backgroundColor: accent, opacity: pressed ? 0.9 : 1 },
         ]}
       >
         <ThemedText style={styles.buttonText}>Revisit your journey</ThemedText>

@@ -4,12 +4,20 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
+import { getColorWithAlpha } from "@/utils/color";
 import { useNavigation } from "@react-navigation/native";
 import Constants from "expo-constants";
 import Svg, { Path } from "react-native-svg";
 
-function XIcon({ size = 16, color = "#000" }: { size?: number; color?: string }) {
+function XIcon({
+  size = 16,
+  color = "#000",
+}: {
+  size?: number;
+  color?: string;
+}) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -50,10 +58,10 @@ function GroupedCard({
             onPress={item.onPress}
             android_ripple={{ color: "rgba(0,0,0,0.04)" }}
           >
-            <View
-              style={[styles.iconCircle, { backgroundColor: item.iconBg }]}
-            >
-              {item.customIcon ? item.customIcon : (
+            <View style={[styles.iconCircle, { backgroundColor: item.iconBg }]}>
+              {item.customIcon ? (
+                item.customIcon
+              ) : (
                 <Feather name={item.icon!} size={16} color={item.iconColor} />
               )}
             </View>
@@ -61,10 +69,7 @@ function GroupedCard({
           </Pressable>
           {idx < items.length - 1 && (
             <View
-              style={[
-                styles.rowDivider,
-                { backgroundColor: theme.border },
-              ]}
+              style={[styles.rowDivider, { backgroundColor: theme.border }]}
             />
           )}
         </React.Fragment>
@@ -75,6 +80,7 @@ function GroupedCard({
 
 export default function AboutScreen() {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const navigation = useNavigation();
 
   const appVersion =
@@ -98,22 +104,22 @@ export default function AboutScreen() {
   const communityItems: RowItem[] = [
     {
       icon: "mail",
-      iconColor: theme.primary,
-      iconBg: `${theme.primary}14`,
+      iconColor: accent,
+      iconBg: `${accent}14`,
       label: "Send Feedback",
       onPress: sendFeedback,
     },
     {
-      customIcon: <XIcon size={16} color="#1A1A2E" />,
-      iconColor: "#1A1A2E",
-      iconBg: "#F1F5F9",
+      customIcon: <XIcon size={16} color={theme.text} />,
+      iconColor: theme.text,
+      iconBg: theme.backgroundTertiary,
       label: "Follow on X",
       onPress: followOnX,
     },
     {
       icon: "share-2",
-      iconColor: "#10B981",
-      iconBg: "#ECFDF5",
+      iconColor: theme.success,
+      iconBg: getColorWithAlpha(theme.success, 0.12),
       label: "Share App",
       onPress: shareApp,
     },
@@ -122,15 +128,15 @@ export default function AboutScreen() {
   const legalItems: RowItem[] = [
     {
       icon: "file-text",
-      iconColor: "#64748B",
-      iconBg: "#F1F5F9",
+      iconColor: theme.textSecondary,
+      iconBg: theme.backgroundTertiary,
       label: "Terms of Service",
       onPress: () => navigation.navigate("Terms" as never),
     },
     {
       icon: "shield",
-      iconColor: "#64748B",
-      iconBg: "#F1F5F9",
+      iconColor: theme.textSecondary,
+      iconBg: theme.backgroundTertiary,
       label: "Privacy Policy",
       onPress: () => navigation.navigate("Privacy" as never),
     },

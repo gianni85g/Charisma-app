@@ -1,12 +1,23 @@
-import { View, Pressable, StyleSheet, LayoutAnimation, Platform, UIManager } from "react-native";
+import {
+  View,
+  Pressable,
+  StyleSheet,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+} from "react-native";
 import { useEffect, useRef } from "react";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 
-if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
+if (
+  Platform.OS === "android" &&
+  UIManager.setLayoutAnimationEnabledExperimental
+) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
@@ -19,8 +30,16 @@ interface AccordionItemProps {
   onToggle: () => void;
 }
 
-export function AccordionItem({ index, title, summary, fullContent, isExpanded, onToggle }: AccordionItemProps) {
+export function AccordionItem({
+  index,
+  title,
+  summary,
+  fullContent,
+  isExpanded,
+  onToggle,
+}: AccordionItemProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const isFirstRender = useRef(true);
 
   useEffect(() => {
@@ -28,7 +47,9 @@ export function AccordionItem({ index, title, summary, fullContent, isExpanded, 
       isFirstRender.current = false;
       return;
     }
-    LayoutAnimation.configureNext(LayoutAnimation.create(250, "easeInEaseOut", "opacity"));
+    LayoutAnimation.configureNext(
+      LayoutAnimation.create(250, "easeInEaseOut", "opacity"),
+    );
   }, [isExpanded]);
 
   return (
@@ -38,18 +59,32 @@ export function AccordionItem({ index, title, summary, fullContent, isExpanded, 
         styles.card,
         {
           backgroundColor: theme.backgroundDefault,
-          borderColor: isExpanded ? getColorWithAlpha(theme.primary, 0.35) : theme.border,
+          borderColor: isExpanded
+            ? getColorWithAlpha(accent, 0.35)
+            : theme.border,
           borderWidth: isExpanded ? 1.5 : 1,
         },
       ]}
     >
       <View style={styles.header}>
-        <View style={[styles.badge, { borderColor: getColorWithAlpha(theme.primary, 0.3) }]}>
-          <ThemedText style={[styles.badgeText, { color: theme.primary }]}>{index + 1}</ThemedText>
+        <View
+          style={[
+            styles.badge,
+            { borderColor: getColorWithAlpha(accent, 0.3) },
+          ]}
+        >
+          <ThemedText style={[styles.badgeText, { color: accent }]}>
+            {index + 1}
+          </ThemedText>
         </View>
         <View style={styles.headerText}>
-          <ThemedText style={[styles.title, { color: theme.text }]}>{title.toUpperCase()}</ThemedText>
-          <ThemedText style={[styles.summary, { color: theme.textSecondary }]} numberOfLines={isExpanded ? undefined : 2}>
+          <ThemedText style={[styles.title, { color: theme.text }]}>
+            {title.toUpperCase()}
+          </ThemedText>
+          <ThemedText
+            style={[styles.summary, { color: theme.textSecondary }]}
+            numberOfLines={isExpanded ? undefined : 2}
+          >
             {summary}
           </ThemedText>
         </View>
@@ -60,8 +95,12 @@ export function AccordionItem({ index, title, summary, fullContent, isExpanded, 
         />
       </View>
       {isExpanded ? (
-        <View style={[styles.expandedContent, { borderTopColor: theme.border }]}>
-          <ThemedText style={[styles.fullText, { color: theme.text }]}>{fullContent}</ThemedText>
+        <View
+          style={[styles.expandedContent, { borderTopColor: theme.border }]}
+        >
+          <ThemedText style={[styles.fullText, { color: theme.text }]}>
+            {fullContent}
+          </ThemedText>
         </View>
       ) : null}
     </Pressable>

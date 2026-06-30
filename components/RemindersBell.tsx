@@ -3,6 +3,7 @@ import { Pressable, View, StyleSheet } from "react-native";
 import { Feather } from "@expo/vector-icons";
 
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { useApp } from "@/context/AppContext";
 import { anyReminderEnabled } from "@/logic/reminders/reminderService";
 
@@ -12,6 +13,7 @@ interface RemindersBellProps {
 
 export function RemindersBell({ onPress }: RemindersBellProps) {
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const { reminderSettings } = useApp();
   const active = anyReminderEnabled(reminderSettings);
 
@@ -29,13 +31,13 @@ export function RemindersBell({ onPress }: RemindersBellProps) {
         <Feather
           name="bell"
           size={22}
-          color={active ? theme.primary : theme.textSecondary}
+          color={active ? accent : theme.textSecondary}
         />
         {active ? (
           <View
             style={[
               styles.dot,
-              { backgroundColor: theme.primary, borderColor: theme.background },
+              { backgroundColor: accent, borderColor: theme.background },
             ]}
           />
         ) : null}

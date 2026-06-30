@@ -1,10 +1,12 @@
 import { Colors } from "@/constants/theme";
-import { useColorScheme } from "@/hooks/useColorScheme";
+import { useThemeMode } from "@/context/ThemeModeContext";
 
+// Reads the RESOLVED scheme from ThemeModeContext (respects the in-app
+// Light/Dark/System preference), so every consumer follows the user's choice.
 export function useTheme() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
-  const theme = Colors[colorScheme ?? "light"];
+  const { scheme } = useThemeMode();
+  const isDark = scheme === "dark";
+  const theme = Colors[scheme];
 
   return {
     theme,

@@ -9,6 +9,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/Button";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
+import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { MainTabParamList } from "@/navigation/MainTabNavigator";
@@ -56,17 +57,17 @@ const ROWS: GuideRow[] = [
 ];
 
 export default function HowItWorksScreen() {
-  const navigation =
-    useNavigation<BottomTabNavigationProp<MainTabParamList>>();
+  const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
   const { theme } = useTheme();
+  const accent = useCurrentAccent();
   const { requestTourReplay } = useApp();
 
   const handleReplay = () => {
     requestTourReplay();
     // Switch to the Home tab — HomeScreen consumes the request and runs the tour.
-    navigation.getParent<BottomTabNavigationProp<MainTabParamList>>()?.navigate(
-      "HomeTab",
-    );
+    navigation
+      .getParent<BottomTabNavigationProp<MainTabParamList>>()
+      ?.navigate("HomeTab");
   };
 
   return (
@@ -92,10 +93,10 @@ export default function HowItWorksScreen() {
               <View
                 style={[
                   styles.stepBadge,
-                  { backgroundColor: getColorWithAlpha(theme.primary, 0.12) },
+                  { backgroundColor: getColorWithAlpha(accent, 0.12) },
                 ]}
               >
-                <ThemedText style={[styles.stepNum, { color: theme.primary }]}>
+                <ThemedText style={[styles.stepNum, { color: accent }]}>
                   {i + 1}
                 </ThemedText>
               </View>
@@ -105,7 +106,7 @@ export default function HowItWorksScreen() {
                   { backgroundColor: theme.backgroundSecondary },
                 ]}
               >
-                <Feather name={row.icon} size={18} color={theme.primary} />
+                <Feather name={row.icon} size={18} color={accent} />
               </View>
               <View style={styles.rowContent}>
                 <ThemedText style={[styles.rowTitle, { color: theme.text }]}>
@@ -124,15 +125,17 @@ export default function HowItWorksScreen() {
         <View
           style={[
             styles.afterCard,
-            { backgroundColor: getColorWithAlpha(theme.primary, 0.06) },
+            { backgroundColor: getColorWithAlpha(accent, 0.06) },
           ]}
         >
           <ThemedText style={[styles.afterTitle, { color: theme.text }]}>
             After a lesson
           </ThemedText>
-          <ThemedText style={[styles.afterBody, { color: theme.textSecondary }]}>
-            You may unlock a tool, tomorrow&rsquo;s lesson opens, and your streak
-            and progress update.
+          <ThemedText
+            style={[styles.afterBody, { color: theme.textSecondary }]}
+          >
+            You may unlock a tool, tomorrow&rsquo;s lesson opens, and your
+            streak and progress update.
           </ThemedText>
         </View>
 
