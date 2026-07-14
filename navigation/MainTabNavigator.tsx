@@ -10,6 +10,7 @@ import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
 import ProgressStackNavigator from "@/navigation/ProgressStackNavigator";
 import ToolkitStackNavigator from "@/navigation/ToolkitStackNavigator";
 import { useTheme } from "@/hooks/useTheme";
+import { useApp } from "@/context/AppContext";
 
 export type MainTabParamList = {
   HomeTab: undefined;
@@ -37,6 +38,8 @@ function shouldHideTabBar(route: any) {
 
 export default function MainTabNavigator() {
   const { theme, isDark } = useTheme();
+  const { unseenToolIds } = useApp();
+  const unseenToolCount = unseenToolIds.length;
 
   return (
     <Tab.Navigator
@@ -47,7 +50,6 @@ export default function MainTabNavigator() {
         headerShown: false,
       }}
     >
-
       {/* ---------------------------------------------
           HOME TAB (with dynamic tabBarStyle override)
       ---------------------------------------------- */}
@@ -89,6 +91,13 @@ export default function MainTabNavigator() {
         component={ToolkitStackNavigator}
         options={{
           title: "Toolkit",
+          // "New tool" signal — shows the count of tools unlocked but not yet
+          // seen; cleared when the user opens the Toolkit screen (§11).
+          tabBarBadge: unseenToolCount > 0 ? unseenToolCount : undefined,
+          tabBarBadgeStyle: {
+            backgroundColor: theme.tabIconSelected,
+            color: "#fff",
+          },
           tabBarIcon: ({ color, size }) => (
             <Feather name="box" size={size} color={color} />
           ),
@@ -122,7 +131,6 @@ export default function MainTabNavigator() {
           ),
         }}
       />
-
     </Tab.Navigator>
   );
 }

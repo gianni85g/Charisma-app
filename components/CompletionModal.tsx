@@ -20,10 +20,6 @@ interface CompletionModalProps {
   // The day's self-rated lift (before → after, §7.5). Shown only on a real lift
   // (after > before); omitted on flat/down days so the celebration stays positive.
   lift?: { before: number; after: number };
-  // Bonus tool unlocked alongside the habit (§11). Optional — only set when the
-  // lesson grants a tool. Surfaces "added to your Toolkit" + a View Toolkit CTA.
-  toolNote?: string;
-  onViewToolkit?: () => void;
   onContinue: () => void;
 }
 
@@ -36,8 +32,6 @@ export function CompletionModal({
   isFinalDay,
   charismaTitle,
   lift,
-  toolNote,
-  onViewToolkit,
   onContinue,
 }: CompletionModalProps) {
   const { theme } = useTheme();
@@ -190,41 +184,7 @@ export function CompletionModal({
                 </View>
               ) : null}
 
-              {toolNote ? (
-                <View
-                  style={[
-                    styles.toolNote,
-                    { backgroundColor: getColorWithAlpha(accent, 0.1) },
-                  ]}
-                >
-                  <Feather name="wind" size={14} color={accent} />
-                  <ThemedText style={[styles.toolNoteText, { color: accent }]}>
-                    {toolNote}
-                  </ThemedText>
-                </View>
-              ) : null}
-
               <View style={styles.buttonContainer}>
-                {onViewToolkit ? (
-                  <Pressable
-                    style={[
-                      styles.secondaryButton,
-                      { borderColor: theme.border },
-                    ]}
-                    onPress={onViewToolkit}
-                    accessibilityRole="button"
-                    accessibilityLabel="View Toolkit"
-                  >
-                    <ThemedText
-                      style={[
-                        styles.secondaryButtonText,
-                        { color: theme.text },
-                      ]}
-                    >
-                      View Toolkit
-                    </ThemedText>
-                  </Pressable>
-                ) : null}
                 <Button title="Continue" onPress={onContinue} />
               </View>
             </>
@@ -324,15 +284,6 @@ const styles = StyleSheet.create({
     width: "100%",
     gap: Spacing.md,
   },
-  toolNote: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: BorderRadius.medium,
-  },
-  toolNoteText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
   liftChip: {
     flexDirection: "row",
     alignItems: "center",
@@ -342,16 +293,4 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium,
   },
   liftText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
-  secondaryButton: {
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
-    borderRadius: BorderRadius.medium,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-  },
-  secondaryButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
-  },
 });

@@ -7,10 +7,14 @@ import {
   unlockTool,
   isUnlocked,
   clearToolkit,
+  loadUnseenTools,
+  addUnseenTool,
+  clearUnseenTools,
 } from "@/logic/toolkit";
 import { getLessonTool, getToolById, getToolStatuses } from "@/data/tools";
 
 const TOOLKIT_KEY = "charisma30_toolkit";
+const UNSEEN_KEY = "charisma30_toolkitUnseen";
 
 describe("toolkit persistence", () => {
   beforeEach(async () => {
@@ -51,8 +55,52 @@ describe("toolkit persistence", () => {
   });
 
   it("filters non-string entries defensively", async () => {
-    await AsyncStorage.setItem(TOOLKIT_KEY, JSON.stringify(["ok", 1, null, "two"]));
+    await AsyncStorage.setItem(
+      TOOLKIT_KEY,
+      JSON.stringify(["ok", 1, null, "two"]),
+    );
     expect(await loadToolkit()).toEqual(["ok", "two"]);
+  });
+});
+
+describe("unseen tools (the 'new tool' badge)", () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  it("returns [] when nothing is stored", async () => {
+    expect(await loadUnseenTools()).toEqual([]);
+  });
+
+  it("addUnseenTool adds an id and is idempotent", async () => {
+    expect(await addUnseenTool("presence_reset")).toEqual(["presence_reset"]);
+    expect(await addUnseenTool("presence_reset")).toEqual(["presence_reset"]); // no dup
+    expect(await loadUnseenTools()).toEqual(["presence_reset"]);
+  });
+
+  it("accumulates multiple unseen tools in order", async () => {
+    await addUnseenTool("a");
+    await addUnseenTool("b");
+    expect(await loadUnseenTools()).toEqual(["a", "b"]);
+  });
+
+  it("clearUnseenTools empties the set", async () => {
+    await addUnseenTool("presence_reset");
+    await clearUnseenTools();
+    expect(await loadUnseenTools()).toEqual([]);
+  });
+
+  it("clearToolkit also wipes the unseen set", async () => {
+    await unlockTool("presence_reset");
+    await addUnseenTool("presence_reset");
+    await clearToolkit();
+    expect(await loadToolkit()).toEqual([]);
+    expect(await loadUnseenTools()).toEqual([]);
+  });
+
+  it("falls back to [] on malformed json", async () => {
+    await AsyncStorage.setItem(UNSEEN_KEY, "{not json");
+    expect(await loadUnseenTools()).toEqual([]);
   });
 });
 
@@ -91,7 +139,10 @@ describe("tool catalog", () => {
 describe("getToolStatuses (discovery)", () => {
   it("at Day 0 both tools are locked, sorted by unlock day", () => {
     const s = getToolStatuses([]);
-    expect(s.map((x) => x.tool.id)).toEqual(["presence_reset", "grounding_reset"]);
+    expect(s.map((x) => x.tool.id)).toEqual([
+      "presence_reset",
+      "grounding_reset",
+    ]);
     expect(s.map((x) => x.unlockDay)).toEqual([1, 5]);
     expect(s.every((x) => !x.unlocked)).toBe(true);
   });
@@ -113,7 +164,10 @@ describe("getToolStatuses (discovery)", () => {
 
   it("a stored toolkit id unlocks even if the day isn't in completedDays", () => {
     const byId = Object.fromEntries(
-      getToolStatuses([], ["grounding_reset"]).map((x) => [x.tool.id, x.unlocked]),
+      getToolStatuses([], ["grounding_reset"]).map((x) => [
+        x.tool.id,
+        x.unlocked,
+      ]),
     );
     expect(byId.grounding_reset).toBe(true);
     expect(byId.presence_reset).toBe(false);
