@@ -1,9 +1,8 @@
-import { Modal, View, StyleSheet, Pressable } from "react-native";
+import { Modal, View, StyleSheet, Pressable, ScrollView } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Button } from "./Button";
 import { getColorWithAlpha } from "@/utils/color";
@@ -20,10 +19,6 @@ interface CompletionModalProps {
   // The day's self-rated lift (before → after, §7.5). Shown only on a real lift
   // (after > before); omitted on flat/down days so the celebration stays positive.
   lift?: { before: number; after: number };
-  // Bonus tool unlocked alongside the habit (§11). Optional — only set when the
-  // lesson grants a tool. Surfaces "added to your Toolkit" + a View Toolkit CTA.
-  toolNote?: string;
-  onViewToolkit?: () => void;
   onContinue: () => void;
 }
 
@@ -36,13 +31,10 @@ export function CompletionModal({
   isFinalDay,
   charismaTitle,
   lift,
-  toolNote,
-  onViewToolkit,
   onContinue,
 }: CompletionModalProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
-  const insets = useSafeAreaInsets();
   const quote =
     QUOTES_ARCHIVE[Math.floor(Math.random() * QUOTES_ARCHIVE.length)];
 
@@ -54,181 +46,153 @@ export function CompletionModal({
       onRequestClose={onContinue}
     >
       <View style={styles.overlay}>
-        <View
-          style={[
-            styles.content,
-            {
-              backgroundColor: theme.background,
-              paddingTop: insets.top + Spacing.xl,
-              paddingBottom: insets.bottom + Spacing.xl,
-            },
-          ]}
-        >
+        <View style={[styles.content, { backgroundColor: theme.background }]}>
           <Pressable style={styles.closeButton} onPress={onContinue}>
             <Feather name="x" size={24} color={theme.text} />
           </Pressable>
 
-          {isFinalDay ? (
-            <>
-              <View
-                style={[
-                  styles.iconContainer,
-                  { backgroundColor: accent + "20" },
-                ]}
-              >
-                <Feather name="award" size={48} color={accent} />
-              </View>
-
-              <ThemedText type="h1" style={styles.title}>
-                You did it
-              </ThemedText>
-
-              <ThemedText
-                style={[styles.streak, { color: theme.textSecondary }]}
-              >
-                Your 30-day journey is complete.
-              </ThemedText>
-
-              {charismaTitle ? (
-                <ThemedText style={[styles.skillMessage, { color: accent }]}>
-                  You are now {charismaTitle}
-                </ThemedText>
-              ) : null}
-
-              <ThemedText
-                style={[styles.quote, { color: theme.textSecondary }]}
-              >
-                You set out to stop performing charisma and start living it. The
-                practice is yours now.
-              </ThemedText>
-
-              <View style={styles.buttonContainer}>
-                <Button title="Continue" onPress={onContinue} />
-              </View>
-            </>
-          ) : (
-            <>
-              <View
-                style={[
-                  styles.iconContainer,
-                  { backgroundColor: theme.success + "20" },
-                ]}
-              >
-                <Feather name="check" size={48} color={theme.success} />
-              </View>
-
-              <ThemedText type="h1" style={styles.title}>
-                Day {day} Complete!
-              </ThemedText>
-
-              <ThemedText
-                style={[styles.streak, { color: theme.textSecondary }]}
-              >
-                Daily practices added.
-              </ThemedText>
-
-              {skillName ? (
-                <ThemedText style={[styles.skillMessage, { color: accent }]}>
-                  You trained: {skillName}
-                </ThemedText>
-              ) : null}
-
-              {identityFrame ? (
-                <View style={styles.identityBlock}>
-                  <ThemedText
-                    style={[
-                      styles.identityLabel,
-                      { color: theme.textSecondary },
-                    ]}
-                  >
-                    WHO YOU ARE BECOMING
-                  </ThemedText>
-                  <ThemedText
-                    style={[styles.identityText, { color: theme.text }]}
-                  >
-                    {identityFrame}
-                  </ThemedText>
+          {/* Scrollable body — the card is height-capped (see styles.content),
+              so on small screens or content-heavy days the middle scrolls
+              instead of pushing the pinned Continue button off-screen. */}
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.scrollBody}
+            showsVerticalScrollIndicator={false}
+          >
+            {isFinalDay ? (
+              <>
+                <View
+                  style={[
+                    styles.iconContainer,
+                    { backgroundColor: accent + "20" },
+                  ]}
+                >
+                  <Feather name="award" size={48} color={accent} />
                 </View>
-              ) : (
+
+                <ThemedText type="h1" style={styles.title}>
+                  You did it
+                </ThemedText>
+
+                <ThemedText
+                  style={[styles.streak, { color: theme.textSecondary }]}
+                >
+                  Your 30-day journey is complete.
+                </ThemedText>
+
+                {charismaTitle ? (
+                  <ThemedText style={[styles.skillMessage, { color: accent }]}>
+                    You are now {charismaTitle}
+                  </ThemedText>
+                ) : null}
+
                 <ThemedText
                   style={[styles.quote, { color: theme.textSecondary }]}
                 >
-                  "{quote}"
+                  You set out to stop performing charisma and start living it.
+                  The practice is yours now.
                 </ThemedText>
-              )}
-
-              {lift && lift.after > lift.before ? (
+              </>
+            ) : (
+              <>
                 <View
                   style={[
-                    styles.liftChip,
-                    { backgroundColor: getColorWithAlpha(theme.success, 0.12) },
+                    styles.iconContainer,
+                    { backgroundColor: theme.success + "20" },
                   ]}
                 >
-                  <Feather name="trending-up" size={14} color={theme.success} />
-                  <ThemedText
-                    style={[styles.liftText, { color: theme.success }]}
-                  >
-                    You felt {lift.before} → {lift.after} today · +
-                    {lift.after - lift.before}
-                  </ThemedText>
+                  <Feather name="check" size={48} color={theme.success} />
                 </View>
-              ) : null}
 
-              {nextLesson ? (
-                <View style={[styles.teaser, { borderColor: theme.border }]}>
-                  <ThemedText
-                    style={[styles.teaserLabel, { color: theme.textSecondary }]}
-                  >
-                    UP NEXT · DAY {nextLesson.day}
-                  </ThemedText>
-                  <ThemedText
-                    style={[styles.teaserTitle, { color: theme.text }]}
-                    numberOfLines={2}
-                  >
-                    {nextLesson.title}
-                  </ThemedText>
-                </View>
-              ) : null}
+                <ThemedText type="h1" style={styles.title}>
+                  Day {day} Complete!
+                </ThemedText>
 
-              {toolNote ? (
-                <View
-                  style={[
-                    styles.toolNote,
-                    { backgroundColor: getColorWithAlpha(accent, 0.1) },
-                  ]}
+                <ThemedText
+                  style={[styles.streak, { color: theme.textSecondary }]}
                 >
-                  <Feather name="wind" size={14} color={accent} />
-                  <ThemedText style={[styles.toolNoteText, { color: accent }]}>
-                    {toolNote}
-                  </ThemedText>
-                </View>
-              ) : null}
+                  Daily practices added.
+                </ThemedText>
 
-              <View style={styles.buttonContainer}>
-                {onViewToolkit ? (
-                  <Pressable
-                    style={[
-                      styles.secondaryButton,
-                      { borderColor: theme.border },
-                    ]}
-                    onPress={onViewToolkit}
-                    accessibilityRole="button"
-                    accessibilityLabel="View Toolkit"
-                  >
+                {skillName ? (
+                  <ThemedText style={[styles.skillMessage, { color: accent }]}>
+                    You trained: {skillName}
+                  </ThemedText>
+                ) : null}
+
+                {identityFrame ? (
+                  <View style={styles.identityBlock}>
                     <ThemedText
                       style={[
-                        styles.secondaryButtonText,
-                        { color: theme.text },
+                        styles.identityLabel,
+                        { color: theme.textSecondary },
                       ]}
                     >
-                      View Toolkit
+                      WHO YOU ARE BECOMING
                     </ThemedText>
-                  </Pressable>
+                    <ThemedText
+                      style={[styles.identityText, { color: theme.text }]}
+                    >
+                      {identityFrame}
+                    </ThemedText>
+                  </View>
+                ) : (
+                  <ThemedText
+                    style={[styles.quote, { color: theme.textSecondary }]}
+                  >
+                    "{quote}"
+                  </ThemedText>
+                )}
+
+                {lift && lift.after > lift.before ? (
+                  <View
+                    style={[
+                      styles.liftChip,
+                      {
+                        backgroundColor: getColorWithAlpha(theme.success, 0.12),
+                      },
+                    ]}
+                  >
+                    <Feather
+                      name="trending-up"
+                      size={14}
+                      color={theme.success}
+                    />
+                    <ThemedText
+                      style={[styles.liftText, { color: theme.success }]}
+                    >
+                      You felt {lift.before} → {lift.after} today · +
+                      {lift.after - lift.before}
+                    </ThemedText>
+                  </View>
                 ) : null}
-                <Button title="Continue" onPress={onContinue} />
-              </View>
-            </>
-          )}
+
+                {nextLesson ? (
+                  <View style={[styles.teaser, { borderColor: theme.border }]}>
+                    <ThemedText
+                      style={[
+                        styles.teaserLabel,
+                        { color: theme.textSecondary },
+                      ]}
+                    >
+                      UP NEXT · DAY {nextLesson.day}
+                    </ThemedText>
+                    <ThemedText
+                      style={[styles.teaserTitle, { color: theme.text }]}
+                      numberOfLines={2}
+                    >
+                      {nextLesson.title}
+                    </ThemedText>
+                  </View>
+                ) : null}
+              </>
+            )}
+          </ScrollView>
+
+          {/* Pinned footer — always visible regardless of body height. */}
+          <View style={styles.footer}>
+            <Button title="Continue" onPress={onContinue} />
+          </View>
         </View>
       </View>
     </Modal>
@@ -246,10 +210,29 @@ const styles = StyleSheet.create({
   content: {
     width: "100%",
     maxWidth: 400,
+    // Cap the dialog so it never exceeds the viewport; the body scrolls inside.
+    maxHeight: "90%",
     borderRadius: BorderRadius.large,
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl,
+    paddingTop: Spacing.lg,
+    paddingBottom: Spacing.lg,
+    overflow: "hidden",
+  },
+  scroll: {
+    // flexShrink lets the ScrollView give up space to the pinned footer and
+    // scroll its overflow, instead of forcing the card past the height cap.
+    flexShrink: 1,
+    alignSelf: "stretch",
+  },
+  scrollBody: {
     alignItems: "center",
     gap: Spacing.lg,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.md,
+  },
+  footer: {
+    alignSelf: "stretch",
+    paddingTop: Spacing.md,
   },
   closeButton: {
     position: "absolute",
@@ -320,19 +303,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textAlign: "center",
   },
-  buttonContainer: {
-    width: "100%",
-    gap: Spacing.md,
-  },
-  toolNote: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: BorderRadius.medium,
-  },
-  toolNoteText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
   liftChip: {
     flexDirection: "row",
     alignItems: "center",
@@ -342,16 +312,4 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium,
   },
   liftText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
-  secondaryButton: {
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
-    borderRadius: BorderRadius.medium,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-  },
-  secondaryButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
-  },
 });

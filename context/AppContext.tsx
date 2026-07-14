@@ -35,10 +35,7 @@ import {
   toggleHabitAndClaimReward,
 } from "@/logic/habits/habitStorage";
 
-import {
-  isHabitExpired,
-  getTodayString,
-} from "@/logic/habits/habitUtils";
+import { isHabitExpired, getTodayString } from "@/logic/habits/habitUtils";
 
 import { activateLessonHabits } from "@/logic/habits/habitActivation";
 import type { ActiveHabit } from "@/data/habits/types";
@@ -48,7 +45,13 @@ import { resolveInitialTourSeen } from "@/utils/coachMark";
 import { advanceDayForDate } from "@/logic/dayRollover";
 import { clearAllLessonStepKeys } from "@/logic/lessonSteps";
 import { clearAllLessonBoardKeys } from "@/logic/lessonBoard";
-import { clearToolkit } from "@/logic/toolkit";
+import {
+  clearToolkit,
+  unlockTool,
+  addUnseenTool,
+  loadUnseenTools,
+  clearUnseenTools,
+} from "@/logic/toolkit";
 import { calculateCalendarStreak } from "@/logic/streak";
 import { evaluateDayStatus } from "@/logic/dailyEvaluation";
 import {
@@ -181,11 +184,20 @@ interface AppContextType {
 
   resetProgress: () => void;
 
+  // Charisma Tools "new tool" signal (§11). Ids of tools unlocked but not yet
+  // seen in the Toolkit screen — drives the badge on the Toolkit tab.
+  unseenToolIds: string[];
+  // Unlock a tool AND flag it as new (called on lesson claim). Additive: does
+  // not touch completeDay / scoring / habit activation.
+  noteToolUnlocked: (id: string) => Promise<void>;
+  // Clear the "new tool" badge — called when the Toolkit screen is opened.
+  markToolkitSeen: () => Promise<void>;
+
   reminderSettings: ReminderSettings;
   reminderPermissionDenied: boolean;
   updateReminder: (
     kind: ReminderKind,
-    partial: Partial<ReminderConfig>
+    partial: Partial<ReminderConfig>,
   ) => Promise<{ ok: boolean; permissionDenied?: boolean }>;
   refreshReminderSchedules: () => Promise<void>;
 }
@@ -201,8 +213,7 @@ const ONBOARDING_KEY = "charisma30_onboarding";
 const TOUR_SEEN_KEY = "charisma30_tourSeen";
 // One-time §5.2 migration marker — merge of the legacy
 // "charisma30_completedLessons" record into userProgress.completedDays.
-const COMPLETED_LESSONS_MIGRATED_KEY =
-  "charisma30_completedLessonsMigrated_v1";
+const COMPLETED_LESSONS_MIGRATED_KEY = "charisma30_completedLessonsMigrated_v1";
 
 const initialProgress: UserProgress = {
   completedDays: [],
@@ -222,13 +233,14 @@ const initialProgress: UserProgress = {
 export function AppProvider({ children }: { children: ReactNode }) {
   const [userProgress, setUserProgress] =
     useState<UserProgress>(initialProgress);
-  const [hasCompletedOnboarding, setHasCompletedOnboarding] =
-    useState(false);
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
   // null until the stored flag is read on boot (prevents the tour flashing for
   // a returning user before the "true" value loads).
   const [tourSeen, setTourSeen] = useState<boolean | null>(null);
   // Transient: a request (e.g. from the How it works guide) to replay the tour.
   const [tourReplayRequested, setTourReplayRequested] = useState(false);
+  // Ids of tools unlocked but not yet seen in the Toolkit screen (§11 badge).
+  const [unseenToolIds, setUnseenToolIds] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const [todayKey, setTodayKey] = useState(getTodayString());
@@ -250,7 +262,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const scoreChainRef = useRef<Promise<unknown>>(Promise.resolve());
 
   const [reminderSettings, setReminderSettings] = useState<ReminderSettings>(
-    DEFAULT_REMINDER_SETTINGS
+    DEFAULT_REMINDER_SETTINGS,
   );
   const [reminderPermissionDenied, setReminderPermissionDenied] =
     useState(false);
@@ -259,7 +271,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Always-current snapshot of settings to avoid stale-closure races when
   // multiple updateReminder calls overlap.
   const reminderSettingsRef = useRef<ReminderSettings>(
-    DEFAULT_REMINDER_SETTINGS
+    DEFAULT_REMINDER_SETTINGS,
   );
   // Serialize updateReminder calls so concurrent toggles can't clobber each
   // other.
@@ -274,6 +286,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     loadUserProgress();
     loadOnboardingState();
     loadTourSeenState();
+    loadUnseenTools().then(setUnseenToolIds);
     enqueueScoreTask(refreshScoreFromStorage);
     reloadHabits().then(() => {
       runDailyEvaluation();
@@ -629,11 +642,29 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const requestTourReplay = () => setTourReplayRequested(true);
   const clearTourReplay = () => setTourReplayRequested(false);
 
+  // Unlock a tool and flag it as new so the Toolkit tab shows a badge until the
+  // user opens the Toolkit screen. Persisted so the badge survives relaunch.
+  const noteToolUnlocked = async (id: string) => {
+    await unlockTool(id);
+    const next = await addUnseenTool(id);
+    setUnseenToolIds(next);
+  };
+
+  const markToolkitSeen = async () => {
+    setUnseenToolIds([]); // clear the badge immediately, even if the write lags
+    try {
+      await clearUnseenTools();
+    } catch {
+      // best-effort; worst case the badge reappears next launch
+    }
+  };
+
   const resetProgress = async () => {
     setUserProgress(initialProgress);
     setHasCompletedOnboarding(false);
     setTourSeen(false); // known-not-seen so the tour runs again after re-onboarding
     setTourReplayRequested(false); // drop any pending replay so reset can't fire a surprise tour
+    setUnseenToolIds([]); // clearToolkit() below wipes the stored unseen set too
 
     await saveActiveHabits([]);
     await enqueueScoreTask(async () => {
@@ -692,7 +723,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       try {
         await applyReminderSchedules(
           reminderSettingsRef.current,
-          buildScheduleContext()
+          buildScheduleContext(),
         );
       } catch {
         // ignore on unsupported platforms
@@ -702,7 +733,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const updateReminder = (
     kind: ReminderKind,
-    partial: Partial<ReminderConfig>
+    partial: Partial<ReminderConfig>,
   ): Promise<{ ok: boolean; permissionDenied?: boolean }> => {
     const run = async (): Promise<{
       ok: boolean;
@@ -792,6 +823,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         requestTourReplay,
         clearTourReplay,
         resetProgress,
+        unseenToolIds,
+        noteToolUnlocked,
+        markToolkitSeen,
         reminderSettings,
         reminderPermissionDenied,
         updateReminder,

@@ -6,6 +6,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { CompletionModal } from "@/components/CompletionModal";
+import { ToolUnlockModal } from "@/components/ToolUnlockModal";
 import { WhyThisWorks } from "@/components/WhyThisWorks";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
@@ -17,7 +18,6 @@ import { useApp } from "@/context/AppContext";
 import { getCharismaTitle } from "@/logic/charismaPoints";
 import { getLessonHabits } from "@/logic/habits/habitActivation";
 import { getLessonTool } from "@/data/tools";
-import { unlockTool } from "@/logic/toolkit";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
@@ -86,7 +86,10 @@ function RatingRow({
             accessibilityLabel={`Rate ${n} of 5`}
           >
             <ThemedText
-              style={[styles.ratingNum, { color: sel ? "#fff" : theme.textSecondary }]}
+              style={[
+                styles.ratingNum,
+                { color: sel ? "#fff" : theme.textSecondary },
+              ]}
             >
               {n}
             </ThemedText>
@@ -163,10 +166,17 @@ export function LessonJourney({
 }: LessonJourneyProps) {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
-  const { completeDay, charismaLevel, lessons, userProgress } = useApp();
+  const {
+    completeDay,
+    charismaLevel,
+    lessons,
+    userProgress,
+    noteToolUnlocked,
+  } = useApp();
   const { board, update } = useLessonBoardState(lesson.day);
   const [open, setOpen] = useState<OpenState>(null);
   const [showCompletion, setShowCompletion] = useState(false);
+  const [showToolUnlock, setShowToolUnlock] = useState(false);
   const [isClaiming, setIsClaiming] = useState(false);
   const hasNavigatedRef = useRef(false);
 
@@ -185,18 +195,27 @@ export function LessonJourney({
   // never re-claimed. See §1c.
   const isAlreadyCompleted = userProgress.completedDays.includes(lesson.day);
   const effectiveBoard = isAlreadyCompleted
-    ? { ...board, cardsDone: true, quizDone: true, watched: true, rewardClaimed: true }
+    ? {
+        ...board,
+        cardsDone: true,
+        quizDone: true,
+        watched: true,
+        rewardClaimed: true,
+      }
     : board;
 
-  const learnDone = isAlreadyCompleted || isLearnDone(completedSteps, totalSteps);
+  const learnDone =
+    isAlreadyCompleted || isLearnDone(completedSteps, totalSteps);
   const coreDone = isCoreDone(learnDone, effectiveBoard);
   const doneCount = boardDoneCount(learnDone, effectiveBoard);
-  const readyToClaim = isAlreadyCompleted || isReadyToClaim(learnDone, effectiveBoard);
+  const readyToClaim =
+    isAlreadyCompleted || isReadyToClaim(learnDone, effectiveBoard);
   const learnCount = isAlreadyCompleted
     ? totalSteps
     : Math.min(completedSteps.length, totalSteps);
 
-  const stepDone = (id: number) => isAlreadyCompleted || completedSteps.includes(id);
+  const stepDone = (id: number) =>
+    isAlreadyCompleted || completedSteps.includes(id);
 
   const handleClaim = async () => {
     if (isClaiming || isAlreadyCompleted || board.afterRating == null) return;
@@ -210,9 +229,10 @@ export function LessonJourney({
     setIsClaiming(true);
     try {
       await completeDay(lesson.day);
-      // Additive: save the tool to the toolkit. completeDay (points, streak,
-      // metrics, habit activation) is untouched.
-      if (tool) await unlockTool(tool.id);
+      // Additive: save the tool to the toolkit and flag it as new (drives the
+      // Toolkit-tab badge). completeDay (points, streak, metrics, habit
+      // activation) is untouched.
+      if (tool) await noteToolUnlocked(tool.id);
       update({ rewardClaimed: true });
       hasNavigatedRef.current = false;
       setShowCompletion(true);
@@ -227,14 +247,27 @@ export function LessonJourney({
     if (hasNavigatedRef.current) return;
     hasNavigatedRef.current = true;
     setShowCompletion(false);
+    setShowToolUnlock(false);
     navigation.navigate("Home");
   };
 
-  // "View Toolkit" from the completion modal — switch to the Toolkit tab.
+  // Dismissing the completion modal. If this lesson unlocked a tool, hand off to
+  // the separate tool-unlock announcement instead of leaving straight away; the
+  // tool gets its own moment (§11). Otherwise go home as before.
+  const dismissCompletion = () => {
+    setShowCompletion(false);
+    if (tool) {
+      setShowToolUnlock(true);
+    } else {
+      goHome();
+    }
+  };
+
+  // "View Toolkit" from the tool-unlock modal — switch to the Toolkit tab.
   const viewToolkit = () => {
     if (hasNavigatedRef.current) return;
     hasNavigatedRef.current = true;
-    setShowCompletion(false);
+    setShowToolUnlock(false);
     navigation.getParent()?.navigate("ToolkitTab" as never);
   };
 
@@ -255,19 +288,26 @@ export function LessonJourney({
         <View style={styles.container}>
           {/* HERO */}
           <View
-            style={[styles.hero, { backgroundColor: getColorWithAlpha(mod.accent, 0.08) }]}
+            style={[
+              styles.hero,
+              { backgroundColor: getColorWithAlpha(mod.accent, 0.08) },
+            ]}
           >
             <ThemedText style={[styles.kicker, { color: mod.accent }]}>
               {mod.name.toUpperCase()} · DAY {lesson.day}
             </ThemedText>
             <ThemedText style={styles.title}>{lesson.title}</ThemedText>
             {lesson.description ? (
-              <ThemedText style={[styles.description, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.description, { color: theme.textSecondary }]}
+              >
                 {lesson.description}
               </ThemedText>
             ) : null}
             {lesson.skillName ? (
-              <ThemedText style={[styles.metaLine, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.metaLine, { color: theme.textSecondary }]}
+              >
                 Today's skill:{" "}
                 <ThemedText style={{ color: mod.accent, fontWeight: "700" }}>
                   {lesson.skillName}
@@ -289,11 +329,16 @@ export function LessonJourney({
                 <View
                   style={[
                     styles.progressFill,
-                    { backgroundColor: mod.accent, width: `${(doneCount / 5) * 100}%` },
+                    {
+                      backgroundColor: mod.accent,
+                      width: `${(doneCount / 5) * 100}%`,
+                    },
                   ]}
                 />
               </View>
-              <ThemedText style={[styles.progressText, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.progressText, { color: theme.textSecondary }]}
+              >
                 {doneCount} of 5 complete
               </ThemedText>
             </View>
@@ -311,10 +356,14 @@ export function LessonJourney({
               disabled={isAlreadyCompleted}
             />
             <View style={styles.scaleEnds}>
-              <ThemedText style={[styles.scaleEnd, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.scaleEnd, { color: theme.textSecondary }]}
+              >
                 Tense
               </ThemedText>
-              <ThemedText style={[styles.scaleEnd, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.scaleEnd, { color: theme.textSecondary }]}
+              >
                 Calm
               </ThemedText>
             </View>
@@ -326,14 +375,18 @@ export function LessonJourney({
               <ThemedText style={styles.sectionTitle}>
                 Learn it · {totalSteps} steps
               </ThemedText>
-              <ThemedText style={[styles.sectionCount, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.sectionCount, { color: theme.textSecondary }]}
+              >
                 {learnCount}/{totalSteps}
               </ThemedText>
             </View>
 
             {lesson.introBlocks && lesson.introBlocks.length > 0 ? (
               <View style={{ gap: Spacing.sm, marginBottom: 4 }}>
-                <ThemedText style={[styles.introLabel, { color: theme.textSecondary }]}>
+                <ThemedText
+                  style={[styles.introLabel, { color: theme.textSecondary }]}
+                >
                   Why this works
                 </ThemedText>
                 <WhyThisWorks blocks={lesson.introBlocks} />
@@ -344,12 +397,20 @@ export function LessonJourney({
               <JourneyRow
                 key={step.id}
                 leading={
-                  <ThemedText style={{ fontSize: 15, fontWeight: "700", color: mod.accent }}>
+                  <ThemedText
+                    style={{
+                      fontSize: 15,
+                      fontWeight: "700",
+                      color: mod.accent,
+                    }}
+                  >
                     {i + 1}
                   </ThemedText>
                 }
                 title={step.title}
-                sub={stepDone(step.id) ? "Done · tap to review" : "Tap to start"}
+                sub={
+                  stepDone(step.id) ? "Done · tap to review" : "Tap to start"
+                }
                 done={stepDone(step.id)}
                 accent={mod.accent}
                 onPress={() => setOpen({ kind: "step", index: i })}
@@ -369,7 +430,9 @@ export function LessonJourney({
               onPress={() => setOpen({ kind: "cards" })}
             />
             <JourneyRow
-              leading={<Feather name="check-circle" size={20} color={mod.accent} />}
+              leading={
+                <Feather name="check-circle" size={20} color={mod.accent} />
+              }
               title="Quick quiz"
               sub={
                 effectiveBoard.quizDone && effectiveBoard.quizTotal != null
@@ -388,7 +451,9 @@ export function LessonJourney({
           <View style={styles.section}>
             <ThemedText style={styles.sectionTitle}>Watch</ThemedText>
             <JourneyRow
-              leading={<Feather name="play-circle" size={20} color={mod.accent} />}
+              leading={
+                <Feather name="play-circle" size={20} color={mod.accent} />
+              }
               title="Coach's video"
               sub={effectiveBoard.watched ? "Watched" : "Watch and apply"}
               done={effectiveBoard.watched}
@@ -410,11 +475,15 @@ export function LessonJourney({
             >
               <View style={styles.identityShiftHeader}>
                 <Feather name="refresh-cw" size={16} color={mod.accent} />
-                <ThemedText style={[styles.identityShiftTitle, { color: mod.accent }]}>
+                <ThemedText
+                  style={[styles.identityShiftTitle, { color: mod.accent }]}
+                >
                   Identity Shift
                 </ThemedText>
               </View>
-              <ThemedText style={[styles.identityShiftText, { color: theme.text }]}>
+              <ThemedText
+                style={[styles.identityShiftText, { color: theme.text }]}
+              >
                 {lesson.identityShift}
               </ThemedText>
             </View>
@@ -441,7 +510,8 @@ export function LessonJourney({
                 >
                   <Feather name="trending-up" size={14} color={mod.accent} />
                   <ThemedText style={[styles.deltaText, { color: mod.accent }]}>
-                    Your rating: {effectiveBoard.beforeRating} → {effectiveBoard.afterRating}
+                    Your rating: {effectiveBoard.beforeRating} →{" "}
+                    {effectiveBoard.afterRating}
                   </ThemedText>
                 </View>
               ) : null}
@@ -454,8 +524,11 @@ export function LessonJourney({
           {!coreDone ? (
             <View style={[styles.lockedCard, { borderColor: theme.border }]}>
               <Feather name="lock" size={18} color={theme.textSecondary} />
-              <ThemedText style={[styles.lockedText, { color: theme.textSecondary }]}>
-                Finish the steps, flashcards, quiz, and video to unlock today's mission.
+              <ThemedText
+                style={[styles.lockedText, { color: theme.textSecondary }]}
+              >
+                Finish the steps, flashcards, quiz, and video to unlock today's
+                mission.
               </ThemedText>
             </View>
           ) : (
@@ -523,17 +596,37 @@ export function LessonJourney({
         day={lesson.day}
         skillName={lesson.skillName}
         identityFrame={lesson.identityFrame}
-        nextLesson={nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null}
+        nextLesson={
+          nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null
+        }
         isFinalDay={lesson.day === 30}
         charismaTitle={getCharismaTitle(charismaLevel)}
         lift={
-          effectiveBoard.beforeRating != null && effectiveBoard.afterRating != null
-            ? { before: effectiveBoard.beforeRating, after: effectiveBoard.afterRating }
+          effectiveBoard.beforeRating != null &&
+          effectiveBoard.afterRating != null
+            ? {
+                before: effectiveBoard.beforeRating,
+                after: effectiveBoard.afterRating,
+              }
             : undefined
         }
-        toolNote={tool ? `${tool.name} was added to your Toolkit.` : undefined}
-        onViewToolkit={tool ? viewToolkit : undefined}
-        onContinue={goHome}
+        onContinue={dismissCompletion}
+      />
+
+      <ToolUnlockModal
+        visible={showToolUnlock}
+        tool={
+          tool
+            ? {
+                name: tool.name,
+                description: tool.description,
+                icon: tool.icon,
+              }
+            : null
+        }
+        accent={mod.accent}
+        onViewToolkit={viewToolkit}
+        onClose={goHome}
       />
     </>
   );
@@ -631,7 +724,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: 10,
   },
-  identityShiftHeader: { flexDirection: "row", alignItems: "center", gap: Spacing.sm },
+  identityShiftHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+  },
   identityShiftTitle: { fontSize: 15, fontWeight: "700", letterSpacing: 0.2 },
   identityShiftText: { fontSize: 14, lineHeight: 24 },
 

@@ -24,7 +24,7 @@ type FeatherName = keyof typeof Feather.glyphMap;
 // are OR'd in so a tool just unlocked in a lesson appears on return.
 export default function ToolkitScreen() {
   const { theme, isDark } = useTheme();
-  const { userProgress } = useApp();
+  const { userProgress, markToolkitSeen } = useApp();
   const completedDays = userProgress.completedDays ?? [];
 
   const [unlockedIds, setUnlockedIds] = useState<string[]>([]);
@@ -36,9 +36,12 @@ export default function ToolkitScreen() {
       loadToolkit().then((ids) => {
         if (active) setUnlockedIds(ids);
       });
+      // Opening the Toolkit clears the "new tool" badge on the tab.
+      markToolkitSeen();
       return () => {
         active = false;
       };
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
 
