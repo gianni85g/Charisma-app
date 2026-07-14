@@ -1,8 +1,7 @@
-import { Modal, View, StyleSheet, Pressable } from "react-native";
+import { Modal, View, StyleSheet, Pressable, ScrollView } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Button } from "./Button";
 import { getColorWithAlpha } from "@/utils/color";
@@ -31,7 +30,6 @@ export function ToolUnlockModal({
   onClose,
 }: ToolUnlockModalProps) {
   const { theme } = useTheme();
-  const insets = useSafeAreaInsets();
 
   if (!tool) return null;
 
@@ -43,16 +41,7 @@ export function ToolUnlockModal({
       onRequestClose={onClose}
     >
       <View style={styles.overlay}>
-        <View
-          style={[
-            styles.content,
-            {
-              backgroundColor: theme.background,
-              paddingTop: insets.top + Spacing.xl,
-              paddingBottom: insets.bottom + Spacing.xl,
-            },
-          ]}
-        >
+        <View style={[styles.content, { backgroundColor: theme.background }]}>
           <Pressable
             style={styles.closeButton}
             onPress={onClose}
@@ -62,40 +51,53 @@ export function ToolUnlockModal({
             <Feather name="x" size={24} color={theme.text} />
           </Pressable>
 
-          <View
-            style={[
-              styles.iconContainer,
-              { backgroundColor: getColorWithAlpha(accent, 0.15) },
-            ]}
+          {/* Scrollable body — the card is height-capped (see styles.content),
+              so the pinned footer buttons are never pushed off-screen. */}
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.scrollBody}
+            showsVerticalScrollIndicator={false}
           >
-            <Feather name={tool.icon as FeatherName} size={44} color={accent} />
-          </View>
+            <View
+              style={[
+                styles.iconContainer,
+                { backgroundColor: getColorWithAlpha(accent, 0.15) },
+              ]}
+            >
+              <Feather
+                name={tool.icon as FeatherName}
+                size={44}
+                color={accent}
+              />
+            </View>
 
-          <ThemedText style={[styles.eyebrow, { color: accent }]}>
-            NEW TOOL UNLOCKED
-          </ThemedText>
-
-          <ThemedText type="h1" style={styles.title}>
-            {tool.name}
-          </ThemedText>
-
-          <ThemedText style={[styles.desc, { color: theme.textSecondary }]}>
-            {tool.description}
-          </ThemedText>
-
-          <View
-            style={[
-              styles.kept,
-              { backgroundColor: getColorWithAlpha(accent, 0.08) },
-            ]}
-          >
-            <Feather name="box" size={14} color={accent} />
-            <ThemedText style={[styles.keptText, { color: accent }]}>
-              Added to your Toolkit — yours to open anytime.
+            <ThemedText style={[styles.eyebrow, { color: accent }]}>
+              NEW TOOL UNLOCKED
             </ThemedText>
-          </View>
 
-          <View style={styles.buttonContainer}>
+            <ThemedText type="h1" style={styles.title}>
+              {tool.name}
+            </ThemedText>
+
+            <ThemedText style={[styles.desc, { color: theme.textSecondary }]}>
+              {tool.description}
+            </ThemedText>
+
+            <View
+              style={[
+                styles.kept,
+                { backgroundColor: getColorWithAlpha(accent, 0.08) },
+              ]}
+            >
+              <Feather name="box" size={14} color={accent} />
+              <ThemedText style={[styles.keptText, { color: accent }]}>
+                Added to your Toolkit — yours to open anytime.
+              </ThemedText>
+            </View>
+          </ScrollView>
+
+          {/* Pinned footer — always visible regardless of body height. */}
+          <View style={styles.footer}>
             <Button title="View Toolkit" onPress={onViewToolkit} />
             <Pressable
               style={styles.secondaryButton}
@@ -130,10 +132,28 @@ const styles = StyleSheet.create({
   content: {
     width: "100%",
     maxWidth: 400,
+    // Cap the dialog so it never exceeds the viewport; the body scrolls inside.
+    maxHeight: "90%",
     borderRadius: BorderRadius.large,
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl,
+    paddingTop: Spacing.lg,
+    paddingBottom: Spacing.lg,
+    overflow: "hidden",
+  },
+  scroll: {
+    flexShrink: 1,
+    alignSelf: "stretch",
+  },
+  scrollBody: {
     alignItems: "center",
     gap: Spacing.md,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.md,
+  },
+  footer: {
+    alignSelf: "stretch",
+    gap: Spacing.sm,
+    paddingTop: Spacing.md,
   },
   closeButton: {
     position: "absolute",
@@ -173,11 +193,6 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium,
   },
   keptText: { fontSize: 13, fontWeight: "600", flexShrink: 1 },
-  buttonContainer: {
-    width: "100%",
-    gap: Spacing.sm,
-    marginTop: Spacing.sm,
-  },
   secondaryButton: {
     paddingVertical: Spacing.md,
     alignItems: "center",
