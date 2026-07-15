@@ -22,6 +22,11 @@ export interface CoachMarkLayout {
   /** Where to place the instruction sheet: opposite the half the target sits
    *  in, so the sheet never covers the spotlight. */
   tooltipRegion: "top" | "bottom";
+  /** The y-edge the tooltip card attaches to, so it hugs the highlight instead
+   *  of pinning to a screen edge. For region "bottom" (card below the target)
+   *  this is the card's TOP edge; for region "top" (card above the target) it
+   *  is the card's BOTTOM edge. Clamped inside the safe-area insets. */
+  anchorY: number;
 }
 
 /** Grows a rect by `padding` on every side and clamps it to the screen bounds.
@@ -60,12 +65,31 @@ export function computeCoachMarkLayout(params: {
   target: CoachMarkRect;
   screen: CoachMarkScreen;
   padding?: number;
+  /** Gap between the highlight edge and the tooltip card (default 12). */
+  gap?: number;
+  /** Safe-area insets the anchor is clamped inside (default 0). */
+  topInset?: number;
+  bottomInset?: number;
 }): CoachMarkLayout {
-  const { target, screen, padding = 8 } = params;
-  return {
-    highlight: padRect(target, padding, screen),
-    tooltipRegion: chooseTooltipRegion(target, screen.height),
-  };
+  const {
+    target,
+    screen,
+    padding = 8,
+    gap = 12,
+    topInset = 0,
+    bottomInset = 0,
+  } = params;
+  const highlight = padRect(target, padding, screen);
+  const tooltipRegion = chooseTooltipRegion(target, screen.height);
+  const rawAnchor =
+    tooltipRegion === "bottom"
+      ? highlight.y + highlight.height + gap // card top sits just under the ring
+      : highlight.y - gap; // card bottom sits just above the ring
+  const anchorY = Math.min(
+    Math.max(rawAnchor, topInset),
+    screen.height - bottomInset,
+  );
+  return { highlight, tooltipRegion, anchorY };
 }
 
 /** Resolves the boot value of the `tourSeen` flag from the two stored strings.

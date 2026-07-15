@@ -330,10 +330,11 @@ export default function HomeScreen() {
   ]);
 
   // Skip and Done both end the tour and persist that it has been seen so it
-  // never auto-runs again (Phase 3a).
+  // never auto-runs again (Phase 3a). The step is NOT reset here — both start
+  // paths reset it to 0, and resetting during the modal's fade-out briefly
+  // flashed step-1 content over the closing overlay.
   const endTour = () => {
     setTourActive(false);
-    setTourStep(0);
     setTourRect(null);
     markTourSeen();
   };
