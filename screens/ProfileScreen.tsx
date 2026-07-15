@@ -20,6 +20,7 @@ import { useThemeMode, type ThemeMode } from "@/context/ThemeModeContext";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
+import { QA_MODE } from "@/constants/devConfig";
 import { useNavigation } from "@react-navigation/native";
 import { summarizeReminders } from "@/logic/reminders/reminderService";
 import { getCharismaTitle } from "@/logic/charismaPoints";
@@ -114,6 +115,8 @@ export default function ProfileScreen() {
     setSelectedAvatar,
     reminderSettings,
     charismaLevel,
+    lessonDensityV2,
+    setLessonDensityV2,
   } = useApp();
   const { theme, isDark } = useTheme();
   const accent = useCurrentAccent();
@@ -295,6 +298,60 @@ export default function ProfileScreen() {
             })}
           </View>
         </View>
+
+        {/* LESSON VERSION — QA only (§7.9). Switches lessons between the current
+            content and the rebalanced, practice-first rewrite for on-device
+            review. Hidden in normal builds (QA_MODE). */}
+        {QA_MODE ? (
+          <View style={styles.section}>
+            <SectionLabel text="Lesson version (QA)" />
+            <View
+              style={[
+                styles.segment,
+                {
+                  backgroundColor: theme.backgroundDefault,
+                  borderColor: theme.border,
+                },
+              ]}
+            >
+              {[
+                { on: false, label: "Current", icon: "book-open" as const },
+                { on: true, label: "New", icon: "zap" as const },
+              ].map((opt) => {
+                const active = lessonDensityV2 === opt.on;
+                return (
+                  <Pressable
+                    key={opt.label}
+                    onPress={() => setLessonDensityV2(opt.on)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: active }}
+                    accessibilityLabel={`${opt.label} lesson version`}
+                    style={[
+                      styles.segmentBtn,
+                      active && {
+                        backgroundColor: getColorWithAlpha(accent, 0.14),
+                      },
+                    ]}
+                  >
+                    <Feather
+                      name={opt.icon}
+                      size={16}
+                      color={active ? accent : theme.textSecondary}
+                    />
+                    <ThemedText
+                      style={[
+                        styles.segmentText,
+                        { color: active ? accent : theme.textSecondary },
+                      ]}
+                    >
+                      {opt.label}
+                    </ThemedText>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
 
         {/* REMINDERS */}
         <View style={styles.section}>

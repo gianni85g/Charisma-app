@@ -65,4 +65,12 @@ export interface Lesson {
   introBlocks?: ContentBlock[];
   identityShift?: string;
   reflectionPrompts?: string[];
+
+  // §7.9 Lesson Density rebalance — optional "practice-first" rewrites kept
+  // ALONGSIDE the originals so the two can be compared behind a QA toggle
+  // (see resolveLessons in ./index.ts). When present and the toggle is on,
+  // these replace `steps` / `introBlocks`. Everything else (identity, quiz,
+  // flashcards, habits, videos) is shared and never duplicated.
+  stepsV2?: Step[];
+  introBlocksV2?: ContentBlock[];
 }

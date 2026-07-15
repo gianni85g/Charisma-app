@@ -5,6 +5,7 @@ import React, {
   ReactNode,
   useEffect,
   useRef,
+  useMemo,
 } from "react";
 
 import { AppState } from "react-native";
@@ -25,7 +26,7 @@ import {
 import { reconcileCompletedLessons } from "@/logic/completedLessonsMigration";
 
 // Lessons
-import { ALL_LESSONS, Lesson } from "@/data/lessons";
+import { resolveLessons, Lesson } from "@/data/lessons";
 
 // Habit engine
 import {
@@ -182,6 +183,12 @@ interface AppContextType {
   requestTourReplay: () => void;
   clearTourReplay: () => void;
 
+  // §7.9 Lesson Density QA toggle. When true, lessons render their rebalanced
+  // (practice-first) `stepsV2`/`introBlocksV2` where available. Persisted;
+  // surfaced in Profile only under QA_MODE — a review switch, not a user setting.
+  lessonDensityV2: boolean;
+  setLessonDensityV2: (on: boolean) => void;
+
   resetProgress: () => void;
 
   // Charisma Tools "new tool" signal (§11). Ids of tools unlocked but not yet
@@ -211,6 +218,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 const PROGRESS_KEY = "charisma30_userProgress";
 const ONBOARDING_KEY = "charisma30_onboarding";
 const TOUR_SEEN_KEY = "charisma30_tourSeen";
+const LESSON_DENSITY_V2_KEY = "charisma30_lessonDensityV2";
 // One-time §5.2 migration marker — merge of the legacy
 // "charisma30_completedLessons" record into userProgress.completedDays.
 const COMPLETED_LESSONS_MIGRATED_KEY = "charisma30_completedLessonsMigrated_v1";
@@ -241,6 +249,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tourReplayRequested, setTourReplayRequested] = useState(false);
   // Ids of tools unlocked but not yet seen in the Toolkit screen (§11 badge).
   const [unseenToolIds, setUnseenToolIds] = useState<string[]>([]);
+  // §7.9 QA toggle: render rebalanced (practice-first) lesson content. Persisted.
+  const [lessonDensityV2, setLessonDensityV2State] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   const [todayKey, setTodayKey] = useState(getTodayString());
@@ -287,6 +297,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     loadOnboardingState();
     loadTourSeenState();
     loadUnseenTools().then(setUnseenToolIds);
+    AsyncStorage.getItem(LESSON_DENSITY_V2_KEY).then((v) => {
+      if (v === "true") setLessonDensityV2State(true);
+    });
     enqueueScoreTask(refreshScoreFromStorage);
     reloadHabits().then(() => {
       runDailyEvaluation();
@@ -642,6 +655,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const requestTourReplay = () => setTourReplayRequested(true);
   const clearTourReplay = () => setTourReplayRequested(false);
 
+  const setLessonDensityV2 = (on: boolean) => {
+    setLessonDensityV2State(on);
+    AsyncStorage.setItem(LESSON_DENSITY_V2_KEY, on ? "true" : "false").catch(
+      () => {
+        // best-effort; in-memory choice still applies this session
+      },
+    );
+  };
+
+  // Lessons render current or rebalanced content based on the QA toggle (§7.9).
+  const lessons = useMemo(
+    () => resolveLessons(lessonDensityV2),
+    [lessonDensityV2],
+  );
+
   // Unlock a tool and flag it as new so the Toolkit tab shows a badge until the
   // user opens the Toolkit screen. Persisted so the badge survives relaunch.
   const noteToolUnlocked = async (id: string) => {
@@ -796,7 +824,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <AppContext.Provider
       value={{
         userProgress,
-        lessons: ALL_LESSONS,
+        lessons,
         todayKey,
         currentStreak: calculateCalendarStreak(
           userProgress.completionDates,
@@ -822,6 +850,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         tourReplayRequested,
         requestTourReplay,
         clearTourReplay,
+        lessonDensityV2,
+        setLessonDensityV2,
         resetProgress,
         unseenToolIds,
         noteToolUnlocked,

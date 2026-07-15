@@ -63,6 +63,24 @@ export const ALL_LESSONS: Lesson[] = [
   day30,
 ];
 
+// §7.9 — resolve which content version each lesson renders. When `useV2` is on,
+// a lesson that has a rebalanced `stepsV2` / `introBlocksV2` renders those in
+// place of its originals; lessons without a V2 yet fall back to the current
+// content, so the toggle is safe at any point during the rollout. Pure: returns
+// a new array, leaves ALL_LESSONS (the source of truth) untouched.
+export function resolveLessons(useV2: boolean): Lesson[] {
+  if (!useV2) return ALL_LESSONS;
+  return ALL_LESSONS.map((lesson) =>
+    lesson.stepsV2 || lesson.introBlocksV2
+      ? {
+          ...lesson,
+          steps: lesson.stepsV2 ?? lesson.steps,
+          introBlocks: lesson.introBlocksV2 ?? lesson.introBlocks,
+        }
+      : lesson,
+  );
+}
+
 export function getLessonByDay(day: number): Lesson | undefined {
   return ALL_LESSONS.find((lesson) => lesson.day === day);
 }
