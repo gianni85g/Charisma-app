@@ -115,7 +115,7 @@ export const day02: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building trust with your eyes.",
+          text: "Calm eyes build trust.",
           variant: "win",
         },
       ],
@@ -157,7 +157,7 @@ export const day02: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are showing calm without words.",
+          text: "Your face said calm before you spoke.",
           variant: "win",
         },
       ],
@@ -199,7 +199,7 @@ export const day02: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are creating real warmth.",
+          text: "That smile was real, and people can tell.",
           variant: "win",
         },
       ],
@@ -240,7 +240,7 @@ export const day02: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are becoming more open and warm.",
+          text: "Warmer already, and it shows.",
           variant: "win",
         },
       ],

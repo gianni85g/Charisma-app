@@ -258,7 +258,7 @@ export const day28: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You turned disagreement into shared planning.",
+          text: "The plan belongs to both of you now.",
           variant: "win",
         },
       ],

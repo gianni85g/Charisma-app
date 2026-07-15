@@ -117,7 +117,7 @@ export const day20: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are seeing your expression skills clearly.",
+          text: "Now you know your strong and weak spots.",
           variant: "win",
         },
       ],
@@ -165,7 +165,7 @@ export const day20: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are starting to combine your tools naturally.",
+          text: "Two skills worked as one.",
           variant: "win",
         },
       ],
@@ -214,7 +214,7 @@ export const day20: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are handling pressure with control.",
+          text: "Pushback came, and you stayed clear.",
           variant: "win",
         },
       ],
@@ -262,7 +262,7 @@ export const day20: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are improving one thing at a time.",
+          text: "One small plan beats ten vague goals.",
           variant: "win",
         },
       ],

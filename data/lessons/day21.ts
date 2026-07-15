@@ -117,7 +117,7 @@ export const day21: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building emotional awareness.",
+          text: "You saw the feeling before the words.",
           variant: "win",
         },
       ],
@@ -165,7 +165,7 @@ export const day21: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are helping people feel understood.",
+          text: "They felt heard, and they said more.",
           variant: "win",
         },
       ],
@@ -213,7 +213,7 @@ export const day21: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are listening with your whole presence.",
+          text: "Your body listened too.",
           variant: "win",
         },
       ],
@@ -261,7 +261,7 @@ export const day21: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are showing patience and care.",
+          text: "One quiet breath showed real care.",
           variant: "win",
         },
       ],

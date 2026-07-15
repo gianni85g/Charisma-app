@@ -122,7 +122,7 @@ export const day30: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are seeing the progress you built.",
+          text: "That progress is real, and you built it.",
           variant: "win",
         },
       ],
@@ -170,7 +170,7 @@ export const day30: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your communication style personal.",
+          text: "Those words are yours now.",
           variant: "win",
         },
       ],
@@ -218,7 +218,7 @@ export const day30: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are turning your style into a felt state.",
+          text: "Your body knows the words now.",
           variant: "win",
         },
       ],

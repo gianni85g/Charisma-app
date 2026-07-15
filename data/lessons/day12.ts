@@ -114,7 +114,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your speech easier to follow.",
+          text: "Small pauses, clearer speech.",
           variant: "win",
         },
       ],
@@ -162,7 +162,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making important words stand out.",
+          text: "The pause made the key words stand out.",
           variant: "win",
         },
       ],
@@ -204,7 +204,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are training calm, clean speech.",
+          text: "A breath instead of a filler sounds calmer.",
           variant: "win",
         },
       ],
@@ -252,7 +252,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your speech clearer and easier to follow.",
+          text: "Short sentences, clear speech.",
           variant: "win",
         },
       ],
@@ -299,7 +299,7 @@ export const day12: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your speech more calm and clear in real conversations.",
+          text: "Calm pauses worked in a real conversation.",
           variant: "win",
         },
       ],

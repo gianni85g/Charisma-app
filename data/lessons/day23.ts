@@ -116,7 +116,7 @@ export const day23: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are creating comfort without words.",
+          text: "Comfort, without saying a word.",
           variant: "win",
         },
       ],
@@ -164,7 +164,7 @@ export const day23: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are reducing social friction.",
+          text: "The conversation got smoother.",
           variant: "win",
         },
       ],
@@ -214,7 +214,7 @@ export const day23: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning calm social influence with care.",
+          text: "You met them first, then calmed the moment.",
           variant: "win",
         },
       ],
@@ -262,7 +262,7 @@ export const day23: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building authentic flexibility.",
+          text: "You adjusted and stayed yourself.",
           variant: "win",
         },
       ],

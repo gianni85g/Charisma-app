@@ -116,7 +116,7 @@ export const day26: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning both sides of strong connection.",
+          text: "Warm and clear can live together.",
           variant: "win",
         },
       ],

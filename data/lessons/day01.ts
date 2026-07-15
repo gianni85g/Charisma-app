@@ -242,7 +242,7 @@ export const day01: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are training calm presence throughout the day.",
+          text: "Small reminders, calm presence all day.",
           variant: "win",
         },
       ],

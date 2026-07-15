@@ -100,7 +100,7 @@ export const day04: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You are removing visible tension. You look calmer.",
+          text: "Less visible tension, more calm.",
         },
       ],
       videos: [
@@ -147,7 +147,7 @@ export const day04: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You are creating calm before nervous movement begins.",
+          text: "You caught it before it started.",
         },
       ],
       videos: [
@@ -236,7 +236,7 @@ export const day04: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You are learning calm control.",
+          text: "That's calm control.",
         },
       ],
     },

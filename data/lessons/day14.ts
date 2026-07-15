@@ -117,7 +117,7 @@ export const day14: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning to create natural flow from what they already said.",
+          text: "One thread kept the talk moving.",
           variant: "win",
         },
       ],
@@ -165,7 +165,7 @@ export const day14: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are helping the other person open up without forcing the conversation.",
+          text: "Two words, and they kept talking.",
           variant: "win",
         },
       ],
@@ -212,7 +212,7 @@ export const day14: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making the conversation feel more balanced and natural.",
+          text: "A short share kept it balanced.",
           variant: "win",
         },
       ],
@@ -260,7 +260,7 @@ export const day14: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning to stay relaxed in real conversation.",
+          text: "Silence came, and you stayed relaxed.",
           variant: "win",
         },
       ],

@@ -118,7 +118,7 @@ export const day16: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your message easier to follow.",
+          text: "Three lines did the job.",
           variant: "win",
         },
       ],
@@ -166,7 +166,7 @@ export const day16: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are speaking with more precision.",
+          text: "Fewer words, sharper point.",
           variant: "win",
         },
       ],
@@ -214,7 +214,7 @@ export const day16: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making written communication clearer.",
+          text: "The point sat at the top, where it belongs.",
           variant: "win",
         },
       ],
@@ -262,7 +262,7 @@ export const day16: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building real-time clarity.",
+          text: "Clear structure, live and under pressure.",
           variant: "win",
         },
       ],

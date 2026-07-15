@@ -118,7 +118,7 @@ export const day03: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning to look calm and steady.",
+          text: "Tall and relaxed looks steady.",
           variant: "win",
         },
       ],
@@ -235,7 +235,7 @@ export const day03: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making a calm first impression.",
+          text: "A calm entrance, a calm first impression.",
           variant: "win",
         },
       ],
@@ -281,7 +281,7 @@ export const day03: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making calm posture a habit.",
+          text: "Three resets a day turn posture into habit.",
           variant: "win",
         },
       ],

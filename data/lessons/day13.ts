@@ -117,7 +117,7 @@ export const day13: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are reducing visual noise.",
+          text: "Less movement means less distraction.",
           variant: "win",
         },
       ],
@@ -165,7 +165,7 @@ export const day13: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are signaling openness without forcing it.",
+          text: "Open hands, open message.",
           variant: "win",
         },
       ],
@@ -213,7 +213,7 @@ export const day13: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making ideas easier to see.",
+          text: "They could see your idea, not just hear it.",
           variant: "win",
         },
       ],
@@ -261,7 +261,7 @@ export const day13: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building calm, clear body language.",
+          text: "Stillness made each gesture count.",
           variant: "win",
         },
       ],

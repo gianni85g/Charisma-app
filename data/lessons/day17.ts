@@ -118,7 +118,7 @@ export const day17: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning compact storytelling.",
+          text: "A whole story in under a minute.",
           variant: "win",
         },
       ],
@@ -166,7 +166,7 @@ export const day17: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning to catch attention without overexplaining.",
+          text: "Your first line earned the second.",
           variant: "win",
         },
       ],
@@ -214,7 +214,7 @@ export const day17: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making the story feel more real.",
+          text: "One number made it believable.",
           variant: "win",
         },
       ],
@@ -262,7 +262,7 @@ export const day17: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making the story move.",
+          text: "But and so kept it moving.",
           variant: "win",
         },
       ],

@@ -118,7 +118,7 @@ export const day22: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are noticing more than just the words.",
+          text: "You caught what the words did not say.",
           variant: "win",
         },
       ],
@@ -166,7 +166,7 @@ export const day22: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are reading context, not only content.",
+          text: "You read the room before you spoke.",
           variant: "win",
         },
       ],
@@ -214,7 +214,7 @@ export const day22: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are noticing hidden hesitation with care.",
+          text: "You spotted the hesitation without judging it.",
           variant: "win",
         },
       ],
@@ -262,7 +262,7 @@ export const day22: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building trust through gentle awareness.",
+          text: "Gentle noticing earned a little more trust.",
           variant: "win",
         },
       ],

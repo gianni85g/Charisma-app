@@ -262,7 +262,7 @@ export const day08: Lesson = {
           type: "callout",
           title: "Small Win",
           variant: "win",
-          text: "You are becoming someone people trust with their real thoughts.",
+          text: "People trust you with their real thoughts.",
         },
       ],
       videos: [

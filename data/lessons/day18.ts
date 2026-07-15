@@ -166,7 +166,7 @@ export const day18: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are building calm credibility.",
+          text: "Balanced sounds believable.",
           variant: "win",
         },
       ],
@@ -215,7 +215,7 @@ export const day18: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are sounding steady under pressure.",
+          text: "Steady words, steady room.",
           variant: "win",
         },
       ],

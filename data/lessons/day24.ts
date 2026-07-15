@@ -118,7 +118,7 @@ export const day24: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are catching the pattern earlier.",
+          text: "You caught the signal early this time.",
           variant: "win",
         },
       ],
@@ -166,7 +166,7 @@ export const day24: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are creating choice before reacting.",
+          text: "One word bought you a choice.",
           variant: "win",
         },
       ],
@@ -214,7 +214,7 @@ export const day24: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are creating more mental flexibility.",
+          text: "A calmer story, a calmer response.",
           variant: "win",
         },
       ],
@@ -263,7 +263,7 @@ export const day24: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are replacing guesswork with clarity.",
+          text: "You checked instead of guessing.",
           variant: "win",
         },
       ],

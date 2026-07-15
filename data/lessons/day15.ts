@@ -118,7 +118,7 @@ export const day15: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making connection feel safer and more real.",
+          text: "One small truth brought you closer.",
           variant: "win",
         },
       ],
@@ -166,7 +166,7 @@ export const day15: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning how to be real without oversharing.",
+          text: "Real, but not too much.",
           variant: "win",
         },
       ],
@@ -214,7 +214,7 @@ export const day15: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are sounding honest, steady, and easy to connect with.",
+          text: "Your story sounded honest and steady.",
           variant: "win",
         },
       ],
@@ -262,7 +262,7 @@ export const day15: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are sharing with intention, not pressure.",
+          text: "You shared on purpose, not from pressure.",
           variant: "win",
         },
       ],

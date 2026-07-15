@@ -117,7 +117,7 @@ export const day11: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning how volume can create attention.",
+          text: "Softer worked. Attention went up.",
           variant: "win",
         },
       ],
@@ -165,7 +165,7 @@ export const day11: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your voice more expressive without exaggerating.",
+          text: "One small tone change, more expression.",
           variant: "win",
         },
       ],
@@ -215,7 +215,7 @@ export const day11: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are learning how rhythm changes meaning.",
+          text: "Two rhythms, two different effects.",
           variant: "win",
         },
       ],
@@ -264,7 +264,7 @@ export const day11: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are helping people hear what matters most.",
+          text: "One stressed word told them what mattered.",
           variant: "win",
         },
       ],
@@ -311,7 +311,7 @@ export const day11: Lesson = {
         {
           type: "callout",
           title: "Small Win",
-          text: "You are making your voice more alive in real conversations.",
+          text: "Your voice came alive in a real talk.",
           variant: "win",
         },
       ],
