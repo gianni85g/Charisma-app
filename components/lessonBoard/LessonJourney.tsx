@@ -9,6 +9,7 @@ import { CompletionModal } from "@/components/CompletionModal";
 import { ToolUnlockModal } from "@/components/ToolUnlockModal";
 import { WhyThisWorks } from "@/components/WhyThisWorks";
 import { IdentityShiftCard } from "./IdentityShiftCard";
+import { LessonAccentProvider } from "@/hooks/useLessonAccent";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -284,7 +285,7 @@ export function LessonJourney({
     effectiveBoard.beforeRating != null && effectiveBoard.afterRating != null;
 
   return (
-    <>
+    <LessonAccentProvider value={mod.accent}>
       <ScreenScrollView>
         <View style={styles.container}>
           {/* HERO */}
@@ -611,7 +612,7 @@ export function LessonJourney({
         onViewToolkit={viewToolkit}
         onClose={goHome}
       />
-    </>
+    </LessonAccentProvider>
   );
 }
 

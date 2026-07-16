@@ -12,7 +12,7 @@ import { Feather } from "@expo/vector-icons";
 import { ContentBlock } from "@/data/lessons/types";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { getColorWithAlpha } from "@/utils/color";
 
 if (
@@ -34,7 +34,7 @@ interface WhyThisWorksProps {
 
 export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent(); // lesson content → current module color
+  const accent = useLessonAccent(); // this lesson's module color
   // Open the first section by default so there is visible content without a tap
   // (the collapsed chips were near-invisible before — see §16 engagement note).
   const [openIndex, setOpenIndex] = useState<number | null>(0);

@@ -9,7 +9,7 @@ import Animated, {
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { BorderRadius, Spacing } from "@/constants/theme";
 
 interface ButtonProps {
@@ -18,7 +18,8 @@ interface ButtonProps {
   title?: string;
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
-  /** Override the fill — defaults to the current phase accent (module color). */
+  /** Override the fill — defaults to the lesson module accent when inside a
+   *  lesson, otherwise the current phase accent. */
   color?: string;
 }
 
@@ -41,7 +42,7 @@ export function Button({
   color,
 }: ButtonProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
+  const accent = useLessonAccent();
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({

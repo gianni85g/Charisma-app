@@ -2,7 +2,7 @@ import { View, StyleSheet, Image, ImageSourcePropType } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { useTheme } from "@/hooks/useTheme";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -45,7 +45,7 @@ interface BulletListProps {
 
 export function BulletList({ items }: BulletListProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
+  const accent = useLessonAccent();
   return (
     <View style={styles.list}>
       {items.map((item, index) => (
@@ -66,7 +66,7 @@ interface NumberedListProps {
 
 export function NumberedList({ items }: NumberedListProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
+  const accent = useLessonAccent();
   const badgeBackground = getColorWithAlpha(accent, 0.12);
 
   return (
@@ -97,7 +97,7 @@ interface CalloutProps {
 
 export function Callout({ title, text, variant = "insight" }: CalloutProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
+  const accent = useLessonAccent();
 
   const variantConfig = {
     check: { icon: "help-circle" as const, color: accent },

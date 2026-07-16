@@ -11,7 +11,7 @@ import Animated, {
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { Feather } from "@expo/vector-icons";
 import type { Flashcard } from "@/data/flashcards/flashcards_day1";
 
@@ -25,7 +25,7 @@ export function FlashcardViewer({
   onComplete,
 }: FlashcardViewerProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
+  const accent = useLessonAccent();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
