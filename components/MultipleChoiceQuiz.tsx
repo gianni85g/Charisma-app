@@ -99,8 +99,8 @@ export function MultipleChoiceQuiz({
     switch (state) {
       case "correct":
         return {
-          backgroundColor: `${theme.success}20`,
-          borderColor: theme.success,
+          backgroundColor: `${accent}20`,
+          borderColor: accent,
         };
       case "incorrect":
         return {
@@ -124,7 +124,7 @@ export function MultipleChoiceQuiz({
   const getAnswerTextColor = (state: AnswerState) => {
     switch (state) {
       case "correct":
-        return theme.success;
+        return accent;
       case "incorrect":
         return theme.error;
       case "disabled":
@@ -287,7 +287,7 @@ export function MultipleChoiceQuiz({
                         {
                           backgroundColor:
                             hasAnswered && state === "correct"
-                              ? theme.success
+                              ? accent
                               : hasAnswered && state === "incorrect"
                                 ? theme.error
                                 : accent + "15",
@@ -317,7 +317,7 @@ export function MultipleChoiceQuiz({
                     </ThemedText>
 
                     {hasAnswered && state === "correct" && (
-                      <Feather name="check" size={20} color={theme.success} />
+                      <Feather name="check" size={20} color={accent} />
                     )}
                     {hasAnswered && state === "incorrect" && (
                       <Feather name="x" size={20} color={theme.error} />

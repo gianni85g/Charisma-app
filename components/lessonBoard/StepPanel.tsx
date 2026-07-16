@@ -117,11 +117,11 @@ export function StepPanel({
         <View
           style={[
             styles.doneNote,
-            { backgroundColor: getColorWithAlpha(theme.success, 0.12) },
+            { backgroundColor: getColorWithAlpha(accent, 0.12) },
           ]}
         >
-          <Feather name="check-circle" size={16} color={theme.success} />
-          <ThemedText style={[styles.doneText, { color: theme.success }]}>
+          <Feather name="check-circle" size={16} color={accent} />
+          <ThemedText style={[styles.doneText, { color: accent }]}>
             You did this
           </ThemedText>
         </View>

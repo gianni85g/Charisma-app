@@ -125,7 +125,7 @@ function JourneyRow({
         styles.row,
         {
           backgroundColor: theme.backgroundDefault,
-          borderColor: done ? theme.success : theme.border,
+          borderColor: done ? accent : theme.border,
           borderWidth: done ? 2 : 1,
         },
       ]}
@@ -136,9 +136,7 @@ function JourneyRow({
         style={[
           styles.rowIcon,
           {
-            backgroundColor: done
-              ? getColorWithAlpha(theme.success, 0.12)
-              : getColorWithAlpha(accent, 0.1),
+            backgroundColor: getColorWithAlpha(accent, done ? 0.12 : 0.1),
           },
         ]}
       >
@@ -151,7 +149,7 @@ function JourneyRow({
         </ThemedText>
       </View>
       {done ? (
-        <View style={[styles.doneBadge, { backgroundColor: theme.success }]}>
+        <View style={[styles.doneBadge, { backgroundColor: accent }]}>
           <Feather name="check" size={15} color="#fff" />
         </View>
       ) : (
