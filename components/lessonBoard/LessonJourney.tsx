@@ -8,6 +8,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { CompletionModal } from "@/components/CompletionModal";
 import { ToolUnlockModal } from "@/components/ToolUnlockModal";
 import { WhyThisWorks } from "@/components/WhyThisWorks";
+import { IdentityShiftCard } from "./IdentityShiftCard";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
@@ -462,31 +463,13 @@ export function LessonJourney({
             />
           </View>
 
-          {/* IDENTITY SHIFT (near completion) */}
+          {/* IDENTITY SHIFT (near completion) — visual before → after card */}
           {lesson.identityShift ? (
-            <View
-              style={[
-                styles.identityShift,
-                {
-                  backgroundColor: getColorWithAlpha(mod.accent, 0.06),
-                  borderColor: getColorWithAlpha(mod.accent, 0.15),
-                },
-              ]}
-            >
-              <View style={styles.identityShiftHeader}>
-                <Feather name="refresh-cw" size={16} color={mod.accent} />
-                <ThemedText
-                  style={[styles.identityShiftTitle, { color: mod.accent }]}
-                >
-                  Identity Shift
-                </ThemedText>
-              </View>
-              <ThemedText
-                style={[styles.identityShiftText, { color: theme.text }]}
-              >
-                {lesson.identityShift}
-              </ThemedText>
-            </View>
+            <IdentityShiftCard
+              identityFrame={lesson.identityFrame}
+              identityShift={lesson.identityShift}
+              accent={mod.accent}
+            />
           ) : null}
 
           {/* AFTER RATING (once the four modules are done) */}
@@ -717,20 +700,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-
-  identityShift: {
-    padding: Spacing.md,
-    borderRadius: BorderRadius.large,
-    borderWidth: 1,
-    gap: 10,
-  },
-  identityShiftHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.sm,
-  },
-  identityShiftTitle: { fontSize: 15, fontWeight: "700", letterSpacing: 0.2 },
-  identityShiftText: { fontSize: 14, lineHeight: 24 },
 
   lockedCard: {
     flexDirection: "row",
