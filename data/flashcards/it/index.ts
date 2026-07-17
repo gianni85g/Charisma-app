@@ -297,4 +297,577 @@ export const FLASHCARDS_IT: Partial<Record<number, Flashcard[]>> = {
       answer: "Per migliorare più in fretta senza sovraccarico.",
     },
   ],
+  11: [
+    {
+      id: 1,
+      question: "Perché parlare più piano sulle parole importanti?",
+      answer: "Può far ascoltare le persone con più attenzione.",
+    },
+    {
+      id: 2,
+      question: "Perché cambiare tono sulle parole chiave?",
+      answer: "Aiuta la voce a suonare meno piatta e più naturale.",
+    },
+    {
+      id: 3,
+      question: "Cosa sono il ritmo corto e il ritmo fluido?",
+      answer:
+        "Il ritmo corto suona chiaro e forte. Il ritmo fluido suona facile e naturale.",
+    },
+    {
+      id: 4,
+      question: "Cosa significa mettere in risalto una parola?",
+      answer: "Significa far spiccare una parola importante.",
+    },
+    {
+      id: 5,
+      question: "Perché usare la varietà vocale?",
+      answer: "Rende la tua voce più chiara e interessante.",
+    },
+  ],
+  12: [
+    {
+      id: 1,
+      question: "Che cosa fa una micro-pausa?",
+      answer: "Rende il tuo discorso più lento e più facile da seguire.",
+    },
+    {
+      id: 2,
+      question: "Che cosa fa una pausa d'impatto?",
+      answer: "Fa sembrare più importanti le parole che vengono dopo.",
+    },
+    {
+      id: 3,
+      question: "Cosa può sostituire un intercalare?",
+      answer: "Un breve respiro silenzioso.",
+    },
+    {
+      id: 4,
+      question: "Perché usare frasi brevi?",
+      answer: "Rendono le idee più facili da dire con chiarezza.",
+    },
+    {
+      id: 5,
+      question: "Perché il silenzio può aiutare il tuo discorso?",
+      answer: "Dà più tempo a te e a chi ascolta.",
+    },
+  ],
+  13: [
+    {
+      id: 1,
+      question: "Perché tenere i gesti piccoli?",
+      answer:
+        "I gesti più piccoli sono più facili da controllare e creano meno rumore visivo.",
+    },
+    {
+      id: 2,
+      question: "Che cosa mostrano i palmi aperti?",
+      answer:
+        "Mostrano apertura e possono rendere il tuo messaggio più credibile.",
+    },
+    {
+      id: 3,
+      question: "Perché il gesto deve essere in linea con il messaggio?",
+      answer: "Rende l'idea più facile da capire.",
+    },
+    {
+      id: 4,
+      question: "Che cos'è una posizione di riposo calma?",
+      answer:
+        "Una posizione naturale delle mani a cui torni quando non stai gesticolando.",
+    },
+    {
+      id: 5,
+      question: "Perché il linguaggio del corpo è importante?",
+      answer: "Aiuta le persone a credere e capire il tuo messaggio.",
+    },
+  ],
+  14: [
+    {
+      id: 1,
+      question: "Che cos'è uno spunto di conversazione?",
+      answer:
+        "Una parte di ciò che ha detto l'altra persona da cui puoi continuare.",
+    },
+    {
+      id: 2,
+      question: "Che cosa fa l'eco?",
+      answer: "Aiuta l'altra persona a dire di più.",
+    },
+    {
+      id: 3,
+      question: "Perché condividere in breve?",
+      answer:
+        "Tiene la conversazione in equilibrio senza farla diventare solo su di te.",
+    },
+    {
+      id: 4,
+      question: "Cosa può far ripartire una conversazione ferma?",
+      answer: "Un'osservazione semplice e una domanda leggera.",
+    },
+    {
+      id: 5,
+      question: "Perché il flusso è importante in conversazione?",
+      answer: "Rende la conversazione più facile e naturale.",
+    },
+  ],
+  15: [
+    {
+      id: 1,
+      question: "Che cos'è l'onestà semplice?",
+      answer: "Condividere qualcosa di vero in modo calmo e breve.",
+    },
+    {
+      id: 2,
+      question: "Perché la condivisione deve essere in linea con la relazione?",
+      answer: "Perché la fiducia si costruisce a passi.",
+    },
+    {
+      id: 3,
+      question: "Cosa rende solida una storia?",
+      answer: "Dire cosa è successo e cosa hai fatto.",
+    },
+    {
+      id: 4,
+      question: "Che cos'è il controllo anti-sfogo?",
+      answer: "Una breve pausa per chiederti perché vuoi condividerlo.",
+    },
+    {
+      id: 5,
+      question: "Perché una piccola onestà costruisce fiducia?",
+      answer: "Perché aiuta le persone a sentirsi al sicuro e connesse.",
+    },
+  ],
+  16: [
+    {
+      id: 1,
+      question: "Perché una struttura chiara aiuta?",
+      answer: "Rende il tuo messaggio più facile da seguire.",
+    },
+    {
+      id: 2,
+      question: "Cosa viene dopo il contesto?",
+      answer: "Il problema.",
+    },
+    {
+      id: 3,
+      question: "Cosa dovrebbe venire dopo il problema?",
+      answer: "Il prossimo passo o la raccomandazione.",
+    },
+    {
+      id: 4,
+      question: "Perché eliminare il superfluo?",
+      answer: "Ti aiuta ad arrivare al punto più in fretta.",
+    },
+    {
+      id: 5,
+      question: "Perché mettere il punto principale all'inizio nello scritto?",
+      answer: "Rende il messaggio più facile da scorrere e capire.",
+    },
+  ],
+  17: [
+    {
+      id: 1,
+      question: "Quali sono le 4 parti della storia?",
+      answer: "Situazione, difficoltà, soluzione, successo.",
+    },
+    {
+      id: 2,
+      question: "Perché partire dove diventa interessante?",
+      answer: "Aiuta le persone a voler sentire la riga successiva.",
+    },
+    {
+      id: 3,
+      question: "Perché usare un solo risultato chiaro?",
+      answer: "Rende la storia più vera e credibile.",
+    },
+    {
+      id: 4,
+      question: 'Perché usare "ma" e "così"?',
+      answer: "Fanno muovere la storia.",
+    },
+    {
+      id: 5,
+      question: "Perché tenere le storie brevi?",
+      answer: "Aiuta le persone a seguire il punto.",
+    },
+  ],
+  18: [
+    {
+      id: 1,
+      question: "Perché il linguaggio specifico aiuta?",
+      answer: "Rende il tuo messaggio più facile da immaginare e da credere.",
+    },
+    {
+      id: 2,
+      question: "Cosa viene dopo la prova?",
+      answer: "Il rischio.",
+    },
+    {
+      id: 3,
+      question: "Cosa dovrebbe venire dopo il rischio?",
+      answer: "Il prossimo passo.",
+    },
+    {
+      id: 4,
+      question: "Perché nominare il rischio con calma?",
+      answer: "Tiene la conversazione stabile e credibile.",
+    },
+    {
+      id: 5,
+      question: "Perché rendere chiaro il prossimo passo?",
+      answer: "Rende l'azione più facile.",
+    },
+  ],
+  19: [
+    {
+      id: 1,
+      question: "Perché nominare subito l'obiettivo?",
+      answer: "Aiuta il gruppo a concentrarsi.",
+    },
+    {
+      id: 2,
+      question: "Perché mostrare il percorso?",
+      answer: "Aiuta le persone a seguire la conversazione più facilmente.",
+    },
+    {
+      id: 3,
+      question: "Cosa fare quando il gruppo divaga?",
+      answer: "Riconoscilo brevemente, poi torna all'obiettivo principale.",
+    },
+    {
+      id: 4,
+      question: "Perché chiudere con il risultato?",
+      answer: "Così le persone sanno cosa è stato deciso e cosa succede dopo.",
+    },
+    {
+      id: 5,
+      question: "Cosa rende calma la guida di un gruppo?",
+      answer: "Direzione chiara senza forzature.",
+    },
+  ],
+  20: [
+    {
+      id: 1,
+      question: "Perché rivedere le tue abilità?",
+      answer: "Per vedere cosa è solido e cosa va rafforzato.",
+    },
+    {
+      id: 2,
+      question: "Perché combinare un punto di forza con uno debole?",
+      answer: "Un'abilità forte aiuta a sostenere una più debole.",
+    },
+    {
+      id: 3,
+      question: "Cosa fare per prima cosa davanti a un'obiezione?",
+      answer: "Una pausa.",
+    },
+    {
+      id: 4,
+      question: "Perché scegliere una sola abilità focus?",
+      answer: "Per migliorare più in fretta senza sovraccarico.",
+    },
+    {
+      id: 5,
+      question: "Che cos'è l'integrazione?",
+      answer: "Usare più abilità insieme nelle situazioni reali.",
+    },
+  ],
+  21: [
+    {
+      id: 1,
+      question: "Cosa dovresti ascoltare oltre alle parole?",
+      answer: "Tono, ritmo, pause e tensione del viso.",
+    },
+    {
+      id: 2,
+      question: "Cosa viene prima nel ciclo di empatia?",
+      answer: "Riflettere ciò che l'altra persona prova o intende.",
+    },
+    {
+      id: 3,
+      question: "Cosa viene dopo la riflessione?",
+      answer: "Una domanda aperta.",
+    },
+    {
+      id: 4,
+      question: "Come può il corpo sostenere l'ascolto?",
+      answer:
+        "Con un viso morbido, una leggera inclinazione, un piccolo cenno e segnali calmi.",
+    },
+    {
+      id: 5,
+      question: "Perché una breve pausa prima di rispondere?",
+      answer: "Mostra pazienza e aiuta la conversazione ad andare più a fondo.",
+    },
+  ],
+  22: [
+    {
+      id: 1,
+      question: "Quali sono i tre strati da notare?",
+      answer: "Parole, tono e corpo.",
+    },
+    {
+      id: 2,
+      question: "Che cos'è la temperatura sociale?",
+      answer: "Il tono emotivo della stanza: caldo, neutro o teso.",
+    },
+    {
+      id: 3,
+      question: "Che cos'è una discordanza?",
+      answer: "Quando parole e segnali non sono allineati.",
+    },
+    {
+      id: 4,
+      question: "Come dovresti rispondere ai segnali nascosti?",
+      answer: "Con delicatezza, senza pressione.",
+    },
+    {
+      id: 5,
+      question: "Perché i segnali sociali sono importanti?",
+      answer: "Ti aiutano a notare cosa sta succedendo davvero.",
+    },
+  ],
+  23: [
+    {
+      id: 1,
+      question: "Cosa dovresti rispecchiare per primo?",
+      answer: "Un piccolo segnale del corpo o della voce.",
+    },
+    {
+      id: 2,
+      question: "Perché il rispecchiamento deve restare sottile?",
+      answer: "Perché copiare troppo sembra finto o mette a disagio.",
+    },
+    {
+      id: 3,
+      question: 'Cosa significa "sintonizzati, poi guida"?',
+      answer:
+        "Prima incontra l'energia dell'altra persona, poi guida con delicatezza il momento verso la calma.",
+    },
+    {
+      id: 4,
+      question: "Cosa fare se il rispecchiamento sembra finto?",
+      answer: "Tornare più vicino al tuo stile naturale.",
+    },
+    {
+      id: 5,
+      question: "Perché la calibrazione naturale aiuta?",
+      answer:
+        "Aiuta le persone a sentirsi più a proprio agio mentre tu resti autentico.",
+    },
+  ],
+  24: [
+    {
+      id: 1,
+      question: "Perché notare prima le emozioni nel corpo?",
+      answer:
+        "Perché le emozioni spesso si manifestano nel corpo prima che la mente reagisca.",
+    },
+    {
+      id: 2,
+      question: "Cosa fa cambiare la storia?",
+      answer: "Aiuta a ridurre la reazione emotiva.",
+    },
+    {
+      id: 3,
+      question: "A cosa serve prendere le distanze?",
+      answer: "Crea spazio per pensare con più lucidità.",
+    },
+    {
+      id: 4,
+      question: "Perché verificare i presupposti?",
+      answer:
+        "Per evitare di reagire a una storia che potrebbe non essere vera.",
+    },
+    {
+      id: 5,
+      question: "Cosa crea stabilità emotiva?",
+      answer: "Consapevolezza, spazio e una risposta più calma.",
+    },
+  ],
+  25: [
+    {
+      id: 1,
+      question: "Perché rallentare prima di dire qualcosa di importante?",
+      answer:
+        "Perché un inizio calmo rende le tue parole più facili da notare e da prendere sul serio.",
+    },
+    {
+      id: 2,
+      question: "Cosa fa una premessa sincera?",
+      answer:
+        "Ti aiuta a partire da ciò che è vero per te invece di suonare vago.",
+    },
+    {
+      id: 3,
+      question: "Perché usare la prima persona?",
+      answer: "Rende il tuo messaggio più onesto, diretto e personale.",
+    },
+    {
+      id: 4,
+      question: "Cosa rende forte una breve intuizione?",
+      answer: "Un'idea chiara, un esempio semplice e poi fermarsi.",
+    },
+    {
+      id: 5,
+      question: "Cosa dà più significato alle parole?",
+      answer: "Onestà, chiarezza e un modo di dirle calmo.",
+    },
+  ],
+  26: [
+    {
+      id: 1,
+      question: "Cosa aiuta a sentire il calore?",
+      answer: "Il calore aiuta le persone a sentirsi rilassate e al sicuro.",
+    },
+    {
+      id: 2,
+      question: "Cosa aiuta a sentire la chiarezza?",
+      answer: "La chiarezza aiuta le persone a fidarsi della tua direzione.",
+    },
+    {
+      id: 3,
+      question: "Qual è la sequenza migliore in un momento teso?",
+      answer: "Riconosci prima, poi guida con chiarezza.",
+    },
+    {
+      id: 4,
+      question: "Cosa rende efficace un confine?",
+      answer: "Essere calmo, rispettoso e diretto.",
+    },
+    {
+      id: 5,
+      question: "Cosa può fare un'ancora visiva?",
+      answer:
+        "Aiuta la stanza a concentrarsi e rende le tue parole più solide.",
+    },
+  ],
+  27: [
+    {
+      id: 1,
+      question: "Che cos'è tenere il punto a voce?",
+      answer:
+        "Una frase breve e calma che ti aiuta a finire il punto prima che parli l'altra persona.",
+    },
+    {
+      id: 2,
+      question: "Perché tenere il punto con il corpo?",
+      answer:
+        "Aiuta il corpo a sostenere il confine senza sembrare aggressivo.",
+    },
+    {
+      id: 3,
+      question: "Perché ripetere la promessa?",
+      answer:
+        "Mostra all'altra persona che sarà ascoltata, e questo abbassa la tensione.",
+    },
+    {
+      id: 4,
+      question: "Cosa rende efficace una risposta calma a un'interruzione?",
+      answer:
+        "Un tono stabile, un confine chiaro e restituire la parola con rispetto.",
+    },
+    {
+      id: 5,
+      question: "Perché mettere una regola di gruppo?",
+      answer:
+        "Protegge lo spazio di parola per tutti e migliora l'intera conversazione.",
+    },
+  ],
+  28: [
+    {
+      id: 1,
+      question: "Perché trovare prima il valido?",
+      answer:
+        "Perché nominare ciò che è valido aiuta l'altra persona a sentirsi capita.",
+    },
+    {
+      id: 2,
+      question: "Che cos'è il metodo dello steelman?",
+      answer:
+        "Significa riformulare in modo equo l'idea dell'altra persona prima di aggiungere la tua preoccupazione.",
+    },
+    {
+      id: 3,
+      question: "Perché definire un piccolo test?",
+      answer:
+        "Perché un test sposta la conversazione dall'opinione alle prove.",
+    },
+    {
+      id: 4,
+      question: "Perché invitare una risposta?",
+      answer:
+        "Perché le persone sostengono di più i piani quando aiutano a costruirli.",
+    },
+    {
+      id: 5,
+      question: "Cosa rende rispettoso un dissenso?",
+      answer:
+        "Restare calmi, equi, chiari e concentrati sull'idea invece di attaccare la persona.",
+    },
+  ],
+  29: [
+    {
+      id: 1,
+      question:
+        "Perché l'influenza rispettosa funziona meglio della pressione?",
+      answer:
+        "Perché le persone restano più aperte quando si sentono rispettate.",
+    },
+    {
+      id: 2,
+      question: "A cosa aiutano le buone domande?",
+      answer:
+        "Aiutano le persone a pensare con chiarezza e a raggiungere le proprie conclusioni.",
+    },
+    {
+      id: 3,
+      question: "Perché presentare le idee come opzioni?",
+      answer:
+        "Perché le opzioni sono più leggere e invitano alla collaborazione.",
+    },
+    {
+      id: 4,
+      question: "Cosa significa SBI?",
+      answer: "Situazione, Comportamento, Impatto.",
+    },
+    {
+      id: 5,
+      question: "Cosa rende equo un feedback?",
+      answer: "Fatti specifici, un impatto chiaro e nessuna colpa.",
+    },
+  ],
+  30: [
+    {
+      id: 1,
+      question: "Perché rivedere i tuoi progressi alla fine del percorso?",
+      answer:
+        "Perché vedere la tua crescita ti aiuta a notare cosa ti viene già più naturale.",
+    },
+    {
+      id: 2,
+      question: "Perché definire il tuo stile di comunicazione?",
+      answer:
+        "Perché dare un nome al tuo stile rende più facile usarlo di proposito.",
+    },
+    {
+      id: 3,
+      question: "Perché usare respiro e postura con le parole del tuo stile?",
+      answer:
+        "Perché il corpo impara attraverso la ripetizione e inizia a coincidere con l'identità.",
+    },
+    {
+      id: 4,
+      question: "Perché scegliere un solo focus a lungo termine?",
+      answer:
+        "Perché un focus chiaro è più facile da continuare a praticare nella vita di ogni giorno.",
+    },
+    {
+      id: 5,
+      question: "Cosa aiuta la pratica a diventare parte di te?",
+      answer:
+        "Ripetere le abilità che ti rappresentano finché diventano naturali.",
+    },
+  ],
 };

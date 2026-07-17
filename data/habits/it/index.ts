@@ -137,4 +137,251 @@ export const HABITS_IT: Partial<Record<number, HabitDefinition[]>> = {
       category: "Calm",
     },
   ],
+  11: [
+    {
+      id: "day11_voice_variety",
+      title: "Pratica di varietà vocale",
+      description:
+        "In 2 conversazioni, usa una variazione: più piano, più lento o una parola in risalto.",
+      reflectivePrompt: "La mia voce era più chiara e viva?",
+      durationDays: 5,
+      day: 11,
+      category: "Voice",
+    },
+  ],
+  12: [
+    {
+      id: "day12_pause_practice",
+      title: "Pratica di pause",
+      description:
+        "In 3 conversazioni, usa una micro-pausa, una pausa d'impatto o il silenzio al posto di un intercalare.",
+      reflectivePrompt: "Quale pausa mi è venuta più naturale oggi?",
+      durationDays: 5,
+      day: 12,
+      category: "Voice",
+    },
+  ],
+  13: [
+    {
+      id: "day13_visual_clarity",
+      title: "Ciclo di gesti chiari",
+      description:
+        "In 2 conversazioni, usa un gesto (contare, aprire o dettaglio) per un'idea, poi torna alla quiete.",
+      reflectivePrompt:
+        "Il gesto era in linea con il significato? Mi sono fermato dopo il punto?",
+      durationDays: 5,
+      day: 13,
+      category: "Body",
+    },
+  ],
+  14: [
+    {
+      id: "day14_follow_one_thread",
+      title: "Segui uno spunto",
+      description:
+        "In 2 conversazioni, scegli una parola, un tema o un dettaglio che nominano e continua da lì.",
+      reflectivePrompt: "La conversazione è stata più facile e naturale?",
+      durationDays: 5,
+      day: 14,
+      category: "Listening",
+    },
+  ],
+  15: [
+    {
+      id: "day15_measured_vulnerability",
+      title: "Una frase onesta",
+      description:
+        "Oggi, condividi una frase onesta su di te (emozione, sfida o sforzo), poi fai una domanda all'altra persona.",
+      reflectivePrompt:
+        "L'ho tenuta breve e ho riportato l'attenzione sull'altra persona?",
+      durationDays: 5,
+      day: 15,
+      category: "Connection",
+    },
+  ],
+  16: [
+    {
+      id: "day16_cpr_in_action",
+      title: "Chiarezza in 3 righe",
+      description:
+        "In 2 conversazioni, di' il tuo punto in 3 righe: situazione, questione, prossimo passo.",
+      reflectivePrompt: "Ho detto il punto con chiarezza in 3 righe?",
+      durationDays: 5,
+      day: 16,
+      category: "Clarity",
+    },
+  ],
+  17: [
+    {
+      id: "day17_short_story",
+      title: "Storia in 4 parti",
+      description:
+        "In 1 conversazione, racconta una storia breve con: cosa è successo, la difficoltà, cosa hai fatto e il risultato.",
+      reflectivePrompt: "Ho usato tutte e 4 le parti e l'ho tenuta breve?",
+      durationDays: 5,
+      day: 17,
+      category: "Clarity",
+    },
+  ],
+  18: [
+    {
+      id: "day18_specific_language",
+      title: "Specifico + prossimo passo",
+      description:
+        "In 2 conversazioni, sostituisci una frase vaga con un dettaglio specifico e chiudi con un prossimo passo chiaro.",
+      reflectivePrompt:
+        "Ho sostituito qualcosa di vago e reso chiara la prossima azione?",
+      durationDays: 5,
+      day: 18,
+      category: "Clarity",
+    },
+  ],
+  19: [
+    {
+      id: "day19_group_clarity",
+      title: "Obiettivo, percorso, risultato",
+      description:
+        "In 1 conversazione di gruppo, di' con chiarezza l'obiettivo, le 2-3 parti e il risultato finale.",
+      reflectivePrompt:
+        "Ho dato al gruppo un inizio, un percorso e una chiusura chiari?",
+      durationDays: 5,
+      day: 19,
+      category: "Clarity",
+    },
+  ],
+  20: [
+    {
+      id: "day20_combine_skills",
+      title: "Un punto di forza + uno debole",
+      description:
+        "In 1 conversazione, usa un'abilità forte e aggiungi una più debole (pausa, gesto o struttura chiara).",
+      durationDays: 5,
+      day: 20,
+      reflectivePrompt:
+        "Ho aggiunto un'abilità più debole restando chiaro e naturale?",
+      category: "Practice",
+    },
+  ],
+  21: [
+    {
+      id: "day21_notice_emotion",
+      title: "Nota l'emozione",
+      description:
+        "In 1 conversazione, nota un'emozione e nominala nella tua testa prima di rispondere.",
+      durationDays: 5,
+      day: 21,
+      reflectivePrompt: "Notare l'emozione ha cambiato come ho risposto?",
+      category: "Listening",
+    },
+  ],
+  22: [
+    {
+      id: "day22_notice_mismatch",
+      title: "Nota una discordanza",
+      description:
+        "In 1 conversazione, nota una discordanza tra parole, tono o corpo prima di rispondere.",
+      durationDays: 5,
+      day: 22,
+      reflectivePrompt: "Cosa ho notato oltre le parole?",
+      category: "Listening",
+    },
+  ],
+  23: [
+    {
+      id: "day23_one_small_match",
+      title: "Rispecchia un segnale",
+      description:
+        "In 1 conversazione, rispecchia un segnale del corpo (postura o inclinazione) o della voce (ritmo o tono).",
+      reflectivePrompt: "Cosa ho rispecchiato? È stato naturale?",
+      durationDays: 5,
+      day: 23,
+      category: "Listening",
+    },
+  ],
+  24: [
+    {
+      id: "day24_catch_and_name",
+      title: "Cogli e nomina",
+      description:
+        "In 1 conversazione, quando senti tensione, fermati e nomina in silenzio l'emozione prima di parlare.",
+      reflectivePrompt:
+        "Dare un nome all'emozione ha cambiato la tua reazione?",
+      durationDays: 5,
+      day: 24,
+      category: "Listening",
+    },
+  ],
+  25: [
+    {
+      id: "day25_say_one_true_thing",
+      title: "Una frase vera",
+      description:
+        "In 1 conversazione, di' la tua idea in 1 breve frase in prima persona.",
+      reflectivePrompt: "Era chiara e diretta?",
+      durationDays: 6,
+      day: 25,
+      category: "Clarity",
+    },
+  ],
+  26: [
+    {
+      id: "day26_warm_start_clear_end",
+      title: "Prima caldo, poi chiaro",
+      description:
+        "In 1 conversazione, riconosci prima, poi di' 1 prossimo passo chiaro.",
+      reflectivePrompt: "Sono suonato sia gentile sia chiaro?",
+      durationDays: 6,
+      day: 26,
+      category: "Connection",
+    },
+  ],
+  27: [
+    {
+      id: "day27_finish_then_return",
+      title: "Finisci, poi restituisci",
+      description:
+        "In 1 conversazione, se ti interrompono, di' fammi finire e concludi con calma il tuo punto, poi restituisci la parola.",
+      reflectivePrompt: "Ho tenuto il mio posto senza suonare teso?",
+      durationDays: 6,
+      day: 27,
+      category: "Connection",
+    },
+  ],
+  28: [
+    {
+      id: "day28_acknowledge_then_add",
+      title: "Dissenti in modo equo",
+      description:
+        "In 1 dissenso, di' il suo punto, poi aggiungi la tua preoccupazione in 1 frase.",
+      reflectivePrompt:
+        "Ho rappresentato la sua idea in modo equo prima di aggiungere la mia?",
+      durationDays: 6,
+      day: 28,
+      category: "Connection",
+    },
+  ],
+  29: [
+    {
+      id: "day29_guide_without_pushing",
+      title: "Guida senza spingere",
+      description: "In 1 conversazione, fai 1 domanda, poi offri 1 opzione.",
+      reflectivePrompt: "È sembrata una guida, non una pressione?",
+      durationDays: 6,
+      day: 29,
+      category: "Connection",
+    },
+  ],
+  30: [
+    {
+      id: "day30_one_skill_one_trigger",
+      title: "Un'abilità, un momento",
+      description:
+        "Scegli 1 abilità e 1 momento (prima di parlare, quando ti interrompono) e usala ogni volta che capita oggi.",
+      reflectivePrompt:
+        "Ho usato la mia abilità ogni volta che il momento è capitato?",
+      durationDays: 7,
+      day: 30,
+      category: "Practice",
+    },
+  ],
 };
