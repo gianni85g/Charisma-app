@@ -1,4 +1,5 @@
 import type { Lesson } from "../types";
+import { day01 } from "./day01";
 
 /*
   Italian lesson overrides, keyed by day. Partial by design: any day NOT present
@@ -8,4 +9,6 @@ import type { Lesson } from "../types";
   it here. Faithful 1:1 translation — same structure and block/step counts as the
   English source; no editorial changes.
 */
-export const LESSONS_IT: Partial<Record<number, Lesson>> = {};
+export const LESSONS_IT: Partial<Record<number, Lesson>> = {
+  1: day01,
+};

@@ -11,6 +11,9 @@ import {
   day1HabitOptions,
 } from "@/data/day1_habitOptions";
 import { getLessonTool, getToolById } from "@/data/tools";
+import { getFlashcardsForLesson } from "@/data/flashcards";
+import { getQuizForLesson } from "@/data/quizzes";
+import { getHabitsForLesson } from "@/data/habits";
 
 const ALL_LANGUAGES: Language[] = ["en", "it", "fr", "es"];
 const enKeys = new Set(Object.keys(en));
@@ -118,8 +121,9 @@ describe("secondary content — language getters fall back to English", () => {
     }
   });
 
-  it("Day-1 habit options fall back to English until translated", () => {
-    for (const language of ALL_LANGUAGES) {
+  it("Day-1 habit options fall back to English for untranslated languages", () => {
+    // it is translated (asserted in the Italian block below); fr/es fall back.
+    for (const language of ["fr", "es"] as const) {
       expect(getDay1HabitOptions(language)).toBe(day1HabitOptions);
     }
   });
@@ -133,5 +137,59 @@ describe("secondary content — language getters fall back to English", () => {
       // A day with no tool returns null in every language.
       expect(getLessonTool(2, language)).toBeNull();
     }
+  });
+});
+
+describe("Italian Day 1 — translated with structural fidelity", () => {
+  const en1 = resolveLessons("en").find((l) => l.day === 1)!;
+  const it1 = resolveLessons("it").find((l) => l.day === 1)!;
+
+  it("lesson is translated but keeps the same block/step structure", () => {
+    expect(it1.title).not.toBe(en1.title);
+    expect(it1.introBlocks?.length).toBe(en1.introBlocks?.length);
+    expect(it1.steps?.length).toBe(en1.steps?.length);
+    en1.steps?.forEach((enStep, i) => {
+      expect(it1.steps?.[i]?.structuredContent?.length).toBe(
+        enStep.structuredContent?.length,
+      );
+    });
+  });
+
+  it("flashcards keep the same ids, with translated text", () => {
+    const enCards = getFlashcardsForLesson(1, "en");
+    const itCards = getFlashcardsForLesson(1, "it");
+    expect(itCards.map((c) => c.id)).toEqual(enCards.map((c) => c.id));
+    expect(itCards[0].question).not.toBe(enCards[0].question);
+  });
+
+  it("quiz keeps ids, option counts, and correctAnswer indices (no reordering)", () => {
+    const enQuiz = getQuizForLesson(1, "en");
+    const itQuiz = getQuizForLesson(1, "it");
+    expect(itQuiz.map((q) => q.id)).toEqual(enQuiz.map((q) => q.id));
+    expect(itQuiz.map((q) => q.correctAnswer)).toEqual(
+      enQuiz.map((q) => q.correctAnswer),
+    );
+    expect(itQuiz.map((q) => q.options.length)).toEqual(
+      enQuiz.map((q) => q.options.length),
+    );
+  });
+
+  it("habits keep the same ids and categories (persisted by id)", () => {
+    const enHabits = getHabitsForLesson(1, "en");
+    const itHabits = getHabitsForLesson(1, "it");
+    expect(itHabits.map((h) => h.id)).toEqual(enHabits.map((h) => h.id));
+    expect(itHabits.map((h) => h.category)).toEqual(
+      enHabits.map((h) => h.category),
+    );
+    expect(itHabits[0].title).not.toBe(enHabits[0].title);
+  });
+
+  it("Day-1 options keep the same ids, with translated text", () => {
+    const itOptions = getDay1HabitOptions("it");
+    expect(itOptions.map((o) => o.id)).toEqual(
+      day1HabitOptions.map((o) => o.id),
+    );
+    expect(itOptions).not.toBe(day1HabitOptions);
+    expect(itOptions[0].title).not.toBe(day1HabitOptions[0].title);
   });
 });
