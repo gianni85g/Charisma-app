@@ -4,6 +4,7 @@ import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getColorWithAlpha } from "@/utils/color";
 
 /*
@@ -52,6 +53,7 @@ export function IdentityShiftCard({
   accent,
 }: IdentityShiftCardProps) {
   const { theme } = useTheme();
+  const t = useT();
   const { headline, traits, naming } = parseIdentityShift(identityShift);
 
   return (
@@ -72,7 +74,7 @@ export function IdentityShiftCard({
       >
         <Feather name="refresh-cw" size={15} color={accent} />
         <ThemedText style={[styles.headerLabel, { color: accent }]}>
-          IDENTITY SHIFT
+          {t("identity.label")}
         </ThemedText>
       </View>
 
@@ -82,7 +84,7 @@ export function IdentityShiftCard({
             <ThemedText
               style={[styles.aimLabel, { color: theme.textSecondary }]}
             >
-              THE AIM
+              {t("identity.aim")}
             </ThemedText>
             <ThemedText style={[styles.aim, { color: theme.text }]}>
               {identityFrame}

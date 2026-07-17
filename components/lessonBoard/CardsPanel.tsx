@@ -5,6 +5,7 @@ import { getFlashcardsForLesson } from "@/data/flashcards";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useLanguage } from "@/context/LanguageContext";
+import { useT } from "@/hooks/useT";
 
 interface CardsPanelProps {
   day: number;
@@ -15,13 +16,14 @@ interface CardsPanelProps {
 export function CardsPanel({ day, onComplete }: CardsPanelProps) {
   const { theme } = useTheme();
   const { language } = useLanguage();
+  const t = useT();
   const flashcards = getFlashcardsForLesson(day, language) ?? [];
 
   if (flashcards.length === 0) {
     return (
       <View style={styles.empty}>
         <ThemedText style={{ color: theme.textSecondary }}>
-          No flashcards for this lesson.
+          {t("lesson.noFlashcards")}
         </ThemedText>
       </View>
     );

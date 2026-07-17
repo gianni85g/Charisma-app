@@ -14,6 +14,7 @@ import {
 import { Step, ContentBlock } from "@/data/lessons/types";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getColorWithAlpha } from "@/utils/color";
 
 interface StepPanelProps {
@@ -39,6 +40,7 @@ export function StepPanel({
   onDone,
 }: StepPanelProps) {
   const { theme } = useTheme();
+  const t = useT();
 
   const renderBlock = (block: ContentBlock, i: number) => {
     switch (block.type) {
@@ -101,7 +103,7 @@ export function StepPanel({
     <View style={{ gap: Spacing.lg }}>
       <View style={{ gap: 6 }}>
         <ThemedText style={[styles.stepCounter, { color: accent }]}>
-          Step {index + 1} of {total}
+          {t("step.counter", { index: index + 1, total })}
         </ThemedText>
         <ThemedText style={styles.stepTitle}>{step.title}</ThemedText>
         {step.description ? (
@@ -122,7 +124,7 @@ export function StepPanel({
         >
           <Feather name="check-circle" size={16} color={accent} />
           <ThemedText style={[styles.doneText, { color: accent }]}>
-            You did this
+            {t("step.youDidThis")}
           </ThemedText>
         </View>
       ) : null}
@@ -131,7 +133,7 @@ export function StepPanel({
           returns to the journey. Leaving without completing is the sheet's back
           chevron / tap-outside (handled by DrillInSheet). */}
       <Button
-        title={done ? "Back to lesson" : "I did it"}
+        title={done ? t("step.backToLesson") : t("step.iDidIt")}
         onPress={() => {
           if (!done) onToggle();
           onDone();

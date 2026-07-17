@@ -12,6 +12,12 @@
 export const en = {
   // Common
   "common.cancel": "Cancel",
+  "common.close": "Close",
+  "common.later": "Later",
+
+  // Tool unlock announcement
+  "tool.unlocked": "NEW TOOL UNLOCKED",
+  "tool.added": "Added to your Toolkit — yours to open anytime.",
 
   // Profile — section labels
   "profile.appearance": "Appearance",
@@ -38,6 +44,91 @@ export const en = {
   "module.connection.name": "Connection",
   "module.connection.subtitle": "Days 21–30",
   "module.filter.all": "All",
+
+  // Lesson board (the lesson-taking flow)
+  "lesson.day": "Day",
+  "lesson.dayUpper": "DAY",
+  "lesson.todaysSkill": "Today's skill:",
+  "lesson.complete": "{done} of {total} complete",
+  "lesson.beforeRating": "First — how calm do you feel right now?",
+  "lesson.tense": "Tense",
+  "lesson.calm": "Calm",
+  "lesson.learnIt": "Learn it · {count} steps",
+  "lesson.whyThisWorks": "Why this works",
+  "lesson.tapToStart": "Tap to start",
+  "lesson.doneTapReview": "Done · tap to review",
+  "lesson.reinforce": "Reinforce",
+  "lesson.flashcards": "Flashcards",
+  "lesson.flashcardsSub": "Lock in the key ideas",
+  "lesson.quickQuiz": "Quick quiz",
+  "lesson.quizScore": "Score: {score}/{total}",
+  "lesson.done": "Done",
+  "lesson.checkYourself": "Check yourself",
+  "lesson.watch": "Watch",
+  "lesson.coachsVideo": "Coach's video",
+  "lesson.watched": "Watched",
+  "lesson.watchAndApply": "Watch and apply",
+  "lesson.noFlashcards": "No flashcards for this lesson.",
+  "lesson.noQuiz": "No quiz for this lesson.",
+  "lesson.viewToolkit": "View Toolkit",
+  "lesson.lockedMission":
+    "Finish the steps, flashcards, quiz, and video to unlock today's mission.",
+
+  // Step sheet
+  "step.counter": "Step {index} of {total}",
+  "step.youDidThis": "You did this",
+  "step.backToLesson": "Back to lesson",
+  "step.iDidIt": "I did it",
+
+  // Watch sheet
+  "watch.intro":
+    "Hand-picked for this skill. Watch on YouTube, then mark it done to finish this module.",
+  "watch.noVideo": "No video for this lesson.",
+  "watch.markWatched": "Mark watched",
+
+  // Unlock / today's mission
+  "unlock.mission": "Today's mission",
+  "unlock.lead":
+    "You've done the work. Here's how to use it for real today — claim it to add it to your day.",
+  "unlock.claimed": "Claimed",
+  "unlock.saving": "Saving…",
+  "unlock.claimFinish": "Claim & finish",
+  "unlock.setRatingHint": "Set your after-rating above to claim.",
+
+  // Identity shift card
+  "identity.label": "IDENTITY SHIFT",
+  "identity.aim": "THE AIM",
+
+  // Common counters
+  "common.xOfY": "{done} of {total}",
+
+  // Home screen
+  "greeting.morning": "Good morning",
+  "greeting.afternoon": "Good afternoon",
+  "greeting.evening": "Good evening",
+  "home.dayOf": "DAY {day} OF 30",
+  "home.streakLabel": "{count} day streak",
+  "home.dailyPractice": "DAILY PRACTICE",
+  "home.practiceFraming":
+    "Knowledge comes from the lesson — transformation comes from practice.",
+  "home.emptyPractice": "Complete a lesson to unlock daily practices.",
+  "home.browseLibrary": "Browse Practice Library",
+  "home.openTool": "Open {tool}",
+  "home.bonus.allDone": "All done — +{points} earned",
+  "home.bonus.completeOne": "Complete it to earn +{points}",
+  "home.bonus.oneLeft": "One left — all {total} earns +{points}",
+  "home.bonus.completeAll": "Complete all {total} to earn +{points}",
+
+  // Current-lesson hero card (Home)
+  "card.points": "+{points} pts",
+  "card.becoming": "YOU'RE BECOMING",
+  "card.startDay": "Start Day {day}",
+  "card.dayComplete": "Day {day} Complete",
+  "card.reviewDay": "Review Day {day}",
+  "card.upNext": "UP NEXT",
+  "card.dayNumber": "Day {day}",
+  "card.tomorrow": "TOMORROW — DAY {day}",
+  "card.unlocksTomorrow": "Day {day} unlocks tomorrow.",
 } as const;
 
 export type StringKey = keyof typeof en;

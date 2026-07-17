@@ -8,6 +8,11 @@ import type { StringTable } from "./strings.en";
 */
 export const fr: StringTable = {
   "common.cancel": "Annuler",
+  "common.close": "Fermer",
+  "common.later": "Plus tard",
+
+  "tool.unlocked": "NOUVEL OUTIL DÉBLOQUÉ",
+  "tool.added": "Ajouté à tes outils — à ouvrir quand tu veux.",
 
   "profile.appearance": "Apparence",
   "profile.language": "Langue",
@@ -29,4 +34,84 @@ export const fr: StringTable = {
   "module.connection.name": "Connexion",
   "module.connection.subtitle": "Jours 21–30",
   "module.filter.all": "Tous",
+
+  "lesson.day": "Jour",
+  "lesson.dayUpper": "JOUR",
+  "lesson.todaysSkill": "Compétence du jour :",
+  "lesson.complete": "{done} sur {total} terminés",
+  "lesson.beforeRating":
+    "Pour commencer — à quel point te sens-tu calme maintenant ?",
+  "lesson.tense": "Tendu",
+  "lesson.calm": "Calme",
+  "lesson.learnIt": "Apprends · {count} étapes",
+  "lesson.whyThisWorks": "Pourquoi ça marche",
+  "lesson.tapToStart": "Touche pour commencer",
+  "lesson.doneTapReview": "Fait · touche pour revoir",
+  "lesson.reinforce": "Renforce",
+  "lesson.flashcards": "Cartes mémo",
+  "lesson.flashcardsSub": "Ancre les idées clés",
+  "lesson.quickQuiz": "Quiz rapide",
+  "lesson.quizScore": "Score : {score}/{total}",
+  "lesson.done": "Fait",
+  "lesson.checkYourself": "Teste-toi",
+  "lesson.watch": "Regarde",
+  "lesson.coachsVideo": "Vidéo du coach",
+  "lesson.watched": "Vu",
+  "lesson.watchAndApply": "Regarde et applique",
+  "lesson.noFlashcards": "Aucune carte mémo pour cette leçon.",
+  "lesson.noQuiz": "Aucun quiz pour cette leçon.",
+  "lesson.viewToolkit": "Ouvrir les outils",
+  "lesson.lockedMission":
+    "Termine les étapes, les cartes mémo, le quiz et la vidéo pour débloquer la mission du jour.",
+
+  "step.counter": "Étape {index} sur {total}",
+  "step.youDidThis": "Tu l'as fait",
+  "step.backToLesson": "Retour à la leçon",
+  "step.iDidIt": "C'est fait",
+
+  "watch.intro":
+    "Sélectionnés pour cette compétence. Regarde sur YouTube, puis marque-les comme vus pour terminer ce module.",
+  "watch.noVideo": "Aucune vidéo pour cette leçon.",
+  "watch.markWatched": "Marquer comme vu",
+
+  "unlock.mission": "La mission du jour",
+  "unlock.lead":
+    "Tu as fait le travail. Voici comment l'utiliser vraiment aujourd'hui : récupère-la pour l'ajouter à ta journée.",
+  "unlock.claimed": "Récupéré",
+  "unlock.saving": "Enregistrement…",
+  "unlock.claimFinish": "Récupérer et terminer",
+  "unlock.setRatingHint":
+    "Choisis ton évaluation finale ci-dessus pour récupérer.",
+
+  "identity.label": "CHANGEMENT D'IDENTITÉ",
+  "identity.aim": "L'OBJECTIF",
+
+  "common.xOfY": "{done} sur {total}",
+
+  "greeting.morning": "Bonjour",
+  "greeting.afternoon": "Bon après-midi",
+  "greeting.evening": "Bonsoir",
+  "home.dayOf": "JOUR {day} SUR 30",
+  "home.streakLabel": "série de {count} jours",
+  "home.dailyPractice": "PRATIQUE DU JOUR",
+  "home.practiceFraming":
+    "Le savoir vient de la leçon — la transformation vient de la pratique.",
+  "home.emptyPractice":
+    "Termine une leçon pour débloquer les pratiques du jour.",
+  "home.browseLibrary": "Parcourir la bibliothèque de pratiques",
+  "home.openTool": "Ouvrir {tool}",
+  "home.bonus.allDone": "Tout est fait — +{points} gagnés",
+  "home.bonus.completeOne": "Termine-la pour gagner +{points}",
+  "home.bonus.oneLeft": "Il en reste une — les {total} rapportent +{points}",
+  "home.bonus.completeAll": "Termine les {total} pour gagner +{points}",
+
+  "card.points": "+{points} pts",
+  "card.becoming": "TU DEVIENS",
+  "card.startDay": "Commencer le jour {day}",
+  "card.dayComplete": "Jour {day} terminé",
+  "card.reviewDay": "Revoir le jour {day}",
+  "card.upNext": "À SUIVRE",
+  "card.dayNumber": "Jour {day}",
+  "card.tomorrow": "DEMAIN — JOUR {day}",
+  "card.unlocksTomorrow": "Le jour {day} se débloque demain.",
 };

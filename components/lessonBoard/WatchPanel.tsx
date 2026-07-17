@@ -5,6 +5,7 @@ import { VideoButton } from "@/components/VideoButton";
 import { VideoInfo } from "@/data/lessons/types";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 
 interface WatchPanelProps {
   videos: VideoInfo[];
@@ -16,24 +17,26 @@ interface WatchPanelProps {
 // explicit "Mark watched" that completes the module. Required for completion.
 export function WatchPanel({ videos, watched, onWatched }: WatchPanelProps) {
   const { theme } = useTheme();
+  const t = useT();
 
   return (
     <View style={{ gap: Spacing.md }}>
       <ThemedText style={[styles.intro, { color: theme.textSecondary }]}>
-        Hand-picked for this skill. Watch on YouTube, then mark it done to finish
-        this module.
+        {t("watch.intro")}
       </ThemedText>
 
       {videos.length > 0 ? (
-        videos.map((v, i) => <VideoButton key={i} url={v.url} label={v.label} />)
+        videos.map((v, i) => (
+          <VideoButton key={i} url={v.url} label={v.label} />
+        ))
       ) : (
         <ThemedText style={{ color: theme.textSecondary }}>
-          No video for this lesson.
+          {t("watch.noVideo")}
         </ThemedText>
       )}
 
       <Button
-        title={watched ? "Watched" : "Mark watched"}
+        title={watched ? t("lesson.watched") : t("watch.markWatched")}
         disabled={watched}
         onPress={onWatched}
       />

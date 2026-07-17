@@ -5,6 +5,7 @@ import { Feather } from "@expo/vector-icons";
 import { HabitDefinition } from "@/data/habits/types";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getColorWithAlpha } from "@/utils/color";
 
 interface UnlockPanelProps {
@@ -30,16 +31,16 @@ export function UnlockPanel({
   onClaim,
 }: UnlockPanelProps) {
   const { theme } = useTheme();
+  const t = useT();
 
   return (
     <View style={{ gap: Spacing.md }}>
       <View style={{ gap: 4 }}>
         <ThemedText style={[styles.kicker, { color: accent }]}>
-          Today's mission
+          {t("unlock.mission")}
         </ThemedText>
         <ThemedText style={[styles.lead, { color: theme.textSecondary }]}>
-          You've done the work. Here's how to use it for real today — claim it to
-          add it to your day.
+          {t("unlock.lead")}
         </ThemedText>
       </View>
 
@@ -65,7 +66,13 @@ export function UnlockPanel({
       ))}
 
       <Button
-        title={claimed ? "Claimed" : claiming ? "Saving…" : "Claim & finish"}
+        title={
+          claimed
+            ? t("unlock.claimed")
+            : claiming
+              ? t("unlock.saving")
+              : t("unlock.claimFinish")
+        }
         disabled={claimed || claiming || disabled}
         onPress={onClaim}
       />

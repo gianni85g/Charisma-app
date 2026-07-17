@@ -51,6 +51,7 @@ import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { useModuleText } from "@/hooks/useModuleText";
+import { useT } from "@/hooks/useT";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -120,6 +121,7 @@ export default function HomeScreen() {
   const { theme, isDark } = useTheme();
   const { language } = useLanguage();
   const moduleText = useModuleText();
+  const t = useT();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
@@ -180,12 +182,18 @@ export default function HomeScreen() {
   const tasksRemaining = totalTasksToday - tasksCompletedToday;
   const bonusText =
     tasksRemaining === 0
-      ? `All done — +${POINTS_PER_DAILY_BONUS} earned`
+      ? t("home.bonus.allDone", { points: POINTS_PER_DAILY_BONUS })
       : tasksRemaining === 1
         ? totalTasksToday === 1
-          ? `Complete it to earn +${POINTS_PER_DAILY_BONUS}`
-          : `One left — all ${totalTasksToday} earns +${POINTS_PER_DAILY_BONUS}`
-        : `Complete all ${totalTasksToday} to earn +${POINTS_PER_DAILY_BONUS}`;
+          ? t("home.bonus.completeOne", { points: POINTS_PER_DAILY_BONUS })
+          : t("home.bonus.oneLeft", {
+              total: totalTasksToday,
+              points: POINTS_PER_DAILY_BONUS,
+            })
+        : t("home.bonus.completeAll", {
+            total: totalTasksToday,
+            points: POINTS_PER_DAILY_BONUS,
+          });
 
   const isFocused = useIsFocused();
 
@@ -240,9 +248,9 @@ export default function HomeScreen() {
 
   const getGreeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return "Good morning";
-    if (hour < 18) return "Good afternoon";
-    return "Good evening";
+    if (hour < 12) return t("greeting.morning");
+    if (hour < 18) return t("greeting.afternoon");
+    return t("greeting.evening");
   };
 
   useEffect(() => {
@@ -468,7 +476,7 @@ export default function HomeScreen() {
                 style={[styles.dayLabel, { color: moduleAccent }]}
                 numberOfLines={1}
               >
-                DAY {nextDay} OF 30 ·{" "}
+                {t("home.dayOf", { day: nextDay })} ·{" "}
                 {moduleText(getModuleVisual(nextDay).id).name.toUpperCase()}
               </ThemedText>
               <View
@@ -477,7 +485,9 @@ export default function HomeScreen() {
                   { backgroundColor: getColorWithAlpha(theme.warning, 0.12) },
                 ]}
                 accessible
-                accessibilityLabel={`${currentStreak} day streak`}
+                accessibilityLabel={t("home.streakLabel", {
+                  count: currentStreak,
+                })}
               >
                 <Feather name="zap" size={13} color={theme.onWarningTint} />
                 <ThemedText
@@ -569,21 +579,23 @@ export default function HomeScreen() {
               <ThemedText
                 style={[styles.practiceLabel, { color: theme.textSecondary }]}
               >
-                DAILY PRACTICE
+                {t("home.dailyPractice")}
               </ThemedText>
               {totalTasksToday > 0 ? (
                 <ThemedText
                   style={[styles.practiceCount, { color: theme.textSecondary }]}
                 >
-                  {tasksCompletedToday} of {totalTasksToday}
+                  {t("common.xOfY", {
+                    done: tasksCompletedToday,
+                    total: totalTasksToday,
+                  })}
                 </ThemedText>
               ) : null}
             </View>
             <ThemedText
               style={[styles.practiceFraming, { color: theme.textSecondary }]}
             >
-              Knowledge comes from the lesson — transformation comes from
-              practice.
+              {t("home.practiceFraming")}
             </ThemedText>
 
             {habitsToday.length > 0 ? (
@@ -605,7 +617,7 @@ export default function HomeScreen() {
                       toolLink={
                         habitTool
                           ? {
-                              cta: `Open ${habitTool.name}`,
+                              cta: t("home.openTool", { tool: habitTool.name }),
                               onStart: () => setOpenTool(habitTool),
                             }
                           : undefined
@@ -622,7 +634,7 @@ export default function HomeScreen() {
                 ]}
               >
                 <ThemedText style={{ color: theme.textSecondary }}>
-                  Complete a lesson to unlock daily practices.
+                  {t("home.emptyPractice")}
                 </ThemedText>
               </View>
             ) : null}
@@ -655,7 +667,7 @@ export default function HomeScreen() {
               <ThemedText
                 style={[styles.viewPracticesText, { color: theme.text }]}
               >
-                Browse Practice Library
+                {t("home.browseLibrary")}
               </ThemedText>
               <Feather
                 name="chevron-right"
