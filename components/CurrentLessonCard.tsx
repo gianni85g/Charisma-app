@@ -11,6 +11,7 @@ import {
 } from "@/utils/lessonPreview";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useModuleText } from "@/hooks/useModuleText";
 import { ModuleDecoration } from "@/components/ModuleDecoration";
 import { POINTS_PER_LESSON } from "@/logic/charismaPoints";
 
@@ -91,6 +92,7 @@ function ActiveCard({
 }) {
   const identityText = lesson.identityFrame || getReinforcingSentence(lesson);
   const mod = getModuleVisual(lesson.day);
+  const moduleText = useModuleText();
 
   return (
     <Pressable
@@ -110,7 +112,7 @@ function ActiveCard({
         <View style={styles.activeTopRow}>
           <View style={styles.moduleBadge}>
             <ThemedText style={styles.moduleBadgeText} numberOfLines={1}>
-              {mod.name.toUpperCase()}
+              {moduleText(mod.id).name.toUpperCase()}
             </ThemedText>
           </View>
           <View style={styles.pointsPill}>

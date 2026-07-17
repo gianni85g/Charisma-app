@@ -7,6 +7,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { trainingStages } from "@/data/trainingStages";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useModuleText } from "@/hooks/useModuleText";
 import { getColorWithAlpha } from "@/utils/color";
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 
@@ -26,6 +27,7 @@ export function ThirtyDayArc({
   onPress,
 }: ThirtyDayArcProps) {
   const { theme, isDark } = useTheme();
+  const moduleText = useModuleText();
   // Current phase accent — the level/progress bar wears the module color.
   const currentAccent = getModuleVisual(currentDay, isDark).accent;
 
@@ -111,7 +113,7 @@ export function ThirtyDayArc({
                 ]}
                 numberOfLines={1}
               >
-                {stage.name}
+                {moduleText(stage.id).name}
               </ThemedText>
               <ThemedText
                 style={[

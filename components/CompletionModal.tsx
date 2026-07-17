@@ -6,7 +6,8 @@ import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Button } from "./Button";
 import { getColorWithAlpha } from "@/utils/color";
-import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
+import { getQuotesArchive } from "@/data/quotesArchive";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface CompletionModalProps {
   visible: boolean;
@@ -35,8 +36,9 @@ export function CompletionModal({
 }: CompletionModalProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
-  const quote =
-    QUOTES_ARCHIVE[Math.floor(Math.random() * QUOTES_ARCHIVE.length)];
+  const { language } = useLanguage();
+  const quotes = getQuotesArchive(language);
+  const quote = quotes[Math.floor(Math.random() * quotes.length)];
 
   return (
     <Modal

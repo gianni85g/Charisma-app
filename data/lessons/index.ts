@@ -29,6 +29,10 @@ import { day28 } from "./day28";
 import { day29 } from "./day29";
 import { day30 } from "./day30";
 import { Lesson } from "./types";
+import type { Language } from "@/i18n/config";
+import { LESSONS_IT } from "./it";
+import { LESSONS_FR } from "./fr";
+import { LESSONS_ES } from "./es";
 
 export const ALL_LESSONS: Lesson[] = [
   day01,
@@ -63,22 +67,22 @@ export const ALL_LESSONS: Lesson[] = [
   day30,
 ];
 
-// §7.9 — resolve which content version each lesson renders. When `useV2` is on,
-// a lesson that has a rebalanced `stepsV2` / `introBlocksV2` renders those in
-// place of its originals; lessons without a V2 yet fall back to the current
-// content, so the toggle is safe at any point during the rollout. Pure: returns
-// a new array, leaves ALL_LESSONS (the source of truth) untouched.
-export function resolveLessons(useV2: boolean): Lesson[] {
-  if (!useV2) return ALL_LESSONS;
-  return ALL_LESSONS.map((lesson) =>
-    lesson.stepsV2 || lesson.introBlocksV2
-      ? {
-          ...lesson,
-          steps: lesson.stepsV2 ?? lesson.steps,
-          introBlocks: lesson.introBlocksV2 ?? lesson.introBlocks,
-        }
-      : lesson,
-  );
+// Per-language lesson overrides, keyed by day. English is the source of truth;
+// each other language supplies only the days it has translated so far.
+const LESSON_OVERRIDES: Record<Language, Partial<Record<number, Lesson>>> = {
+  en: {},
+  it: LESSONS_IT,
+  fr: LESSONS_FR,
+  es: LESSONS_ES,
+};
+
+// Resolve the lesson set for a language. English (and any untranslated day)
+// renders the canonical ALL_LESSONS content; a translated day replaces its
+// English counterpart. Pure: returns a new array, leaves ALL_LESSONS untouched.
+export function resolveLessons(language: Language): Lesson[] {
+  const overrides = LESSON_OVERRIDES[language];
+  if (!overrides || Object.keys(overrides).length === 0) return ALL_LESSONS;
+  return ALL_LESSONS.map((lesson) => overrides[lesson.day] ?? lesson);
 }
 
 export function getLessonByDay(day: number): Lesson | undefined {

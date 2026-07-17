@@ -12,23 +12,6 @@ export const day03: Lesson = {
 
   content: "",
 
-  introBlocks: [
-    {
-      type: "paragraph",
-      title: "Start Here",
-      text: "Your body speaks before your words.\nOn Day 2, you trained calm with your face and eyes. Today, you train calm with your posture.\nReal confidence does not look forced. It looks relaxed, open, and steady.",
-    },
-    {
-      type: "paragraph",
-      title: "The Problem",
-      text: "When your posture closes, people can read tension in your body.\nDropped shoulders, hidden hands, and a low head can make you look unsure, even when you feel fine.",
-    },
-    {
-      type: "paragraph",
-      title: "The Insight",
-      text: "Calm posture creates calm presence.\nYou do not need to look bigger. You need to look steady.\nTall spine. Open chest. Relaxed shoulders. Calm breath.",
-    },
-  ],
 
   identityShift:
     "You are becoming someone who carries calm in the body.\nYou stay steady under pressure.\nYou take up space in a calm way.\nPeople can feel it.",
@@ -58,9 +41,7 @@ export const day03: Lesson = {
     },
   ],
 
-  // §7.9 rebalance — practice-first, lightly trimmed. Identity, quiz, flashcards,
-  // habits, and videos are shared with the current version above.
-  introBlocksV2: [
+  introBlocks: [
     {
       type: "paragraph",
       title: "Start Here",
@@ -78,7 +59,7 @@ export const day03: Lesson = {
     },
   ],
 
-  stepsV2: [
+  steps: [
     {
       id: 1,
       title: "Stand Tall and Relaxed",
@@ -294,226 +275,6 @@ export const day03: Lesson = {
     },
   ],
 
-  steps: [
-    {
-      id: 1,
-      title: "Stand Tall and Relaxed",
-      description: "Use your posture to look calm and steady.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Your posture changes how you feel and how others read you.\nWhen your body looks tight or collapsed, people can sense tension.\nWhen your body is tall, open, and relaxed, you look calmer and more steady.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Do not force a powerful pose.\nJust stand tall, open your chest, relax your shoulders, and breathe slowly.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Stand with your feet hip-width apart.",
-            "Balance your weight evenly.",
-            "Lift the top of your head gently.",
-            "Open your chest without forcing it.",
-            "Relax your shoulders.",
-            "Keep your chin level.",
-            "Take one slow breath.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Reset if Tense",
-          text: "Plant your feet. Stand tall. Open your chest. Relax your shoulders. Chin level. Slow breath.",
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Does your body feel more open or more tight?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are learning to look calm and steady.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "5 Ways to Look More Confident",
-          url: "https://www.youtube.com/watch?v=YgZMbTm3oxs",
-        },
-      ],
-    },
-    {
-      id: 2,
-      title: "Sit in a Calm Way",
-      description: "Sit with calm and focus.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "How you sit affects how present you look.\nCollapsed posture can make you seem tired, closed, or tense.\nCalm sitting makes you look more open and ready to listen.",
-        },
-        {
-          type: "bullets",
-          title: "Base Position",
-          items: [
-            "Feet flat",
-            "Spine tall",
-            "Chest open",
-            "Shoulders relaxed",
-            "Hands visible",
-          ],
-        },
-        {
-          type: "bullets",
-          title: "Use It in Conversation",
-          items: [
-            "Lean slightly forward while listening.",
-            "Keep your hands visible.",
-            "Sit tall while speaking.",
-            "Use open hand gestures.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Quick Reset",
-          text: "Plant your feet. Sit tall. Open your chest. Relax your shoulders.",
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Do you look open or closed when you sit?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You look more calm and ready.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "8 Power Poses: Body Language and Confidence",
-          url: "https://www.youtube.com/watch?v=1ezWaJ6z7pU",
-        },
-      ],
-    },
-    {
-      id: 3,
-      title: "Walk In Calmly",
-      description: "Move in a steady way.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Calm people do not rush.\nThey move in a steady way.\nHow you enter a room can shape the first impression people get from you.",
-        },
-        {
-          type: "bullets",
-          title: "Walking Cues",
-          items: [
-            "Eyes forward",
-            "Shoulders relaxed",
-            "Tall spine",
-            "Natural arm swing",
-          ],
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Pause before you enter.",
-            "Take one slow breath.",
-            "Keep your chin level.",
-            "Relax your shoulders.",
-            "Walk in a little slower than usual.",
-            "Make brief eye contact.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Private Reset",
-          text: "Before an important moment, stand tall for 30 to 60 seconds and breathe slowly. Then walk in.",
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you enter the room in a calm way or a rushed way?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are making a calm first impression.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Be as Confident as a Superhero with this Pose",
-          url: "https://www.youtube.com/watch?v=qWuvUifntAc",
-        },
-      ],
-    },
-    {
-      id: 4,
-      title: "Practice Calm Posture",
-      description: "Use posture resets during the day.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Today's Mission",
-          text: "Do a 10-second posture reset in 3 moments today.",
-        },
-        {
-          type: "numbered",
-          title: "Your 3 Moments",
-          items: [
-            "Before a meeting",
-            "During a conversation",
-            "When entering a room",
-          ],
-        },
-        {
-          type: "callout",
-          title: "10-Second Reset",
-          text: "Plant your feet. Stand tall. Open your chest. Relax your shoulders. Chin level. Slow breath.",
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Which reset felt easiest today?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are making calm posture a habit.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Empowering with Body Language [TED]",
-          url: "https://www.youtube.com/watch?v=TdU2l0i2Wh0",
-        },
-      ],
-    },
-  ],
 
   flashcards: [
     {

@@ -12,23 +12,6 @@ export const day25: Lesson = {
 
   content: "",
 
-  introBlocks: [
-    {
-      type: "paragraph",
-      title: "Start Here",
-      text: "Meaning does not come from big words.\nOn Day 24, you learned to stay steady under pressure. Today, you learn how to say something real with that same steadiness.\nOne honest sentence, said calmly, can feel stronger than a long explanation.",
-    },
-    {
-      type: "paragraph",
-      title: "The Problem",
-      text: "When people want to sound meaningful, they often say too much.\nThey over-explain, hide behind vague words, or try to sound impressive.\nThe message becomes weaker because the real point gets buried.",
-    },
-    {
-      type: "paragraph",
-      title: "The Insight",
-      text: "You do not need to sound deep or dramatic.\nYou need to sound real.\nSlow down, own your view, say one clear thing, and let it land.",
-    },
-  ],
 
   identityShift:
     "You are becoming someone whose words feel real and steady.\nYou are not trying to sound impressive.\nYou slow down before saying something important.\nYou speak from personal truth.\nYou keep meaning simple and clear.\nThat is calm conviction.",
@@ -59,9 +42,7 @@ export const day25: Lesson = {
     },
   ],
 
-  // §7.9 rebalance — practice-first, lightly trimmed. Identity, quiz, flashcards,
-  // habits, and videos are shared with the current version above.
-  introBlocksV2: [
+  introBlocks: [
     {
       type: "paragraph",
       title: "Start Here",
@@ -79,7 +60,7 @@ export const day25: Lesson = {
     },
   ],
 
-  stepsV2: [
+  steps: [
     {
       id: 1,
       title: "Prepare the Moment",
@@ -274,220 +255,6 @@ export const day25: Lesson = {
     },
   ],
 
-  steps: [
-    {
-      id: 1,
-      title: "Prepare the Moment",
-      description: "Slow your body before saying something important.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "People listen more closely when your pace changes with intention.\nIf you rush into an important sentence, it can sound nervous or unclear.\nA calm start makes the next sentence feel stronger.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Breathe first.\nSlow the first sentence.\nPause after the point.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Before your key point, take one slow breath.",
-            "Start your first sentence a little slower than normal.",
-            "Say one clear sentence.",
-            "Pause after the sentence.",
-            "Do not rush to explain more.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'The group is speaking fast and jumping between ideas.\n\nYou take one slow breath.\n\n"I think we are making this harder than it needs to be."\n\nThen you pause.\nThe slower start helps people notice your point.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you slow down before the important sentence instead of rushing into it?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You made your words easier to notice.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Speak with Meaning [TED-Ed]",
-          url: "https://www.youtube.com/watch?v=PJKeLD-vMvo",
-        },
-      ],
-    },
-    {
-      id: 2,
-      title: "Start From What Is True",
-      description: "Begin from your real view.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Sincere speech starts with ownership.\nWhen you begin from your real view, your words feel more grounded.\nYou do not need to speak for everyone. You only need to speak clearly for yourself.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Start with what you see, feel, think, or value.\nThen say the point in plain language.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Choose one real view.",
-            "Start with a simple frame like: What I see is...",
-            "Or: What matters to me here is...",
-            "Say your point in plain language.",
-            "Keep it short.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'A friend asks what you think about a plan.\n\nInstead of:\n"Yeah, it\'s fine."\n\nYou say:\n"What matters to me is keeping this simple. I\'d rather not overpack the day."\n\nYour answer is clearer and easier to respond to.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you begin from your real view instead of sounding vague or neutral?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You made your message more honest.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Communication Skills - Deep Conversations",
-          url: "https://www.youtube.com/watch?v=sHeFWHpmHSM",
-        },
-      ],
-    },
-    {
-      id: 3,
-      title: "Use an I Statement",
-      description: "Own your perspective directly.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "I statements sound more real than broad claims.\nThey help you speak clearly without blaming, exaggerating, or speaking for everyone.\nThey make your view easier to trust.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Say what you think, feel, notice, or need.\nOwn the sentence.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Notice when you are about to say: we all, everyone, or people.",
-            "Replace it with: I think, I feel, I noticed, or I need.",
-            "Say your actual view.",
-            "Keep the sentence calm.",
-            "Avoid blaming language.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'You do not understand the next step in a meeting.\n\nInstead of:\n"This doesn\'t make sense."\n\nYou say:\n"I\'m not clear on the next step. I need a bit more detail."\n\nThe second version is more direct and useful.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you speak from your own experience instead of hiding behind broad language?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You sounded more direct and trustworthy.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Positive Communication with I Statement",
-          url: "https://www.youtube.com/watch?v=gG25Kq_3gmg",
-        },
-      ],
-    },
-    {
-      id: 4,
-      title: "Use a 20-Second Insight",
-      description: "Say one meaningful thing in a short and clear way.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "A short message often feels stronger than a long one.\nWhen you try to say too many things, the listener may miss the main point.\nOne clear idea with one simple example is enough.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "One idea.\nOne short example.\nThen stop.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Choose one idea, not three.",
-            "Say it in one clear sentence.",
-            "Add one short example if needed.",
-            "Pause after the point.",
-            "Stop before you over-explain.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'Your group is overcomplicating a presentation.\n\nYou say:\n"I think we should keep this simple. Last time we used fewer points, people understood us faster."\n\nThen you stop.\nThe message is short, clear, and easy to act on.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you keep the message to one clear idea?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You made your point stronger by keeping it short.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Speak with Conviction",
-          url: "https://www.youtube.com/watch?v=BzPxrBQ4wUU",
-        },
-      ],
-    },
-  ],
 
   flashcards: [
     {

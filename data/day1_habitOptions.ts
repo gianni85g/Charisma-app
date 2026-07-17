@@ -1,3 +1,8 @@
+import type { Language } from "@/i18n/config";
+import { DAY1_HABIT_OPTIONS_IT } from "./day1_habitOptions.it";
+import { DAY1_HABIT_OPTIONS_FR } from "./day1_habitOptions.fr";
+import { DAY1_HABIT_OPTIONS_ES } from "./day1_habitOptions.es";
+
 export interface HabitOption {
   id: string;
   title: string;
@@ -52,3 +57,17 @@ export const day1HabitOptions: HabitOption[] = [
     day: 1,
   },
 ];
+
+// Per-language Day-1 options. An empty override means "not translated yet" → the
+// English options are used.
+const DAY1_OVERRIDES: Record<Language, HabitOption[]> = {
+  en: day1HabitOptions,
+  it: DAY1_HABIT_OPTIONS_IT,
+  fr: DAY1_HABIT_OPTIONS_FR,
+  es: DAY1_HABIT_OPTIONS_ES,
+};
+
+export function getDay1HabitOptions(language: Language = "en"): HabitOption[] {
+  const override = DAY1_OVERRIDES[language];
+  return override && override.length > 0 ? override : day1HabitOptions;
+}

@@ -17,10 +17,13 @@ import * as StoreReview from "expo-store-review";
 
 import { useApp } from "@/context/AppContext";
 import { useThemeMode, type ThemeMode } from "@/context/ThemeModeContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
+import { useModuleText } from "@/hooks/useModuleText";
+import { LANGUAGES } from "@/i18n/config";
 import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
-import { QA_MODE } from "@/constants/devConfig";
 import { useNavigation } from "@react-navigation/native";
 import { summarizeReminders } from "@/logic/reminders/reminderService";
 import { getCharismaTitle } from "@/logic/charismaPoints";
@@ -115,13 +118,17 @@ export default function ProfileScreen() {
     setSelectedAvatar,
     reminderSettings,
     charismaLevel,
-    lessonDensityV2,
-    setLessonDensityV2,
   } = useApp();
   const { theme, isDark } = useTheme();
   const accent = useCurrentAccent();
   const { mode: themeMode, setMode: setThemeMode } = useThemeMode();
+  const { language, setLanguage } = useLanguage();
+  const t = useT();
+  const moduleText = useModuleText();
   const navigation = useNavigation();
+
+  const currentLanguage =
+    LANGUAGES.find((l) => l.code === language) ?? LANGUAGES[0];
 
   const APPEARANCE_OPTIONS: {
     mode: ThemeMode;
@@ -136,6 +143,7 @@ export default function ProfileScreen() {
   const [showResetModal, setShowResetModal] = useState(false);
   const [showNameModal, setShowNameModal] = useState(false);
   const [showAvatarModal, setShowAvatarModal] = useState(false);
+  const [showLanguageModal, setShowLanguageModal] = useState(false);
   const [tempName, setTempName] = useState(userProgress.userName ?? "");
 
   const appVersion =
@@ -240,7 +248,7 @@ export default function ProfileScreen() {
                 <ThemedText
                   style={[styles.stageChipText, { color: stage.accent }]}
                 >
-                  {stage.name}
+                  {moduleText(stage.id).name}
                 </ThemedText>
               </View>
               <ThemedText
@@ -254,7 +262,7 @@ export default function ProfileScreen() {
 
         {/* APPEARANCE */}
         <View style={styles.section}>
-          <SectionLabel text="Appearance" />
+          <SectionLabel text={t("profile.appearance")} />
           <View
             style={[
               styles.segment,
@@ -266,13 +274,14 @@ export default function ProfileScreen() {
           >
             {APPEARANCE_OPTIONS.map((opt) => {
               const active = themeMode === opt.mode;
+              const label = t(`appearance.${opt.mode}`);
               return (
                 <Pressable
                   key={opt.mode}
                   onPress={() => setThemeMode(opt.mode)}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
-                  accessibilityLabel={`${opt.label} appearance`}
+                  accessibilityLabel={label}
                   style={[
                     styles.segmentBtn,
                     active && {
@@ -291,7 +300,7 @@ export default function ProfileScreen() {
                       { color: active ? accent : theme.textSecondary },
                     ]}
                   >
-                    {opt.label}
+                    {label}
                   </ThemedText>
                 </Pressable>
               );
@@ -299,63 +308,23 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {/* LESSON VERSION — QA only (§7.9). Switches lessons between the current
-            content and the rebalanced, practice-first rewrite for on-device
-            review. Hidden in normal builds (QA_MODE). */}
-        {QA_MODE ? (
-          <View style={styles.section}>
-            <SectionLabel text="Lesson version (QA)" />
-            <View
-              style={[
-                styles.segment,
-                {
-                  backgroundColor: theme.backgroundDefault,
-                  borderColor: theme.border,
-                },
-              ]}
-            >
-              {[
-                { on: false, label: "Current", icon: "book-open" as const },
-                { on: true, label: "New", icon: "zap" as const },
-              ].map((opt) => {
-                const active = lessonDensityV2 === opt.on;
-                return (
-                  <Pressable
-                    key={opt.label}
-                    onPress={() => setLessonDensityV2(opt.on)}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: active }}
-                    accessibilityLabel={`${opt.label} lesson version`}
-                    style={[
-                      styles.segmentBtn,
-                      active && {
-                        backgroundColor: getColorWithAlpha(accent, 0.14),
-                      },
-                    ]}
-                  >
-                    <Feather
-                      name={opt.icon}
-                      size={16}
-                      color={active ? accent : theme.textSecondary}
-                    />
-                    <ThemedText
-                      style={[
-                        styles.segmentText,
-                        { color: active ? accent : theme.textSecondary },
-                      ]}
-                    >
-                      {opt.label}
-                    </ThemedText>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-        ) : null}
+        {/* LANGUAGE — sets both UI strings and lesson/flashcard/quiz/habit
+            content (with English fallback per item until translated). */}
+        <View style={styles.section}>
+          <SectionLabel text={t("profile.language")} />
+          <ProfileCardItem
+            icon="globe"
+            iconColor={accent}
+            iconBgColor={getColorWithAlpha(accent, 0.12)}
+            title={t("language.title")}
+            subtitle={`${currentLanguage.flag}  ${currentLanguage.label}`}
+            onPress={() => setShowLanguageModal(true)}
+          />
+        </View>
 
         {/* REMINDERS */}
         <View style={styles.section}>
-          <SectionLabel text="Reminders" />
+          <SectionLabel text={t("profile.reminders")} />
           <ProfileCardItem
             icon="bell"
             iconColor={accent}
@@ -609,6 +578,78 @@ export default function ProfileScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* LANGUAGE MODAL */}
+      <Modal
+        visible={showLanguageModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowLanguageModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View
+            style={[
+              styles.modalContent,
+              { backgroundColor: theme.backgroundDefault },
+            ]}
+          >
+            <ThemedText type="h2" style={styles.modalTitle}>
+              {t("language.modalTitle")}
+            </ThemedText>
+
+            <View style={styles.languageList}>
+              {LANGUAGES.map((opt) => {
+                const active = opt.code === language;
+                return (
+                  <Pressable
+                    key={opt.code}
+                    onPress={() => {
+                      setLanguage(opt.code);
+                      setShowLanguageModal(false);
+                    }}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: active }}
+                    accessibilityLabel={opt.label}
+                    style={[
+                      styles.languageRow,
+                      {
+                        borderColor: active ? accent : theme.border,
+                        backgroundColor: active
+                          ? getColorWithAlpha(accent, 0.1)
+                          : "transparent",
+                      },
+                    ]}
+                  >
+                    <ThemedText style={styles.languageFlag}>
+                      {opt.flag}
+                    </ThemedText>
+                    <ThemedText
+                      style={[
+                        styles.languageLabel,
+                        { color: active ? accent : theme.text },
+                      ]}
+                    >
+                      {opt.label}
+                    </ThemedText>
+                    {active ? (
+                      <Feather name="check" size={18} color={accent} />
+                    ) : null}
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            <Pressable
+              onPress={() => setShowLanguageModal(false)}
+              style={{ paddingVertical: 6 }}
+            >
+              <ThemedText style={[styles.linkText, { color: theme.text }]}>
+                {t("common.cancel")}
+              </ThemedText>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </ScreenScrollView>
   );
 }
@@ -849,6 +890,32 @@ const styles = StyleSheet.create({
 
   linkText: {
     fontSize: 15,
+    fontWeight: "600",
+  },
+
+  languageList: {
+    alignSelf: "stretch",
+    gap: Spacing.sm,
+    marginVertical: Spacing.md,
+  },
+
+  languageRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 12,
+    paddingHorizontal: Spacing.md,
+    borderRadius: BorderRadius.medium,
+    borderWidth: 1,
+  },
+
+  languageFlag: {
+    fontSize: 22,
+  },
+
+  languageLabel: {
+    flex: 1,
+    fontSize: 16,
     fontWeight: "600",
   },
 });

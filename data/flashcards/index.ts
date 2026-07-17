@@ -31,6 +31,11 @@ import { flashcards_day28 } from "./flashcards_day28";
 import { flashcards_day29 } from "./flashcards_day29";
 import { flashcards_day30 } from "./flashcards_day30";
 
+import type { Language } from "@/i18n/config";
+import { FLASHCARDS_IT } from "./it";
+import { FLASHCARDS_FR } from "./fr";
+import { FLASHCARDS_ES } from "./es";
+
 const flashcardsMap: Record<number, any[]> = {
   1: flashcards_day1,
   2: flashcards_day2,
@@ -66,6 +71,18 @@ const flashcardsMap: Record<number, any[]> = {
   30: flashcards_day30,
 };
 
-export const getFlashcardsForLesson = (day: number) => {
-  return flashcardsMap[day] || [];
+// Per-language overrides, keyed by day. English is the source of truth; a
+// language falls back to the English deck for any day it hasn't translated yet.
+const flashcardOverrides: Record<Language, Partial<Record<number, any[]>>> = {
+  en: {},
+  it: FLASHCARDS_IT,
+  fr: FLASHCARDS_FR,
+  es: FLASHCARDS_ES,
+};
+
+export const getFlashcardsForLesson = (
+  day: number,
+  language: Language = "en",
+) => {
+  return flashcardOverrides[language]?.[day] ?? flashcardsMap[day] ?? [];
 };

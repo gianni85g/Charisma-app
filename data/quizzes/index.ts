@@ -31,6 +31,11 @@ import { quiz_day28 } from "./quiz_day28";
 import { quiz_day29 } from "./quiz_day29";
 import { quiz_day30 } from "./quiz_day30";
 
+import type { Language } from "@/i18n/config";
+import { QUIZZES_IT } from "./it";
+import { QUIZZES_FR } from "./fr";
+import { QUIZZES_ES } from "./es";
+
 const quizMap: Record<number, any[]> = {
   1: quiz_day1,
   2: quiz_day2,
@@ -66,6 +71,15 @@ const quizMap: Record<number, any[]> = {
   30: quiz_day30,
 };
 
-export const getQuizForLesson = (day: number) => {
-  return quizMap[day] || [];
+// Per-language overrides, keyed by day. English is the source of truth; a
+// language falls back to the English quiz for any day it hasn't translated yet.
+const quizOverrides: Record<Language, Partial<Record<number, any[]>>> = {
+  en: {},
+  it: QUIZZES_IT,
+  fr: QUIZZES_FR,
+  es: QUIZZES_ES,
+};
+
+export const getQuizForLesson = (day: number, language: Language = "en") => {
+  return quizOverrides[language]?.[day] ?? quizMap[day] ?? [];
 };

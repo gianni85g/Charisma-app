@@ -13,23 +13,6 @@ export const day27: Lesson = {
 
   content: "",
 
-  introBlocks: [
-    {
-      type: "paragraph",
-      title: "Start Here",
-      text: "Strong communicators do not fight for space. They hold it calmly.\nOn Day 26, you practiced being warm and clear. Today, you use that same balance when someone interrupts you.\nYou will protect your point without becoming tense, sharp, or forceful.",
-    },
-    {
-      type: "paragraph",
-      title: "The Problem",
-      text: "When interrupted, many people either stop talking or become defensive.\nIf you stop too quickly, your message disappears. If you react sharply, the conversation becomes tense.\nYou need a calm way to hold your space and stay respectful.",
-    },
-    {
-      type: "paragraph",
-      title: "The Insight",
-      text: "A respectful boundary protects clarity.\nYou do not need to overpower anyone. You need to pause, hold your place calmly, finish your point, and then return the floor.\nThat keeps both your message and the relationship intact.",
-    },
-  ],
 
   identityShift:
     "You are becoming someone who protects their voice with calm control.\nYou are not trying to overpower people.\nYou hold the floor calmly.\nYou set limits without tension.\nYou return the floor with respect.\nThat is calm boundary strength.",
@@ -56,9 +39,7 @@ export const day27: Lesson = {
     },
   ],
 
-  // §7.9 rebalance — practice-first, lightly trimmed. Identity, quiz, flashcards,
-  // habits, and videos are shared with the current version above.
-  introBlocksV2: [
+  introBlocks: [
     {
       type: "paragraph",
       title: "Start Here",
@@ -76,7 +57,7 @@ export const day27: Lesson = {
     },
   ],
 
-  stepsV2: [
+  steps: [
     {
       id: 1,
       title: "Use a Verbal Hold",
@@ -272,221 +253,6 @@ export const day27: Lesson = {
     },
   ],
 
-  steps: [
-    {
-      id: 1,
-      title: "Use a Verbal Hold",
-      description: "Pause the interruption with one calm sentence.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "A short calm sentence can protect your speaking space.\nIt works best when your tone is steady, not defensive.\nYou are not shutting the person down. You are showing that your point is not finished yet.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Hold the floor briefly.\nFinish your point.\nThen return to them.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Pause briefly.",
-            "Use one short holding sentence.",
-            "Keep your tone calm.",
-            "Finish your point.",
-            "Do not speed up or sound sharp.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'You are explaining your idea.\n\nSomeone interrupts.\n\nYou say:\n"One moment — let me finish this."\n\nThen you continue without rushing.\nYour point stays clear.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you pause the interruption with a calm sentence instead of reacting fast?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You protected your point without creating conflict.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Stop People from Interrupting You: Verbal Tips",
-          url: "https://www.youtube.com/watch?v=IcC1aNtPEVw",
-        },
-      ],
-    },
-    {
-      id: 2,
-      title: "Use a Nonverbal Hold",
-      description: "Use a simple body cue to support your boundary.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Your body can help hold the floor before you say much.\nA relaxed open palm, steady posture, and calm face can signal that you are not finished.\nThe key is calm control, not force.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Stay still.\nUse one calm hand cue.\nFinish slowly.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Raise one relaxed open palm.",
-            "Keep your face calm.",
-            "Keep your shoulders relaxed.",
-            "Finish your sentence slowly.",
-            "Lower your hand when you are done.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'You are speaking and someone starts talking over you.\n\nYou lift one relaxed open palm, keep your voice steady, and say:\n"Just a second."\n\nYou finish your sentence.\nThen you lower your hand.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did your body help you hold the floor without looking aggressive?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You used calm body language to support your words.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label:
-            "How to Get Somebody to Stop Interrupting You with 4 Simple Tips",
-          url: "https://www.youtube.com/watch?v=HuAGd_e-Dso",
-        },
-      ],
-    },
-    {
-      id: 3,
-      title: "Promise the Return",
-      description: "Show clearly that the other person will be heard.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "People interrupt less when they trust they will get a turn.\nIf you clearly promise to come back to them, the boundary feels more respectful.\nYou hold your space while still showing that they matter.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Finish first.\nPromise their turn.\nThen give them the floor.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Say when you will return to them.",
-            "Finish your point.",
-            "Use their name if helpful.",
-            "Pause when your point is complete.",
-            "Invite them back in clearly.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'A classmate jumps in before you are done.\n\nYou say:\n"Let me finish this part, then Maya, I want your view."\n\nYou complete your thought.\nThen you turn to Maya and say:\n"Go ahead."\n\nShe feels included, and you still finish your point.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you make it clear that they would be heard next?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You held your space while keeping the interaction respectful.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Deal with People Who Interrupted You",
-          url: "https://www.youtube.com/watch?v=_nZUL4bzlZE",
-        },
-      ],
-    },
-    {
-      id: 4,
-      title: "Set a Group Rule",
-      description: "Protect speaking space for everyone, not only yourself.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Sometimes the best boundary is for the whole group.\nIf interruptions keep happening, a simple shared rule can improve the room without blaming one person.\nThis protects everyone's speaking space.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Name the rule calmly.\nApply it to everyone.\nKeep the tone neutral.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Wait for a natural pause.",
-            "Name the rule simply.",
-            "Keep your tone neutral.",
-            "Apply the rule evenly to everyone.",
-            "Return to the discussion.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'People keep cutting each other off during the discussion.\n\nYou say:\n"Let\'s make sure each person can finish, then we respond."\n\nThe room settles.\nPeople start waiting more before jumping in.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did naming a simple rule improve the room dynamic?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You improved the conversation instead of only reacting to it.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Deal with People Who Interrupted You",
-          url: "https://www.youtube.com/watch?v=_nZUL4bzlZE",
-        },
-      ],
-    },
-  ],
 
   flashcards: [
     {

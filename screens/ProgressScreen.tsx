@@ -19,6 +19,9 @@ import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
 import { getLessonTool } from "@/data/tools";
+import { useLanguage } from "@/context/LanguageContext";
+import { useModuleText } from "@/hooks/useModuleText";
+import { useT } from "@/hooks/useT";
 import { trainingStages } from "@/data/trainingStages";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -58,7 +61,21 @@ export default function ProgressScreen() {
   const { userProgress, lessons, currentStreak, charismaScore, charismaLevel } =
     useApp();
   const { theme, isDark } = useTheme();
+  const { language } = useLanguage();
+  const moduleText = useModuleText();
+  const t = useT();
   const accent = useCurrentAccent(); // phase accent for header/level/chip chrome
+
+  // Filter chip label — the filter VALUE stays English (see moduleNameForDay,
+  // used for the comparison at the filter step); only the display translates.
+  const filterLabel = (opt: ModuleFilter): string =>
+    opt === "All"
+      ? t("module.filter.all")
+      : opt === "Presence"
+        ? moduleText(1).name
+        : opt === "Expression"
+          ? moduleText(2).name
+          : moduleText(3).name;
 
   const completedDays = userProgress.completedDays ?? [];
   const currentDay = Math.min(completedDays.length + 1, 30);
@@ -319,7 +336,7 @@ export default function ProgressScreen() {
                       },
                     ]}
                   >
-                    {m.name}
+                    {moduleText(m.id).name}
                   </ThemedText>
                   <ThemedText
                     style={[
@@ -432,7 +449,7 @@ export default function ProgressScreen() {
                         { color: active ? "#FFFFFF" : theme.text },
                       ]}
                     >
-                      {opt}
+                      {filterLabel(opt)}
                     </ThemedText>
                   </Pressable>
                 );
@@ -508,11 +525,13 @@ export default function ProgressScreen() {
                   const locked = !completed && !!lockStates[lesson.day];
                   const isCurrent =
                     !completed && !locked && lesson.day === currentDay;
-                  const moduleName = moduleNameForDay(lesson.day);
+                  const moduleName = moduleText(
+                    getModuleVisual(lesson.day).id,
+                  ).name;
                   const moduleColor = moduleColorForDay(lesson.day, isDark);
                   // Tools (§11) unlock on their source day — surface a static
                   // badge so users see what a day grants and when.
-                  const dayTool = getLessonTool(lesson.day);
+                  const dayTool = getLessonTool(lesson.day, language);
                   const toolColor = completed
                     ? moduleColor
                     : theme.textSecondary;

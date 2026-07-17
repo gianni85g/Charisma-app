@@ -4,6 +4,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { getQuizForLesson } from "@/data/quizzes";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface QuizPanelProps {
   day: number;
@@ -13,7 +14,8 @@ interface QuizPanelProps {
 
 export function QuizPanel({ day, onComplete }: QuizPanelProps) {
   const { theme } = useTheme();
-  const quiz = getQuizForLesson(day) ?? [];
+  const { language } = useLanguage();
+  const quiz = getQuizForLesson(day, language) ?? [];
 
   if (quiz.length === 0) {
     return (
@@ -34,5 +36,10 @@ export function QuizPanel({ day, onComplete }: QuizPanelProps) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  empty: { flex: 1, alignItems: "center", justifyContent: "center", padding: Spacing.lg },
+  empty: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: Spacing.lg,
+  },
 });

@@ -1,5 +1,9 @@
 // /data/habits/index.ts
 import { HabitDefinition } from "./types";
+import type { Language } from "@/i18n/config";
+import { HABITS_IT } from "./it";
+import { HABITS_FR } from "./fr";
+import { HABITS_ES } from "./es";
 
 import { habit_day1 } from "./habit_day1";
 import { habit_day2 } from "./habit_day2";
@@ -66,15 +70,67 @@ export const HABITS_BY_DAY: Record<number, HabitDefinition[]> = {
   30: habit_day30,
 };
 
-// Get habits for a specific lesson day
-export function getHabitsForLesson(day: number): HabitDefinition[] {
-  return HABITS_BY_DAY[day] || [];
+// Per-language habit overrides, keyed by day. English is the source of truth;
+// a language supplies only the days it has translated so far.
+const HABIT_OVERRIDES: Record<
+  Language,
+  Partial<Record<number, HabitDefinition[]>>
+> = {
+  en: {},
+  it: HABITS_IT,
+  fr: HABITS_FR,
+  es: HABITS_ES,
+};
+
+// Get habits for a specific lesson day, in the given language (English fallback
+// for any day the language hasn't translated).
+export function getHabitsForLesson(
+  day: number,
+  language: Language = "en",
+): HabitDefinition[] {
+  return HABIT_OVERRIDES[language]?.[day] ?? HABITS_BY_DAY[day] ?? [];
 }
 
-// Flat lookup by habit id — used by storage to merge user state with fresh content
-export const HABIT_DEFINITIONS_BY_ID: Record<string, HabitDefinition> = Object.values(
-  HABITS_BY_DAY
-).flat().reduce((acc, h) => {
-  acc[h.id] = h;
-  return acc;
-}, {} as Record<string, HabitDefinition>);
+// Flat lookup by habit id — used by storage to merge user state with fresh
+// content. English source of truth.
+export const HABIT_DEFINITIONS_BY_ID: Record<string, HabitDefinition> =
+  Object.values(HABITS_BY_DAY)
+    .flat()
+    .reduce(
+      (acc, h) => {
+        acc[h.id] = h;
+        return acc;
+      },
+      {} as Record<string, HabitDefinition>,
+    );
+
+// Per-language id→definition lookups, built lazily so switching language
+// re-labels habits (which persist by id) live at load time.
+const OVERRIDES_BY_ID: Partial<
+  Record<Language, Record<string, HabitDefinition>>
+> = {};
+
+function buildById(language: Language): Record<string, HabitDefinition> {
+  return Object.values(HABIT_OVERRIDES[language] ?? {})
+    .flat()
+    .reduce(
+      (acc, h) => {
+        if (h) acc[h.id] = h;
+        return acc;
+      },
+      {} as Record<string, HabitDefinition>,
+    );
+}
+
+// Resolve a habit definition by id for the given language, falling back to the
+// English definition when the language hasn't translated that habit yet.
+export function getHabitDefinitionById(
+  id: string,
+  language: Language = "en",
+): HabitDefinition | undefined {
+  if (language !== "en") {
+    const map = (OVERRIDES_BY_ID[language] ??= buildById(language));
+    if (map[id]) return map[id];
+  }
+  return HABIT_DEFINITIONS_BY_ID[id];
+}

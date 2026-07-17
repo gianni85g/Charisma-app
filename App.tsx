@@ -14,6 +14,7 @@ import RootNavigator from "@/navigation/RootNavigator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AppProvider } from "@/context/AppContext";
 import { ThemeModeProvider, useThemeMode } from "@/context/ThemeModeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { Colors } from "@/constants/theme";
 
 // Inner tree: reads the resolved scheme from ThemeModeContext so the
@@ -56,9 +57,11 @@ function AppContent() {
 export default function App() {
   return (
     <ThemeModeProvider>
-      <ErrorBoundary>
-        <AppContent />
-      </ErrorBoundary>
+      <LanguageProvider>
+        <ErrorBoundary>
+          <AppContent />
+        </ErrorBoundary>
+      </LanguageProvider>
     </ThemeModeProvider>
   );
 }

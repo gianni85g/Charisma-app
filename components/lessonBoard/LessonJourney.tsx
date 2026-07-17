@@ -15,8 +15,10 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useModuleText } from "@/hooks/useModuleText";
 import { Lesson } from "@/data/lessons/types";
 import { useApp } from "@/context/AppContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { getCharismaTitle } from "@/logic/charismaPoints";
 import { getLessonHabits } from "@/logic/habits/habitActivation";
 import { getLessonTool } from "@/data/tools";
@@ -173,6 +175,8 @@ export function LessonJourney({
     userProgress,
     noteToolUnlocked,
   } = useApp();
+  const { language } = useLanguage();
+  const moduleText = useModuleText();
   const { board, update } = useLessonBoardState(lesson.day);
   const [open, setOpen] = useState<OpenState>(null);
   const [showCompletion, setShowCompletion] = useState(false);
@@ -188,7 +192,7 @@ export function LessonJourney({
   // Reward is lesson-determined: a Charisma Tool where the lesson has one (§11),
   // otherwise the day's mission/habit. The tool is additive — completeDay and
   // habit activation are unchanged.
-  const tool = getLessonTool(lesson.day);
+  const tool = getLessonTool(lesson.day, language);
 
   // Completed lessons (incl. ones finished on the legacy screen, which have no
   // day{N}-board record) render as a fully-done review state — never written,
@@ -294,7 +298,7 @@ export function LessonJourney({
             ]}
           >
             <ThemedText style={[styles.kicker, { color: mod.accent }]}>
-              {mod.name.toUpperCase()} · DAY {lesson.day}
+              {moduleText(mod.id).name.toUpperCase()} · DAY {lesson.day}
             </ThemedText>
             <ThemedText style={styles.title}>{lesson.title}</ThemedText>
             {lesson.description ? (
@@ -308,7 +312,7 @@ export function LessonJourney({
               <ThemedText
                 style={[styles.metaLine, { color: theme.textSecondary }]}
               >
-                Today's skill:{" "}
+                Today&apos;s skill:{" "}
                 <ThemedText style={{ color: mod.accent, fontWeight: "700" }}>
                   {lesson.skillName}
                 </ThemedText>
@@ -509,13 +513,13 @@ export function LessonJourney({
               <ThemedText
                 style={[styles.lockedText, { color: theme.textSecondary }]}
               >
-                Finish the steps, flashcards, quiz, and video to unlock today's
-                mission.
+                Finish the steps, flashcards, quiz, and video to unlock
+                today&apos;s mission.
               </ThemedText>
             </View>
           ) : (
             <UnlockPanel
-              habits={getLessonHabits(lesson.day)}
+              habits={getLessonHabits(lesson.day, language)}
               accent={mod.accent}
               claimed={effectiveBoard.rewardClaimed}
               claiming={isClaiming}
@@ -530,7 +534,7 @@ export function LessonJourney({
       <DrillInSheet
         visible={open !== null}
         title={sheetTitle(open)}
-        kicker={`${mod.name} · Day ${lesson.day}`}
+        kicker={`${moduleText(mod.id).name} · Day ${lesson.day}`}
         accent={mod.accent}
         fill={open?.kind === "cards" || open?.kind === "quiz"}
         onClose={() => setOpen(null)}

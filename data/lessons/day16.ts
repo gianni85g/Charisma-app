@@ -13,23 +13,6 @@ export const day16: Lesson = {
 
   content: "",
 
-  introBlocks: [
-    {
-      type: "paragraph",
-      title: "Start Here",
-      text: "Clarity is attractive.\nWhen you speak clearly, people relax because they do not have to work hard to understand you.\nToday you learn how to make your point faster, cleaner, and easier to follow.",
-    },
-    {
-      type: "paragraph",
-      title: "The Problem",
-      text: "Many people lose impact before they reach the point.\nThey add too much background, circle the message, or explain before the listener knows what matters.\nWhen the point is hidden, confidence feels weaker.",
-    },
-    {
-      type: "paragraph",
-      title: "The Insight",
-      text: "Simple structure creates strong communication.\nYou do not need more words. You need a clearer order.\nContext. Problem. Recommendation.\nThat is enough to make most messages easier to understand.",
-    },
-  ],
 
   identityShift:
     "You are becoming someone who speaks with clear direction.\nYou are not trying to sound formal.\nYou know the point.\nYou say it simply.\nYou help people follow fast.\nThat is clear communication.",
@@ -60,9 +43,7 @@ export const day16: Lesson = {
     },
   ],
 
-  // §7.9 rebalance — practice-first, lightly trimmed. Identity, quiz, flashcards,
-  // habits, and videos are shared with the current version above.
-  introBlocksV2: [
+  introBlocks: [
     {
       type: "paragraph",
       title: "Start Here",
@@ -80,7 +61,7 @@ export const day16: Lesson = {
     },
   ],
 
-  stepsV2: [
+  steps: [
     {
       id: 1,
       title: "Use the CPR Formula",
@@ -275,223 +256,6 @@ export const day16: Lesson = {
     },
   ],
 
-  steps: [
-    {
-      id: 1,
-      title: "Use the CPR Formula",
-      description: "Use three lines: Context, Problem, Recommendation.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Clarity comes from order.\nWhen people know the context, the issue, and the next step, they can understand you faster.\nThe CPR formula gives your message a simple path.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Context: what is happening.\nProblem: what needs attention.\nRecommendation: what should happen next.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "State what is happening.",
-            "Name the issue.",
-            "Say what should happen next.",
-            "Keep each part to one line.",
-            "Stop when the message is clear.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          variant: "insight",
-          text: "Before:\n\"So we've had a few delays recently and I'm not sure but maybe we need to adjust how we communicate...\"\n\nAfter:\n\"Context: We've had delays this week.\nProblem: Communication between teams is slow.\nRecommendation: Let's add a short daily check-in.\"\n\nSame idea. Clear structure. Faster impact.",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did your point land faster with the three-line structure?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are making your message easier to follow.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Use SCR Communication Framework",
-          url: "https://www.youtube.com/watch?v=TBGF33plj8Q",
-        },
-      ],
-    },
-
-    {
-      id: 2,
-      title: "Cut the Clutter",
-      description: "Remove extra words so the point is easier to hear.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Extra words can hide your real point.\nClear speakers remove what the listener does not need.\nThis makes the message feel sharper and easier to respond to.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Ask: what is the real point?\nSay that first.\nRemove anything that does not help the listener understand.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Notice when you start over-explaining.",
-            "Ask: what is the real point?",
-            "Say it in one or two lines.",
-            "Remove soft filler words.",
-            "Stop when the message is clear.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          variant: "insight",
-          text: 'Before:\n"I was thinking maybe we could kind of change how we handle this because it\'s been a bit slow lately..."\n\nAfter:\n"We\'re moving slower than expected.\nLet\'s simplify the process to speed it up."\n\nRemove extra words. Keep only what matters.',
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did you remove words that did not help the message?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are speaking with more precision.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "The 3-2-1 Speaking Trick that Forces You to Stop Rambling",
-          url: "https://www.youtube.com/watch?v=5m-C5mwpmxU",
-        },
-      ],
-    },
-
-    {
-      id: 3,
-      title: "Front-Load Written Messages",
-      description: "Put the main point at the top.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "People scan messages quickly.\nIf the point is hidden at the end, it may be missed.\nPutting the key message first makes your writing easier to understand.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Start with the point.\nThen add the details.\nDo not make people search for what matters.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Write the context in one line.",
-            "Write the problem in one line.",
-            "Write the recommendation or next step in one line.",
-            "Add details only after the main point.",
-            "Remove anything unnecessary.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          variant: "insight",
-          text: 'Before:\n"Hi, just a quick note about the report. I\'ve been reviewing things and noticed we\'re still missing some data..."\n\nAfter:\n"Context: The report is due tomorrow.\nProblem: Final data is missing.\nRecommendation: Please send it by 3 PM so we can complete it."\n\nPut the key message first. Details can come after.',
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Was your message easy to scan?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are making written communication clearer.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Write Email with Military Precision",
-          url: "https://www.youtube.com/watch?v=LBNF6l2n3YM",
-        },
-      ],
-    },
-
-    {
-      id: 4,
-      title: "Use CPR Live",
-      description: "Apply the structure in real conversations.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Clarity matters most when people need to respond quickly.\nA simple structure helps others understand the situation, the issue, and the next step.\nThis makes conversation easier and more useful.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Say the context in one line.\nSay the problem in one line.\nSay the recommendation in one line.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Choose one moment to speak clearly.",
-            "Say the context in one line.",
-            "Say the problem in one line.",
-            "Say the next step in one line.",
-            "Then pause and let the other person respond.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          variant: "insight",
-          text: "In conversation:\n\"Context: The client asked for changes.\nProblem: We don't have time in the current plan.\nRecommendation: Let's push the deadline by one day.\"\n\nShort. Clear. Easy to respond to.",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did people understand you faster?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are building real-time clarity.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Concise Communication",
-          url: "https://www.youtube.com/watch?v=9DLWN97VcZ4",
-        },
-      ],
-    },
-  ],
 
   flashcards: [
     {

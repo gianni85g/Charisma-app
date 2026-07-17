@@ -17,6 +17,7 @@ import { MainTabParamList } from "@/navigation/MainTabNavigator";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useLanguage } from "@/context/LanguageContext";
 import { useHeaderHeight } from "@react-navigation/elements";
 import {
   BottomTabNavigationProp,
@@ -28,7 +29,7 @@ import {
   POINTS_PER_DAILY_BONUS,
 } from "@/logic/charismaPoints";
 
-import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
+import { getQuotesArchive } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { getTeaserSentence } from "@/utils/lessonPreview";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
@@ -49,6 +50,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useModuleText } from "@/hooks/useModuleText";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -116,6 +118,8 @@ export default function HomeScreen() {
     clearTourReplay,
   } = useApp();
   const { theme, isDark } = useTheme();
+  const { language } = useLanguage();
+  const moduleText = useModuleText();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
@@ -229,10 +233,10 @@ export default function HomeScreen() {
 
   const charismaTitle = getCharismaTitle(charismaLevel);
 
-  const todayIndex =
-    QUOTES_ARCHIVE.length > 0 ? (nextDay - 1) % QUOTES_ARCHIVE.length : 0;
+  const quotes = getQuotesArchive(language);
+  const todayIndex = quotes.length > 0 ? (nextDay - 1) % quotes.length : 0;
 
-  const quote = QUOTES_ARCHIVE.length > 0 ? QUOTES_ARCHIVE[todayIndex] : "";
+  const quote = quotes.length > 0 ? quotes[todayIndex] : "";
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -465,7 +469,7 @@ export default function HomeScreen() {
                 numberOfLines={1}
               >
                 DAY {nextDay} OF 30 ·{" "}
-                {getModuleVisual(nextDay).name.toUpperCase()}
+                {moduleText(getModuleVisual(nextDay).id).name.toUpperCase()}
               </ThemedText>
               <View
                 style={[
@@ -587,7 +591,7 @@ export default function HomeScreen() {
                 {habitsToday.map((habit) => {
                   const habitLesson = lessons?.find((l) => l.day === habit.day);
                   const lessonTitle = habitLesson?.title ?? "";
-                  const habitTool = getToolForHabit(habit.id);
+                  const habitTool = getToolForHabit(habit.id, language);
                   return (
                     <DailyHabitCard
                       key={habit.id}

@@ -13,23 +13,6 @@ export const day24: Lesson = {
 
   content: "",
 
-  introBlocks: [
-    {
-      type: "paragraph",
-      title: "Start Here",
-      text: "Pressure often starts in the body.\nOn Day 23, you practiced matching and guiding energy. Today, you learn how to guide your own energy first.\nYou will notice emotional signals early, pause, and choose a steadier response.",
-    },
-    {
-      type: "paragraph",
-      title: "The Problem",
-      text: "When you miss the early signals, emotion can take over.\nYour chest tightens, your jaw locks, your thoughts speed up, and your response becomes automatic.\nThat is when you may react instead of choosing.",
-    },
-    {
-      type: "paragraph",
-      title: "The Insight",
-      text: "Awareness creates space.\nWhen you notice the signal, name the emotion, and check the story, you regain choice.\nEmotional steadiness is not suppressing emotion. It is responding with more control.",
-    },
-  ],
 
   identityShift:
     "You are becoming someone who stays grounded inside.\nYou are not trying to suppress emotion.\nYou notice body signals early.\nYou check the story before reacting.\nYou respond with choice.\nThat is calm emotional control.",
@@ -60,9 +43,7 @@ export const day24: Lesson = {
     },
   ],
 
-  // §7.9 rebalance — practice-first, lightly trimmed. Identity, quiz, flashcards,
-  // habits, and videos are shared with the current version above.
-  introBlocksV2: [
+  introBlocks: [
     {
       type: "paragraph",
       title: "Start Here",
@@ -80,7 +61,7 @@ export const day24: Lesson = {
     },
   ],
 
-  stepsV2: [
+  steps: [
     {
       id: 1,
       title: "Map Emotions in the Body",
@@ -276,221 +257,6 @@ export const day24: Lesson = {
     },
   ],
 
-  steps: [
-    {
-      id: 1,
-      title: "Map Emotions in the Body",
-      description: "Learn where emotions show up physically.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Emotions often show up in the body before they become a full reaction.\nIf you catch the body signal early, you get more choice.\nThe goal is to notice the signal before it controls your response.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Scan the body.\nName the sensation.\nPause before reacting.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Scan your chest, stomach, shoulders, jaw, and face.",
-            "Notice where tension appears first.",
-            "Name the sensation without judgment.",
-            "Take one slow breath.",
-            "Wait before you speak.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'Before speaking, you notice:\nTight chest. Tight jaw.\n\nYou say to yourself:\n"This is tension."\n\nYou notice the body signal before the emotion takes over.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Where do your emotions show up first?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are catching the pattern earlier.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How Do Emotions Influence our Body?",
-          url: "https://www.youtube.com/watch?v=Cy2_pKIQPLA",
-        },
-      ],
-    },
-    {
-      id: 2,
-      title: "Name the Emotion",
-      description: "Label the feeling before it becomes a reaction.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "A feeling is harder to manage when it stays vague.\nNaming it gives your mind something clear to work with.\nOne simple word can create enough space to respond better.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Name it simply.\nDo not judge it.\nThen choose your next response.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Pause when you feel tension.",
-            "Ask: what am I feeling?",
-            "Name it with one word.",
-            "Take one breath.",
-            "Choose your next sentence carefully.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'You feel your chest tighten before replying.\n\nYou say silently:\n"This is frustration."\n\nThen you breathe and answer more calmly.\nNaming the emotion helps you slow the reaction.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did naming the feeling make it easier to handle?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are creating choice before reacting.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How Healthy People Regulate Their Emotions",
-          url: "https://www.youtube.com/watch?v=1DmphC3Wozo",
-        },
-      ],
-    },
-    {
-      id: 3,
-      title: "Change the Story",
-      description: "Shift the meaning you give the trigger.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "A fast emotional spike often comes from the first story your mind tells.\nThat story may be incomplete or too harsh.\nWhen you choose a calmer explanation, the emotion often softens.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Notice the first story.\nAsk for a calmer explanation.\nChoose the more balanced one.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Notice the automatic negative story.",
-            "Ask: what else could be true?",
-            "Choose a calmer explanation.",
-            "Take one slow breath.",
-            "Respond from the calmer story.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'Automatic story:\n"They ignored my message."\n\nCalmer story:\n"They might just be busy right now."\n\nA calmer explanation reduces the emotional spike.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did the emotion reduce when the story changed?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are creating more mental flexibility.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label:
-            "Resilience vs. Reactivity: How to Take Control of Your Emotions",
-          url: "https://www.youtube.com/watch?v=Mx2JtZZJFHA",
-        },
-      ],
-    },
-    {
-      id: 4,
-      title: "Check the Story First",
-      description: "Verify meaning instead of mind-reading.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Not every first assumption is true.\nIf you react to an assumption, you may create tension that was not needed.\nChecking the meaning helps you stay clear and calm.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Do not mind-read.\nCheck gently.\nLeave room to be wrong.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Notice the defensive assumption.",
-            "Pause before reacting.",
-            "Use a soft check-in line.",
-            "Ask: Did I get that right?",
-            "Listen to the answer.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Example",
-          text: 'Instead of assuming:\n"They\'re upset with me."\n\nYou say:\n"It sounds like you\'re concerned about the timing. Did I get that right?"\n\nYou check the meaning before reacting.',
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did checking the story prevent an unnecessary reaction?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are replacing guesswork with clarity.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "The Power of One Assumption [TEDx]",
-          url: "https://www.youtube.com/watch?v=ALlQ19yKfDo",
-        },
-      ],
-    },
-  ],
 
   flashcards: [
     {

@@ -7,11 +7,13 @@ import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
-import { day1HabitOptions } from "@/data/day1_habitOptions";
+import { getDay1HabitOptions } from "@/data/day1_habitOptions";
 import { activateSelectedHabits } from "@/logic/habitActivationArchive";
 import { trainingStages } from "@/data/trainingStages";
 import { getModuleForDay } from "@/utils/moduleUtils";
 import { getColorWithAlpha } from "@/utils/color";
+import { useLanguage } from "@/context/LanguageContext";
+import { useModuleText } from "@/hooks/useModuleText";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
 type HabitSelectionRouteProp = RouteProp<HomeStackParamList, "HabitSelection">;
@@ -21,12 +23,14 @@ export default function HabitSelectionScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProps>();
   const route = useRoute<HabitSelectionRouteProp>();
+  const { language } = useLanguage();
+  const moduleText = useModuleText();
   const day: number = route.params?.day ?? 1;
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
 
-  const habitOptions = day === 1 ? day1HabitOptions : [];
+  const habitOptions = day === 1 ? getDay1HabitOptions(language) : [];
   const currentModule = getModuleForDay(day);
   const phaseColor = currentModule.color;
 
@@ -138,7 +142,7 @@ export default function HabitSelectionScreen() {
                       },
                     ]}
                   >
-                    {stage.name}
+                    {moduleText(stage.id).name}
                   </ThemedText>
                 </View>
               </View>

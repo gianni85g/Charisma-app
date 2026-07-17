@@ -6,6 +6,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useLanguage } from "@/context/LanguageContext";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
@@ -24,6 +25,7 @@ type FeatherName = keyof typeof Feather.glyphMap;
 // are OR'd in so a tool just unlocked in a lesson appears on return.
 export default function ToolkitScreen() {
   const { theme, isDark } = useTheme();
+  const { language } = useLanguage();
   const { userProgress, markToolkitSeen } = useApp();
   const completedDays = userProgress.completedDays ?? [];
 
@@ -45,7 +47,7 @@ export default function ToolkitScreen() {
     }, []),
   );
 
-  const statuses = getToolStatuses(completedDays, unlockedIds);
+  const statuses = getToolStatuses(completedDays, unlockedIds, language);
   const available = statuses.filter((s) => s.unlocked);
   const upcoming = statuses.filter((s) => !s.unlocked);
 

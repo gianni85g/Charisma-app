@@ -55,6 +55,7 @@ import {
 } from "@/logic/toolkit";
 import { calculateCalendarStreak } from "@/logic/streak";
 import { evaluateDayStatus } from "@/logic/dailyEvaluation";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   recordOpen,
   recordEvent,
@@ -183,12 +184,6 @@ interface AppContextType {
   requestTourReplay: () => void;
   clearTourReplay: () => void;
 
-  // §7.9 Lesson Density QA toggle. When true, lessons render their rebalanced
-  // (practice-first) `stepsV2`/`introBlocksV2` where available. Persisted;
-  // surfaced in Profile only under QA_MODE — a review switch, not a user setting.
-  lessonDensityV2: boolean;
-  setLessonDensityV2: (on: boolean) => void;
-
   resetProgress: () => void;
 
   // Charisma Tools "new tool" signal (§11). Ids of tools unlocked but not yet
@@ -218,7 +213,6 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 const PROGRESS_KEY = "charisma30_userProgress";
 const ONBOARDING_KEY = "charisma30_onboarding";
 const TOUR_SEEN_KEY = "charisma30_tourSeen";
-const LESSON_DENSITY_V2_KEY = "charisma30_lessonDensityV2";
 // One-time §5.2 migration marker — merge of the legacy
 // "charisma30_completedLessons" record into userProgress.completedDays.
 const COMPLETED_LESSONS_MIGRATED_KEY = "charisma30_completedLessonsMigrated_v1";
@@ -249,9 +243,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tourReplayRequested, setTourReplayRequested] = useState(false);
   // Ids of tools unlocked but not yet seen in the Toolkit screen (§11 badge).
   const [unseenToolIds, setUnseenToolIds] = useState<string[]>([]);
-  // §7.9 QA toggle: render rebalanced (practice-first) lesson content. Persisted.
-  const [lessonDensityV2, setLessonDensityV2State] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Active UI/content language (Profile → Language). Drives lesson/flashcard/
+  // quiz/habit resolution below, with English fallback per item.
+  const { language } = useLanguage();
 
   const [todayKey, setTodayKey] = useState(getTodayString());
   // Ref mirror so the mount-once AppState listener sees the current value.
@@ -297,9 +293,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     loadOnboardingState();
     loadTourSeenState();
     loadUnseenTools().then(setUnseenToolIds);
-    AsyncStorage.getItem(LESSON_DENSITY_V2_KEY).then((v) => {
-      if (v === "true") setLessonDensityV2State(true);
-    });
     enqueueScoreTask(refreshScoreFromStorage);
     reloadHabits().then(() => {
       runDailyEvaluation();
@@ -477,7 +470,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // ------------------------------------------------------
 
   const reloadHabits = async () => {
-    const active = await loadActiveHabits();
+    const active = await loadActiveHabits(language);
 
     // Most recently activated first (startDate is YYYY-MM-DD, so string sort works)
     active.sort((a, b) => b.startDate.localeCompare(a.startDate));
@@ -514,8 +507,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setHabitsLoaded(true);
   };
 
+  // Re-resolve habit content when the language changes so existing habits
+  // (which persist by id) re-label live. Skips the initial mount — the boot
+  // effect already loads habits once.
+  const languageDidMountRef = useRef(false);
+  useEffect(() => {
+    if (!languageDidMountRef.current) {
+      languageDidMountRef.current = true;
+      return;
+    }
+    reloadHabits();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language]);
+
   const addNewHabit = async (habitId: string, durationDays: number) => {
-    const active = await loadActiveHabits();
+    const active = await loadActiveHabits(language);
     const exists = active.some((h) => h.id === habitId);
     if (!exists) return;
 
@@ -532,7 +538,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     // longer idempotent on its own.
     const isNewCompletion = !userProgress.completedDays.includes(day);
 
-    await activateLessonHabits(day);
+    await activateLessonHabits(day, language);
 
     const todayStr = getTodayString();
     const completed = isNewCompletion
@@ -594,7 +600,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     habitId: string,
   ): Promise<{ pointsAwarded: number; dailyBonusAwarded: boolean }> => {
     const todayStr = getTodayString();
-    const active = await loadActiveHabits();
+    const active = await loadActiveHabits(language);
     const habit = active.find((h) => h.id === habitId);
     if (!habit) return { pointsAwarded: 0, dailyBonusAwarded: false };
 
@@ -616,7 +622,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     let dailyBonusAwarded = false;
     if (newCompleted) {
-      const refreshed = await loadActiveHabits();
+      const refreshed = await loadActiveHabits(language);
       const todays = refreshed.filter((h) => !isHabitExpired(h, todayStr));
       const allDone =
         todays.length > 0 &&
@@ -655,20 +661,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const requestTourReplay = () => setTourReplayRequested(true);
   const clearTourReplay = () => setTourReplayRequested(false);
 
-  const setLessonDensityV2 = (on: boolean) => {
-    setLessonDensityV2State(on);
-    AsyncStorage.setItem(LESSON_DENSITY_V2_KEY, on ? "true" : "false").catch(
-      () => {
-        // best-effort; in-memory choice still applies this session
-      },
-    );
-  };
-
-  // Lessons render current or rebalanced content based on the QA toggle (§7.9).
-  const lessons = useMemo(
-    () => resolveLessons(lessonDensityV2),
-    [lessonDensityV2],
-  );
+  // Lessons resolve to the active language, falling back to English per lesson
+  // for any day a language hasn't translated yet.
+  const lessons = useMemo(() => resolveLessons(language), [language]);
 
   // Unlock a tool and flag it as new so the Toolkit tab shows a badge until the
   // user opens the Toolkit screen. Persisted so the badge survives relaunch.
@@ -850,8 +845,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         tourReplayRequested,
         requestTourReplay,
         clearTourReplay,
-        lessonDensityV2,
-        setLessonDensityV2,
         resetProgress,
         unseenToolIds,
         noteToolUnlocked,

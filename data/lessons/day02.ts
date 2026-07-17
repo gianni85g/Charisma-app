@@ -12,23 +12,6 @@ export const day02: Lesson = {
 
   content: "",
 
-  introBlocks: [
-    {
-      type: "paragraph",
-      title: "Start Here",
-      text: "People see your face before they hear your words.\nYesterday you trained calm inside. Today you show it outside.\nA tense face creates distance. A warm face creates connection.\nToday you train visible calm.",
-    },
-    {
-      type: "paragraph",
-      title: "The Problem",
-      text: "Your face may not always show what you feel.\nYou may feel friendly, but your face can look tense, blank, or distracted.\nPeople trust what they see. If your face does not match your intention, connection becomes weaker.",
-    },
-    {
-      type: "paragraph",
-      title: "The Insight",
-      text: "Warmth is a skill you can train.\nSoft eyes. Relaxed jaw. Natural smile.\nCalm inside + warm face = trust.",
-    },
-  ],
 
   identityShift:
     "You are someone people feel comfortable with.\n\nYour face is calm.\nYour eyes are soft.\n\nYou do not try to look friendly.\nYou are naturally warm.",
@@ -58,9 +41,7 @@ export const day02: Lesson = {
     },
   ],
 
-  // §7.9 rebalance — practice-first, lightly trimmed. Identity, quiz, flashcards,
-  // habits, and videos are shared with the current version above.
-  introBlocksV2: [
+  introBlocks: [
     {
       type: "paragraph",
       title: "Start Here",
@@ -78,7 +59,7 @@ export const day02: Lesson = {
     },
   ],
 
-  stepsV2: [
+  steps: [
     {
       id: 1,
       title: "Use Calm Eye Contact",
@@ -253,199 +234,6 @@ export const day02: Lesson = {
     },
   ],
 
-  steps: [
-    {
-      id: 1,
-      title: "Use Calm Eye Contact",
-      description: "Look at people in a natural way.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Why This Matters",
-          text: "Eye contact helps people feel seen.\nBut if you stare too long, it can feel intense.\nThe goal is not to stare. The goal is to look, relax, and return naturally.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Rule",
-          text: "Look for 2 to 4 seconds.\nLook away naturally.\nThen look back again.",
-        },
-        {
-          type: "paragraph",
-          title: "Example",
-          text: "When someone starts talking, look at them with a relaxed face.\nAfter a few seconds, glance to the side, then return your eyes to them.\nThis feels calmer than staring.",
-        },
-        {
-          type: "numbered",
-          title: "Practice",
-          items: [
-            "Look at someone for 2 to 4 seconds.",
-            "Keep your face relaxed.",
-            "Look to the side.",
-            "Look back again.",
-            "Repeat without forcing it.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did your eye contact feel calm or tense?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are building trust with your eyes.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "How to Hold Eye Contact",
-          url: "https://www.youtube.com/watch?v=wDS10Qv9y1U",
-        },
-      ],
-    },
-    {
-      id: 2,
-      title: "Relax Your Face",
-      description: "Keep your face calm and open.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "The Problem",
-          text: "A tense face feels closed.\nPeople feel it.",
-        },
-        {
-          type: "paragraph",
-          title: "Simple Check",
-          text: "Relax your jaw.\nSoften your eyes.\nKeep your face calm.",
-        },
-        {
-          type: "numbered",
-          title: "Practice (3 min)",
-          items: [
-            "Relax your jaw.",
-            "Soften your eyes.",
-            "Let your face feel calm.",
-            "Hold for a few seconds.",
-            "Repeat 3 times.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Does your face feel more relaxed?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are showing calm without words.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Eye Contact Tips for Showing Confidence",
-          url: "https://www.youtube.com/watch?v=8OGDhlUvSK4",
-        },
-      ],
-    },
-    {
-      id: 3,
-      title: "Use a Real Smile",
-      description: "Make your smile feel natural.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "The Problem",
-          text: "A fake smile uses only the mouth.\nIt feels forced.",
-        },
-        {
-          type: "paragraph",
-          title: "The Insight",
-          text: "A real smile uses your eyes.\nIt feels warm and natural.",
-        },
-        {
-          type: "numbered",
-          title: "Practice (3 min)",
-          items: [
-            "Make a fake smile.",
-            "Think of something nice.",
-            "Let your eyes smile too.",
-            "Feel the difference.",
-            "Hold for 5 seconds.",
-          ],
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "Did the smile feel real?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are creating real warmth.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Improve your Smile in 7 Ways",
-          url: "https://www.youtube.com/watch?v=OseaZX6-q9A&t=70s",
-        },
-      ],
-    },
-    {
-      id: 4,
-      title: "Use It in a Real Conversation",
-      description: "Show warmth in conversations.",
-      content: "",
-      structuredContent: [
-        {
-          type: "paragraph",
-          title: "Today's Mission",
-          text: "In 3 talks today:",
-        },
-        {
-          type: "bullets",
-          items: [
-            "Keep eye contact",
-            "Keep your face soft",
-            "Add a small smile",
-          ],
-        },
-        {
-          type: "callout",
-          title: "If It Feels Hard",
-          text: "Keep it small.\nYou do not need to be perfect.",
-          variant: "insight",
-        },
-        {
-          type: "callout",
-          title: "Check",
-          text: "What felt easiest: eyes, face, or smile?",
-          variant: "check",
-        },
-        {
-          type: "callout",
-          title: "Small Win",
-          text: "You are becoming more open and warm.",
-          variant: "win",
-        },
-      ],
-      videos: [
-        {
-          label: "Practicing Eye Contact",
-          url: "https://www.youtube.com/watch?v=aZmlS7n7Re4",
-        },
-      ],
-    },
-  ],
 
   flashcards: [
     {
