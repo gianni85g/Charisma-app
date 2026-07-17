@@ -10,6 +10,16 @@ export const it: StringTable = {
   "common.cancel": "Annulla",
   "common.close": "Chiudi",
   "common.later": "Più tardi",
+  "common.next": "Avanti",
+
+  "quiz.questionOf": "Domanda {current} di {total}",
+  "quiz.nextQuestion": "Domanda successiva",
+  "quiz.seeResults": "Vedi i risultati",
+  "quiz.complete": "Quiz completato!",
+  "quiz.resultMessage":
+    "Hai risposto correttamente a {score} domande su {total}.",
+  "quiz.tryAgain": "Riprova",
+  "quiz.backToLesson": "Torna alla lezione",
 
   "tool.unlocked": "NUOVO STRUMENTO SBLOCCATO",
   "tool.added": "Aggiunto ai tuoi Strumenti — puoi aprirlo quando vuoi.",

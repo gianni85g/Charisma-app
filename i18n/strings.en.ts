@@ -14,6 +14,16 @@ export const en = {
   "common.cancel": "Cancel",
   "common.close": "Close",
   "common.later": "Later",
+  "common.next": "Next",
+
+  // Quiz runner (MultipleChoiceQuiz)
+  "quiz.questionOf": "Question {current} of {total}",
+  "quiz.nextQuestion": "Next Question",
+  "quiz.seeResults": "See Results",
+  "quiz.complete": "Quiz Complete!",
+  "quiz.resultMessage": "You answered {score} out of {total} correctly.",
+  "quiz.tryAgain": "Try Again",
+  "quiz.backToLesson": "Back to Lesson",
 
   // Tool unlock announcement
   "tool.unlocked": "NEW TOOL UNLOCKED",

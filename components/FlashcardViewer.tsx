@@ -11,6 +11,7 @@ import Animated, {
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { Feather } from "@expo/vector-icons";
 import type { Flashcard } from "@/data/flashcards/flashcards_day1";
@@ -26,6 +27,7 @@ export function FlashcardViewer({
 }: FlashcardViewerProps) {
   const { theme } = useTheme();
   const accent = useLessonAccent();
+  const t = useT();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -222,7 +224,7 @@ export function FlashcardViewer({
           <ThemedText
             style={[styles.nextButtonText, { color: theme.buttonText }]}
           >
-            {isLastCard ? "Done" : "Next"}
+            {isLastCard ? t("lesson.done") : t("common.next")}
           </ThemedText>
           <Feather
             name={isLastCard ? "check" : "chevron-right"}
