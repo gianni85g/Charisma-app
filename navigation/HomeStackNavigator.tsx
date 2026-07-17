@@ -14,6 +14,7 @@ import { AUTHOR_MODE } from "@/constants/devConfig";
 
 import { HeaderTitle } from "@/components/HeaderTitle";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
 
 export type HomeStackParamList = {
@@ -31,6 +32,7 @@ const Stack = createNativeStackNavigator<HomeStackParamList>();
 
 export default function HomeStackNavigator() {
   const { theme, isDark } = useTheme();
+  const t = useT();
 
   return (
     <Stack.Navigator
@@ -80,7 +82,7 @@ export default function HomeStackNavigator() {
         name="Lesson"
         component={LessonScreen}
         options={({ route }) => ({
-          title: `Day ${route.params.day}`,
+          title: t("card.dayNumber", { day: route.params.day }),
         })}
       />
 
@@ -89,7 +91,7 @@ export default function HomeStackNavigator() {
         name="Flashcards"
         component={FlashcardsScreen}
         options={({ route }) => ({
-          title: `Flashcards • Day ${route.params.day}`,
+          title: t("nav.flashcardsDay", { day: route.params.day }),
         })}
       />
 
@@ -98,7 +100,7 @@ export default function HomeStackNavigator() {
         name="Quiz"
         component={QuizScreen}
         options={({ route }) => ({
-          title: `Quiz • Day ${route.params.day}`,
+          title: t("nav.quizDay", { day: route.params.day }),
         })}
       />
 
@@ -106,21 +108,21 @@ export default function HomeStackNavigator() {
       <Stack.Screen
         name="TodayTasks"
         component={TodayTasksScreen}
-        options={{ title: "Today's Practice" }}
+        options={{ title: t("nav.todaysPractice") }}
       />
 
       {/* HABIT SELECTION */}
       <Stack.Screen
         name="HabitSelection"
         component={HabitSelectionScreen}
-        options={{ title: "Select Habits" }}
+        options={{ title: t("nav.selectHabits") }}
       />
 
       {/* ABOUT */}
       <Stack.Screen
         name="About"
         component={AboutScreen}
-        options={{ title: "About Charisma" }}
+        options={{ title: t("nav.about") }}
       />
 
       {/* DEV LESSON BROWSER - Only visible in author mode */}

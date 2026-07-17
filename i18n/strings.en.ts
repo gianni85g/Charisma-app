@@ -129,6 +129,22 @@ export const en = {
   "card.dayNumber": "Day {day}",
   "card.tomorrow": "TOMORROW — DAY {day}",
   "card.unlocksTomorrow": "Day {day} unlocks tomorrow.",
+
+  // Navigation (tab bar + screen headers)
+  "nav.home": "Home",
+  "nav.toolkit": "Toolkit",
+  "nav.progress": "Progress",
+  "nav.profile": "Profile",
+  "nav.yourProgress": "Your Progress",
+  "nav.flashcardsDay": "Flashcards • Day {day}",
+  "nav.quizDay": "Quiz • Day {day}",
+  "nav.todaysPractice": "Today's Practice",
+  "nav.selectHabits": "Select Habits",
+  "nav.about": "About Charisma",
+  "nav.yourToolkit": "Your Toolkit",
+  "nav.howItWorks": "How it works",
+  "nav.terms": "Terms of Service",
+  "nav.privacy": "Privacy Policy",
 } as const;
 
 export type StringKey = keyof typeof en;

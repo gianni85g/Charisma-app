@@ -9,6 +9,7 @@ import PrivacyPolicyScreen from "@/screens/PrivacyPolicyScreen";
 import RemindersScreen from "@/screens/RemindersScreen";
 
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
 
 export type ProfileStackParamList = {
@@ -24,52 +25,51 @@ const Stack = createNativeStackNavigator<ProfileStackParamList>();
 
 export default function ProfileStackNavigator() {
   const { theme, isDark } = useTheme();
+  const t = useT();
 
   return (
     <Stack.Navigator screenOptions={getCommonScreenOptions({ theme, isDark })}>
-
       {/* Profile Home */}
       <Stack.Screen
         name="Profile"
         component={ProfileScreen}
-        options={{ title: "Profile" }}
+        options={{ title: t("nav.profile") }}
       />
 
       {/* Reminders */}
       <Stack.Screen
         name="Reminders"
         component={RemindersScreen}
-        options={{ title: "Reminders" }}
+        options={{ title: t("profile.reminders") }}
       />
 
       {/* About Page */}
       <Stack.Screen
         name="About"
         component={AboutScreen}
-        options={{ title: "About Charisma" }}
+        options={{ title: t("nav.about") }}
       />
 
       {/* How it works (guide + replay tour) */}
       <Stack.Screen
         name="HowItWorks"
         component={HowItWorksScreen}
-        options={{ title: "How it works" }}
+        options={{ title: t("nav.howItWorks") }}
       />
 
       {/* Terms of Service */}
       <Stack.Screen
         name="Terms"
         component={TermsOfServiceScreen}
-        options={{ title: "Terms of Service" }}
+        options={{ title: t("nav.terms") }}
       />
 
       {/* Privacy Policy */}
       <Stack.Screen
         name="Privacy"
         component={PrivacyPolicyScreen}
-        options={{ title: "Privacy Policy" }}
+        options={{ title: t("nav.privacy") }}
       />
-
     </Stack.Navigator>
   );
 }
