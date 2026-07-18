@@ -4,6 +4,7 @@ import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 
 interface LevelUpModalProps {
   visible: boolean;
@@ -18,6 +19,7 @@ export function LevelUpModal({
 }: LevelUpModalProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
 
   return (
     <Modal
@@ -39,23 +41,25 @@ export function LevelUpModal({
           </Animated.View>
 
           <ThemedText type="h1" style={styles.modalTitle}>
-            Level Up!
+            {t("levelUp.title")}
           </ThemedText>
           <ThemedText style={styles.modalLevel}>
-            You are now {charismaTitle}
+            {t("completion.finalIdentity", { title: charismaTitle })}
           </ThemedText>
 
           <ThemedText
             style={[styles.modalText, { color: theme.textSecondary }]}
           >
-            Keep showing up — your presence is evolving.
+            {t("levelUp.subtitle")}
           </ThemedText>
 
           <Pressable
             onPress={onClose}
             style={[styles.modalButton, { backgroundColor: accent }]}
           >
-            <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
+            <ThemedText style={styles.modalButtonText}>
+              {t("common.continue")}
+            </ThemedText>
           </Pressable>
         </Animated.View>
       </View>

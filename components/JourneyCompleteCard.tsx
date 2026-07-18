@@ -3,6 +3,7 @@ import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -19,6 +20,7 @@ export function JourneyCompleteCard({
 }: JourneyCompleteCardProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
 
   return (
     <View
@@ -37,29 +39,28 @@ export function JourneyCompleteCard({
       </View>
 
       <ThemedText style={[styles.kicker, { color: accent }]}>
-        JOURNEY COMPLETE
+        {t("journey.kicker")}
       </ThemedText>
       <ThemedText style={[styles.title, { color: theme.text }]}>
-        All 30 days, done.
+        {t("journey.title")}
       </ThemedText>
       <ThemedText style={[styles.levelLine, { color: theme.textSecondary }]}>
-        You are now Lv {level} · {title}
+        {t("journey.levelLine", { level, title })}
       </ThemedText>
       <ThemedText style={[styles.body, { color: theme.textSecondary }]}>
-        You stopped performing charisma and started living it. The practice is
-        yours to keep.
+        {t("journey.body")}
       </ThemedText>
 
       <Pressable
         onPress={onReview}
         accessibilityRole="button"
-        accessibilityLabel="Revisit your journey"
+        accessibilityLabel={t("journey.review")}
         style={({ pressed }) => [
           styles.button,
           { backgroundColor: accent, opacity: pressed ? 0.9 : 1 },
         ]}
       >
-        <ThemedText style={styles.buttonText}>Revisit your journey</ThemedText>
+        <ThemedText style={styles.buttonText}>{t("journey.review")}</ThemedText>
         <Feather name="arrow-right" size={18} color="#fff" />
       </Pressable>
     </View>

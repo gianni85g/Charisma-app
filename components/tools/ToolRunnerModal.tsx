@@ -14,6 +14,7 @@ import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { Tool } from "@/data/tools";
@@ -49,6 +50,7 @@ export function ToolRunnerModal({
 function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
   const insets = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>("idle");
   const [remaining, setRemaining] = useState(0);
@@ -150,11 +152,11 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
 
   const phaseLabel =
     phase === "in"
-      ? "Breathe in"
+      ? t("tool.breatheIn")
       : phase === "out"
-        ? "Breathe out"
+        ? t("tool.breatheOut")
         : phase === "done"
-          ? "Nice — you're reset"
+          ? t("tool.breathReset")
           : tool.name;
 
   return (
@@ -178,7 +180,7 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
           style={styles.close}
           onPress={handleClose}
           accessibilityRole="button"
-          accessibilityLabel="Close"
+          accessibilityLabel={t("common.close")}
         >
           <Feather name="x" size={24} color={theme.text} />
         </Pressable>
@@ -241,7 +243,7 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
                 })}
               </View>
               <ThemedText style={[styles.hint, { color: theme.textSecondary }]}>
-                Breathe in {inhaleSec}, out {exhaleSec}
+                {t("tool.breathHint", { in: inhaleSec, out: exhaleSec })}
               </ThemedText>
             </View>
           ) : null}
@@ -249,20 +251,20 @@ function BreathingRunner({ tool, visible, onClose }: ToolRunnerModalProps) {
 
         <View style={styles.footer}>
           {phase === "idle" ? (
-            <Button title="Begin" onPress={start} />
+            <Button title={t("tool.begin")} onPress={start} />
           ) : phase === "done" ? (
-            <Button title="Done" onPress={handleClose} />
+            <Button title={t("common.done")} onPress={handleClose} />
           ) : (
             <Pressable
               style={styles.stop}
               onPress={stopToIdle}
               accessibilityRole="button"
-              accessibilityLabel="Stop"
+              accessibilityLabel={t("tool.stop")}
             >
               <ThemedText
                 style={[styles.stopText, { color: theme.textSecondary }]}
               >
-                Stop
+                {t("tool.stop")}
               </ThemedText>
             </Pressable>
           )}

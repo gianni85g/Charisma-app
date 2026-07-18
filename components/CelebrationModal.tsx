@@ -4,6 +4,7 @@ import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 
 interface CelebrationModalProps {
   visible: boolean;
@@ -13,6 +14,7 @@ interface CelebrationModalProps {
 export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
 
   return (
     <Modal
@@ -34,25 +36,27 @@ export function CelebrationModal({ visible, onClose }: CelebrationModalProps) {
           </Animated.View>
 
           <ThemedText type="h1" style={styles.modalTitle}>
-            Daily Practice Complete!
+            {t("celebration.title")}
           </ThemedText>
           <ThemedText
             style={[styles.celebrationPoints, { color: theme.success }]}
           >
-            +10 Charisma
+            {t("celebration.points")}
           </ThemedText>
 
           <ThemedText
             style={[styles.modalText, { color: theme.textSecondary }]}
           >
-            You showed up today. Keep building the habit.
+            {t("celebration.subtitle")}
           </ThemedText>
 
           <Pressable
             onPress={onClose}
             style={[styles.modalButton, { backgroundColor: accent }]}
           >
-            <ThemedText style={styles.modalButtonText}>Continue</ThemedText>
+            <ThemedText style={styles.modalButtonText}>
+              {t("common.continue")}
+            </ThemedText>
           </Pressable>
         </Animated.View>
       </View>

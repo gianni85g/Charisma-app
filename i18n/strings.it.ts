@@ -29,6 +29,17 @@ export const it: StringTable = {
   "tool.unlocked": "NUOVO STRUMENTO SBLOCCATO",
   "tool.added": "Aggiunto ai tuoi Strumenti — puoi aprirlo quando vuoi.",
 
+  "tool.begin": "Inizia",
+  "tool.stop": "Ferma",
+  "tool.finish": "Concludi",
+  "tool.breatheIn": "Inspira",
+  "tool.breatheOut": "Espira",
+  "tool.breathReset": "Bene — sei di nuovo centrato",
+  "tool.breathHint": "Inspira {in}, espira {out}",
+  "tool.groundReset": "Bene — sei radicato",
+  "tool.groundIntro":
+    "Scegli un reset per quando ti senti ansioso, teso o sopraffatto.",
+
   "toolkit.available": "DISPONIBILI",
   "toolkit.upcoming": "IN ARRIVO",
   "toolkit.emptyTitle": "I tuoi strumenti si stanno riempiendo",
@@ -98,6 +109,21 @@ export const it: StringTable = {
   "completion.becoming": "CHI STAI DIVENTANDO",
   "completion.lift": "Oggi ti sei sentito {before} → {after} · +{delta}",
   "completion.upNext": "PROSSIMO · GIORNO {day}",
+
+  "levelUp.title": "Livello superiore!",
+  "levelUp.subtitle": "Continua a esserci — la tua presenza sta evolvendo.",
+
+  "celebration.title": "Pratica quotidiana completata!",
+  "celebration.points": "+10 Carisma",
+  "celebration.subtitle":
+    "Oggi ci sei stato. Continua a costruire l'abitudine.",
+
+  "journey.kicker": "PERCORSO COMPLETATO",
+  "journey.title": "Tutti i 30 giorni, fatti.",
+  "journey.levelLine": "Ora sei Liv {level} · {title}",
+  "journey.body":
+    "Hai smesso di recitare il carisma e hai iniziato a viverlo. La pratica è tua da tenere.",
+  "journey.review": "Rivivi il tuo percorso",
 
   "howItWorks.intro":
     "Charisma è un programma di 30 giorni. Un po' ogni giorno costruisce presenza, espressione e connessione reali. Ecco come si incastrano i pezzi.",

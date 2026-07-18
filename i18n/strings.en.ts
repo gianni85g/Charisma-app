@@ -34,6 +34,18 @@ export const en = {
   "tool.unlocked": "NEW TOOL UNLOCKED",
   "tool.added": "Added to your Toolkit — yours to open anytime.",
 
+  // Tool runners (breathing + grounding players)
+  "tool.begin": "Begin",
+  "tool.stop": "Stop",
+  "tool.finish": "Finish",
+  "tool.breatheIn": "Breathe in",
+  "tool.breatheOut": "Breathe out",
+  "tool.breathReset": "Nice — you're reset",
+  "tool.breathHint": "Breathe in {in}, out {out}",
+  "tool.groundReset": "Nice — you're grounded",
+  "tool.groundIntro":
+    "Pick a reset for when you feel anxious, tense, or overwhelmed.",
+
   // Toolkit screen
   "toolkit.available": "AVAILABLE",
   "toolkit.upcoming": "UPCOMING",
@@ -107,6 +119,23 @@ export const en = {
   "completion.becoming": "WHO YOU ARE BECOMING",
   "completion.lift": "You felt {before} → {after} today · +{delta}",
   "completion.upNext": "UP NEXT · DAY {day}",
+
+  // Level-up modal
+  "levelUp.title": "Level Up!",
+  "levelUp.subtitle": "Keep showing up — your presence is evolving.",
+
+  // Daily-practice celebration modal
+  "celebration.title": "Daily Practice Complete!",
+  "celebration.points": "+10 Charisma",
+  "celebration.subtitle": "You showed up today. Keep building the habit.",
+
+  // Journey-complete card (Home, after Day 30)
+  "journey.kicker": "JOURNEY COMPLETE",
+  "journey.title": "All 30 days, done.",
+  "journey.levelLine": "You are now Lv {level} · {title}",
+  "journey.body":
+    "You stopped performing charisma and started living it. The practice is yours to keep.",
+  "journey.review": "Revisit your journey",
 
   // How it works (orientation guide)
   "howItWorks.intro":
