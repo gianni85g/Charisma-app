@@ -155,6 +155,41 @@ export const en = {
   "nav.howItWorks": "How it works",
   "nav.terms": "Terms of Service",
   "nav.privacy": "Privacy Policy",
+
+  // Charisma level titles
+  "level.1": "Grounded",
+  "level.2": "Aware",
+  "level.3": "Expressive",
+  "level.4": "Magnetic",
+  "level.5": "Charismatic",
+
+  // Progress "journey" arc (ThirtyDayArc)
+  "arc.header": "YOUR CHARISMA JOURNEY",
+  "arc.maxLevel": "Max level",
+  "arc.toNextLevel": "{points} to Lv {level}",
+  "arc.complete": "Complete",
+  "arc.dayOfModule": "Day {day} of {total}",
+  "arc.beginsDay": "Begins day {day}",
+  "arc.opensProgress": "Opens your progress",
+  "arc.a11y":
+    "Your charisma journey. Day {day} of 30. Level {level}, {title}. {caption}.",
+
+  // Progress screen
+  "progress.label": "PROGRESS",
+  "progress.journeyTitle": "Your Charisma Journey",
+  "progress.journeySubtitle": "Track your growth across the 30 days",
+  "progress.dayStat": "Day",
+  "progress.of30": "of 30",
+  "progress.streak": "streak",
+  "progress.best": "best",
+  "progress.lessons": "Lessons",
+  "progress.search": "Search lessons or day number",
+  "progress.completed": "Completed",
+  "progress.locked": "Locked",
+  "progress.maxLevelReached": "Max level reached",
+  "progress.ptsToNext": "{earned} / {span} pts to next level",
+  "progress.toolUnlocked": "{tool} unlocked",
+  "progress.unlocksTool": "Unlocks {tool}",
 } as const;
 
 export type StringKey = keyof typeof en;

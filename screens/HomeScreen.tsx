@@ -24,10 +24,7 @@ import {
   useBottomTabBarHeight,
 } from "@react-navigation/bottom-tabs";
 
-import {
-  getCharismaTitle,
-  POINTS_PER_DAILY_BONUS,
-} from "@/logic/charismaPoints";
+import { POINTS_PER_DAILY_BONUS } from "@/logic/charismaPoints";
 
 import { getQuotesArchive } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
@@ -52,6 +49,7 @@ import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { useModuleText } from "@/hooks/useModuleText";
 import { useT } from "@/hooks/useT";
+import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
@@ -122,6 +120,7 @@ export default function HomeScreen() {
   const { language } = useLanguage();
   const moduleText = useModuleText();
   const t = useT();
+  const resolveCharismaTitle = useCharismaTitle();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
@@ -239,7 +238,7 @@ export default function HomeScreen() {
     })();
   }, [isFocused, charismaScore, charismaLevel]);
 
-  const charismaTitle = getCharismaTitle(charismaLevel);
+  const charismaTitle = resolveCharismaTitle(charismaLevel);
 
   const quotes = getQuotesArchive(language);
   const todayIndex = quotes.length > 0 ? (nextDay - 1) % quotes.length : 0;

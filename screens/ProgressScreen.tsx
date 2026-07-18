@@ -17,11 +17,12 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
-import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
+import { getLevelProgress } from "@/logic/charismaPoints";
 import { getLessonTool } from "@/data/tools";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModuleText } from "@/hooks/useModuleText";
 import { useT } from "@/hooks/useT";
+import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 import { trainingStages } from "@/data/trainingStages";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -64,6 +65,7 @@ export default function ProgressScreen() {
   const { language } = useLanguage();
   const moduleText = useModuleText();
   const t = useT();
+  const charismaTitle = useCharismaTitle();
   const accent = useCurrentAccent(); // phase accent for header/level/chip chrome
 
   // Filter chip label — the filter VALUE stays English (see moduleNameForDay,
@@ -216,15 +218,15 @@ export default function ProgressScreen() {
           {/* HEADER */}
           <View>
             <ThemedText style={[styles.kicker, { color: accent }]}>
-              PROGRESS
+              {t("progress.label")}
             </ThemedText>
             <ThemedText type="h1" style={styles.title}>
-              Your Charisma Journey
+              {t("progress.journeyTitle")}
             </ThemedText>
             <ThemedText
               style={[styles.subtitle, { color: theme.textSecondary }]}
             >
-              Track your growth across the 30 days
+              {t("progress.journeySubtitle")}
             </ThemedText>
           </View>
 
@@ -243,13 +245,13 @@ export default function ProgressScreen() {
                 <ThemedText
                   style={[styles.dayLabel, { color: theme.textSecondary }]}
                 >
-                  Day
+                  {t("progress.dayStat")}
                 </ThemedText>
                 <ThemedText style={styles.dayValue}>{currentDay}</ThemedText>
                 <ThemedText
                   style={[styles.dayTotal, { color: theme.textSecondary }]}
                 >
-                  of 30
+                  {t("progress.of30")}
                 </ThemedText>
               </View>
 
@@ -265,7 +267,7 @@ export default function ProgressScreen() {
                       { color: theme.textSecondary },
                     ]}
                   >
-                    streak
+                    {t("progress.streak")}
                   </ThemedText>
                 </View>
                 <View
@@ -287,7 +289,7 @@ export default function ProgressScreen() {
                       { color: theme.textSecondary },
                     ]}
                   >
-                    best
+                    {t("progress.best")}
                   </ThemedText>
                 </View>
               </View>
@@ -366,7 +368,7 @@ export default function ProgressScreen() {
                 Lv.{level}
               </ThemedText>
               <ThemedText style={styles.levelTitle}>
-                {getCharismaTitle(level)}
+                {charismaTitle(level)}
               </ThemedText>
             </View>
 
@@ -374,8 +376,11 @@ export default function ProgressScreen() {
               style={[styles.levelSubtext, { color: theme.textSecondary }]}
             >
               {level >= 5
-                ? "Max level reached"
-                : `${levelEarned} / ${levelSpan} pts to next level`}
+                ? t("progress.maxLevelReached")
+                : t("progress.ptsToNext", {
+                    earned: levelEarned,
+                    span: levelSpan,
+                  })}
             </ThemedText>
 
             <View
@@ -395,7 +400,9 @@ export default function ProgressScreen() {
 
           {/* LESSONS BROWSER */}
           <View style={{ marginTop: Spacing.xs }}>
-            <ThemedText style={styles.sectionTitle}>Lessons</ThemedText>
+            <ThemedText style={styles.sectionTitle}>
+              {t("progress.lessons")}
+            </ThemedText>
 
             {/* Search */}
             <View
@@ -411,7 +418,7 @@ export default function ProgressScreen() {
               <TextInput
                 value={search}
                 onChangeText={setSearch}
-                placeholder="Search lessons or day number"
+                placeholder={t("progress.search")}
                 placeholderTextColor={getColorWithAlpha(
                   theme.textSecondary,
                   0.7,
@@ -462,13 +469,13 @@ export default function ProgressScreen() {
                 [
                   {
                     key: "completed",
-                    label: "Completed",
+                    label: t("progress.completed"),
                     on: showCompleted,
                     set: setShowCompleted,
                   },
                   {
                     key: "locked",
-                    label: "Locked",
+                    label: t("progress.locked"),
                     on: showLocked,
                     set: setShowLocked,
                   },
@@ -650,8 +657,12 @@ export default function ProgressScreen() {
                               numberOfLines={1}
                             >
                               {completed
-                                ? `${dayTool.name} unlocked`
-                                : `Unlocks ${dayTool.name}`}
+                                ? t("progress.toolUnlocked", {
+                                    tool: dayTool.name,
+                                  })
+                                : t("progress.unlocksTool", {
+                                    tool: dayTool.name,
+                                  })}
                             </ThemedText>
                           </View>
                         ) : null}

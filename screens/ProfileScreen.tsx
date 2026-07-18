@@ -26,7 +26,7 @@ import { LANGUAGES } from "@/i18n/config";
 import { Spacing, BorderRadius, BrandColors } from "@/constants/theme";
 import { useNavigation } from "@react-navigation/native";
 import { summarizeReminders } from "@/logic/reminders/reminderService";
-import { getCharismaTitle } from "@/logic/charismaPoints";
+import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -153,7 +153,8 @@ export default function ProfileScreen() {
 
   const completedCount = userProgress.completedDays?.length ?? 0;
   const currentDay = Math.min(completedCount + 1, 30);
-  const charismaTitle = getCharismaTitle(charismaLevel);
+  const resolveCharismaTitle = useCharismaTitle();
+  const charismaTitle = resolveCharismaTitle(charismaLevel);
   const stage = getModuleVisual(currentDay, isDark);
 
   const safeAvatarIndex = Math.max(

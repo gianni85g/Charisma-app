@@ -8,8 +8,10 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { trainingStages } from "@/data/trainingStages";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { useModuleText } from "@/hooks/useModuleText";
+import { useT } from "@/hooks/useT";
+import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 import { getColorWithAlpha } from "@/utils/color";
-import { getCharismaTitle, getLevelProgress } from "@/logic/charismaPoints";
+import { getLevelProgress } from "@/logic/charismaPoints";
 
 interface ThirtyDayArcProps {
   level: number;
@@ -28,25 +30,32 @@ export function ThirtyDayArc({
 }: ThirtyDayArcProps) {
   const { theme, isDark } = useTheme();
   const moduleText = useModuleText();
+  const t = useT();
+  const charismaTitle = useCharismaTitle();
   // Current phase accent — the level/progress bar wears the module color.
   const currentAccent = getModuleVisual(currentDay, isDark).accent;
 
-  const title = getCharismaTitle(level);
+  const title = charismaTitle(level);
   const {
     fraction: levelFraction,
     pointsToNext,
     isMax: isMaxLevel,
   } = getLevelProgress(score);
   const levelCaption = isMaxLevel
-    ? "Max level"
-    : `${pointsToNext} to Lv ${level + 1}`;
+    ? t("arc.maxLevel")
+    : t("arc.toNextLevel", { points: pointsToNext, level: level + 1 });
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Your charisma journey. Day ${currentDay} of 30. Level ${level}, ${title}. ${levelCaption}.`}
-      accessibilityHint="Opens your progress"
+      accessibilityLabel={t("arc.a11y", {
+        day: currentDay,
+        level,
+        title,
+        caption: levelCaption,
+      })}
+      accessibilityHint={t("arc.opensProgress")}
       style={({ pressed }) => [
         styles.card,
         {
@@ -57,7 +66,7 @@ export function ThirtyDayArc({
       ]}
     >
       <ThemedText style={[styles.arcLabel, { color: theme.textSecondary }]}>
-        YOUR CHARISMA JOURNEY
+        {t("arc.header")}
       </ThemedText>
 
       <View style={styles.stageList}>
@@ -73,10 +82,10 @@ export function ThirtyDayArc({
           const stageAccent = getModuleVisual(stage.startDay, isDark).accent;
 
           const rightText = isPast
-            ? "Complete"
+            ? t("arc.complete")
             : isActive
-              ? `Day ${dayInModule} of ${moduleLength}`
-              : `Begins day ${stage.startDay}`;
+              ? t("arc.dayOfModule", { day: dayInModule, total: moduleLength })
+              : t("arc.beginsDay", { day: stage.startDay });
 
           return (
             <View
