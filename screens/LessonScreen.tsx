@@ -10,6 +10,7 @@ import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 import { isLessonLocked } from "@/utils/lessonLock";
+import { useT } from "@/hooks/useT";
 
 type NavigationProp = NativeStackNavigationProp<HomeStackParamList, "Lesson">;
 type LessonRouteProp = RouteProp<HomeStackParamList, "Lesson">;
@@ -23,6 +24,7 @@ export default function LessonScreen() {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<LessonRouteProp>();
   const { lessons, userProgress } = useApp();
+  const t = useT();
 
   const currentDay = route.params.day;
   const lesson = lessons.find((l) => l.day === currentDay);
@@ -45,10 +47,7 @@ export default function LessonScreen() {
       const locked = await isLessonLocked(currentDay, userProgress.currentDay);
       if (locked) {
         setTimeout(() => {
-          Alert.alert(
-            "Locked Lesson",
-            "This lesson unlocks tomorrow. Please come back then to continue your journey."
-          );
+          Alert.alert(t("lesson.lockedTitle"), t("lesson.lockedBody"));
         }, 150);
 
         navigation.goBack();
@@ -80,7 +79,7 @@ export default function LessonScreen() {
     setCompletedSteps((prev) =>
       prev.includes(stepId)
         ? prev.filter((id) => id !== stepId)
-        : [...prev, stepId]
+        : [...prev, stepId],
     );
   }, []);
 
@@ -91,14 +90,14 @@ export default function LessonScreen() {
     if (loadedStepsDay !== currentDay) return;
     AsyncStorage.setItem(
       getStorageKey(currentDay),
-      JSON.stringify(completedSteps)
+      JSON.stringify(completedSteps),
     ).catch((e) => console.log("Error saving step completion:", e));
   }, [completedSteps, loadedStepsDay, currentDay]);
 
   if (!lesson) {
     return (
       <View style={styles.center}>
-        <ThemedText>Lesson not found</ThemedText>
+        <ThemedText>{t("lesson.notFound")}</ThemedText>
       </View>
     );
   }

@@ -267,6 +267,10 @@ export const en = {
   "lesson.viewToolkit": "View Toolkit",
   "lesson.lockedMission":
     "Finish the steps, flashcards, quiz, and video to unlock today's mission.",
+  "lesson.lockedTitle": "Locked Lesson",
+  "lesson.lockedBody":
+    "This lesson unlocks tomorrow. Please come back then to continue your journey.",
+  "lesson.notFound": "Lesson not found",
 
   // Step sheet
   "step.counter": "Step {index} of {total}",

@@ -246,6 +246,10 @@ export const it: StringTable = {
   "lesson.viewToolkit": "Apri gli Strumenti",
   "lesson.lockedMission":
     "Completa i passi, le flashcard, il quiz e il video per sbloccare la missione di oggi.",
+  "lesson.lockedTitle": "Lezione bloccata",
+  "lesson.lockedBody":
+    "Questa lezione si sblocca domani. Torna allora per continuare il tuo percorso.",
+  "lesson.notFound": "Lezione non trovata",
 
   "step.counter": "Passo {index} di {total}",
   "step.youDidThis": "L'hai fatto",
