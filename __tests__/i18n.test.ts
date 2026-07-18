@@ -112,13 +112,20 @@ describe("secondary content — language getters fall back to English", () => {
     );
   });
 
-  it("quotes archive falls back to English until translated", () => {
+  it("quotes archive is translated (it/fr) and falls back (es)", () => {
+    // Every language returns a non-empty archive of the same length as EN.
     for (const language of ALL_LANGUAGES) {
       const quotes = getQuotesArchive(language);
-      expect(quotes.length).toBeGreaterThan(0);
-      // No language has translated quotes yet → all resolve to the EN archive.
-      expect(quotes).toBe(QUOTES_ARCHIVE);
+      expect(quotes.length).toBe(QUOTES_ARCHIVE.length);
     }
+    // it/fr are translated → a distinct archive whose entries differ from EN.
+    for (const language of ["it", "fr"] as const) {
+      const quotes = getQuotesArchive(language);
+      expect(quotes).not.toBe(QUOTES_ARCHIVE);
+      quotes.forEach((q, i) => expect(q).not.toBe(QUOTES_ARCHIVE[i]));
+    }
+    // es is still a stub → English fallback.
+    expect(getQuotesArchive("es")).toBe(QUOTES_ARCHIVE);
   });
 
   it("Day-1 habit options fall back to English for untranslated languages", () => {
