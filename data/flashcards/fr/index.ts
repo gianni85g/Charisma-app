@@ -70,4 +70,64 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Un vrai sourire fait intervenir les yeux et les joues, pas seulement la bouche. Il vient de penser à quelque chose de sincèrement chaleureux.",
     },
   ],
+  3: [
+    {
+      id: 1,
+      question: "À quoi ressemble une posture calme ?",
+      answer:
+        "Pieds stables, poitrine ouverte, épaules détendues et menton à l'horizontale.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce que le reset de 10 secondes ?",
+      answer:
+        "Un reset rapide : pieds stables, tiens-toi droit, ouvre la poitrine, détends les épaules, menton à l'horizontale et respiration lente.",
+    },
+    {
+      id: 3,
+      question: "Comment s'asseoir avec calme ?",
+      answer:
+        "Pieds à plat, colonne droite, poitrine ouverte et mains visibles.",
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qu'un reset privé ?",
+      answer: "Se tenir droit et respirer lentement avant un moment important.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi la posture influence-t-elle l'assurance ?",
+      answer:
+        "La posture change ta respiration et la tension de ton corps, ce qui change à quel point tu te sens stable.",
+    },
+  ],
+  4: [
+    {
+      id: 1,
+      question: "Que font les mouvements nerveux ?",
+      answer: "Ils distraient les gens et affaiblissent ton message.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qu'une position de repos ?",
+      answer: "Une position du corps calme qui remplace ton tic principal.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi utiliser des points d'appui ?",
+      answer:
+        "Ils aident ton corps à rester calme avant que l'agitation commence.",
+    },
+    {
+      id: 4,
+      question: "Que sont des gestes clairs ?",
+      answer:
+        "Un seul geste clair pour un point clé, puis tes mains reviennent au repos.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi utiliser bouge, pause, parle ?",
+      answer: "Ça aide les gens à se concentrer sur tes mots.",
+    },
+  ],
 };

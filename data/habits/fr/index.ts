@@ -39,4 +39,28 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Body",
     },
   ],
+  3: [
+    {
+      id: "day3_posture_reset",
+      title: "Reset de posture (10 s)",
+      description:
+        "3 fois aujourd'hui, tiens-toi droit et détends tes épaules.",
+      reflectivePrompt: "Ton corps s'est-il senti plus stable ?",
+      durationDays: 5,
+      day: 3,
+      category: "Body",
+    },
+  ],
+  4: [
+    {
+      id: "day4_pause_before_speaking",
+      title: "Pause avant de parler",
+      description:
+        "2 fois aujourd'hui, garde les mains immobiles et fais une pause avant de parler.",
+      reflectivePrompt: "La pause t'a-t-elle fait sentir plus calme ?",
+      durationDays: 5,
+      day: 4,
+      category: "Body",
+    },
+  ],
 };

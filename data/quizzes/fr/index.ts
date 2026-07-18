@@ -122,4 +122,119 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  3: [
+    {
+      id: 1,
+      question: "Quelle posture paraît calme et stable ?",
+      options: [
+        "Épaules voûtées, tête baissée",
+        "Posture droite, épaules détendues et poitrine ouverte",
+        "Penché en arrière, bras croisés",
+        "Regarder le sol en marchant",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "En entrant dans une pièce, tu devrais :",
+      options: [
+        "Entrer rapidement",
+        "Regarder ton téléphone",
+        "Faire une pause, respirer et entrer calmement",
+        "Croiser les bras",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "Un léger penchant en avant, une fois assis, montre :",
+      options: [
+        "De la nervosité",
+        "De l'intérêt et de l'attention",
+        "De l'inconfort",
+        "De l'impatience",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question:
+        "Pourquoi des mains visibles sont-elles utiles une fois assis ?",
+      options: [
+        "Elles te font paraître occupé",
+        "Elles montrent l'ouverture et l'aisance",
+        "Elles réduisent les mouvements",
+        "Elles te font paraître plus fort",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Quand devrais-tu utiliser le reset de 10 secondes ?",
+      options: [
+        "Seulement le matin",
+        "Avant une réunion, pendant une conversation et en entrant dans une pièce",
+        "Seulement quand tu es nerveux",
+        "Après la fin d'une réunion",
+      ],
+      correctAnswer: 1,
+    },
+  ],
+  4: [
+    {
+      id: 1,
+      question: "L'immobilité sert ton message parce qu'elle :",
+      options: [
+        "Te rend plus fort en voix",
+        "Réduit la distraction",
+        "Accélère la parole",
+        "Ajoute plus de mouvement",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Une position de repos t'aide à :",
+      options: [
+        "Gesticuler davantage",
+        "Remplacer ton tic principal",
+        "Bouger plus vite",
+        "Cacher tes mains",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Les points d'appui aident à créer :",
+      options: [
+        "De l'instabilité",
+        "Plus de mouvement",
+        "Du calme avant l'agitation",
+        "Plus d'énergie",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Des gestes clairs, ça veut dire :",
+      options: [
+        "Un seul geste clair par point",
+        "Beaucoup de gestes",
+        "Aucun geste",
+        "Des gestes rapides",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 5,
+      question: "Quel est le bon ordre ?",
+      options: [
+        "Parler → Bouger → Pause",
+        "Bouger → Pause → Parler",
+        "Pause → Parler → Bouger",
+        "Bouger et parler en même temps",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };
