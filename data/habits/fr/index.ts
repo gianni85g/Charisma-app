@@ -63,4 +63,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Body",
     },
   ],
+  5: [
+    {
+      id: "day5_grounding_reset",
+      title: "Essaie un reset",
+      description:
+        "Essaie 1 reset : 5-4-3-2-1, relâcher la tension, nommer l'émotion ou STOP.",
+      reflectivePrompt: "Quel reset m'a le plus aidé ?",
+      durationDays: 5,
+      day: 5,
+      category: "Calm",
+    },
+  ],
 };

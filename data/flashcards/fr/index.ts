@@ -130,4 +130,31 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Ça aide les gens à se concentrer sur tes mots.",
     },
   ],
+  5: [
+    {
+      id: 1,
+      question: "Que fait le reset 5-4-3-2-1 ?",
+      answer: "Il ramène ton attention au présent.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi relâcher les muscles ?",
+      answer: "Ça aide ton corps à se détendre.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi nommer l'émotion ?",
+      answer: "Ça t'aide à comprendre l'émotion et à moins réagir.",
+    },
+    {
+      id: 4,
+      question: "À quoi sert STOP ?",
+      answer: "Il t'aide à faire une pause avant de réagir.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi l'ancrage est-il important ?",
+      answer: "Il t'aide à rester calme et à répondre plus clairement.",
+    },
+  ],
 };

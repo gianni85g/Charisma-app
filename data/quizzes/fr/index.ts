@@ -237,4 +237,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  5: [
+    {
+      id: 1,
+      question: "Sur quoi le reset 5-4-3-2-1 se concentre-t-il ?",
+      options: [
+        "Les souvenirs",
+        "Les projets futurs",
+        "Tes sens",
+        "La résolution de problèmes",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 2,
+      question: "Quel est le but du relâchement musculaire ?",
+      options: [
+        "Augmenter l'énergie",
+        "Aider le corps à se détendre",
+        "Parler plus fort",
+        "Penser plus vite",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi nommer une émotion aide-t-il ?",
+      options: [
+        "Ça rend l'émotion plus forte",
+        "Ça t'aide à réagir plus vite",
+        "Ça rend l'émotion plus claire",
+        "Ça cache l'émotion",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Que signifie STOP ?",
+      options: [
+        "S'asseoir, Réfléchir, Observer, Exécuter",
+        "Stop, Respirer, Observer, Poursuivre",
+        "Ralentir, Parler, Organiser, Pause",
+        "Se lever, Tourner, Ouvrir, Présenter",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Pourquoi une présence calme inspire-t-elle la confiance ?",
+      options: [
+        "Elle montre la maîtrise et la stabilité",
+        "Elle augmente la vitesse",
+        "Elle évite le silence",
+        "Elle impressionne les gens",
+      ],
+      correctAnswer: 0,
+    },
+  ],
 };
