@@ -169,6 +169,35 @@ export const it: StringTable = {
   "privacy.s6.title": "6. Contatti",
   "privacy.s6.body": "Per domande o dubbi, contatta: gianni85g@hotmail.it",
 
+  "onboarding.slide1.title": "Il tuo percorso di carisma",
+  "onboarding.slide1.desc":
+    "In 30 giorni, costruisci la presenza calma, l'espressione chiara e la connessione reale che le persone percepiscono.",
+  "onboarding.slide2.title": "Presenza, Espressione, Connessione",
+  "onboarding.slide2.desc":
+    "Attraversa tre fasi, ognuna costruisce lo strato successivo del tuo carisma.",
+  "onboarding.slide3.title": "Cinque minuti al giorno",
+  "onboarding.slide3.desc":
+    "Una breve lezione e una semplice pratica ogni giorno — è così che il cambiamento si consolida.",
+  "onboarding.skip": "Salta",
+  "onboarding.getStarted": "Inizia",
+
+  "habitSel.title": "Costruisci la tua pratica quotidiana",
+  "habitSel.subtitle":
+    "Scegli le abitudini che vuoi praticare per i prossimi 20 giorni",
+  "habitSel.sectionTitle": "Abitudini di {module}",
+  "habitSel.available": "{count} disponibili",
+  "habitSel.selectedOne": "abitudine selezionata",
+  "habitSel.selectedMany": "abitudini selezionate",
+  "habitSel.adding": "Aggiunta...",
+  "habitSel.addButton": "Aggiungi alla pratica quotidiana",
+  "habitSel.alertSelectOne":
+    "Seleziona almeno un'abitudine da aggiungere alla tua pratica.",
+  "habitSel.alertSuccessOne":
+    "Aggiunta {count} abitudine alla tua pratica quotidiana!",
+  "habitSel.alertSuccessMany":
+    "Aggiunte {count} abitudini alla tua pratica quotidiana!",
+  "habitSel.alertFailed": "Impossibile aggiungere le abitudini. Riprova.",
+
   "profile.appearance": "Aspetto",
   "profile.language": "Lingua",
   "profile.reminders": "Promemoria",

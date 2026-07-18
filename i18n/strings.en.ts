@@ -182,6 +182,37 @@ export const en = {
   "privacy.s6.title": "6. Contact",
   "privacy.s6.body": "For questions or concerns, contact: gianni85g@hotmail.it",
 
+  // Onboarding slides
+  "onboarding.slide1.title": "Your Charisma Journey",
+  "onboarding.slide1.desc":
+    "In 30 days, build the calm presence, clear expression, and real connection people feel.",
+  "onboarding.slide2.title": "Presence, Expression, Connection",
+  "onboarding.slide2.desc":
+    "Move through three stages, each one building the next layer of your charisma.",
+  "onboarding.slide3.title": "Five Minutes a Day",
+  "onboarding.slide3.desc":
+    "One short lesson and one simple practice each day — that's how the change sticks.",
+  "onboarding.skip": "Skip",
+  "onboarding.getStarted": "Get Started",
+
+  // Habit selection screen
+  "habitSel.title": "Build Your Daily Practice",
+  "habitSel.subtitle":
+    "Select habits you want to practice for the next 20 days",
+  "habitSel.sectionTitle": "{module} Habits",
+  "habitSel.available": "{count} available",
+  "habitSel.selectedOne": "habit selected",
+  "habitSel.selectedMany": "habits selected",
+  "habitSel.adding": "Adding...",
+  "habitSel.addButton": "Add to Daily Practice",
+  "habitSel.alertSelectOne":
+    "Please select at least one habit to add to your practice.",
+  "habitSel.alertSuccessOne":
+    "Successfully added {count} habit to your daily practice!",
+  "habitSel.alertSuccessMany":
+    "Successfully added {count} habits to your daily practice!",
+  "habitSel.alertFailed": "Failed to add habits. Please try again.",
+
   // Profile — section labels
   "profile.appearance": "Appearance",
   "profile.language": "Language",
