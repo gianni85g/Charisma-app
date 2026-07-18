@@ -5,6 +5,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { useNavigation } from "@react-navigation/native";
@@ -81,6 +82,7 @@ function GroupedCard({
 export default function AboutScreen() {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
   const navigation = useNavigation();
 
   const appVersion =
@@ -96,8 +98,7 @@ export default function AboutScreen() {
 
   const shareApp = () => {
     Share.share({
-      message:
-        "Try Charisma — the 30-day training to elevate your presence and communication.",
+      message: t("about.shareMessage"),
     });
   };
 
@@ -106,21 +107,21 @@ export default function AboutScreen() {
       icon: "mail",
       iconColor: accent,
       iconBg: `${accent}14`,
-      label: "Send Feedback",
+      label: t("about.sendFeedback"),
       onPress: sendFeedback,
     },
     {
       customIcon: <XIcon size={16} color={theme.text} />,
       iconColor: theme.text,
       iconBg: theme.backgroundTertiary,
-      label: "Follow on X",
+      label: t("about.followX"),
       onPress: followOnX,
     },
     {
       icon: "share-2",
       iconColor: theme.success,
       iconBg: getColorWithAlpha(theme.success, 0.12),
-      label: "Share App",
+      label: t("about.shareApp"),
       onPress: shareApp,
     },
   ];
@@ -130,14 +131,14 @@ export default function AboutScreen() {
       icon: "file-text",
       iconColor: theme.textSecondary,
       iconBg: theme.backgroundTertiary,
-      label: "Terms of Service",
+      label: t("nav.terms"),
       onPress: () => navigation.navigate("Terms" as never),
     },
     {
       icon: "shield",
       iconColor: theme.textSecondary,
       iconBg: theme.backgroundTertiary,
-      label: "Privacy Policy",
+      label: t("nav.privacy"),
       onPress: () => navigation.navigate("Privacy" as never),
     },
   ];
@@ -154,30 +155,31 @@ export default function AboutScreen() {
             },
           ]}
         >
-          <ThemedText style={styles.aboutTitle}>About Charisma</ThemedText>
+          <ThemedText style={styles.aboutTitle}>{t("nav.about")}</ThemedText>
           <ThemedText
             style={[styles.aboutDesc, { color: theme.textSecondary }]}
           >
-            Charisma is a structured 30-day journey designed to help you build
-            presence, confidence, emotional intelligence, and communication
-            mastery through daily lessons and exercises. It unfolds in three
-            stages — Presence, Expression, and Connection.
+            {t("about.desc")}
           </ThemedText>
         </View>
 
         <View style={styles.section}>
-          <ThemedText style={styles.sectionHeader}>Community</ThemedText>
+          <ThemedText style={styles.sectionHeader}>
+            {t("about.community")}
+          </ThemedText>
           <GroupedCard items={communityItems} theme={theme} />
         </View>
 
         <View style={styles.section}>
-          <ThemedText style={styles.sectionHeader}>Legal</ThemedText>
+          <ThemedText style={styles.sectionHeader}>
+            {t("about.legal")}
+          </ThemedText>
           <GroupedCard items={legalItems} theme={theme} />
         </View>
 
         <View style={styles.footer}>
           <ThemedText style={[styles.version, { color: theme.textSecondary }]}>
-            Charisma v{appVersion}
+            {t("about.version", { version: appVersion })}
           </ThemedText>
         </View>
       </View>

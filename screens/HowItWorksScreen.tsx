@@ -10,6 +10,7 @@ import { Button } from "@/components/Button";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { MainTabParamList } from "@/navigation/MainTabNavigator";
@@ -28,39 +29,40 @@ type GuideRow = {
   body: string;
 };
 
-const ROWS: GuideRow[] = [
-  {
-    icon: "book-open",
-    title: "Daily lesson",
-    body: "Each day unlocks one short lesson — about 5 minutes. It teaches the day's skill.",
-  },
-  {
-    icon: "check-circle",
-    title: "Daily practice",
-    body: "After the lesson, a small daily practice turns what you learned into a habit.",
-  },
-  {
-    icon: "box",
-    title: "Toolkit",
-    body: "Some lessons unlock tools you keep. Open them anytime from the Toolkit tab.",
-  },
-  {
-    icon: "bar-chart-2",
-    title: "Progress",
-    body: "Follow your 30-day journey and see your growth in the Progress tab.",
-  },
-  {
-    icon: "user",
-    title: "Profile",
-    body: "Set your avatar and a daily reminder in Profile so practice becomes a habit.",
-  },
-];
-
 export default function HowItWorksScreen() {
   const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
   const { requestTourReplay } = useApp();
+
+  const rows: GuideRow[] = [
+    {
+      icon: "book-open",
+      title: t("howItWorks.lesson.title"),
+      body: t("howItWorks.lesson.body"),
+    },
+    {
+      icon: "check-circle",
+      title: t("howItWorks.practice.title"),
+      body: t("howItWorks.practice.body"),
+    },
+    {
+      icon: "box",
+      title: t("howItWorks.toolkit.title"),
+      body: t("howItWorks.toolkit.body"),
+    },
+    {
+      icon: "bar-chart-2",
+      title: t("howItWorks.progress.title"),
+      body: t("howItWorks.progress.body"),
+    },
+    {
+      icon: "user",
+      title: t("howItWorks.profile.title"),
+      body: t("howItWorks.profile.body"),
+    },
+  ];
 
   const handleReplay = () => {
     requestTourReplay();
@@ -74,12 +76,11 @@ export default function HowItWorksScreen() {
     <ScreenScrollView>
       <View style={styles.container}>
         <ThemedText style={[styles.intro, { color: theme.textSecondary }]}>
-          Charisma is a 30-day program. A little each day builds real presence,
-          expression, and connection. Here&rsquo;s how the pieces fit together.
+          {t("howItWorks.intro")}
         </ThemedText>
 
         <View style={styles.rows}>
-          {ROWS.map((row, i) => (
+          {rows.map((row, i) => (
             <View
               key={row.title}
               style={[
@@ -129,17 +130,16 @@ export default function HowItWorksScreen() {
           ]}
         >
           <ThemedText style={[styles.afterTitle, { color: theme.text }]}>
-            After a lesson
+            {t("howItWorks.afterTitle")}
           </ThemedText>
           <ThemedText
             style={[styles.afterBody, { color: theme.textSecondary }]}
           >
-            You may unlock a tool, tomorrow&rsquo;s lesson opens, and your
-            streak and progress update.
+            {t("howItWorks.afterBody")}
           </ThemedText>
         </View>
 
-        <Button title="Replay guided tour" onPress={handleReplay} />
+        <Button title={t("howItWorks.replayTour")} onPress={handleReplay} />
       </View>
     </ScreenScrollView>
   );

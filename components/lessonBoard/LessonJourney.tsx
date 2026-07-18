@@ -17,10 +17,10 @@ import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { useModuleText } from "@/hooks/useModuleText";
 import { useT } from "@/hooks/useT";
+import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 import { Lesson } from "@/data/lessons/types";
 import { useApp } from "@/context/AppContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { getCharismaTitle } from "@/logic/charismaPoints";
 import { getLessonHabits } from "@/logic/habits/habitActivation";
 import { getLessonTool } from "@/data/tools";
 import { AUTHOR_MODE } from "@/constants/devConfig";
@@ -179,6 +179,7 @@ export function LessonJourney({
   const { language } = useLanguage();
   const moduleText = useModuleText();
   const t = useT();
+  const resolveCharismaTitle = useCharismaTitle();
   const { board, update } = useLessonBoardState(lesson.day);
   const [open, setOpen] = useState<OpenState>(null);
   const [showCompletion, setShowCompletion] = useState(false);
@@ -601,7 +602,7 @@ export function LessonJourney({
           nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null
         }
         isFinalDay={lesson.day === 30}
-        charismaTitle={getCharismaTitle(charismaLevel)}
+        charismaTitle={resolveCharismaTitle(charismaLevel)}
         lift={
           effectiveBoard.beforeRating != null &&
           effectiveBoard.afterRating != null

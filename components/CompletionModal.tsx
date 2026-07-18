@@ -8,6 +8,7 @@ import { Button } from "./Button";
 import { getColorWithAlpha } from "@/utils/color";
 import { getQuotesArchive } from "@/data/quotesArchive";
 import { useLanguage } from "@/context/LanguageContext";
+import { useT } from "@/hooks/useT";
 
 interface CompletionModalProps {
   visible: boolean;
@@ -37,6 +38,7 @@ export function CompletionModal({
   const { theme } = useTheme();
   const accent = useCurrentAccent();
   const { language } = useLanguage();
+  const t = useT();
   const quotes = getQuotesArchive(language);
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
 
@@ -73,26 +75,25 @@ export function CompletionModal({
                 </View>
 
                 <ThemedText type="h1" style={styles.title}>
-                  You did it
+                  {t("completion.finalTitle")}
                 </ThemedText>
 
                 <ThemedText
                   style={[styles.streak, { color: theme.textSecondary }]}
                 >
-                  Your 30-day journey is complete.
+                  {t("completion.finalStreak")}
                 </ThemedText>
 
                 {charismaTitle ? (
                   <ThemedText style={[styles.skillMessage, { color: accent }]}>
-                    You are now {charismaTitle}
+                    {t("completion.finalIdentity", { title: charismaTitle })}
                   </ThemedText>
                 ) : null}
 
                 <ThemedText
                   style={[styles.quote, { color: theme.textSecondary }]}
                 >
-                  You set out to stop performing charisma and start living it.
-                  The practice is yours now.
+                  {t("completion.finalQuote")}
                 </ThemedText>
               </>
             ) : (
@@ -107,18 +108,18 @@ export function CompletionModal({
                 </View>
 
                 <ThemedText type="h1" style={styles.title}>
-                  Day {day} Complete!
+                  {t("completion.dayComplete", { day })}
                 </ThemedText>
 
                 <ThemedText
                   style={[styles.streak, { color: theme.textSecondary }]}
                 >
-                  Daily practices added.
+                  {t("completion.practicesAdded")}
                 </ThemedText>
 
                 {skillName ? (
                   <ThemedText style={[styles.skillMessage, { color: accent }]}>
-                    You trained: {skillName}
+                    {t("completion.youTrained", { skill: skillName })}
                   </ThemedText>
                 ) : null}
 
@@ -130,7 +131,7 @@ export function CompletionModal({
                         { color: theme.textSecondary },
                       ]}
                     >
-                      WHO YOU ARE BECOMING
+                      {t("completion.becoming")}
                     </ThemedText>
                     <ThemedText
                       style={[styles.identityText, { color: theme.text }]}
@@ -163,8 +164,11 @@ export function CompletionModal({
                     <ThemedText
                       style={[styles.liftText, { color: theme.success }]}
                     >
-                      You felt {lift.before} → {lift.after} today · +
-                      {lift.after - lift.before}
+                      {t("completion.lift", {
+                        before: lift.before,
+                        after: lift.after,
+                        delta: lift.after - lift.before,
+                      })}
                     </ThemedText>
                   </View>
                 ) : null}
@@ -177,7 +181,7 @@ export function CompletionModal({
                         { color: theme.textSecondary },
                       ]}
                     >
-                      UP NEXT · DAY {nextLesson.day}
+                      {t("completion.upNext", { day: nextLesson.day })}
                     </ThemedText>
                     <ThemedText
                       style={[styles.teaserTitle, { color: theme.text }]}
@@ -193,7 +197,7 @@ export function CompletionModal({
 
           {/* Pinned footer — always visible regardless of body height. */}
           <View style={styles.footer}>
-            <Button title="Continue" onPress={onContinue} />
+            <Button title={t("common.continue")} onPress={onContinue} />
           </View>
         </View>
       </View>

@@ -12,6 +12,7 @@ export const fr: StringTable = {
   "common.later": "Plus tard",
   "common.next": "Suivant",
   "common.ok": "OK",
+  "common.continue": "Continuer",
 
   "quiz.questionOf": "Question {current} sur {total}",
   "quiz.nextQuestion": "Question suivante",
@@ -81,6 +82,92 @@ export const fr: StringTable = {
   "reminders.headsUp": "À noter",
   "reminders.headsUpBody":
     "Rappel défini, mais les notifications ne se déclenchent que sur ton iPhone ou ton appareil Android — pas dans l'aperçu web.",
+
+  "completion.finalTitle": "Tu l'as fait",
+  "completion.finalStreak": "Ton parcours de 30 jours est terminé.",
+  "completion.finalIdentity": "Tu es maintenant {title}",
+  "completion.finalQuote":
+    "Tu voulais arrêter de jouer le charisme pour commencer à le vivre. La pratique t'appartient désormais.",
+  "completion.dayComplete": "Jour {day} terminé !",
+  "completion.practicesAdded": "Pratiques du jour ajoutées.",
+  "completion.youTrained": "Tu as travaillé : {skill}",
+  "completion.becoming": "QUI TU DEVIENS",
+  "completion.lift": "Tu t'es senti {before} → {after} aujourd'hui · +{delta}",
+  "completion.upNext": "À SUIVRE · JOUR {day}",
+
+  "howItWorks.intro":
+    "Charisma est un programme de 30 jours. Un peu chaque jour construit une vraie présence, expression et connexion. Voici comment les pièces s'assemblent.",
+  "howItWorks.lesson.title": "Leçon du jour",
+  "howItWorks.lesson.body":
+    "Chaque jour débloque une courte leçon — environ 5 minutes. Elle enseigne la compétence du jour.",
+  "howItWorks.practice.title": "Pratique du jour",
+  "howItWorks.practice.body":
+    "Après la leçon, une petite pratique quotidienne transforme ce que tu as appris en habitude.",
+  "howItWorks.toolkit.title": "Outils",
+  "howItWorks.toolkit.body":
+    "Certaines leçons débloquent des outils que tu gardes. Ouvre-les quand tu veux depuis l'onglet Outils.",
+  "howItWorks.progress.title": "Progrès",
+  "howItWorks.progress.body":
+    "Suis ton parcours de 30 jours et observe ta progression dans l'onglet Progrès.",
+  "howItWorks.profile.title": "Profil",
+  "howItWorks.profile.body":
+    "Définis ton avatar et un rappel quotidien dans le Profil pour que la pratique devienne une habitude.",
+  "howItWorks.afterTitle": "Après une leçon",
+  "howItWorks.afterBody":
+    "Tu peux débloquer un outil, la leçon de demain s'ouvre, et ta série et ta progression se mettent à jour.",
+  "howItWorks.replayTour": "Revoir la visite guidée",
+
+  "about.desc":
+    "Charisma est un parcours structuré de 30 jours conçu pour t'aider à développer présence, confiance, intelligence émotionnelle et maîtrise de la communication à travers des leçons et des exercices quotidiens. Il se déroule en trois étapes — Présence, Expression et Connexion.",
+  "about.community": "Communauté",
+  "about.legal": "Mentions légales",
+  "about.sendFeedback": "Envoyer un retour",
+  "about.followX": "Suivre sur X",
+  "about.shareApp": "Partager l'app",
+  "about.shareMessage":
+    "Découvre Charisma — l'entraînement de 30 jours pour élever ta présence et ta communication.",
+  "about.version": "Charisma v{version}",
+
+  "terms.intro":
+    "Bienvenue sur Charisma. En utilisant cette application, tu acceptes de suivre les règles et les consignes décrites ci-dessous.",
+  "terms.s1.title": "1. Utilisation de l'app",
+  "terms.s1.body":
+    "Cette app est destinée au développement personnel et à des fins éducatives. Tu ne peux pas copier, revendre ou distribuer le contenu sans autorisation.",
+  "terms.s2.title": "2. Aucune garantie",
+  "terms.s2.body":
+    "Bien que Charisma propose un entraînement structuré, les résultats varient selon les personnes. Nous ne garantissons pas de résultats précis en matière de confiance, de communication ou de développement personnel.",
+  "terms.s3.title": "3. Responsabilité de l'utilisateur",
+  "terms.s3.body":
+    "Tu es responsable de tes actions, de tes décisions et de ton bien-être. Utilise toujours les techniques dans des contextes sûrs et respectueux.",
+  "terms.s4.title": "4. Données et confidentialité",
+  "terms.s4.body":
+    "Cette app stocke les données de progression localement sur ton appareil. Aucune information personnelle n'est partagée sauf indication explicite.",
+  "terms.s5.title": "5. Modifications des conditions",
+  "terms.s5.body":
+    "Ces conditions peuvent être mises à jour périodiquement. Ton utilisation continue de l'app vaut acceptation des modifications.",
+  "terms.s6.title": "6. Contact",
+  "terms.s6.body": "Pour toute assistance, contacte : gianni85g@hotmail.it",
+
+  "privacy.intro":
+    "Ta vie privée est importante. Cette politique explique comment Charisma traite tes données.",
+  "privacy.s1.title": "1. Stockage des données",
+  "privacy.s1.body":
+    "Toute la progression (jours terminés, nom, avatar, habitudes, etc.) est stockée localement sur ton appareil via un stockage sécurisé. Aucune donnée n'est envoyée vers des serveurs externes.",
+  "privacy.s2.title": "2. Informations personnelles",
+  "privacy.s2.body":
+    "L'app ne collecte ni ne transmet tes informations personnelles. Tout nom que tu saisis est stocké uniquement sur ton appareil.",
+  "privacy.s3.title": "3. Services tiers",
+  "privacy.s3.body":
+    "Charisma n'utilise pas d'outils d'analyse, de frameworks publicitaires ni de services de suivi externes.",
+  "privacy.s4.title": "4. Suppression des données",
+  "privacy.s4.body":
+    "Tu peux réinitialiser toutes les données stockées via l'option « Réinitialiser la progression » dans la page Profil.",
+  "privacy.s5.title": "5. Mises à jour",
+  "privacy.s5.body":
+    "Cette politique de confidentialité peut évoluer avec l'app. L'utilisation continue vaut acceptation des modifications.",
+  "privacy.s6.title": "6. Contact",
+  "privacy.s6.body":
+    "Pour toute question ou préoccupation, contacte : gianni85g@hotmail.it",
 
   "profile.appearance": "Apparence",
   "profile.language": "Langue",
