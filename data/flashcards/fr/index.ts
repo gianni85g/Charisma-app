@@ -157,4 +157,60 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Il t'aide à rester calme et à répondre plus clairement.",
     },
   ],
+  6: [
+    {
+      id: 1,
+      question: "Que signifie parler sur le souffle ?",
+      answer: "Ça signifie dire une courte phrase à chaque expiration.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi ralentir un peu ?",
+      answer: "Ça rend ta voix plus claire et plus calme.",
+    },
+    {
+      id: 3,
+      question: "Que signifie terminer le dernier mot ?",
+      answer: "Ça signifie terminer la phrase clairement sur un ton plus bas.",
+    },
+    {
+      id: 4,
+      question: "Par quoi remplacer les mots de remplissage ?",
+      answer: "Une courte pause.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi ralentir aide-t-il ?",
+      answer: "Ça rend ta voix plus claire et plus calme.",
+    },
+  ],
+  7: [
+    {
+      id: 1,
+      question: "Pourquoi se tenir légèrement de biais ?",
+      answer:
+        "Ça réduit la pression et paraît plus naturel que de faire face directement à quelqu'un.",
+    },
+    {
+      id: 2,
+      question: "Que créent les barrières physiques ?",
+      answer: "Elles créent de la distance et te font paraître moins ouvert.",
+    },
+    {
+      id: 3,
+      question: "Que montre un léger penchant en avant ?",
+      answer: "Il montre de l'attention et de l'intérêt.",
+    },
+    {
+      id: 4,
+      question: "Quelle est une bonne distance de départ ?",
+      answer: "Environ une longueur de bras.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi le positionnement compte-t-il ?",
+      answer:
+        "Il change à quel point les gens se sentent à l'aise et connectés.",
+    },
+  ],
 };

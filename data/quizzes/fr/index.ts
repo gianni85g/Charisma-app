@@ -294,4 +294,99 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 0,
     },
   ],
+  6: [
+    {
+      id: 1,
+      question: "Parler sur le souffle t'aide à éviter de sonner :",
+      options: ["Assuré", "Clair", "Précipité", "Calme"],
+      correctAnswer: 2,
+    },
+    {
+      id: 2,
+      question: "Ralentir un peu améliore :",
+      options: [
+        "Le volume",
+        "La clarté",
+        "Le vocabulaire",
+        "La hauteur de la voix",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Des fins de phrase claires te font sonner :",
+      options: ["Peu sûr", "Interrogatif", "Certain", "Plus rapide"],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question:
+        "Les mots de remplissage affaiblissent ton message parce qu'ils :",
+      options: [
+        "Ajoutent de la clarté",
+        "Augmentent l'énergie",
+        "Créent du bruit en plus",
+        "Renforcent l'autorité",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Une courte pause peut signaler :",
+      options: [
+        "De la confusion",
+        "De l'assurance",
+        "De la nervosité",
+        "De la faiblesse",
+      ],
+      correctAnswer: 1,
+    },
+  ],
+  7: [
+    {
+      id: 1,
+      question: "Faire face directement à quelqu'un peut paraître :",
+      options: ["Reposant", "Collaboratif", "Confrontant", "Neutre"],
+      correctAnswer: 2,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui crée une distance subtile ?",
+      options: [
+        "Le contact visuel",
+        "Une posture ouverte",
+        "Des objets devant ton corps",
+        "Le sourire",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "Un léger penchant en avant montre :",
+      options: [
+        "De l'inconfort",
+        "De l'assurance",
+        "De l'attention",
+        "De la distance",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Si quelqu'un se recule, tu devrais :",
+      options: [
+        "Te rapprocher",
+        "Ne rien changer",
+        "Laisser plus d'espace",
+        "Détourner le regard",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Un bon usage de l'espace paraît :",
+      options: ["Dominant", "Envahissant", "Ouvert et confortable", "Rigide"],
+      correctAnswer: 2,
+    },
+  ],
 };

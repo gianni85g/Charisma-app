@@ -75,4 +75,28 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Calm",
     },
   ],
+  6: [
+    {
+      id: "day6_slow_clear_voice",
+      title: "Voix lente et claire",
+      description:
+        "Dans 2 conversations, ralentis et termine ton dernier mot clairement.",
+      reflectivePrompt: "Ai-je sonné plus calme et plus clair ?",
+      durationDays: 5,
+      day: 6,
+      category: "Voice",
+    },
+  ],
+  7: [
+    {
+      id: "day7_use_space_well",
+      title: "Utilise bien l'espace",
+      description:
+        "Dans 2 conversations, tiens-toi légèrement de biais et garde ton corps ouvert.",
+      reflectivePrompt: "Ma position a-t-elle paru naturelle et confortable ?",
+      durationDays: 5,
+      day: 7,
+      category: "Body",
+    },
+  ],
 };
