@@ -30,6 +30,12 @@ export const en = {
   "quiz.tryAgain": "Try Again",
   "quiz.backToLesson": "Back to Lesson",
 
+  // Flashcard viewer
+  "flashcard.question": "Question",
+  "flashcard.answer": "Answer",
+  "flashcard.tapReveal": "Tap to reveal answer",
+  "flashcard.tapQuestion": "Tap to see question",
+
   // Tool unlock announcement
   "tool.unlocked": "NEW TOOL UNLOCKED",
   "tool.added": "Added to your Toolkit — yours to open anytime.",
@@ -463,6 +469,8 @@ export const en = {
   "progress.ptsToNext": "{earned} / {span} pts to next level",
   "progress.toolUnlocked": "{tool} unlocked",
   "progress.unlocksTool": "Unlocks {tool}",
+  "progress.noMatch": "No lessons match",
+  "progress.tryDifferent": "Try a different module or clear your filters.",
 } as const;
 
 export type StringKey = keyof typeof en;

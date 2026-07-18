@@ -157,7 +157,7 @@ export function FlashcardViewer({
               <ThemedText
                 style={[styles.labelText, { color: theme.textSecondary }]}
               >
-                Question
+                {t("flashcard.question")}
               </ThemedText>
             </View>
             <ThemedText style={[styles.cardText, { color: theme.text }]}>
@@ -166,7 +166,7 @@ export function FlashcardViewer({
             <ThemedText
               style={[styles.tapHint, { color: theme.textSecondary }]}
             >
-              Tap to reveal answer
+              {t("flashcard.tapReveal")}
             </ThemedText>
           </Animated.View>
 
@@ -187,7 +187,7 @@ export function FlashcardViewer({
               <ThemedText
                 style={[styles.labelText, { color: theme.buttonText }]}
               >
-                Answer
+                {t("flashcard.answer")}
               </ThemedText>
             </View>
             <ThemedText style={[styles.cardText, { color: theme.buttonText }]}>
@@ -196,7 +196,7 @@ export function FlashcardViewer({
             <ThemedText
               style={[styles.tapHint, { color: "rgba(255,255,255,0.7)" }]}
             >
-              Tap to see question
+              {t("flashcard.tapQuestion")}
             </ThemedText>
           </Animated.View>
         </Animated.View>

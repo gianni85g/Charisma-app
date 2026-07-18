@@ -518,12 +518,12 @@ export default function ProgressScreen() {
                   <ThemedText
                     style={[styles.emptyTitle, { color: theme.text }]}
                   >
-                    No lessons match
+                    {t("progress.noMatch")}
                   </ThemedText>
                   <ThemedText
                     style={[styles.emptyHint, { color: theme.textSecondary }]}
                   >
-                    Try a different module or clear your filters.
+                    {t("progress.tryDifferent")}
                   </ThemedText>
                 </View>
               ) : (

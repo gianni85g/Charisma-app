@@ -26,6 +26,11 @@ export const it: StringTable = {
   "quiz.tryAgain": "Riprova",
   "quiz.backToLesson": "Torna alla lezione",
 
+  "flashcard.question": "Domanda",
+  "flashcard.answer": "Risposta",
+  "flashcard.tapReveal": "Tocca per rivelare la risposta",
+  "flashcard.tapQuestion": "Tocca per vedere la domanda",
+
   "tool.unlocked": "NUOVO STRUMENTO SBLOCCATO",
   "tool.added": "Aggiunto ai tuoi Strumenti — puoi aprirlo quando vuoi.",
 
@@ -432,4 +437,6 @@ export const it: StringTable = {
   "progress.ptsToNext": "{earned} / {span} pt al livello successivo",
   "progress.toolUnlocked": "{tool} sbloccato",
   "progress.unlocksTool": "Sblocca {tool}",
+  "progress.noMatch": "Nessuna lezione corrisponde",
+  "progress.tryDifferent": "Prova un modulo diverso o cancella i filtri.",
 };
