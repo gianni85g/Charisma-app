@@ -605,7 +605,7 @@ export default function ProgressScreen() {
                             { color: theme.textSecondary },
                           ]}
                         >
-                          Day {lesson.day}
+                          {t("card.dayNumber", { day: lesson.day })}
                         </ThemedText>
                         <ThemedText
                           style={[styles.lessonTitle, { color: theme.text }]}
