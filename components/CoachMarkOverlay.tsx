@@ -22,6 +22,7 @@ import { ThemedText } from "./ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 import { getColorWithAlpha } from "@/utils/color";
 import { computeCoachMarkLayout, type CoachMarkRect } from "@/utils/coachMark";
 
@@ -92,6 +93,7 @@ export function CoachMarkOverlay({
 }: CoachMarkOverlayProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
   const insets = useSafeAreaInsets();
   const { width: screenW, height: screenH } = useWindowDimensions();
 
@@ -298,13 +300,13 @@ export function CoachMarkOverlay({
                 <Pressable
                   onPress={onSkip}
                   accessibilityRole="button"
-                  accessibilityLabel="Skip the tour"
+                  accessibilityLabel={t("tour.skipA11y")}
                   hitSlop={8}
                 >
                   <ThemedText
                     style={[styles.skip, { color: theme.textSecondary }]}
                   >
-                    Skip
+                    {t("common.skip")}
                   </ThemedText>
                 </Pressable>
               ) : (
@@ -316,7 +318,7 @@ export function CoachMarkOverlay({
                   <Pressable
                     onPress={onBack}
                     accessibilityRole="button"
-                    accessibilityLabel="Previous step"
+                    accessibilityLabel={t("tour.prevA11y")}
                     hitSlop={8}
                     style={[styles.backBtn, { borderColor: theme.border }]}
                   >
@@ -327,12 +329,14 @@ export function CoachMarkOverlay({
                 <Pressable
                   onPress={advance}
                   accessibilityRole="button"
-                  accessibilityLabel={isLast ? "Finish the tour" : "Next step"}
+                  accessibilityLabel={
+                    isLast ? t("tour.finishA11y") : t("tour.nextA11y")
+                  }
                   hitSlop={8}
                   style={[styles.nextBtn, { backgroundColor: accent }]}
                 >
                   <ThemedText style={styles.nextLabel}>
-                    {isLast ? "Done" : "Next"}
+                    {isLast ? t("common.done") : t("common.next")}
                   </ThemedText>
                 </Pressable>
               </View>

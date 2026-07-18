@@ -13,6 +13,9 @@ export const fr: StringTable = {
   "common.next": "Suivant",
   "common.ok": "OK",
   "common.continue": "Continuer",
+  "common.skip": "Passer",
+  "common.done": "Terminé",
+  "common.gotIt": "Compris",
 
   "quiz.questionOf": "Question {current} sur {total}",
   "quiz.nextQuestion": "Question suivante",
@@ -197,6 +200,31 @@ export const fr: StringTable = {
   "habitSel.alertSuccessMany":
     "{count} habitudes ajoutées à ta pratique quotidienne !",
   "habitSel.alertFailed": "Impossible d'ajouter les habitudes. Réessaie.",
+
+  "tour.lesson.title": "La leçon du jour",
+  "tour.lesson.message":
+    "Commence ici chaque jour — une courte leçon, environ 5 minutes.",
+  "tour.practice.title": "Pratique du jour",
+  "tour.practice.message":
+    "Après la leçon, utilise une petite pratique dans la vraie vie pour ancrer le concept.",
+  "tour.toolkit.title": "Tes outils",
+  "tour.toolkit.message":
+    "Les outils que tu débloques restent ici. Ouvre-les quand tu veux.",
+  "tour.progress.title": "Progrès",
+  "tour.progress.message":
+    "Suis ton parcours de 30 jours et observe ta progression.",
+  "tour.profile.title": "Profil",
+  "tour.profile.message":
+    "Crée ton avatar et définis un rappel quotidien pour que la pratique devienne une habitude.",
+  "tour.skipA11y": "Passer la visite",
+  "tour.prevA11y": "Étape précédente",
+  "tour.nextA11y": "Étape suivante",
+  "tour.finishA11y": "Terminer la visite",
+
+  "locked.title": "Leçon verrouillée",
+  "locked.unlocksTomorrow": "Cette leçon se débloque demain.",
+  "locked.completePrevious": "Termine d'abord les leçons précédentes.",
+  "locked.rhythm": "Une leçon par jour, c'est ce qui ancre les choses.",
 
   "profile.appearance": "Apparence",
   "profile.language": "Langue",

@@ -17,6 +17,9 @@ export const en = {
   "common.next": "Next",
   "common.ok": "OK",
   "common.continue": "Continue",
+  "common.skip": "Skip",
+  "common.done": "Done",
+  "common.gotIt": "Got it",
 
   // Quiz runner (MultipleChoiceQuiz)
   "quiz.questionOf": "Question {current} of {total}",
@@ -212,6 +215,31 @@ export const en = {
   "habitSel.alertSuccessMany":
     "Successfully added {count} habits to your daily practice!",
   "habitSel.alertFailed": "Failed to add habits. Please try again.",
+
+  // Guided Home tour (CoachMarkOverlay steps + chrome)
+  "tour.lesson.title": "Today's lesson",
+  "tour.lesson.message":
+    "Start here each day — a short lesson, about 5 minutes.",
+  "tour.practice.title": "Daily practice",
+  "tour.practice.message":
+    "After the lesson, use a small real-life practice to make the concept stick.",
+  "tour.toolkit.title": "Your Toolkit",
+  "tour.toolkit.message": "Tools you unlock stay here. Open them anytime.",
+  "tour.progress.title": "Progress",
+  "tour.progress.message": "Track your 30-day journey and see your growth.",
+  "tour.profile.title": "Profile",
+  "tour.profile.message":
+    "Create your avatar and set a daily reminder so practice becomes a habit.",
+  "tour.skipA11y": "Skip the tour",
+  "tour.prevA11y": "Previous step",
+  "tour.nextA11y": "Next step",
+  "tour.finishA11y": "Finish the tour",
+
+  // Locked lesson modal
+  "locked.title": "Lesson Locked",
+  "locked.unlocksTomorrow": "This lesson unlocks tomorrow.",
+  "locked.completePrevious": "Please complete previous lessons first.",
+  "locked.rhythm": "One lesson a day is what makes it stick.",
 
   // Profile — section labels
   "profile.appearance": "Appearance",

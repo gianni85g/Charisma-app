@@ -5,6 +5,7 @@ import { ThemedText } from "./ThemedText";
 import { Button } from "./Button";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { getColorWithAlpha } from "@/utils/color";
 
@@ -33,6 +34,7 @@ export function LockedLessonModal({
   preview?: LockedLessonPreview | null;
 }) {
   const { theme, isDark } = useTheme();
+  const t = useT();
 
   const showTeaser = mode === "tomorrow" && !!preview;
   const accent = preview
@@ -54,7 +56,7 @@ export function LockedLessonModal({
                 <View style={styles.lockRow}>
                   <Feather name="lock" size={13} color={theme.textSecondary} />
                   <ThemedText style={[styles.kicker, { color: accent }]}>
-                    TOMORROW — DAY {preview!.day}
+                    {t("card.tomorrow", { day: preview!.day })}
                   </ThemedText>
                 </View>
 
@@ -93,24 +95,24 @@ export function LockedLessonModal({
               <ThemedText
                 style={[styles.rhythm, { color: theme.textSecondary }]}
               >
-                One lesson a day is what makes it stick.
+                {t("locked.rhythm")}
               </ThemedText>
 
-              <Button title="Got it" onPress={onClose} />
+              <Button title={t("common.gotIt")} onPress={onClose} />
             </>
           ) : (
             <>
-              <ThemedText style={styles.title}>Lesson Locked</ThemedText>
+              <ThemedText style={styles.title}>{t("locked.title")}</ThemedText>
 
               <ThemedText
                 style={[styles.subtitle, { color: theme.textSecondary }]}
               >
                 {mode === "tomorrow"
-                  ? "This lesson unlocks tomorrow."
-                  : "Please complete previous lessons first."}
+                  ? t("locked.unlocksTomorrow")
+                  : t("locked.completePrevious")}
               </ThemedText>
 
-              <Button title="OK" onPress={onClose} />
+              <Button title={t("common.ok")} onPress={onClose} />
             </>
           )}
         </View>

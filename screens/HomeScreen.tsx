@@ -49,48 +49,58 @@ import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
 import { useModuleText } from "@/hooks/useModuleText";
 import { useT } from "@/hooks/useT";
+import type { StringKey } from "@/i18n/strings.en";
 import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
 // Guided Home tour (ROADMAP §16, Phase 2). Step metadata lives at module scope
-// (copy + which target each step points at); the live target rects are resolved
-// at runtime from refs (lesson/practice) or tab geometry. Tab indices follow the
-// bottom-tab order in MainTabNavigator: Home 0 · Toolkit 1 · Progress 2 · Profile 3.
+// (which target each step points at + its string keys); the copy itself lives in
+// the strings tables (tour.*) and is resolved at render. The live target rects
+// are resolved at runtime from refs (lesson/practice) or tab geometry. Tab
+// indices follow the bottom-tab order in MainTabNavigator: Home 0 · Toolkit 1 ·
+// Progress 2 · Profile 3.
 type TourStep =
-  | { target: "lesson" | "practice"; title: string; message: string }
-  | { target: "tab"; tabIndex: number; title: string; message: string };
+  | {
+      target: "lesson" | "practice";
+      titleKey: StringKey;
+      messageKey: StringKey;
+    }
+  | {
+      target: "tab";
+      tabIndex: number;
+      titleKey: StringKey;
+      messageKey: StringKey;
+    };
 
 const TOUR_STEPS: TourStep[] = [
   {
     target: "lesson",
-    title: "Today's lesson",
-    message: "Start here each day — a short lesson, about 5 minutes.",
+    titleKey: "tour.lesson.title",
+    messageKey: "tour.lesson.message",
   },
   {
     target: "practice",
-    title: "Daily practice",
-    message:
-      "After the lesson, use a small real-life practice to make the concept stick.",
+    titleKey: "tour.practice.title",
+    messageKey: "tour.practice.message",
   },
   {
     target: "tab",
     tabIndex: 1,
-    title: "Your Toolkit",
-    message: "Tools you unlock stay here. Open them anytime.",
+    titleKey: "tour.toolkit.title",
+    messageKey: "tour.toolkit.message",
   },
   {
     target: "tab",
     tabIndex: 2,
-    title: "Progress",
-    message: "Track your 30-day journey and see your growth.",
+    titleKey: "tour.progress.title",
+    messageKey: "tour.progress.message",
   },
   {
     target: "tab",
     tabIndex: 3,
-    title: "Profile",
-    message:
-      "Create your avatar and set a daily reminder so practice becomes a habit.",
+    titleKey: "tour.profile.title",
+    messageKey: "tour.profile.message",
   },
 ];
 
@@ -689,8 +699,8 @@ export default function HomeScreen() {
         visible={tourActive}
         stepIndex={tourStep}
         stepCount={TOUR_STEPS.length}
-        title={TOUR_STEPS[tourStep].title}
-        message={TOUR_STEPS[tourStep].message}
+        title={t(TOUR_STEPS[tourStep].titleKey)}
+        message={t(TOUR_STEPS[tourStep].messageKey)}
         targetRect={tourRect}
         onNext={tourNext}
         onBack={tourBack}
