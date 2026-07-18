@@ -129,125 +129,126 @@ describe("secondary content — language getters fall back to English", () => {
   });
 
   it("Day-1 habit options fall back to English for untranslated languages", () => {
-    // it is translated (asserted in the Italian block below); fr/es fall back.
-    for (const language of ["fr", "es"] as const) {
-      expect(getDay1HabitOptions(language)).toBe(day1HabitOptions);
-    }
+    // it/fr are translated (asserted in the content blocks); es falls back.
+    expect(getDay1HabitOptions("es")).toBe(day1HabitOptions);
   });
 
-  it("tools translate in Italian and fall back for untranslated languages", () => {
+  it("tools translate (it/fr) and fall back for untranslated languages", () => {
     for (const language of ALL_LANGUAGES) {
       // Tool ids are language-independent (persistence/lookup keys).
       expect(getLessonTool(1, language)?.id).toBe("presence_reset");
       // A day with no tool returns null in every language.
       expect(getLessonTool(2, language)).toBeNull();
     }
-    // Italian tools are translated → display name comes from the IT override.
+    // it/fr tools are translated → display name comes from the override.
     expect(getToolById("grounding_reset", "it")?.name).toBe(
       "Reset di radicamento",
     );
-    // fr/es have no tool overrides yet → English fallback.
-    for (const language of ["fr", "es"] as const) {
-      expect(getToolById("grounding_reset", language)?.name).toBe(
-        "Grounding Reset",
-      );
-    }
+    expect(getToolById("grounding_reset", "fr")?.name).toBe("Reset d'ancrage");
+    // es has no tool override yet → English fallback.
+    expect(getToolById("grounding_reset", "es")?.name).toBe("Grounding Reset");
   });
 });
 
-describe("Italian content — translated with structural fidelity", () => {
-  const enLessons = resolveLessons("en");
-  const itLessons = resolveLessons("it");
-  // Every day whose Italian lesson differs from the English object is a
-  // translated day; these checks apply to all of them as the rollout grows.
-  const translatedDays = enLessons
-    .filter((enL, i) => itLessons[i] !== enL)
-    .map((l) => l.day);
+// Same structural-fidelity checks run for every translated language. A day is
+// "translated" when its lesson object differs from the English one; the checks
+// then apply to all such days as the rollout grows.
+describe.each(["it", "fr"] as const)(
+  "%s content — translated with structural fidelity",
+  (lang) => {
+    const enLessons = resolveLessons("en");
+    const langLessons = resolveLessons(lang);
+    const translatedDays = enLessons
+      .filter((enL, i) => langLessons[i] !== enL)
+      .map((l) => l.day);
 
-  it("at least Day 1 is translated", () => {
-    expect(translatedDays).toContain(1);
-  });
+    it("at least Day 1 is translated", () => {
+      expect(translatedDays).toContain(1);
+    });
 
-  it.each(translatedDays)(
-    "day %i: lesson translated, same block/step structure",
-    (day) => {
-      const enL = enLessons.find((l) => l.day === day)!;
-      const itL = itLessons.find((l) => l.day === day)!;
-      expect(itL.title).not.toBe(enL.title);
-      expect(itL.introBlocks?.length).toBe(enL.introBlocks?.length);
-      expect(itL.steps?.length).toBe(enL.steps?.length);
-      enL.steps?.forEach((enStep, i) => {
-        const itStep = itL.steps?.[i];
-        expect(itStep?.id).toBe(enStep.id);
-        expect(itStep?.structuredContent?.length).toBe(
-          enStep.structuredContent?.length,
-        );
-        // Block types and callout variants must line up one-to-one.
-        enStep.structuredContent?.forEach((enBlock, j) => {
-          expect(itStep?.structuredContent?.[j]?.type).toBe(enBlock.type);
-          expect(itStep?.structuredContent?.[j]?.variant).toBe(enBlock.variant);
-          if (enBlock.items) {
-            expect(itStep?.structuredContent?.[j]?.items?.length).toBe(
-              enBlock.items.length,
+    it.each(translatedDays)(
+      "day %i: lesson translated, same block/step structure",
+      (day) => {
+        const enL = enLessons.find((l) => l.day === day)!;
+        const tL = langLessons.find((l) => l.day === day)!;
+        expect(tL.title).not.toBe(enL.title);
+        expect(tL.introBlocks?.length).toBe(enL.introBlocks?.length);
+        expect(tL.steps?.length).toBe(enL.steps?.length);
+        enL.steps?.forEach((enStep, i) => {
+          const tStep = tL.steps?.[i];
+          expect(tStep?.id).toBe(enStep.id);
+          expect(tStep?.structuredContent?.length).toBe(
+            enStep.structuredContent?.length,
+          );
+          // Block types and callout variants must line up one-to-one.
+          enStep.structuredContent?.forEach((enBlock, j) => {
+            expect(tStep?.structuredContent?.[j]?.type).toBe(enBlock.type);
+            expect(tStep?.structuredContent?.[j]?.variant).toBe(
+              enBlock.variant,
             );
-          }
+            if (enBlock.items) {
+              expect(tStep?.structuredContent?.[j]?.items?.length).toBe(
+                enBlock.items.length,
+              );
+            }
+          });
         });
-      });
-      // Video links are shared (labels stay English on purpose).
-      expect(itL.steps?.map((s) => s.videos?.length)).toEqual(
-        enL.steps?.map((s) => s.videos?.length),
-      );
-    },
-  );
-
-  it.each(translatedDays)(
-    "day %i: flashcards translated where present, ids preserved",
-    (day) => {
-      const enCards = getFlashcardsForLesson(day, "en");
-      const itCards = getFlashcardsForLesson(day, "it");
-      expect(itCards.map((c) => c.id)).toEqual(enCards.map((c) => c.id));
-      if (itCards !== enCards) {
-        expect(itCards[0].question).not.toBe(enCards[0].question);
-      }
-    },
-  );
-
-  it.each(translatedDays)(
-    "day %i: quiz keeps ids, option counts, and correctAnswer indices",
-    (day) => {
-      const enQuiz = getQuizForLesson(day, "en");
-      const itQuiz = getQuizForLesson(day, "it");
-      expect(itQuiz.map((q) => q.id)).toEqual(enQuiz.map((q) => q.id));
-      expect(itQuiz.map((q) => q.correctAnswer)).toEqual(
-        enQuiz.map((q) => q.correctAnswer),
-      );
-      expect(itQuiz.map((q) => q.options.length)).toEqual(
-        enQuiz.map((q) => q.options.length),
-      );
-    },
-  );
-
-  it.each(translatedDays)(
-    "day %i: habits keep the same ids and categories (persisted by id)",
-    (day) => {
-      const enHabits = getHabitsForLesson(day, "en");
-      const itHabits = getHabitsForLesson(day, "it");
-      expect(itHabits.map((h) => h.id)).toEqual(enHabits.map((h) => h.id));
-      expect(itHabits.map((h) => h.category)).toEqual(
-        enHabits.map((h) => h.category),
-      );
-      if (itHabits !== enHabits && itHabits.length > 0) {
-        expect(itHabits[0].title).not.toBe(enHabits[0].title);
-      }
-    },
-  );
-
-  it("Day-1 options keep the same ids, with translated text", () => {
-    const itOptions = getDay1HabitOptions("it");
-    expect(itOptions.map((o) => o.id)).toEqual(
-      day1HabitOptions.map((o) => o.id),
+        // Video links are shared (labels stay English on purpose).
+        expect(tL.steps?.map((s) => s.videos?.length)).toEqual(
+          enL.steps?.map((s) => s.videos?.length),
+        );
+      },
     );
-    expect(itOptions).not.toBe(day1HabitOptions);
-    expect(itOptions[0].title).not.toBe(day1HabitOptions[0].title);
-  });
-});
+
+    it.each(translatedDays)(
+      "day %i: flashcards translated where present, ids preserved",
+      (day) => {
+        const enCards = getFlashcardsForLesson(day, "en");
+        const tCards = getFlashcardsForLesson(day, lang);
+        expect(tCards.map((c) => c.id)).toEqual(enCards.map((c) => c.id));
+        if (tCards !== enCards) {
+          expect(tCards[0].question).not.toBe(enCards[0].question);
+        }
+      },
+    );
+
+    it.each(translatedDays)(
+      "day %i: quiz keeps ids, option counts, and correctAnswer indices",
+      (day) => {
+        const enQuiz = getQuizForLesson(day, "en");
+        const tQuiz = getQuizForLesson(day, lang);
+        expect(tQuiz.map((q) => q.id)).toEqual(enQuiz.map((q) => q.id));
+        expect(tQuiz.map((q) => q.correctAnswer)).toEqual(
+          enQuiz.map((q) => q.correctAnswer),
+        );
+        expect(tQuiz.map((q) => q.options.length)).toEqual(
+          enQuiz.map((q) => q.options.length),
+        );
+      },
+    );
+
+    it.each(translatedDays)(
+      "day %i: habits keep the same ids and categories (persisted by id)",
+      (day) => {
+        const enHabits = getHabitsForLesson(day, "en");
+        const tHabits = getHabitsForLesson(day, lang);
+        expect(tHabits.map((h) => h.id)).toEqual(enHabits.map((h) => h.id));
+        expect(tHabits.map((h) => h.category)).toEqual(
+          enHabits.map((h) => h.category),
+        );
+        if (tHabits !== enHabits && tHabits.length > 0) {
+          expect(tHabits[0].title).not.toBe(enHabits[0].title);
+        }
+      },
+    );
+
+    it("Day-1 options keep the same ids, with translated text", () => {
+      const tOptions = getDay1HabitOptions(lang);
+      expect(tOptions.map((o) => o.id)).toEqual(
+        day1HabitOptions.map((o) => o.id),
+      );
+      expect(tOptions).not.toBe(day1HabitOptions);
+      expect(tOptions[0].title).not.toBe(day1HabitOptions[0].title);
+    });
+  },
+);
