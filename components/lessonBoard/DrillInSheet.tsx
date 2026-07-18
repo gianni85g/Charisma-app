@@ -12,6 +12,7 @@ import {
 import { ThemedText } from "@/components/ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Spacing, BorderRadius } from "@/constants/theme";
 
@@ -44,6 +45,7 @@ export function DrillInSheet({
   children,
 }: DrillInSheetProps) {
   const { theme } = useTheme();
+  const t = useT();
   const insets = useSafeAreaInsets();
 
   const [render, setRender] = useState(false);
@@ -119,7 +121,7 @@ export function DrillInSheet({
               ]}
               onPress={onClose}
               accessibilityRole="button"
-              accessibilityLabel="Back to lesson"
+              accessibilityLabel={t("step.backToLesson")}
             >
               <Feather name="chevron-left" size={22} color={theme.text} />
             </Pressable>
