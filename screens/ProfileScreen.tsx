@@ -132,12 +132,11 @@ export default function ProfileScreen() {
 
   const APPEARANCE_OPTIONS: {
     mode: ThemeMode;
-    label: string;
     icon: keyof typeof Feather.glyphMap;
   }[] = [
-    { mode: "system", label: "System", icon: "smartphone" },
-    { mode: "light", label: "Light", icon: "sun" },
-    { mode: "dark", label: "Dark", icon: "moon" },
+    { mode: "system", icon: "smartphone" },
+    { mode: "light", icon: "sun" },
+    { mode: "dark", icon: "moon" },
   ];
 
   const [showResetModal, setShowResetModal] = useState(false);
@@ -224,7 +223,7 @@ export default function ProfileScreen() {
             <ThemedText type="h2" style={styles.name}>
               {userProgress.userName?.trim()
                 ? userProgress.userName
-                : "Charisma Learner"}
+                : t("profile.defaultName")}
             </ThemedText>
             <Pressable
               onPress={() => setShowNameModal(true)}
@@ -237,7 +236,10 @@ export default function ProfileScreen() {
 
           <View style={styles.identityBlock}>
             <ThemedText style={[styles.levelTitle, { color: theme.text }]}>
-              Lv {charismaLevel} · {charismaTitle}
+              {t("profile.levelTitle", {
+                level: charismaLevel,
+                title: charismaTitle,
+              })}
             </ThemedText>
             <View style={styles.identityMetaRow}>
               <View
@@ -255,7 +257,7 @@ export default function ProfileScreen() {
               <ThemedText
                 style={[styles.dayText, { color: theme.textSecondary }]}
               >
-                Day {currentDay} of 30
+                {t("profile.dayOf", { day: currentDay })}
               </ThemedText>
             </View>
           </View>
@@ -330,53 +332,57 @@ export default function ProfileScreen() {
             icon="bell"
             iconColor={accent}
             iconBgColor={accent + "15"}
-            title="Daily reminders"
-            subtitle={summarizeReminders(reminderSettings)}
+            title={t("reminders.heading")}
+            subtitle={summarizeReminders(reminderSettings, {
+              lesson: t("profile.remLesson"),
+              practice: t("profile.remPractice"),
+              off: t("profile.remOff"),
+            })}
             onPress={() => navigation.navigate("Reminders" as never)}
           />
         </View>
 
         {/* INFO */}
         <View style={styles.section}>
-          <SectionLabel text="Info" />
+          <SectionLabel text={t("profile.info")} />
           <ProfileCardItem
             icon="help-circle"
             iconColor={accent}
             iconBgColor={accent + "15"}
-            title="How Charisma works"
-            subtitle="A quick guide — replay the tour anytime"
+            title={t("profile.howTitle")}
+            subtitle={t("profile.howSubtitle")}
             onPress={() => navigation.navigate("HowItWorks" as never)}
           />
           <ProfileCardItem
             icon="info"
-            title="About the app"
-            subtitle="What this program is and how it works"
+            title={t("profile.aboutTitle")}
+            subtitle={t("profile.aboutSubtitle")}
             onPress={() => navigation.navigate("About" as never)}
           />
         </View>
 
         {/* FEEDBACK */}
         <View style={styles.section}>
-          <SectionLabel text="Feedback" />
+          <SectionLabel text={t("profile.feedback")} />
           <ProfileCardItem
             icon="star"
             iconColor={theme.warning}
             iconBgColor={getColorWithAlpha(theme.warning, 0.12)}
-            title="Rate Charisma APP"
-            subtitle="It helps the app grow"
+            title={t("profile.rateTitle")}
+            subtitle={t("profile.rateSubtitle")}
             onPress={handleRateApp}
           />
         </View>
 
         {/* SUPPORT */}
         <View style={styles.section}>
-          <SectionLabel text="Support" />
+          <SectionLabel text={t("profile.support")} />
           <ProfileCardItem
             icon="coffee"
             iconColor={BrandColors.connection}
             iconBgColor={getColorWithAlpha(BrandColors.connection, 0.12)}
-            title="Buy me a coffee"
-            subtitle="Support the project and keep Charisma growing"
+            title={t("profile.supportTitle")}
+            subtitle={t("profile.supportSubtitle")}
             trailingIcon="external-link"
             onPress={handleSupport}
           />
@@ -384,13 +390,13 @@ export default function ProfileScreen() {
 
         {/* RESET */}
         <View style={[styles.section, { marginTop: Spacing.lg }]}>
-          <SectionLabel text="Reset" />
+          <SectionLabel text={t("profile.reset")} />
           <ProfileCardItem
             icon="refresh-cw"
             iconColor={theme.error}
             iconBgColor={theme.error + "15"}
-            title="Reset progress"
-            subtitle="This cannot be undone"
+            title={t("profile.resetTitle")}
+            subtitle={t("profile.resetSubtitle")}
             titleColor={theme.error}
             onPress={() => setShowResetModal(true)}
           />
@@ -398,7 +404,7 @@ export default function ProfileScreen() {
 
         <View style={styles.footer}>
           <ThemedText style={[styles.version, { color: theme.textSecondary }]}>
-            Charisma v{appVersion}
+            {t("about.version", { version: appVersion })}
           </ThemedText>
         </View>
       </View>
@@ -425,12 +431,12 @@ export default function ProfileScreen() {
             />
 
             <ThemedText type="h2" style={styles.modalTitle}>
-              Reset progress?
+              {t("profile.resetConfirmTitle")}
             </ThemedText>
             <ThemedText
               style={[styles.modalMessage, { color: theme.textSecondary }]}
             >
-              Your lessons and streak will be cleared.
+              {t("profile.resetConfirmBody")}
             </ThemedText>
 
             <View style={styles.modalButtons}>
@@ -445,7 +451,7 @@ export default function ProfileScreen() {
                 <ThemedText
                   style={[styles.ghostButtonText, { color: theme.text }]}
                 >
-                  Cancel
+                  {t("common.cancel")}
                 </ThemedText>
               </Pressable>
 
@@ -459,7 +465,7 @@ export default function ProfileScreen() {
                 <ThemedText
                   style={[styles.primaryButtonText, { color: "#fff" }]}
                 >
-                  Reset
+                  {t("profile.resetConfirm")}
                 </ThemedText>
               </Pressable>
             </View>
@@ -482,7 +488,7 @@ export default function ProfileScreen() {
             ]}
           >
             <ThemedText type="h2" style={styles.modalTitle}>
-              Edit name
+              {t("profile.editName")}
             </ThemedText>
 
             <TextInput
@@ -492,7 +498,7 @@ export default function ProfileScreen() {
                 styles.input,
                 { borderColor: theme.border, color: theme.text },
               ]}
-              placeholder="Your name"
+              placeholder={t("profile.namePlaceholder")}
               placeholderTextColor={theme.textSecondary}
               returnKeyType="done"
               onSubmitEditing={handleConfirmName}
@@ -510,7 +516,7 @@ export default function ProfileScreen() {
                 <ThemedText
                   style={[styles.ghostButtonText, { color: theme.text }]}
                 >
-                  Cancel
+                  {t("common.cancel")}
                 </ThemedText>
               </Pressable>
 
@@ -521,7 +527,7 @@ export default function ProfileScreen() {
                 <ThemedText
                   style={[styles.primaryButtonText, { color: "#fff" }]}
                 >
-                  Save
+                  {t("profile.save")}
                 </ThemedText>
               </Pressable>
             </View>
@@ -544,7 +550,7 @@ export default function ProfileScreen() {
             ]}
           >
             <ThemedText type="h2" style={styles.modalTitle}>
-              Choose an avatar
+              {t("profile.chooseAvatar")}
             </ThemedText>
 
             <View style={styles.avatarRow}>
@@ -573,7 +579,7 @@ export default function ProfileScreen() {
               style={{ paddingVertical: 6 }}
             >
               <ThemedText style={[styles.linkText, { color: theme.text }]}>
-                Close
+                {t("common.close")}
               </ThemedText>
             </Pressable>
           </View>

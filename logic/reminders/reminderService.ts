@@ -82,7 +82,7 @@ export async function loadReminderSettings(): Promise<ReminderSettings> {
 }
 
 export async function saveReminderSettings(
-  settings: ReminderSettings
+  settings: ReminderSettings,
 ): Promise<void> {
   await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
 }
@@ -97,7 +97,7 @@ async function getStoredIds(): Promise<Partial<Record<ReminderKind, string>>> {
 }
 
 async function setStoredIds(
-  ids: Partial<Record<ReminderKind, string>>
+  ids: Partial<Record<ReminderKind, string>>,
 ): Promise<void> {
   await AsyncStorage.setItem(NOTIFICATION_IDS_KEY, JSON.stringify(ids));
 }
@@ -152,7 +152,7 @@ function shouldSkipToday(kind: ReminderKind, ctx: ScheduleContext): boolean {
 function buildTriggerDate(
   hour: number,
   minute: number,
-  skipToday: boolean
+  skipToday: boolean,
 ): Date {
   const now = new Date();
   const target = new Date(
@@ -162,7 +162,7 @@ function buildTriggerDate(
     hour,
     minute,
     0,
-    0
+    0,
   );
   if (skipToday || target.getTime() <= now.getTime() + 30 * 1000) {
     target.setDate(target.getDate() + 1);
@@ -173,7 +173,7 @@ function buildTriggerDate(
 async function scheduleKind(
   kind: ReminderKind,
   config: ReminderConfig,
-  ctx: ScheduleContext
+  ctx: ScheduleContext,
 ): Promise<void> {
   if (!isNotificationsSupported()) return;
   ensureHandler();
@@ -208,7 +208,7 @@ async function scheduleKind(
 
 export async function applyReminderSchedules(
   settings: ReminderSettings,
-  ctx: ScheduleContext
+  ctx: ScheduleContext,
 ): Promise<void> {
   if (!isNotificationsSupported()) return;
   ensureHandler();
@@ -242,17 +242,34 @@ export function formatTime12(hour: number, minute: number): string {
   return `${h12}:${m} ${period}`;
 }
 
-export function summarizeReminders(settings: ReminderSettings): string {
+// Labels are injected so the caller can localize them; English is the default
+// so existing callers/tests keep the same output.
+export interface ReminderSummaryLabels {
+  lesson: string;
+  practice: string;
+  off: string;
+}
+
+export function summarizeReminders(
+  settings: ReminderSettings,
+  labels: ReminderSummaryLabels = {
+    lesson: "Lesson",
+    practice: "Practice",
+    off: "Off",
+  },
+): string {
   const parts: string[] = [];
   if (settings.lesson.enabled) {
-    parts.push(`Lesson ${formatTime12(settings.lesson.hour, settings.lesson.minute)}`);
+    parts.push(
+      `${labels.lesson} ${formatTime12(settings.lesson.hour, settings.lesson.minute)}`,
+    );
   }
   if (settings.practice.enabled) {
     parts.push(
-      `Practice ${formatTime12(settings.practice.hour, settings.practice.minute)}`
+      `${labels.practice} ${formatTime12(settings.practice.hour, settings.practice.minute)}`,
     );
   }
-  return parts.length === 0 ? "Off" : parts.join(" · ");
+  return parts.length === 0 ? labels.off : parts.join(" · ");
 }
 
 export function anyReminderEnabled(settings: ReminderSettings): boolean {
