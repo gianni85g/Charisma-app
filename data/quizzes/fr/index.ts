@@ -389,4 +389,56 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  8: [
+    {
+      id: 1,
+      question: "Que vient-il en premier dans la boucle d'écoute ?",
+      options: [
+        "Donner des conseils",
+        "Reformuler ce que tu as entendu",
+        "Poser beaucoup de questions",
+        "Partager ton histoire",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce que la courte pause t'aide à éviter ?",
+      options: ["Le silence", "L'écoute", "D'interrompre", "Le contact visuel"],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "Pourquoi nommer les émotions ?",
+      options: [
+        "Pour paraître intelligent",
+        "Pour terminer la conversation",
+        "Pour aider la personne à se sentir comprise",
+        "Pour donner des conseils",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qu'il faut éviter sauf si on te le demande ?",
+      options: [
+        "Écouter",
+        "Résumer",
+        "Donner des conseils",
+        "Poser des questions",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Quelle question favorise l'écoute active ?",
+      options: [
+        "Pourquoi ne l'as-tu pas réglé ?",
+        "Tu es sûr ?",
+        "Qu'est-ce qui te pèse le plus en ce moment ?",
+        "L'as-tu mal fait ?",
+      ],
+      correctAnswer: 2,
+    },
+  ],
 };

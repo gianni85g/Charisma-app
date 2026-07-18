@@ -99,4 +99,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Body",
     },
   ],
+  8: [
+    {
+      id: "day8_make_them_feel_heard",
+      title: "Fais-leur sentir qu'ils sont entendus",
+      description:
+        "Dans 2 conversations, reformule une phrase avant de partager ton avis.",
+      reflectivePrompt: "L'autre personne s'est-elle sentie comprise ?",
+      durationDays: 7,
+      day: 8,
+      category: "Listening",
+    },
+  ],
 };

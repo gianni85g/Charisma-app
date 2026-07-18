@@ -213,4 +213,33 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Il change à quel point les gens se sentent à l'aise et connectés.",
     },
   ],
+  8: [
+    {
+      id: 1,
+      question: "Qu'est-ce que la boucle reformuler, puis demander ?",
+      answer:
+        "Reformuler ce que tu as entendu, puis poser une question ouverte.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi une courte pause est-elle utile ?",
+      answer:
+        "Elle t'aide à éviter d'interrompre et montre une attention calme.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi nommer une émotion ?",
+      answer: "Ça aide l'autre à se sentir compris.",
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qu'il faut éviter sauf si on te le demande ?",
+      answer: "Donner des conseils trop tôt.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi les questions ouvertes sont-elles importantes ?",
+      answer: "Elles gardent l'attention sur l'autre personne.",
+    },
+  ],
 };
