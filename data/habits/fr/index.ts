@@ -27,4 +27,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Calm",
     },
   ],
+  2: [
+    {
+      id: "day2_warm_presence",
+      title: "Contact visuel chaleureux",
+      description:
+        "Dans 3 conversations, garde le contact visuel et un petit sourire.",
+      reflectivePrompt: "T'es-tu senti calme et naturel ?",
+      durationDays: 5,
+      day: 2,
+      category: "Body",
+    },
+  ],
 };

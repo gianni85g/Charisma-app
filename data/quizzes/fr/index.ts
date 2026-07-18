@@ -64,4 +64,62 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  2: [
+    {
+      id: 1,
+      question: "Quelle expression du visage signale le mieux la chaleur ?",
+      options: [
+        "Un sourire crispé, mâchoire serrée",
+        "Un visage vide, sans émotion",
+        "Un visage détendu au regard doux",
+        "Éviter toute expression",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 2,
+      question: "Le but principal du visage neutre et détendu est de :",
+      options: [
+        "Paraître séduisant",
+        "S'entraîner à jouer l'assurance",
+        "Paraître calme et abordable entre les expressions",
+        "Contrôler ses émotions",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "Un rythme naturel de contact visuel signifie que tu devrais :",
+      options: [
+        "Maintenir un contact visuel constant",
+        "Éviter le contact visuel en parlant",
+        "Regarder 2 à 5 secondes, couper brièvement, puis revenir",
+        "Ne regarder qu'en écoutant",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Si le contact visuel devient intense, que devrais-tu faire ?",
+      options: [
+        "Sourire davantage",
+        "Parler plus vite",
+        "Détourner brièvement le regard, respirer, détendre les yeux, puis revenir",
+        "Éviter complètement le contact visuel",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question:
+        "Pourquoi s'entraîner à la chaleur dans des interactions sans enjeu ?",
+      options: [
+        "Pour impressionner des inconnus",
+        "Pour rendre la chaleur automatique et naturelle",
+        "Pour contrôler les conversations",
+        "Pour tester les réactions des gens",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };
