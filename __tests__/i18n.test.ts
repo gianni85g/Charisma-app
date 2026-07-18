@@ -128,14 +128,22 @@ describe("secondary content — language getters fall back to English", () => {
     }
   });
 
-  it("tools fall back to English until translated (by day and by id)", () => {
+  it("tools translate in Italian and fall back for untranslated languages", () => {
     for (const language of ALL_LANGUAGES) {
+      // Tool ids are language-independent (persistence/lookup keys).
       expect(getLessonTool(1, language)?.id).toBe("presence_reset");
+      // A day with no tool returns null in every language.
+      expect(getLessonTool(2, language)).toBeNull();
+    }
+    // Italian tools are translated → display name comes from the IT override.
+    expect(getToolById("grounding_reset", "it")?.name).toBe(
+      "Reset di radicamento",
+    );
+    // fr/es have no tool overrides yet → English fallback.
+    for (const language of ["fr", "es"] as const) {
       expect(getToolById("grounding_reset", language)?.name).toBe(
         "Grounding Reset",
       );
-      // A day with no tool returns null in every language.
-      expect(getLessonTool(2, language)).toBeNull();
     }
   });
 });

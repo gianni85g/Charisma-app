@@ -15,6 +15,7 @@ export const en = {
   "common.close": "Close",
   "common.later": "Later",
   "common.next": "Next",
+  "common.ok": "OK",
 
   // Quiz runner (MultipleChoiceQuiz)
   "quiz.questionOf": "Question {current} of {total}",
@@ -28,6 +29,67 @@ export const en = {
   // Tool unlock announcement
   "tool.unlocked": "NEW TOOL UNLOCKED",
   "tool.added": "Added to your Toolkit — yours to open anytime.",
+
+  // Toolkit screen
+  "toolkit.available": "AVAILABLE",
+  "toolkit.upcoming": "UPCOMING",
+  "toolkit.emptyTitle": "Your toolkit is filling up",
+  "toolkit.emptyText":
+    "Complete lessons to unlock reusable tools. They'll collect here for you to open anytime.",
+  "toolkit.unlocksDay": "Unlocks on Day {day}",
+  "toolkit.lockedA11y": "{tool}, unlocks on day {day}",
+
+  // Practice categories (filter chips on the Practice Library)
+  "category.calm": "Calm",
+  "category.body": "Body",
+  "category.voice": "Voice",
+  "category.listening": "Listening",
+  "category.clarity": "Clarity",
+  "category.connection": "Connection",
+  "category.practice": "Practice",
+
+  // Practice Library (TodayTasks screen)
+  "tasks.collection": "YOUR COLLECTION",
+  "tasks.libraryTitle": "Practice Library",
+  "tasks.librarySubtitle":
+    "Browse your unlocked practices and add them to your daily routine whenever you're ready.",
+  "tasks.moduleLabel": "Module",
+  "tasks.categoryLabel": "Category",
+  "tasks.noneMatch": "No practices match these filters",
+  "tasks.emptyUnlock": "Complete a lesson to unlock your first practice.",
+  "tasks.tryDifferent": "Try a different module or category.",
+  "tasks.clearFilters": "Clear filters",
+  "tasks.addToRoutine": "Add to Routine",
+  "tasks.durationQuestion": "How many days do you want to practice this?",
+  "tasks.dayCountOne": "{count} day",
+  "tasks.dayCountMany": "{count} days",
+  "tasks.add": "Add",
+
+  // Reminders screen
+  "reminders.heading": "Daily reminders",
+  "reminders.intro":
+    "A gentle nudge to keep your 30-day journey on track. Reminders stay on your device — nothing leaves your phone.",
+  "reminders.blocked":
+    "Notifications are blocked. Enable them in your device settings to receive reminders.",
+  "reminders.lessonTitle": "Daily lesson",
+  "reminders.lessonSubtitle": "A nudge to start today's lesson",
+  "reminders.practiceTitle": "Daily practice",
+  "reminders.practiceSubtitle": "Reminder to check off your habits",
+  "reminders.footnoteOn":
+    "Reminders skip days you've already completed and refresh each time you open the app.",
+  "reminders.footnoteOff": "Both reminders are off.",
+  "reminders.time": "Time",
+  "reminders.pickTime": "Pick a time",
+  "reminders.set": "Set",
+  "reminders.webPickerTitle": "Time picker",
+  "reminders.webPickerBody":
+    "The native time picker isn't available in the web preview. Open Charisma30 on your phone to change the reminder time.",
+  "reminders.offTitle": "Notifications are off",
+  "reminders.offBody":
+    "To get reminders, allow notifications for Charisma30 in your device settings.",
+  "reminders.headsUp": "Heads up",
+  "reminders.headsUpBody":
+    "Reminder set, but notifications only fire on your iPhone or Android device — not in the web preview.",
 
   // Profile — section labels
   "profile.appearance": "Appearance",

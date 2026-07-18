@@ -7,6 +7,7 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { useLanguage } from "@/context/LanguageContext";
+import { useT } from "@/hooks/useT";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
@@ -26,6 +27,7 @@ type FeatherName = keyof typeof Feather.glyphMap;
 export default function ToolkitScreen() {
   const { theme, isDark } = useTheme();
   const { language } = useLanguage();
+  const t = useT();
   const { userProgress, markToolkitSeen } = useApp();
   const completedDays = userProgress.completedDays ?? [];
 
@@ -60,7 +62,7 @@ export default function ToolkitScreen() {
             <ThemedText
               style={[styles.sectionTitle, { color: theme.textSecondary }]}
             >
-              AVAILABLE
+              {t("toolkit.available")}
             </ThemedText>
             {available.map(({ tool }) => (
               <Pressable
@@ -74,7 +76,7 @@ export default function ToolkitScreen() {
                   },
                 ]}
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${tool.name}`}
+                accessibilityLabel={t("home.openTool", { tool: tool.name })}
               >
                 <View
                   style={[
@@ -113,13 +115,12 @@ export default function ToolkitScreen() {
           <View style={styles.intro}>
             <Feather name="box" size={30} color={theme.textSecondary} />
             <ThemedText style={styles.introTitle}>
-              Your toolkit is filling up
+              {t("toolkit.emptyTitle")}
             </ThemedText>
             <ThemedText
               style={[styles.introText, { color: theme.textSecondary }]}
             >
-              Complete lessons to unlock reusable tools. They'll collect here
-              for you to open anytime.
+              {t("toolkit.emptyText")}
             </ThemedText>
           </View>
         )}
@@ -130,7 +131,7 @@ export default function ToolkitScreen() {
             <ThemedText
               style={[styles.sectionTitle, { color: theme.textSecondary }]}
             >
-              UPCOMING
+              {t("toolkit.upcoming")}
             </ThemedText>
             {upcoming.map(({ tool, unlockDay }) => (
               <View
@@ -143,7 +144,10 @@ export default function ToolkitScreen() {
                     backgroundColor: theme.backgroundDefault,
                   },
                 ]}
-                accessibilityLabel={`${tool.name}, unlocks on day ${unlockDay}`}
+                accessibilityLabel={t("toolkit.lockedA11y", {
+                  tool: tool.name,
+                  day: unlockDay,
+                })}
               >
                 <View
                   style={[
@@ -171,7 +175,7 @@ export default function ToolkitScreen() {
                   <ThemedText
                     style={[styles.desc, { color: theme.textSecondary }]}
                   >
-                    Unlocks on Day {unlockDay}
+                    {t("toolkit.unlocksDay", { day: unlockDay })}
                   </ThemedText>
                 </View>
                 <Feather name="lock" size={18} color={theme.textSecondary} />

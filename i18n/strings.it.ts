@@ -11,6 +11,7 @@ export const it: StringTable = {
   "common.close": "Chiudi",
   "common.later": "Più tardi",
   "common.next": "Avanti",
+  "common.ok": "OK",
 
   "quiz.questionOf": "Domanda {current} di {total}",
   "quiz.nextQuestion": "Domanda successiva",
@@ -23,6 +24,64 @@ export const it: StringTable = {
 
   "tool.unlocked": "NUOVO STRUMENTO SBLOCCATO",
   "tool.added": "Aggiunto ai tuoi Strumenti — puoi aprirlo quando vuoi.",
+
+  "toolkit.available": "DISPONIBILI",
+  "toolkit.upcoming": "IN ARRIVO",
+  "toolkit.emptyTitle": "I tuoi strumenti si stanno riempiendo",
+  "toolkit.emptyText":
+    "Completa le lezioni per sbloccare strumenti riutilizzabili. Si raccoglieranno qui, pronti da aprire quando vuoi.",
+  "toolkit.unlocksDay": "Si sblocca il Giorno {day}",
+  "toolkit.lockedA11y": "{tool}, si sblocca il giorno {day}",
+
+  "category.calm": "Calma",
+  "category.body": "Corpo",
+  "category.voice": "Voce",
+  "category.listening": "Ascolto",
+  "category.clarity": "Chiarezza",
+  "category.connection": "Connessione",
+  "category.practice": "Pratica",
+
+  "tasks.collection": "LA TUA RACCOLTA",
+  "tasks.libraryTitle": "Libreria delle pratiche",
+  "tasks.librarySubtitle":
+    "Sfoglia le pratiche che hai sbloccato e aggiungile alla tua routine quotidiana quando vuoi.",
+  "tasks.moduleLabel": "Modulo",
+  "tasks.categoryLabel": "Categoria",
+  "tasks.noneMatch": "Nessuna pratica corrisponde a questi filtri",
+  "tasks.emptyUnlock":
+    "Completa una lezione per sbloccare la tua prima pratica.",
+  "tasks.tryDifferent": "Prova un modulo o una categoria diversi.",
+  "tasks.clearFilters": "Cancella i filtri",
+  "tasks.addToRoutine": "Aggiungi alla routine",
+  "tasks.durationQuestion": "Per quanti giorni vuoi praticarla?",
+  "tasks.dayCountOne": "{count} giorno",
+  "tasks.dayCountMany": "{count} giorni",
+  "tasks.add": "Aggiungi",
+
+  "reminders.heading": "Promemoria quotidiani",
+  "reminders.intro":
+    "Un piccolo promemoria per non perdere il ritmo nel tuo percorso di 30 giorni. I promemoria restano sul tuo dispositivo — niente esce dal tuo telefono.",
+  "reminders.blocked":
+    "Le notifiche sono bloccate. Abilitale nelle impostazioni del dispositivo per ricevere i promemoria.",
+  "reminders.lessonTitle": "Lezione quotidiana",
+  "reminders.lessonSubtitle": "Un promemoria per iniziare la lezione di oggi",
+  "reminders.practiceTitle": "Pratica quotidiana",
+  "reminders.practiceSubtitle": "Promemoria per spuntare le tue abitudini",
+  "reminders.footnoteOn":
+    "I promemoria saltano i giorni che hai già completato e si aggiornano ogni volta che apri l'app.",
+  "reminders.footnoteOff": "Entrambi i promemoria sono disattivati.",
+  "reminders.time": "Orario",
+  "reminders.pickTime": "Scegli un orario",
+  "reminders.set": "Imposta",
+  "reminders.webPickerTitle": "Selettore orario",
+  "reminders.webPickerBody":
+    "Il selettore orario nativo non è disponibile nell'anteprima web. Apri Charisma30 sul telefono per cambiare l'orario del promemoria.",
+  "reminders.offTitle": "Le notifiche sono disattivate",
+  "reminders.offBody":
+    "Per ricevere i promemoria, consenti le notifiche per Charisma30 nelle impostazioni del dispositivo.",
+  "reminders.headsUp": "Attenzione",
+  "reminders.headsUpBody":
+    "Promemoria impostato, ma le notifiche arrivano solo sul tuo iPhone o dispositivo Android — non nell'anteprima web.",
 
   "profile.appearance": "Aspetto",
   "profile.language": "Lingua",
