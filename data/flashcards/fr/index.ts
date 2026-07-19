@@ -718,4 +718,31 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "L'honnêteté, la clarté et une manière calme de les dire.",
     },
   ],
+  26: [
+    {
+      id: 1,
+      question: "Que la chaleur aide-t-elle les gens à ressentir ?",
+      answer: "La chaleur aide les gens à se sentir détendus et en sécurité.",
+    },
+    {
+      id: 2,
+      question: "Que la clarté aide-t-elle les gens à ressentir ?",
+      answer: "La clarté aide les gens à faire confiance à ta direction.",
+    },
+    {
+      id: 3,
+      question: "Quelle est la meilleure séquence dans un moment tendu ?",
+      answer: "Reconnaître d'abord, puis guider clairement.",
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qui rend une limite efficace ?",
+      answer: "Elle est calme, respectueuse et directe.",
+    },
+    {
+      id: 5,
+      question: "Que peut faire un ancrage visuel ?",
+      answer: "Il aide la pièce à se concentrer et rend tes mots plus ancrés.",
+    },
+  ],
 };

@@ -324,4 +324,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Clarity",
     },
   ],
+  26: [
+    {
+      id: "day26_warm_start_clear_end",
+      title: "Chaleureux puis clair",
+      description:
+        "Dans 1 conversation, reconnais d'abord, puis énonce 1 étape suivante claire.",
+      reflectivePrompt: "Ai-je paru à la fois bienveillant et clair ?",
+      durationDays: 6,
+      day: 26,
+      category: "Connection",
+    },
+  ],
 };

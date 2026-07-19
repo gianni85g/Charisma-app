@@ -1362,4 +1362,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  26: [
+    {
+      id: 1,
+      question: "Que se passe-t-il si tu n'es que chaleureux mais pas clair ?",
+      options: [
+        "Les gens peuvent t'apprécier mais rester incertains",
+        "Les gens font toujours confiance à ta direction",
+        "Tu parais plus autoritaire",
+        "La situation devient plus claire",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 2,
+      question: "Quel est le meilleur ordre dans un moment difficile ?",
+      options: [
+        "Corriger d'abord, écouter ensuite",
+        "Reconnaître d'abord, puis guider",
+        "Parler plus fort, puis expliquer",
+        "Poser une limite, puis sourire",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qui fait une bonne formulation de limite ?",
+      options: [
+        "Elle est longue et détaillée",
+        "Elle est émotive et ferme",
+        "Elle est calme et directe",
+        "Elle est vague et polie",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Lequel est un signal de clarté ?",
+      options: [
+        "Petit sourire",
+        "Regard doux",
+        "Rythme plus lent",
+        "Mouvement nerveux",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Pourquoi utiliser un ancrage visuel ?",
+      options: [
+        "Pour paraître plus grand que les autres",
+        "Pour aider la pièce à se concentrer",
+        "Pour éviter de parler",
+        "Pour impressionner les gens",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };
