@@ -361,4 +361,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Connection",
     },
   ],
+  29: [
+    {
+      id: "day29_guide_without_pushing",
+      title: "Guide sans forcer",
+      description:
+        "Dans 1 conversation, pose 1 question, puis propose 1 option.",
+      reflectivePrompt:
+        "Est-ce que ça a paru un accompagnement, pas une pression ?",
+      durationDays: 6,
+      day: 29,
+      category: "Connection",
+    },
+  ],
 };

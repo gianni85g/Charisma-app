@@ -809,4 +809,35 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Rester calme, juste, clair et concentré sur l'idée au lieu d'attaquer la personne.",
     },
   ],
+  29: [
+    {
+      id: 1,
+      question:
+        "Pourquoi l'influence respectueuse fonctionne-t-elle mieux que la pression ?",
+      answer:
+        "Parce que les gens restent plus ouverts quand ils se sentent respectés.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce que les bonnes questions aident les gens à faire ?",
+      answer:
+        "Elles aident les gens à penser clairement et à tirer leurs propres conclusions.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi présenter les idées comme des options ?",
+      answer:
+        "Parce que les options paraissent plus légères et invitent à la collaboration.",
+    },
+    {
+      id: 4,
+      question: "Que signifie SBI ?",
+      answer: "Situation, Comportement, Impact.",
+    },
+    {
+      id: 5,
+      question: "Qu'est-ce qui rend un retour juste ?",
+      answer: "Des faits précis, un impact clair et aucun reproche.",
+    },
+  ],
 };

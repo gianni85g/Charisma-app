@@ -1533,4 +1533,51 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  29: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui crée généralement plus de résistance ?",
+      options: ["La curiosité", "Le respect", "La pression", "Les questions"],
+      correctAnswer: 2,
+    },
+    {
+      id: 2,
+      question: "Quel est le but d'une bonne question qui guide ?",
+      options: [
+        "Faire sentir à l'autre personne qu'elle a tort",
+        "Aider l'autre personne à penser clairement",
+        "Terminer la conversation rapidement",
+        "Prouver que ton idée est meilleure",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Comment devrais-tu présenter une suggestion ?",
+      options: [
+        "Comme un ordre",
+        "Comme la seule réponse",
+        "Comme une option",
+        "Comme une critique",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Quelle est la première partie du retour SBI ?",
+      options: ["L'impact", "La situation", "L'intention", "La solution"],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "L'influence respectueuse signifie :",
+      options: [
+        "Guider sans force",
+        "Éviter le retour",
+        "Parler le plus",
+        "Contrôler les gens",
+      ],
+      correctAnswer: 0,
+    },
+  ],
 };
