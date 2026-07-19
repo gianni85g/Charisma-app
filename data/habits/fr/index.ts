@@ -199,4 +199,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Connection",
     },
   ],
+  16: [
+    {
+      id: "day16_cpr_in_action",
+      title: "Clarté en 3 lignes",
+      description:
+        "Dans 2 conversations, dis ton point en 3 lignes : situation, souci, étape suivante.",
+      reflectivePrompt: "Ai-je dit le point clairement en 3 lignes ?",
+      durationDays: 5,
+      day: 16,
+      category: "Clarity",
+    },
+  ],
 };

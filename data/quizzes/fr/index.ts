@@ -813,4 +813,56 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  16: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui aide les gens à suivre ton message plus vite ?",
+      options: [
+        "Plus de contexte",
+        "Une structure claire",
+        "Des explications plus longues",
+        "Plus de détails d'abord",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui devrait venir en premier ?",
+      options: [
+        "Des détails en plus",
+        "Le point principal",
+        "Une longue histoire",
+        "Une excuse",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi devrais-tu éliminer le superflu ?",
+      options: [
+        "Pour paraître formel",
+        "Pour rendre ton point plus facile à suivre",
+        "Pour parler plus longtemps",
+        "Pour éviter la structure",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qui peut aider dans un compte rendu écrit ?",
+      options: [
+        "Mettre le message clé en premier",
+        "Cacher le point à la fin",
+        "Ajouter plus de contexte d'abord",
+        "Utiliser des phrases plus longues",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 5,
+      question: "Une parole claire et efficace paraît :",
+      options: ["Confuse", "Indirecte", "Facile à suivre", "Très technique"],
+      correctAnswer: 2,
+    },
+  ],
 };

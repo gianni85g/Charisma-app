@@ -438,4 +438,31 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Parce qu'elle aide les gens à se sentir en sécurité et connectés.",
     },
   ],
+  16: [
+    {
+      id: 1,
+      question: "Pourquoi une structure claire aide-t-elle ?",
+      answer: "Elle rend ton message plus facile à suivre.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui vient après le contexte ?",
+      answer: "Le problème.",
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qui devrait venir après le problème ?",
+      answer: "L'étape suivante ou la recommandation.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi éliminer le superflu ?",
+      answer: "Ça t'aide à aller au but plus vite.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi mettre le point principal en premier à l'écrit ?",
+      answer: "Ça rend le message plus facile à parcourir et à comprendre.",
+    },
+  ],
 };
