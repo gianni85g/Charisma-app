@@ -18,6 +18,7 @@ import { day16 } from "./day16";
 import { day17 } from "./day17";
 import { day18 } from "./day18";
 import { day19 } from "./day19";
+import { day20 } from "./day20";
 
 /*
   French lesson overrides, keyed by day. Partial by design: any day NOT present
@@ -46,4 +47,5 @@ export const LESSONS_FR: Partial<Record<number, Lesson>> = {
   17: day17,
   18: day18,
   19: day19,
+  20: day20,
 };

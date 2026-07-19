@@ -250,4 +250,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Clarity",
     },
   ],
+  20: [
+    {
+      id: "day20_combine_skills",
+      title: "Un point fort + un point faible",
+      description:
+        "Dans 1 conversation, utilise une compétence forte et ajoute une compétence plus faible (pause, geste ou structure claire).",
+      durationDays: 5,
+      day: 20,
+      reflectivePrompt:
+        "Ai-je ajouté une compétence plus faible tout en restant clair et naturel ?",
+      category: "Practice",
+    },
+  ],
 };

@@ -547,4 +547,32 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Une direction claire sans force.",
     },
   ],
+  20: [
+    {
+      id: 1,
+      question: "Pourquoi faire le point sur tes compétences ?",
+      answer: "Pour voir ce qui est solide et ce qui doit être travaillé.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi combiner un point fort avec un point faible ?",
+      answer: "Une compétence forte aide à soutenir une plus faible.",
+    },
+    {
+      id: 3,
+      question: "Que devrais-tu faire d'abord face à l'opposition ?",
+      answer: "Faire une pause.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi choisir une seule compétence à travailler ?",
+      answer: "Pour progresser plus vite sans surcharge.",
+    },
+    {
+      id: 5,
+      question: "Qu'est-ce que l'intégration ?",
+      answer:
+        "Utiliser plusieurs compétences ensemble dans de vraies situations.",
+    },
+  ],
 };

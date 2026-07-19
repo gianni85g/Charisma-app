@@ -1027,4 +1027,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  20: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui t'aide à progresser plus vite ?",
+      options: [
+        "Tout utiliser à la fois",
+        "Connaître tes points forts et tes points faibles",
+        "Ignorer les points faibles",
+        "Ne pratiquer que la théorie",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Quelle est une bonne stratégie d'intégration ?",
+      options: [
+        "N'utiliser que des compétences faibles",
+        "Utiliser une compétence forte et une faible",
+        "Éviter les conversations",
+        "Utiliser toutes les compétences à la fois",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Que devrais-tu faire d'abord face à l'opposition ?",
+      options: [
+        "Interrompre",
+        "Parler plus vite",
+        "Faire une pause",
+        "Changer de sujet",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Pourquoi choisir une seule compétence à travailler ?",
+      options: [
+        "Pour éviter l'effort",
+        "Pour améliorer une chose clairement",
+        "Pour mieux sonner instantanément",
+        "Pour simplifier la réflexion",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "L'expression intégrée signifie :",
+      options: [
+        "Bien utiliser une seule compétence",
+        "Utiliser plusieurs compétences ensemble",
+        "Parler plus fort",
+        "Parler plus longtemps",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };
