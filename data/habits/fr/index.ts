@@ -276,4 +276,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Listening",
     },
   ],
+  22: [
+    {
+      id: "day22_notice_mismatch",
+      title: "Remarque un décalage",
+      description:
+        "Dans 1 conversation, remarque un décalage entre les mots, le ton ou le corps avant de répondre.",
+      durationDays: 5,
+      day: 22,
+      reflectivePrompt: "Qu'ai-je remarqué au-delà des mots ?",
+      category: "Listening",
+    },
+  ],
 };

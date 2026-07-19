@@ -604,4 +604,32 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Ça montre de la patience et aide la conversation à aller plus loin.",
     },
   ],
+  22: [
+    {
+      id: 1,
+      question: "Quelles sont les trois couches à remarquer ?",
+      answer: "Les mots, le ton et le corps.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce que la température sociale ?",
+      answer:
+        "Le ton émotionnel de la pièce, comme chaleureux, neutre ou tendu.",
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qu'un décalage ?",
+      answer: "Quand les mots et les signaux ne s'accordent pas.",
+    },
+    {
+      id: 4,
+      question: "Comment devrais-tu répondre au sous-texte ?",
+      answer: "Avec douceur, sans pression.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi les signaux sociaux comptent-ils ?",
+      answer: "Ils t'aident à remarquer ce qui se passe vraiment.",
+    },
+  ],
 };

@@ -1141,4 +1141,62 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  22: [
+    {
+      id: 1,
+      question: "Que devrais-tu remarquer en plus des mots ?",
+      options: [
+        "Seulement les faits",
+        "Le ton et le corps",
+        "Seulement le contact visuel",
+        "Seulement le silence",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question:
+        "Qu'est-ce qui peut t'aider à entrer dans une pièce plus en douceur ?",
+      options: [
+        "Parler en premier",
+        "Lire le ton émotionnel de la pièce",
+        "Parler plus fort",
+        "Ignorer l'ambiance",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qu'un décalage ?",
+      options: [
+        "Un accord clair",
+        "Des mots et des signaux qui ne s'accordent pas",
+        "Une longue pause",
+        "Une opinion forte",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Comment devrais-tu répondre quand tu remarques une tension ?",
+      options: [
+        "Insister davantage",
+        "L'ignorer",
+        "Répondre avec douceur",
+        "Changer de sujet rapidement",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Lire les signaux sociaux t'aide à :",
+      options: [
+        "Suranalyser les gens",
+        "Remarquer ce qui est vraiment là",
+        "Contrôler la pièce",
+        "Éviter d'écouter",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };
