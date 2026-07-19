@@ -1199,4 +1199,52 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  23: [
+    {
+      id: 1,
+      question: "Quelle est la meilleure façon de commencer à refléter ?",
+      options: [
+        "Tout copier",
+        "S'aligner sur un petit signal",
+        "Changer tout ton style",
+        "Parler davantage",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Pourquoi le miroir doit-il rester subtil ?",
+      options: [
+        "Pour semer la confusion",
+        "Parce que trop de copie paraît faux",
+        "Pour éviter le lien",
+        "Pour rester silencieux",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question:
+        "Qu'est-ce qui vient en premier dans « rejoindre, puis guider » ?",
+      options: ["Guider", "S'aligner", "La pause", "Expliquer"],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Que devrais-tu faire si tu ne te sens plus toi-même ?",
+      options: [
+        "Refléter davantage",
+        "Revenir plus près de ta base",
+        "Parler plus vite",
+        "Changer de sujet",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Le miroir naturel aide les gens à se sentir :",
+      options: ["Sous pression", "Confus", "Plus à l'aise", "Jugés"],
+      correctAnswer: 2,
+    },
+  ],
 };

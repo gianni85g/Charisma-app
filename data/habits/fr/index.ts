@@ -288,4 +288,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Listening",
     },
   ],
+  23: [
+    {
+      id: "day23_one_small_match",
+      title: "Aligne-toi sur un signal",
+      description:
+        "Dans 1 conversation, aligne-toi sur un signal corporel (posture ou inclinaison) ou un signal vocal (rythme ou ton).",
+      reflectivePrompt: "Sur quoi me suis-je aligné ? Était-ce naturel ?",
+      durationDays: 5,
+      day: 23,
+      category: "Listening",
+    },
+  ],
 };

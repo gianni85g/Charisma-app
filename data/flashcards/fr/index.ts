@@ -632,4 +632,32 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Ils t'aident à remarquer ce qui se passe vraiment.",
     },
   ],
+  23: [
+    {
+      id: 1,
+      question: "Que devrais-tu refléter en premier ?",
+      answer: "Un petit signal corporel ou vocal.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi le miroir doit-il rester subtil ?",
+      answer: "Trop de copie paraît faux.",
+    },
+    {
+      id: 3,
+      question: "Que signifie « rejoindre, puis guider » ?",
+      answer:
+        "Rejoindre d'abord l'énergie de l'autre, puis la guider en douceur.",
+    },
+    {
+      id: 4,
+      question: "Que devrais-tu faire si le miroir paraît faux ?",
+      answer: "Revenir plus près de ta base naturelle.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi le miroir naturel aide-t-il ?",
+      answer: "Il aide les gens à se sentir plus à l'aise.",
+    },
+  ],
 };
