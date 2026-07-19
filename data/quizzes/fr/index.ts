@@ -1419,4 +1419,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  27: [
+    {
+      id: 1,
+      question: "Que devrais-tu faire d'abord quand quelqu'un t'interrompt ?",
+      options: [
+        "Parler plus fort tout de suite",
+        "Arrêter complètement de parler",
+        "Utiliser une phrase de maintien calme",
+        "L'ignorer et continuer plus vite",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 2,
+      question: "Quel est le but du maintien non verbal ?",
+      options: [
+        "Paraître dominant",
+        "Soutenir ta limite calmement",
+        "Gêner l'autre personne",
+        "Éviter de parler",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi dire quand tu reviendras vers la personne ?",
+      options: [
+        "Pour terminer la conversation",
+        "Pour lui donner l'impression d'être ignorée",
+        "Pour réduire la mise sur la défensive",
+        "Pour changer de sujet",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qu'une bonne règle de groupe dans une discussion ?",
+      options: [
+        "Seule la personne la plus forte parle",
+        "Chacun peut finir avant que les autres répondent",
+        "Les interruptions sont normales",
+        "Parler le plus vite possible",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Bien gérer les interruptions signifie :",
+      options: [
+        "Dominer l'autre personne",
+        "Devenir sec rapidement",
+        "Rester calme, clair et respectueux",
+        "Éviter les conversations difficiles",
+      ],
+      correctAnswer: 2,
+    },
+  ],
 };

@@ -745,4 +745,36 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Il aide la pièce à se concentrer et rend tes mots plus ancrés.",
     },
   ],
+  27: [
+    {
+      id: 1,
+      question: "Qu'est-ce qu'un maintien verbal ?",
+      answer:
+        "Une courte phrase calme qui t'aide à finir ton point avant que l'autre personne parle.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi utiliser un maintien non verbal ?",
+      answer: "Il aide ton corps à soutenir la limite sans paraître agressif.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi répéter la promesse ?",
+      answer:
+        "Ça montre à l'autre personne qu'elle sera entendue, ce qui réduit la tension.",
+    },
+    {
+      id: 4,
+      question:
+        "Qu'est-ce qui rend efficace une réponse calme à une interruption ?",
+      answer:
+        "Un ton posé, une limite claire et rendre la parole avec respect.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi poser une règle de groupe ?",
+      answer:
+        "Elle protège l'espace de parole de tous et améliore toute la conversation.",
+    },
+  ],
 };

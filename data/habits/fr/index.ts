@@ -336,4 +336,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Connection",
     },
   ],
+  27: [
+    {
+      id: "day27_finish_then_return",
+      title: "Finis puis rends la parole",
+      description:
+        "Dans 1 conversation, si on t'interrompt, dis « laisse-moi finir » et termine calmement ton point, puis rends la parole.",
+      reflectivePrompt: "Ai-je gardé ma place sans paraître tendu ?",
+      durationDays: 6,
+      day: 27,
+      category: "Connection",
+    },
+  ],
 };
