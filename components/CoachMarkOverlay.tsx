@@ -59,6 +59,9 @@ export interface CoachMarkOverlayProps {
   highlightPadding?: number;
   /** Corner radius of the highlight ring (default BorderRadius.medium). */
   highlightRadius?: number;
+  /** Label for the last step's primary button (default "Done"). Set to "Next"
+   *  when the final step hands off to another tour rather than ending. */
+  doneLabel?: string;
 }
 
 const DIM_COLOR = "#0000008C"; // ~55% black — light enough to keep context visible
@@ -90,6 +93,7 @@ export function CoachMarkOverlay({
   onDone,
   highlightPadding = 8,
   highlightRadius = BorderRadius.medium,
+  doneLabel,
 }: CoachMarkOverlayProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
@@ -336,7 +340,9 @@ export function CoachMarkOverlay({
                   style={[styles.nextBtn, { backgroundColor: accent }]}
                 >
                   <ThemedText style={styles.nextLabel}>
-                    {isLast ? t("common.done") : t("common.next")}
+                    {isLast
+                      ? (doneLabel ?? t("common.done"))
+                      : t("common.next")}
                   </ThemedText>
                 </Pressable>
               </View>

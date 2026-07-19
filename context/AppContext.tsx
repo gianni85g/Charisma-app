@@ -184,6 +184,13 @@ interface AppContextType {
   requestTourReplay: () => void;
   clearTourReplay: () => void;
 
+  // Transient (session-only) request to run the in-Profile mini-tour (avatar /
+  // name → language). Set when the Home tour hands off at its Profile step,
+  // consumed by ProfileScreen once that tab is focused.
+  profileTourRequested: boolean;
+  requestProfileTour: () => void;
+  clearProfileTour: () => void;
+
   resetProgress: () => void;
 
   // Charisma Tools "new tool" signal (§11). Ids of tools unlocked but not yet
@@ -241,6 +248,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tourSeen, setTourSeen] = useState<boolean | null>(null);
   // Transient: a request (e.g. from the How it works guide) to replay the tour.
   const [tourReplayRequested, setTourReplayRequested] = useState(false);
+  // Transient: the Home tour asks the Profile tab to run its own mini-tour.
+  const [profileTourRequested, setProfileTourRequested] = useState(false);
   // Ids of tools unlocked but not yet seen in the Toolkit screen (§11 badge).
   const [unseenToolIds, setUnseenToolIds] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -661,6 +670,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const requestTourReplay = () => setTourReplayRequested(true);
   const clearTourReplay = () => setTourReplayRequested(false);
 
+  const requestProfileTour = () => setProfileTourRequested(true);
+  const clearProfileTour = () => setProfileTourRequested(false);
+
   // Lessons resolve to the active language, falling back to English per lesson
   // for any day a language hasn't translated yet.
   const lessons = useMemo(() => resolveLessons(language), [language]);
@@ -845,6 +857,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         tourReplayRequested,
         requestTourReplay,
         clearTourReplay,
+        profileTourRequested,
+        requestProfileTour,
+        clearProfileTour,
         resetProgress,
         unseenToolIds,
         noteToolUnlocked,

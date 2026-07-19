@@ -244,9 +244,14 @@ export const fr: StringTable = {
   "tour.progress.title": "Progrès",
   "tour.progress.message":
     "Suis ton parcours de 30 jours et observe ta progression.",
-  "tour.profile.title": "Profil",
-  "tour.profile.message":
-    "Crée ton avatar et définis un rappel quotidien pour que la pratique devienne une habitude.",
+  "tour.profile.title": "Ton profil",
+  "tour.profile.message": "Ton espace pour personnaliser l'app — allons-y.",
+  "tour.profileIdentity.title": "Personnalise-le",
+  "tour.profileIdentity.message":
+    "Touche ton avatar pour le changer et choisis le nom qui t'accueillera.",
+  "tour.language.title": "Choisis ta langue",
+  "tour.language.message":
+    "Passe l'app en anglais, italien ou français quand tu veux.",
   "tour.skipA11y": "Passer la visite",
   "tour.prevA11y": "Étape précédente",
   "tour.nextA11y": "Étape suivante",

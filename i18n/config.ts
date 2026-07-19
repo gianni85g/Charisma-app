@@ -19,12 +19,14 @@ export interface LanguageOption {
 }
 
 // Display order in the Language picker. English first — it is the key set every
-// other table falls back to.
+// other table falls back to. Spanish (es) is intentionally omitted from the
+// picker for now (its content is still an EN-fallback stub); the `Language`
+// type, `isLanguage`, and the es data folders stay in place so it can be
+// re-added here once its copy lands — just restore the `es` row.
 export const LANGUAGES: LanguageOption[] = [
   { code: "en", label: "English", flag: "🇬🇧" },
   { code: "it", label: "Italiano", flag: "🇮🇹" },
   { code: "fr", label: "Français", flag: "🇫🇷" },
-  { code: "es", label: "Español", flag: "🇪🇸" },
 ];
 
 export const DEFAULT_LANGUAGE: Language = "en";

@@ -262,9 +262,15 @@ export const en = {
   "tour.toolkit.message": "Tools you unlock stay here. Open them anytime.",
   "tour.progress.title": "Progress",
   "tour.progress.message": "Track your 30-day journey and see your growth.",
-  "tour.profile.title": "Profile",
+  "tour.profile.title": "Your Profile",
   "tour.profile.message":
-    "Create your avatar and set a daily reminder so practice becomes a habit.",
+    "Your space to personalize the app — let's take a look.",
+  "tour.profileIdentity.title": "Make it yours",
+  "tour.profileIdentity.message":
+    "Tap your avatar to change it, and set the name you'll be greeted by.",
+  "tour.language.title": "Choose your language",
+  "tour.language.message":
+    "Switch the app between English, Italian, and French anytime.",
   "tour.skipA11y": "Skip the tour",
   "tour.prevA11y": "Previous step",
   "tour.nextA11y": "Next step",

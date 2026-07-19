@@ -125,6 +125,7 @@ export default function HomeScreen() {
     markTourSeen,
     tourReplayRequested,
     clearTourReplay,
+    requestProfileTour,
   } = useApp();
   const { theme, isDark } = useTheme();
   const { language } = useLanguage();
@@ -358,6 +359,19 @@ export default function HomeScreen() {
     setTourActive(false);
     setTourRect(null);
     markTourSeen();
+  };
+  // The final Home step highlights the Profile tab; finishing it hands off into
+  // the in-Profile mini-tour (avatar/name → language) rather than ending. Mark
+  // the Home tour seen so it never auto-runs again, then switch tabs and arm the
+  // Profile tour, which ProfileScreen picks up once it is focused.
+  const finishTourToProfile = () => {
+    setTourActive(false);
+    setTourRect(null);
+    markTourSeen();
+    requestProfileTour();
+    navigation
+      .getParent<BottomTabNavigationProp<MainTabParamList>>()
+      ?.navigate("ProfileTab");
   };
   const tourNext = () =>
     setTourStep((s) => Math.min(s + 1, TOUR_STEPS.length - 1));
@@ -705,7 +719,8 @@ export default function HomeScreen() {
         onNext={tourNext}
         onBack={tourBack}
         onSkip={endTour}
-        onDone={endTour}
+        onDone={finishTourToProfile}
+        doneLabel={t("common.next")}
       />
     </>
   );
