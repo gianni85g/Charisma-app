@@ -160,4 +160,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Voice",
     },
   ],
+  13: [
+    {
+      id: "day13_visual_clarity",
+      title: "Boucle de gestes clairs",
+      description:
+        "Dans 2 conversations, fais un geste de comptage, d'ouverture ou de détail pour une idée, puis reviens à l'immobilité.",
+      reflectivePrompt:
+        "Mon geste correspondait-il au sens ? Me suis-je arrêté de bouger après le point ?",
+      durationDays: 5,
+      day: 13,
+      category: "Body",
+    },
+  ],
 };

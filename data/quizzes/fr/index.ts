@@ -644,4 +644,62 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  13: [
+    {
+      id: 1,
+      question: "Où la plupart des gestes devraient-ils rester ?",
+      options: [
+        "Au-dessus des épaules",
+        "Dans l'espace de la taille à la poitrine",
+        "Derrière le dos",
+        "À n'importe quelle hauteur",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question:
+        "Que peuvent faire paraître des paumes ouvertes à ton message ?",
+      options: [
+        "Plus doux et plus digne de confiance",
+        "Plus rapide et plus fort",
+        "Plus secret",
+        "Plus agressif",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 3,
+      question: "Quel geste convient le mieux à une liste ?",
+      options: [
+        "Pointer brusquement",
+        "Croiser les bras",
+        "Compter sur ses doigts",
+        "Les mains derrière le dos",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Que devrais-tu faire après un geste ?",
+      options: [
+        "Continuer à bouger tes mains",
+        "Lever tes mains plus haut",
+        "Revenir à une position de repos calme",
+        "Cacher tes mains",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Un bon langage corporel aide ton message à paraître :",
+      options: [
+        "Plus clair et plus facile à croire",
+        "Plus confus",
+        "Plus précipité",
+        "Moins important",
+      ],
+      correctAnswer: 0,
+    },
+  ],
 };

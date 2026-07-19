@@ -351,4 +351,35 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Il te donne, à toi et à l'auditeur, plus de temps.",
     },
   ],
+  13: [
+    {
+      id: 1,
+      question: "Pourquoi garder les gestes petits ?",
+      answer:
+        "Des gestes plus petits sont plus faciles à maîtriser et créent moins de bruit visuel.",
+    },
+    {
+      id: 2,
+      question: "Que montrent des paumes ouvertes ?",
+      answer:
+        "Elles montrent de l'ouverture et peuvent rendre ton message plus digne de confiance.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi un geste doit-il correspondre au message ?",
+      answer: "Ça rend l'idée plus facile à comprendre.",
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qu'une position de repos calme ?",
+      answer:
+        "Une position naturelle des mains à laquelle tu reviens quand tu ne fais pas de gestes.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi le langage corporel compte-t-il ?",
+      answer:
+        "Il aide les gens à faire confiance à ton message et à le comprendre.",
+    },
+  ],
 };
