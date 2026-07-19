@@ -535,4 +535,56 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  11: [
+    {
+      id: 1,
+      question: "Parler plus doucement sur un point important peut :",
+      options: [
+        "Affaiblir le message",
+        "Faire écouter les gens plus attentivement",
+        "Te faire sonner plus rapide",
+        "Supprimer l'émotion",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Si ta voix ne change pas, elle peut sonner :",
+      options: ["Chaleureuse", "Calme", "Plate", "Claire"],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "Un rythme court sonne souvent :",
+      options: [
+        "Clair et fort",
+        "Doux et silencieux",
+        "Long et lent",
+        "Plat et faible",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 4,
+      question: "Que devrais-tu faire d'un mot important ?",
+      options: [
+        "L'ignorer",
+        "Le dire plus vite",
+        "Le faire ressortir",
+        "Le supprimer",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "La variété vocale aide ta voix à sonner :",
+      options: [
+        "Plus claire et plus vivante",
+        "Plus confuse",
+        "Plus silencieuse",
+        "Plus précipitée",
+      ],
+      correctAnswer: 0,
+    },
+  ],
 };

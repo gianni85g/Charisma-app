@@ -296,4 +296,32 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Pour progresser plus vite sans surcharge.",
     },
   ],
+  11: [
+    {
+      id: 1,
+      question: "Pourquoi parler plus doucement sur les mots importants ?",
+      answer: "Ça peut faire écouter les gens plus attentivement.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi changer de ton sur les mots clés ?",
+      answer: "Ça aide ta voix à sonner moins plate et plus naturelle.",
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qu'un rythme court et fluide ?",
+      answer:
+        "Un rythme court sonne clair et fort. Un rythme fluide sonne facile et naturel.",
+    },
+    {
+      id: 4,
+      question: "Que signifie accentuer un mot ?",
+      answer: "Ça signifie faire ressortir un mot important.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi utiliser la variété vocale ?",
+      answer: "Ça rend ta voix plus claire et plus intéressante.",
+    },
+  ],
 };

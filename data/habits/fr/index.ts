@@ -136,4 +136,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Calm",
     },
   ],
+  11: [
+    {
+      id: "day11_voice_variety",
+      title: "Entraîne la variété vocale",
+      description:
+        "Dans 2 conversations, utilise un changement de voix : plus doux, plus lent ou accentue un mot.",
+      reflectivePrompt: "Ma voix a-t-elle sonné plus claire et plus vivante ?",
+      durationDays: 5,
+      day: 11,
+      category: "Voice",
+    },
+  ],
 };
