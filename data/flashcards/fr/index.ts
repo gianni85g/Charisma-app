@@ -465,4 +465,31 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Ça rend le message plus facile à parcourir et à comprendre.",
     },
   ],
+  17: [
+    {
+      id: 1,
+      question: "Quelles sont les 4 parties de l'histoire ?",
+      answer: "Situation, difficulté, solution, réussite.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi commencer là où ça devient intéressant ?",
+      answer: "Ça donne aux gens envie d'entendre la suite.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi utiliser un seul résultat clair ?",
+      answer: "Ça rend l'histoire plus réelle et plus crédible.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi utiliser « mais » et « donc » ?",
+      answer: "Ils font avancer l'histoire.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi garder les histoires courtes ?",
+      answer: "Ça aide les gens à suivre le point.",
+    },
+  ],
 };

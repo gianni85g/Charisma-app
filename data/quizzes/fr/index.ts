@@ -865,4 +865,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  17: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui aide une histoire à rester facile à suivre ?",
+      options: [
+        "Plus de contexte",
+        "Une structure courte et claire",
+        "Plus de détails secondaires",
+        "Parler plus longtemps",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui devrait venir après la difficulté ?",
+      options: [
+        "Une introduction plus longue",
+        "La solution",
+        "Un deuxième problème",
+        "Plus de détails",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi commencer par la curiosité ?",
+      options: [
+        "Pour semer la confusion",
+        "Pour leur donner envie d'entendre la suite",
+        "Pour paraître dramatique",
+        "Pour éviter le point",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "À quoi sert un seul résultat clair ?",
+      options: [
+        "Rend l'histoire plus longue",
+        "Rend l'histoire plus crédible",
+        "Supprime le point",
+        "Ajoute de la confusion",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Qu'ajoutent « mais » et « donc » ?",
+      options: [
+        "Des détails en plus",
+        "Du mouvement",
+        "De la confusion",
+        "Un ton formel",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };

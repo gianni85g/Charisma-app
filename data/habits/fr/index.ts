@@ -211,4 +211,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Clarity",
     },
   ],
+  17: [
+    {
+      id: "day17_short_story",
+      title: "Histoire en 4 parties",
+      description:
+        "Dans 1 conversation, raconte une courte histoire en utilisant : ce qui s'est passé, la difficulté, ce que tu as fait et le résultat.",
+      reflectivePrompt:
+        "Ai-je utilisé les 4 parties et l'ai-je gardée courte ?",
+      durationDays: 5,
+      day: 17,
+      category: "Clarity",
+    },
+  ],
 };
