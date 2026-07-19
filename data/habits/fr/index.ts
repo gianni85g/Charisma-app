@@ -186,4 +186,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Listening",
     },
   ],
+  15: [
+    {
+      id: "day15_measured_vulnerability",
+      title: "Une phrase honnête",
+      description:
+        "Aujourd'hui, partage une phrase honnête sur toi (une émotion, un défi ou un effort), puis pose une question en retour.",
+      reflectivePrompt:
+        "L'ai-je gardée brève et ai-je ramené l'attention sur l'autre personne ?",
+      durationDays: 5,
+      day: 15,
+      category: "Connection",
+    },
+  ],
 };

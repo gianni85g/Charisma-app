@@ -409,4 +409,33 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Elle rend la conversation plus facile et plus naturelle.",
     },
   ],
+  15: [
+    {
+      id: 1,
+      question: "Qu'est-ce qu'une honnêteté simple ?",
+      answer: "Partager quelque chose de vrai de façon calme et brève.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi le partage doit-il correspondre à la relation ?",
+      answer: "Parce que la confiance se construit par étapes.",
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qui rend une histoire ancrée ?",
+      answer: "Dire ce qui s'est passé et ce que tu as fait.",
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce que la vérification anti-trop-partage ?",
+      answer: "Une courte pause pour te demander pourquoi tu veux le partager.",
+    },
+    {
+      id: 5,
+      question:
+        "Pourquoi une petite honnêteté peut-elle construire la confiance ?",
+      answer:
+        "Parce qu'elle aide les gens à se sentir en sécurité et connectés.",
+    },
+  ],
 };

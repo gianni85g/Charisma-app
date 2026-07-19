@@ -755,4 +755,62 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  15: [
+    {
+      id: 1,
+      question: "Quel type d'honnêteté convient le mieux à cette leçon ?",
+      options: [
+        "Un trop-partage lourd",
+        "Une honnêteté calme et simple",
+        "Ne rien dire de personnel",
+        "Essayer d'impressionner",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Pourquoi adapter le niveau de partage ?",
+      options: [
+        "Pour contrôler les gens",
+        "Parce que la confiance se construit par étapes",
+        "Pour paraître profond",
+        "Pour éviter l'honnêteté",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qui rend une histoire personnelle équilibrée ?",
+      options: [
+        "Ne parler que du problème",
+        "Parler du problème et de ce que tu as fait",
+        "La rendre dramatique",
+        "La rendre très longue",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question:
+        "Que devrais-tu faire avant de partager quelque chose de personnel ?",
+      options: [
+        "Parler plus vite",
+        "Faire une pause et vérifier pourquoi",
+        "Tout dire",
+        "Changer de sujet",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Une petite honnêteté peut aider les gens à se sentir :",
+      options: [
+        "Sous pression",
+        "Jugés",
+        "Plus en sécurité et plus connectés",
+        "Confus",
+      ],
+      correctAnswer: 2,
+    },
+  ],
 };
