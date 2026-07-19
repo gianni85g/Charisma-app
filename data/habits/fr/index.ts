@@ -224,4 +224,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Clarity",
     },
   ],
+  18: [
+    {
+      id: "day18_specific_language",
+      title: "Précis + étape suivante",
+      description:
+        "Dans 2 conversations, remplace une formulation vague par un détail précis et termine par une étape suivante claire.",
+      reflectivePrompt:
+        "Ai-je remplacé quelque chose de vague et rendu la prochaine action claire ?",
+      durationDays: 5,
+      day: 18,
+      category: "Clarity",
+    },
+  ],
 };

@@ -922,4 +922,56 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  18: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui rend un message plus facile à croire ?",
+      options: [
+        "Un langage vague",
+        "Un langage précis",
+        "De longues explications",
+        "De grandes affirmations",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui devrait venir après la preuve ?",
+      options: [
+        "Une longue histoire",
+        "Le risque",
+        "Une blague",
+        "Des détails en plus",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi devrais-tu nommer le risque calmement ?",
+      options: [
+        "Pour créer du drame",
+        "Pour accuser les gens",
+        "Pour garder la conversation stable",
+        "Pour paraître formel",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qui rend une étape suivante claire ?",
+      options: [
+        "Dire l'action, qui et quand",
+        "Le dire vaguement",
+        "Le laisser ouvert",
+        "Ne mentionner que le problème",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 5,
+      question: "Une parole claire et crédible paraît :",
+      options: ["Abstraite", "Dramatique", "Ancrée et crédible", "Confuse"],
+      correctAnswer: 2,
+    },
+  ],
 };

@@ -492,4 +492,31 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Ça aide les gens à suivre le point.",
     },
   ],
+  18: [
+    {
+      id: 1,
+      question: "Pourquoi un langage précis aide-t-il ?",
+      answer: "Il rend ton message plus facile à imaginer et à croire.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui vient après la preuve ?",
+      answer: "Le risque.",
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qui devrait venir après le risque ?",
+      answer: "L'étape suivante.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi nommer le risque calmement ?",
+      answer: "Ça garde la conversation stable et crédible.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi rendre l'étape suivante claire ?",
+      answer: "Ça facilite l'action.",
+    },
+  ],
 };
