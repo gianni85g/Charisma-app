@@ -1247,4 +1247,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  24: [
+    {
+      id: 1,
+      question: "Où les émotions apparaissent-elles souvent en premier ?",
+      options: [
+        "Seulement dans les pensées",
+        "Dans le corps",
+        "Seulement dans ta voix",
+        "Chez les autres",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui peut aider à réduire un pic émotionnel ?",
+      options: [
+        "Une histoire plus dramatique",
+        "Une explication plus calme",
+        "Parler plus vite",
+        "Ignorer le ressenti",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi prendre du recul par rapport à l'émotion ?",
+      options: [
+        "Pour se déconnecter",
+        "Pour créer de l'espace",
+        "Pour éviter les gens",
+        "Pour supprimer le ressenti",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Que devrais-tu faire avant de supposer un sens ?",
+      options: [
+        "Réagir vite",
+        "Le vérifier",
+        "Rester silencieux pour toujours",
+        "Changer de sujet",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Une bonne maîtrise émotionnelle signifie :",
+      options: [
+        "Supprimer l'émotion",
+        "Ignorer l'émotion",
+        "Remarquer et répondre avec choix",
+        "Éviter le stress",
+      ],
+      correctAnswer: 2,
+    },
+  ],
 };

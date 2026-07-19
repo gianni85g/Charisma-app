@@ -300,4 +300,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Listening",
     },
   ],
+  24: [
+    {
+      id: "day24_catch_and_name",
+      title: "Attrape et nomme",
+      description:
+        "Dans 1 conversation, quand tu sens de la tension, fais une pause et nomme l'émotion en silence avant de parler.",
+      reflectivePrompt: "Nommer l'émotion a-t-il changé ta réaction ?",
+      durationDays: 5,
+      day: 24,
+      category: "Listening",
+    },
+  ],
 };

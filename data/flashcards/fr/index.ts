@@ -660,4 +660,33 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Il aide les gens à se sentir plus à l'aise.",
     },
   ],
+  24: [
+    {
+      id: 1,
+      question: "Pourquoi remarquer les émotions dans le corps d'abord ?",
+      answer:
+        "Parce que les émotions apparaissent souvent dans le corps avant que l'esprit réagisse.",
+    },
+    {
+      id: 2,
+      question: "Que fait le fait de changer l'histoire ?",
+      answer: "Cela aide à réduire la réaction émotionnelle.",
+    },
+    {
+      id: 3,
+      question: "À quoi sert de prendre du recul ?",
+      answer: "Cela crée de l'espace pour penser plus clairement.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi vérifier les suppositions ?",
+      answer:
+        "Pour éviter de réagir à une histoire qui n'est peut-être pas vraie.",
+    },
+    {
+      id: 5,
+      question: "Qu'est-ce qui crée la stabilité émotionnelle ?",
+      answer: "La conscience, l'espace et une réponse plus calme.",
+    },
+  ],
 };
