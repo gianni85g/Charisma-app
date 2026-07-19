@@ -111,4 +111,29 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Listening",
     },
   ],
+  9: [
+    {
+      id: "day9_match_one_cue",
+      title: "Entraîne le miroir",
+      description:
+        "Dans 2 conversations, entraîne le miroir naturel avec un petit signal.",
+      reflectivePrompt:
+        "La conversation a-t-elle paru plus facile et naturelle ?",
+      durationDays: 5,
+      day: 9,
+      category: "Listening",
+    },
+  ],
+  10: [
+    {
+      id: "day10_presence_ritual",
+      title: "Utilise ton rituel",
+      description:
+        "Avant un échange important, respire, détends-toi, concentre-toi et imagine ta première phrase.",
+      reflectivePrompt: "Mon rituel m'a-t-il aidé à me sentir plus calme ?",
+      durationDays: 5,
+      day: 10,
+      category: "Calm",
+    },
+  ],
 };

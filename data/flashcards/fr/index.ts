@@ -242,4 +242,58 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Elles gardent l'attention sur l'autre personne.",
     },
   ],
+  9: [
+    {
+      id: 1,
+      question: "Qu'est-ce que le miroir naturel ?",
+      answer: "C'est refléter doucement un petit signal chez l'autre personne.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi le miroir doit-il rester petit ?",
+      answer: "Parce que trop d'alignement paraît faux.",
+    },
+    {
+      id: 3,
+      question: "Que peux-tu refléter dans le langage corporel ?",
+      answer: "La posture, l'inclinaison ou l'angle de la tête.",
+    },
+    {
+      id: 4,
+      question: "Que peux-tu refléter dans la voix ?",
+      answer: "Le rythme, le ton ou l'énergie.",
+    },
+    {
+      id: 5,
+      question: "Quand le miroir fonctionne-t-il le mieux ?",
+      answer: "Quand il est différé, petit et naturel.",
+    },
+  ],
+  10: [
+    {
+      id: 1,
+      question: "Pourquoi faire le point sur tes compétences ?",
+      answer: "Pour voir ce qui est solide et ce qui doit être travaillé.",
+    },
+    {
+      id: 2,
+      question: "Quelles sont les 4 parties du rituel ?",
+      answer: "Souffle, relâche, focus, visualise.",
+    },
+    {
+      id: 3,
+      question: "Quand une compétence est-elle réelle ?",
+      answer: "Quand tu l'utilises dans de vraies situations.",
+    },
+    {
+      id: 4,
+      question: "À quoi sert un reset après l'échange ?",
+      answer: "Il t'aide à relâcher la tension restante.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi se concentrer sur une seule compétence ?",
+      answer: "Pour progresser plus vite sans surcharge.",
+    },
+  ],
 };

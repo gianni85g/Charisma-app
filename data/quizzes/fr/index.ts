@@ -441,4 +441,98 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  9: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui rend le miroir naturel ?",
+      options: [
+        "Tout copier tout de suite",
+        "Refléter un petit signal après un court délai",
+        "Utiliser des gestes plus grands",
+        "Parler davantage",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Que devrais-tu refléter en premier ?",
+      options: [
+        "Tout à la fois",
+        "Un petit signal corporel ou vocal",
+        "Seulement l'expression du visage",
+        "Seulement les gestes des mains",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Si le miroir paraît faux, tu devrais :",
+      options: [
+        "Refléter plus vite",
+        "Utiliser plus de signaux",
+        "Le garder plus petit",
+        "Te pencher plus près",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Que peut inclure le fait de refléter le style de voix ?",
+      options: [
+        "Le rythme ou le ton",
+        "Seulement le volume",
+        "Seulement le silence",
+        "Seulement la vitesse",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 5,
+      question: "Le miroir naturel aide les gens à se sentir :",
+      options: ["Sous pression", "Jugés", "Plus à l'aise", "Confus"],
+      correctAnswer: 2,
+    },
+  ],
+  10: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui t'aide à rester régulier ?",
+      options: ["Parler davantage", "Un rituel", "La vitesse", "L'assurance"],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Quelle est la première étape du rituel ?",
+      options: ["Le focus", "Le souffle", "Parler", "La pause"],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Comment sais-tu que ton rituel fonctionne ?",
+      options: [
+        "En y pensant",
+        "En l'utilisant dans de vraies situations",
+        "En le lisant",
+        "En regardant des vidéos",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce que le reset empêche ?",
+      options: ["L'assurance", "La tension restante", "De parler", "D'écouter"],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Pourquoi choisir une seule compétence à travailler ?",
+      options: [
+        "Pour faire plusieurs choses à la fois",
+        "Pour éviter de progresser",
+        "Pour progresser plus vite",
+        "Pour simplifier le code",
+      ],
+      correctAnswer: 2,
+    },
+  ],
 };
