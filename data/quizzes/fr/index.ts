@@ -1476,4 +1476,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  28: [
+    {
+      id: 1,
+      question: "Que devrais-tu faire avant d'exprimer ton désaccord ?",
+      options: [
+        "Les corriger immédiatement",
+        "Nommer d'abord ce qui est valable",
+        "Parler plus vite",
+        "Changer de sujet",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce que la méthode de l'homme d'acier t'aide à faire ?",
+      options: [
+        "Attaquer les idées faibles plus vite",
+        "Reformuler leur point de vue avec justesse",
+        "Éviter complètement le désaccord",
+        "Terminer la conversation",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi proposer un petit test ?",
+      options: [
+        "Pour retarder le problème",
+        "Pour prouver rapidement qu'ils ont tort",
+        "Pour passer de l'opinion à la preuve",
+        "Pour éviter de prendre une décision",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce que le fait d'inviter leur réponse produit ?",
+      options: [
+        "Ça crée une responsabilité partagée",
+        "Ça te fait paraître plus faible",
+        "Ça met fin à la discussion",
+        "Ça évite le désaccord",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 5,
+      question: "Un désaccord respectueux signifie :",
+      options: [
+        "Gagner par la force",
+        "Rester juste et clair",
+        "Ne jamais remettre en question les idées",
+        "Être d'accord avec tout",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };

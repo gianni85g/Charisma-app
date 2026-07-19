@@ -777,4 +777,36 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Elle protège l'espace de parole de tous et améliore toute la conversation.",
     },
   ],
+  28: [
+    {
+      id: 1,
+      question: "Pourquoi trouver le mérite d'abord ?",
+      answer:
+        "Parce que nommer ce qui est valable aide l'autre personne à se sentir comprise.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce que la méthode de l'homme d'acier ?",
+      answer:
+        "Elle consiste à reformuler le point de vue de l'autre personne avec justesse avant d'ajouter ta préoccupation.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi définir un petit test ?",
+      answer:
+        "Parce qu'un test fait passer la conversation de l'opinion à la preuve.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi inviter leur réponse ?",
+      answer:
+        "Parce que les gens soutiennent davantage les plans quand ils aident à les façonner.",
+    },
+    {
+      id: 5,
+      question: "Qu'est-ce qui rend un désaccord respectueux ?",
+      answer:
+        "Rester calme, juste, clair et concentré sur l'idée au lieu d'attaquer la personne.",
+    },
+  ],
 };

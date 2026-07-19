@@ -348,4 +348,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Connection",
     },
   ],
+  28: [
+    {
+      id: "day28_acknowledge_then_add",
+      title: "Désaccord juste",
+      description:
+        "Dans 1 désaccord, énonce leur point, puis ajoute ta préoccupation en 1 phrase.",
+      reflectivePrompt:
+        "Ai-je représenté leur point de vue avec justesse avant d'ajouter le mien ?",
+      durationDays: 6,
+      day: 28,
+      category: "Connection",
+    },
+  ],
 };
