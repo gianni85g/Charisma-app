@@ -575,4 +575,33 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Utiliser plusieurs compétences ensemble dans de vraies situations.",
     },
   ],
+  21: [
+    {
+      id: 1,
+      question: "Qu'est-ce que tu devrais écouter en plus des mots ?",
+      answer: "Le ton, le rythme, les pauses et la tension du visage.",
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qui vient en premier dans la boucle d'empathie ?",
+      answer: "Reformuler ce qu'ils ressentent ou veulent dire.",
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qui vient après la reformulation ?",
+      answer: "Une question ouverte.",
+    },
+    {
+      id: 4,
+      question: "Comment ton corps peut-il soutenir l'écoute ?",
+      answer:
+        "Avec un visage doux, un léger penchant, un petit hochement de tête et des encouragements calmes.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi faire une courte pause avant de répondre ?",
+      answer:
+        "Ça montre de la patience et aide la conversation à aller plus loin.",
+    },
+  ],
 };

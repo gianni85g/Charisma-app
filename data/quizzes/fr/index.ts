@@ -1084,4 +1084,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 1,
     },
   ],
+  21: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui peut t'aider à remarquer l'émotion ?",
+      options: [
+        "N'écouter que les faits",
+        "Observer le ton et le rythme",
+        "Parler plus vite",
+        "Donner des conseils rapidement",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Que devrais-tu faire après avoir reformulé ?",
+      options: [
+        "Changer de sujet",
+        "Poser une question ouverte",
+        "Donner des conseils",
+        "Raconter ton histoire",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Quel signal corporel peut soutenir l'écoute ?",
+      options: [
+        "Les bras croisés",
+        "Détourner souvent le regard",
+        "Un visage doux et un léger penchant",
+        "Des gestes rapides",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Pourquoi utiliser la pause de 2 secondes ?",
+      options: [
+        "Pour paraître formel",
+        "Pour approfondir la conversation",
+        "Pour terminer la conversation",
+        "Pour préparer des conseils",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "L'écoute empathique aide les gens à se sentir :",
+      options: [
+        "Pressés",
+        "Corrigés",
+        "Entendus et en sécurité",
+        "Sous pression",
+      ],
+      correctAnswer: 2,
+    },
+  ],
 };

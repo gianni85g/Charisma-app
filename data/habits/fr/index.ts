@@ -263,4 +263,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Practice",
     },
   ],
+  21: [
+    {
+      id: "day21_notice_emotion",
+      title: "Remarque l'émotion",
+      description:
+        "Dans 1 conversation, remarque une émotion et dis-la dans ta tête avant de répondre.",
+      durationDays: 5,
+      day: 21,
+      reflectivePrompt:
+        "Remarquer l'émotion a-t-il changé ma façon de répondre ?",
+      category: "Listening",
+    },
+  ],
 };
