@@ -519,4 +519,32 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Ça facilite l'action.",
     },
   ],
+  19: [
+    {
+      id: 1,
+      question: "Pourquoi nommer l'objectif tôt ?",
+      answer: "Ça aide le groupe à se concentrer.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi montrer le chemin ?",
+      answer: "Ça aide les gens à suivre la conversation plus facilement.",
+    },
+    {
+      id: 3,
+      question: "Que devrais-tu faire quand le groupe s'égare ?",
+      answer: "Le reconnaître brièvement, puis revenir à l'objectif principal.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi terminer par le résultat ?",
+      answer:
+        "Pour que les gens sachent ce qui a été décidé et ce qui se passe ensuite.",
+    },
+    {
+      id: 5,
+      question: "Qu'est-ce qui rend un leadership de groupe calme ?",
+      answer: "Une direction claire sans force.",
+    },
+  ],
 };

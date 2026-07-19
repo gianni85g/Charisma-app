@@ -237,4 +237,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Clarity",
     },
   ],
+  19: [
+    {
+      id: "day19_group_clarity",
+      title: "Objectif, chemin, résultat",
+      description:
+        "Dans 1 échange de groupe, dis l'objectif, les 2–3 parties et le résultat final clairement.",
+      reflectivePrompt:
+        "Ai-je donné au groupe un début, un chemin et une fin clairs ?",
+      durationDays: 5,
+      day: 19,
+      category: "Clarity",
+    },
+  ],
 };

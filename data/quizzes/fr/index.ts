@@ -974,4 +974,57 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  19: [
+    {
+      id: 1,
+      question:
+        "Que devrais-tu faire vers le début d'une conversation de groupe ?",
+      options: [
+        "Attendre et voir",
+        "Nommer l'objectif",
+        "Commencer par les détails",
+        "Laisser les gens deviner",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Pourquoi montrer le chemin ?",
+      options: [
+        "Pour paraître formel",
+        "Pour rendre la conversation plus facile à suivre",
+        "Pour parler plus longtemps",
+        "Pour contrôler les gens",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Que devrais-tu faire quand la conversation s'égare ?",
+      options: [
+        "L'ignorer",
+        "Interrompre brusquement",
+        "Ramener le groupe calmement",
+        "Changer de sujet",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Que devrait-il se passer à la fin ?",
+      options: [
+        "Un nouveau sujet",
+        "Un résultat clair",
+        "Plus de contexte",
+        "Une blague",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Une direction de groupe forte paraît :",
+      options: ["Autoritaire", "Confuse", "Calme et claire", "Passive"],
+      correctAnswer: 2,
+    },
+  ],
 };
