@@ -702,4 +702,57 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 0,
     },
   ],
+  14: [
+    {
+      id: 1,
+      question:
+        "Que devrais-tu faire après avoir entendu plusieurs fils possibles ?",
+      options: [
+        "Les utiliser tous",
+        "En choisir un et continuer là-dessus",
+        "Changer de sujet",
+        "Ne rien dire",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "À quoi sert de faire écho à un mot clé ?",
+      options: [
+        "Terminer la conversation",
+        "Faire dire plus à l'autre",
+        "Changer de sujet",
+        "Te faire paraître plus intelligent",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 3,
+      question: "Pourquoi partager brièvement ?",
+      options: [
+        "Pour monopoliser la conversation",
+        "Pour paraître impressionnant",
+        "Pour garder la conversation équilibrée",
+        "Pour éviter d'écouter",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qui peut aider à relancer un moment de calme ?",
+      options: [
+        "Une blague au hasard",
+        "Une observation simple",
+        "Parler plus vite",
+        "Ignorer le silence",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 5,
+      question: "Une bonne fluidité de conversation paraît :",
+      options: ["Forcée", "Lourde", "Facile et naturelle", "Très planifiée"],
+      correctAnswer: 2,
+    },
+  ],
 };

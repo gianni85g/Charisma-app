@@ -382,4 +382,31 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
         "Il aide les gens à faire confiance à ton message et à le comprendre.",
     },
   ],
+  14: [
+    {
+      id: 1,
+      question: "Qu'est-ce qu'un fil de conversation ?",
+      answer: "Une partie de ce que l'autre a dit que tu peux continuer.",
+    },
+    {
+      id: 2,
+      question: "À quoi sert l'écho ?",
+      answer: "Il aide l'autre à en dire plus.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi partager brièvement ?",
+      answer: "Ça garde la conversation équilibrée sans la centrer sur toi.",
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qui peut relancer une conversation qui retombe ?",
+      answer: "Une observation simple et une question légère.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi la fluidité compte-t-elle dans une conversation ?",
+      answer: "Elle rend la conversation plus facile et plus naturelle.",
+    },
+  ],
 };

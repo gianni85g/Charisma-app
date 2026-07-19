@@ -173,4 +173,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Body",
     },
   ],
+  14: [
+    {
+      id: "day14_follow_one_thread",
+      title: "Suis un seul fil",
+      description:
+        "Dans 2 conversations, choisis un mot, un sujet ou un détail qu'ils mentionnent et continue à partir de là.",
+      reflectivePrompt:
+        "La conversation a-t-elle paru plus facile et naturelle ?",
+      durationDays: 5,
+      day: 14,
+      category: "Listening",
+    },
+  ],
 };
