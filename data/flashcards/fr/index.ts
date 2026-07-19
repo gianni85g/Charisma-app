@@ -840,4 +840,38 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Des faits précis, un impact clair et aucun reproche.",
     },
   ],
+  30: [
+    {
+      id: 1,
+      question:
+        "Pourquoi faire le point sur tes progrès à la fin du parcours ?",
+      answer:
+        "Parce que voir ta progression t'aide à remarquer ce qui te paraît déjà plus naturel.",
+    },
+    {
+      id: 2,
+      question: "Pourquoi définir ton style de communication ?",
+      answer:
+        "Parce que nommer ton style rend plus facile de l'utiliser volontairement.",
+    },
+    {
+      id: 3,
+      question:
+        "Pourquoi utiliser la respiration et la posture avec tes mots de style ?",
+      answer:
+        "Parce que le corps apprend par la répétition et commence à s'accorder avec l'identité.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi choisir un seul objectif à long terme ?",
+      answer:
+        "Parce qu'un objectif clair est plus facile à continuer de pratiquer dans la vie quotidienne.",
+    },
+    {
+      id: 5,
+      question: "Qu'est-ce qui aide la pratique à devenir une partie de toi ?",
+      answer:
+        "Répéter les compétences qui te correspondent jusqu'à ce qu'elles paraissent naturelles.",
+    },
+  ],
 };

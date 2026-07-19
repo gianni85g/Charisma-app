@@ -374,4 +374,17 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Connection",
     },
   ],
+  30: [
+    {
+      id: "day30_one_skill_one_trigger",
+      title: "Une compétence, un moment",
+      description:
+        "Choisis 1 compétence et 1 moment (avant de parler, quand on t'interrompt) et utilise-la chaque fois que ça arrive aujourd'hui.",
+      reflectivePrompt:
+        "Ai-je utilisé ma compétence chaque fois que le moment est arrivé ?",
+      durationDays: 7,
+      day: 30,
+      category: "Practice",
+    },
+  ],
 };

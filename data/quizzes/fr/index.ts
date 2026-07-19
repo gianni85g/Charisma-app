@@ -1580,4 +1580,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 0,
     },
   ],
+  30: [
+    {
+      id: 1,
+      question: "Qu'est-ce qui t'aide à voir clairement ta progression ?",
+      options: [
+        "Ignorer le passé",
+        "Faire le point sur tes progrès",
+        "Changer tous tes objectifs",
+        "Recommencer à zéro",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "À quoi tes mots de style devraient-ils ressembler ?",
+      options: [
+        "Impressionnants",
+        "Complexes",
+        "Vrais et naturels",
+        "Différents de qui tu es",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "Que fait l'exercice d'intégration de la présence ?",
+      options: [
+        "Il te fait parler plus vite",
+        "Il aide ton corps à s'accorder avec ton style",
+        "Il remplace la pratique",
+        "Il évite la réflexion",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Quelle est la meilleure façon de continuer après le jour 30 ?",
+      options: [
+        "Travailler sur tout à la fois",
+        "Arrêter de pratiquer",
+        "Choisir une compétence et un déclencheur",
+        "Attendre de te sentir motivé",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Cette dernière leçon parle surtout de :",
+      options: [
+        "Apprendre une compétence entièrement nouvelle",
+        "Transformer le parcours en comportement quotidien",
+        "Recommencer le parcours",
+        "Te comparer aux autres",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };
