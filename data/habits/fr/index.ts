@@ -148,4 +148,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Voice",
     },
   ],
+  12: [
+    {
+      id: "day12_pause_practice",
+      title: "Entraîne les pauses",
+      description:
+        "Dans 3 conversations, utilise une micro-pause, une pause d'impact ou le silence à la place d'un mot de remplissage.",
+      reflectivePrompt: "Quelle pause a paru la plus naturelle aujourd'hui ?",
+      durationDays: 5,
+      day: 12,
+      category: "Voice",
+    },
+  ],
 };

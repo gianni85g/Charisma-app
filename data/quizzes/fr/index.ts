@@ -587,4 +587,61 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 0,
     },
   ],
+  12: [
+    {
+      id: 1,
+      question: "À quoi sert une micro-pause ?",
+      options: [
+        "Parler plus vite",
+        "Une parole plus lente et plus claire",
+        "Plus de volume",
+        "Des phrases plus longues",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Quand devrais-tu utiliser une pause d'impact ?",
+      options: [
+        "Avant une phrase importante",
+        "Après chaque mot",
+        "Seulement à la fin",
+        "Jamais",
+      ],
+      correctAnswer: 0,
+    },
+    {
+      id: 3,
+      question: "Par quoi remplacer les mots de remplissage ?",
+      options: [
+        "Plus de mots",
+        "Une courte pause",
+        "Une voix plus forte",
+        "Un débit plus rapide",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Pourquoi utiliser des phrases courtes ?",
+      options: [
+        "Pour paraître dramatique",
+        "Pour réduire la clarté",
+        "Pour rendre les idées plus faciles à transmettre",
+        "Pour parler plus longtemps",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Le silence dans la parole peut te faire paraître :",
+      options: [
+        "Plus précipité",
+        "Plus calme et plus clair",
+        "Plus nerveux",
+        "Plus confus",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };

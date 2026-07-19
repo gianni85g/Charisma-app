@@ -324,4 +324,31 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "Ça rend ta voix plus claire et plus intéressante.",
     },
   ],
+  12: [
+    {
+      id: 1,
+      question: "À quoi sert une micro-pause ?",
+      answer: "Elle rend ta parole plus lente et plus facile à suivre.",
+    },
+    {
+      id: 2,
+      question: "À quoi sert une pause d'impact ?",
+      answer: "Elle fait paraître les mots suivants plus importants.",
+    },
+    {
+      id: 3,
+      question: "Par quoi remplacer un mot de remplissage ?",
+      answer: "Une courte respiration silencieuse.",
+    },
+    {
+      id: 4,
+      question: "Pourquoi utiliser des phrases courtes ?",
+      answer: "Elles rendent les idées plus faciles à dire clairement.",
+    },
+    {
+      id: 5,
+      question: "Pourquoi le silence peut-il aider ta parole ?",
+      answer: "Il te donne, à toi et à l'auditeur, plus de temps.",
+    },
+  ],
 };
