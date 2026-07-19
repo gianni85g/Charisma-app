@@ -1304,4 +1304,62 @@ export const QUIZZES_FR: Partial<Record<number, QuizQuestion[]>> = {
       correctAnswer: 2,
     },
   ],
+  25: [
+    {
+      id: 1,
+      question:
+        "Que devrais-tu faire avant de dire quelque chose d'important ?",
+      options: [
+        "Parler plus vite",
+        "Prendre une respiration lente",
+        "Ajouter plus de détails",
+        "Élever la voix",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 2,
+      question: "Qu'est-ce qu'une formulation sincère ?",
+      options: [
+        "Utiliser de grands mots",
+        "Parler pour tout le monde",
+        "Partir de ton vrai point de vue",
+        "Tout expliquer",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 3,
+      question: "Qu'est-ce qui vaut mieux que dire « nous pensons tous » ?",
+      options: [
+        "« Les gens disent »",
+        "« Je pense »",
+        "« Tout le monde sait »",
+        "« C'est évident »",
+      ],
+      correctAnswer: 1,
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qui rend un message plus fort ?",
+      options: [
+        "Ajouter plus de points",
+        "Parler plus longtemps",
+        "Garder une idée claire",
+        "Utiliser des mots complexes",
+      ],
+      correctAnswer: 2,
+    },
+    {
+      id: 5,
+      question: "Parler avec une conviction calme signifie :",
+      options: [
+        "Essayer de paraître impressionnant",
+        "Parler avec honnêteté, clarté et stabilité",
+        "Contrôler toute la conversation",
+        "Parler sans pauses",
+      ],
+      correctAnswer: 1,
+    },
+  ],
 };

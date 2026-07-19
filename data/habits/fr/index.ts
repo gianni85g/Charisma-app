@@ -312,4 +312,16 @@ export const HABITS_FR: Partial<Record<number, HabitDefinition[]>> = {
       category: "Listening",
     },
   ],
+  25: [
+    {
+      id: "day25_say_one_true_thing",
+      title: "Une phrase vraie",
+      description:
+        "Dans 1 conversation, exprime ton point de vue en 1 courte phrase en « je ».",
+      reflectivePrompt: "Était-ce clair et direct ?",
+      durationDays: 6,
+      day: 25,
+      category: "Clarity",
+    },
+  ],
 };

@@ -689,4 +689,33 @@ export const FLASHCARDS_FR: Partial<Record<number, Flashcard[]>> = {
       answer: "La conscience, l'espace et une réponse plus calme.",
     },
   ],
+  25: [
+    {
+      id: 1,
+      question: "Pourquoi ralentir avant de dire quelque chose d'important ?",
+      answer:
+        "Parce qu'un début calme rend tes mots plus faciles à remarquer et à prendre au sérieux.",
+    },
+    {
+      id: 2,
+      question: "Que fait une formulation sincère ?",
+      answer:
+        "Elle t'aide à partir de ce qui est vrai pour toi au lieu de paraître vague.",
+    },
+    {
+      id: 3,
+      question: "Pourquoi utiliser une phrase en « je » ?",
+      answer: "Elle rend ton message plus honnête, direct et personnel.",
+    },
+    {
+      id: 4,
+      question: "Qu'est-ce qui rend une idée courte forte ?",
+      answer: "Une idée claire, un exemple simple, puis s'arrêter.",
+    },
+    {
+      id: 5,
+      question: "Qu'est-ce qui donne plus de sens aux mots ?",
+      answer: "L'honnêteté, la clarté et une manière calme de les dire.",
+    },
+  ],
 };
