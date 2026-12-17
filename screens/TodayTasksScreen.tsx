@@ -6,6 +6,8 @@ import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
+import type { StringKey } from "@/i18n/strings.en";
 import { Feather } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useHeaderHeight } from "@react-navigation/elements";
@@ -46,6 +48,25 @@ const MODULE_FILTERS: ModuleFilter[] = [
   "Connection",
 ];
 
+// Filter values double as logic keys, so they stay English; only their display
+// label is translated (via labelFor on FilterChipRow).
+const MODULE_LABEL_KEY: Record<ModuleFilter, StringKey> = {
+  All: "module.filter.all",
+  Presence: "module.presence.name",
+  Expression: "module.expression.name",
+  Connection: "module.connection.name",
+};
+
+const CATEGORY_LABEL_KEY: Record<PracticeCategory, StringKey> = {
+  Calm: "category.calm",
+  Body: "category.body",
+  Voice: "category.voice",
+  Listening: "category.listening",
+  Clarity: "category.clarity",
+  Connection: "category.connection",
+  Practice: "category.practice",
+};
+
 function moduleNameForDay(
   day: number,
 ): "Presence" | "Expression" | "Connection" {
@@ -58,12 +79,14 @@ interface FilterChipRowProps<T extends string> {
   options: T[];
   selected: T;
   onSelect: (v: T) => void;
+  labelFor?: (opt: T) => string;
 }
 
 function FilterChipRow<T extends string>({
   options,
   selected,
   onSelect,
+  labelFor,
 }: FilterChipRowProps<T>) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
@@ -92,7 +115,7 @@ function FilterChipRow<T extends string>({
             <ThemedText
               style={[styles.chipText, { color: active ? "#FFFFFF" : accent }]}
             >
-              {opt}
+              {labelFor ? labelFor(opt) : opt}
             </ThemedText>
           </Pressable>
         );
@@ -104,6 +127,7 @@ function FilterChipRow<T extends string>({
 export default function TodayTasksScreen() {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
   const navigation = useNavigation<NavigationProp>();
   const headerHeight = useHeaderHeight();
 
@@ -166,16 +190,15 @@ export default function TodayTasksScreen() {
             <ThemedText
               style={[styles.headerLabel, { color: theme.textSecondary }]}
             >
-              YOUR COLLECTION
+              {t("tasks.collection")}
             </ThemedText>
             <ThemedText style={[styles.title, { color: theme.text }]}>
-              Practice Library
+              {t("tasks.libraryTitle")}
             </ThemedText>
             <ThemedText
               style={[styles.subtitle, { color: theme.textSecondary }]}
             >
-              Browse your unlocked practices and add them to your daily routine
-              whenever you're ready.
+              {t("tasks.librarySubtitle")}
             </ThemedText>
           </View>
 
@@ -183,12 +206,13 @@ export default function TodayTasksScreen() {
             <ThemedText
               style={[styles.filterLabel, { color: theme.textSecondary }]}
             >
-              Module
+              {t("tasks.moduleLabel")}
             </ThemedText>
             <FilterChipRow
               options={MODULE_FILTERS}
               selected={moduleFilter}
               onSelect={setModuleFilter}
+              labelFor={(m) => t(MODULE_LABEL_KEY[m])}
             />
             <ThemedText
               style={[
@@ -196,33 +220,36 @@ export default function TodayTasksScreen() {
                 { color: theme.textSecondary, marginTop: 10 },
               ]}
             >
-              Category
+              {t("tasks.categoryLabel")}
             </ThemedText>
             <FilterChipRow
               options={categoryOptions}
               selected={categoryFilter}
               onSelect={setCategoryFilter}
+              labelFor={(c) =>
+                c === "All" ? t("module.filter.all") : t(CATEGORY_LABEL_KEY[c])
+              }
             />
           </View>
 
           {filtered.length === 0 ? (
             <View style={styles.emptyBlock}>
               <ThemedText style={[styles.emptyTitle, { color: theme.text }]}>
-                No practices match these filters
+                {t("tasks.noneMatch")}
               </ThemedText>
               <ThemedText
                 style={[styles.emptyHint, { color: theme.textSecondary }]}
               >
                 {habitsMore.length === 0
-                  ? "Complete a lesson to unlock your first practice."
-                  : "Try a different module or category."}
+                  ? t("tasks.emptyUnlock")
+                  : t("tasks.tryDifferent")}
               </ThemedText>
               {filtersActive && habitsMore.length > 0 ? (
                 <Pressable onPress={clearFilters} style={styles.clearButton}>
                   <ThemedText
                     style={[styles.clearButtonText, { color: accent }]}
                   >
-                    Clear filters
+                    {t("tasks.clearFilters")}
                   </ThemedText>
                 </Pressable>
               ) : null}
@@ -296,7 +323,7 @@ export default function TodayTasksScreen() {
                             ]}
                             numberOfLines={1}
                           >
-                            Day {habit.day}
+                            {t("card.dayNumber", { day: habit.day })}
                             {lessonTitle ? ` · ${lessonTitle}` : ""}
                           </ThemedText>
                         </Pressable>
@@ -318,7 +345,7 @@ export default function TodayTasksScreen() {
                         style={styles.addButton}
                       >
                         <ThemedText style={styles.addButtonText}>
-                          Add to Routine
+                          {t("tasks.addToRoutine")}
                         </ThemedText>
                       </LinearGradient>
                     </Pressable>
@@ -336,7 +363,7 @@ export default function TodayTasksScreen() {
             style={[styles.modalBox, { backgroundColor: theme.background }]}
           >
             <ThemedText style={[styles.modalTitle, { color: theme.text }]}>
-              How many days do you want to practice this?
+              {t("tasks.durationQuestion")}
             </ThemedText>
 
             <View style={styles.durationRow}>
@@ -363,7 +390,9 @@ export default function TodayTasksScreen() {
                       fontSize: 13,
                     }}
                   >
-                    {d} day{d > 1 ? "s" : ""}
+                    {t(d > 1 ? "tasks.dayCountMany" : "tasks.dayCountOne", {
+                      count: d,
+                    })}
                   </ThemedText>
                 </Pressable>
               ))}
@@ -375,7 +404,7 @@ export default function TodayTasksScreen() {
                 onPress={() => setHabitToAdd(null)}
               >
                 <ThemedText style={{ color: theme.text, fontWeight: "500" }}>
-                  Cancel
+                  {t("common.cancel")}
                 </ThemedText>
               </Pressable>
 
@@ -387,7 +416,7 @@ export default function TodayTasksScreen() {
                 onPress={confirmAddHabit}
               >
                 <ThemedText style={{ color: "#FFF", fontWeight: "600" }}>
-                  Add
+                  {t("tasks.add")}
                 </ThemedText>
               </Pressable>
             </View>

@@ -1,54 +1,14 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ActiveHabit, HabitDefinition, StoredHabitState } from "@/data/habits/types";
+import { ActiveHabit, StoredHabitState } from "@/data/habits/types";
 import { getTodayString } from "./habitUtils";
+import { getHabitDefinitionById } from "@/data/habits";
+import type { Language } from "@/i18n/config";
 
-import { habit_day1 } from "@/data/habits/habit_day1";
-import { habit_day2 } from "@/data/habits/habit_day2";
-import { habit_day3 } from "@/data/habits/habit_day3";
-import { habit_day4 } from "@/data/habits/habit_day4";
-import { habit_day5 } from "@/data/habits/habit_day5";
-import { habit_day6 } from "@/data/habits/habit_day6";
-import { habit_day7 } from "@/data/habits/habit_day7";
-import { habit_day8 } from "@/data/habits/habit_day8";
-import { habit_day9 } from "@/data/habits/habit_day9";
-import { habit_day10 } from "@/data/habits/habit_day10";
-import { habit_day11 } from "@/data/habits/habit_day11";
-import { habit_day12 } from "@/data/habits/habit_day12";
-import { habit_day13 } from "@/data/habits/habit_day13";
-import { habit_day14 } from "@/data/habits/habit_day14";
-import { habit_day15 } from "@/data/habits/habit_day15";
-import { habit_day16 } from "@/data/habits/habit_day16";
-import { habit_day17 } from "@/data/habits/habit_day17";
-import { habit_day18 } from "@/data/habits/habit_day18";
-import { habit_day19 } from "@/data/habits/habit_day19";
-import { habit_day20 } from "@/data/habits/habit_day20";
-import { habit_day21 } from "@/data/habits/habit_day21";
-import { habit_day22 } from "@/data/habits/habit_day22";
-import { habit_day23 } from "@/data/habits/habit_day23";
-import { habit_day24 } from "@/data/habits/habit_day24";
-import { habit_day25 } from "@/data/habits/habit_day25";
-import { habit_day26 } from "@/data/habits/habit_day26";
-import { habit_day27 } from "@/data/habits/habit_day27";
-import { habit_day28 } from "@/data/habits/habit_day28";
-import { habit_day29 } from "@/data/habits/habit_day29";
-import { habit_day30 } from "@/data/habits/habit_day30";
-
-// Flat lookup by id — built directly from the same static imports as habitActivation.ts
-// This mirrors the proven pattern there rather than going through the index re-export.
-const DEFINITIONS_BY_ID: Record<string, HabitDefinition> = [
-  ...habit_day1, ...habit_day2, ...habit_day3, ...habit_day4, ...habit_day5,
-  ...habit_day6, ...habit_day7, ...habit_day8, ...habit_day9, ...habit_day10,
-  ...habit_day11, ...habit_day12, ...habit_day13, ...habit_day14, ...habit_day15,
-  ...habit_day16, ...habit_day17, ...habit_day18, ...habit_day19, ...habit_day20,
-  ...habit_day21, ...habit_day22, ...habit_day23, ...habit_day24, ...habit_day25,
-  ...habit_day26, ...habit_day27, ...habit_day28, ...habit_day29, ...habit_day30,
-].reduce((acc, h) => {
-  acc[h.id] = h;
-  return acc;
-}, {} as Record<string, HabitDefinition>);
-
-function getDefinition(id: string): HabitDefinition | undefined {
-  return DEFINITIONS_BY_ID[id];
+// Resolve a habit's static definition for the active language. Habits persist by
+// id only, so the content (title/description) is re-sourced here at load time —
+// which means switching language re-labels existing habits on the next reload.
+function getDefinition(id: string, language: Language = "en") {
+  return getHabitDefinitionById(id, language);
 }
 
 const KEY = "activeHabits";
@@ -67,7 +27,10 @@ function isManualHabit(id: string): boolean {
  * - Fallback: if a lesson-backed id no longer has a matching definition
  *   (e.g. an id was renamed), stored content is used as a graceful fallback.
  */
-function mergeStoredHabit(stored: any): ActiveHabit | null {
+function mergeStoredHabit(
+  stored: any,
+  language: Language = "en",
+): ActiveHabit | null {
   if (!stored?.id || !stored?.startDate) return null;
 
   const today = getTodayString();
@@ -75,7 +38,9 @@ function mergeStoredHabit(stored: any): ActiveHabit | null {
     ? stored.completedDays
     : [];
   const lastRewardedDate =
-    typeof stored.lastRewardedDate === "string" ? stored.lastRewardedDate : null;
+    typeof stored.lastRewardedDate === "string"
+      ? stored.lastRewardedDate
+      : null;
 
   if (isManualHabit(stored.id)) {
     return {
@@ -92,7 +57,7 @@ function mergeStoredHabit(stored: any): ActiveHabit | null {
     };
   }
 
-  const def = getDefinition(stored.id);
+  const def = getDefinition(stored.id, language);
   if (def) {
     return {
       id: stored.id,
@@ -132,15 +97,20 @@ function mergeStoredHabit(stored: any): ActiveHabit | null {
    LOAD — merge user state with fresh static content
 ------------------------------------------------------- */
 
-export async function loadActiveHabits(): Promise<ActiveHabit[]> {
+export async function loadActiveHabits(
+  language: Language = "en",
+): Promise<ActiveHabit[]> {
   try {
     const raw = await AsyncStorage.getItem(KEY);
     const list: any[] = raw ? JSON.parse(raw) : [];
     return list
-      .map(mergeStoredHabit)
+      .map((stored) => mergeStoredHabit(stored, language))
       .filter((h): h is ActiveHabit => h !== null);
   } catch (err) {
-    console.warn("loadActiveHabits error:", err instanceof Error ? err.message : String(err));
+    console.warn(
+      "loadActiveHabits error:",
+      err instanceof Error ? err.message : String(err),
+    );
     return [];
   }
 }
@@ -182,7 +152,7 @@ export async function saveActiveHabits(list: ActiveHabit[]) {
 
 export async function updateHabitCompletion(
   habitId: string,
-  completed: boolean
+  completed: boolean,
 ) {
   const list = await loadActiveHabits();
   const habit = list.find((h) => h.id === habitId);
@@ -261,7 +231,7 @@ export function claimHabitRewardForToday(habitId: string): Promise<boolean> {
  */
 export function toggleHabitAndClaimReward(
   habitId: string,
-  completed: boolean
+  completed: boolean,
 ): Promise<{ awarded: boolean }> {
   const next = claimQueue.then(async () => {
     const list = await loadActiveHabits();
@@ -302,7 +272,7 @@ export function toggleHabitAndClaimReward(
 
 export async function restartHabitInstance(
   habitId: string,
-  durationDays?: number
+  durationDays?: number,
 ) {
   let list = await loadActiveHabits();
   const old = list.find((h) => h.id === habitId);
@@ -333,7 +303,7 @@ export async function restartHabitInstance(
 export async function addManualHabitInstance(
   title: string,
   description: string,
-  days: number
+  days: number,
 ) {
   const list = await loadActiveHabits();
 

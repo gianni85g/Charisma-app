@@ -2,6 +2,7 @@ import { Modal, View, StyleSheet, Pressable, ScrollView } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Button } from "./Button";
 import { getColorWithAlpha } from "@/utils/color";
@@ -30,6 +31,7 @@ export function ToolUnlockModal({
   onClose,
 }: ToolUnlockModalProps) {
   const { theme } = useTheme();
+  const t = useT();
 
   if (!tool) return null;
 
@@ -46,7 +48,7 @@ export function ToolUnlockModal({
             style={styles.closeButton}
             onPress={onClose}
             accessibilityRole="button"
-            accessibilityLabel="Close"
+            accessibilityLabel={t("common.close")}
           >
             <Feather name="x" size={24} color={theme.text} />
           </Pressable>
@@ -72,7 +74,7 @@ export function ToolUnlockModal({
             </View>
 
             <ThemedText style={[styles.eyebrow, { color: accent }]}>
-              NEW TOOL UNLOCKED
+              {t("tool.unlocked")}
             </ThemedText>
 
             <ThemedText type="h1" style={styles.title}>
@@ -91,19 +93,19 @@ export function ToolUnlockModal({
             >
               <Feather name="box" size={14} color={accent} />
               <ThemedText style={[styles.keptText, { color: accent }]}>
-                Added to your Toolkit — yours to open anytime.
+                {t("tool.added")}
               </ThemedText>
             </View>
           </ScrollView>
 
           {/* Pinned footer — always visible regardless of body height. */}
           <View style={styles.footer}>
-            <Button title="View Toolkit" onPress={onViewToolkit} />
+            <Button title={t("lesson.viewToolkit")} onPress={onViewToolkit} />
             <Pressable
               style={styles.secondaryButton}
               onPress={onClose}
               accessibilityRole="button"
-              accessibilityLabel="Later"
+              accessibilityLabel={t("common.later")}
             >
               <ThemedText
                 style={[
@@ -111,7 +113,7 @@ export function ToolUnlockModal({
                   { color: theme.textSecondary },
                 ]}
               >
-                Later
+                {t("common.later")}
               </ThemedText>
             </Pressable>
           </View>

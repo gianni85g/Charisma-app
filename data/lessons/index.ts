@@ -29,6 +29,10 @@ import { day28 } from "./day28";
 import { day29 } from "./day29";
 import { day30 } from "./day30";
 import { Lesson } from "./types";
+import type { Language } from "@/i18n/config";
+import { LESSONS_IT } from "./it";
+import { LESSONS_FR } from "./fr";
+import { LESSONS_ES } from "./es";
 
 export const ALL_LESSONS: Lesson[] = [
   day01,
@@ -62,6 +66,24 @@ export const ALL_LESSONS: Lesson[] = [
   day29,
   day30,
 ];
+
+// Per-language lesson overrides, keyed by day. English is the source of truth;
+// each other language supplies only the days it has translated so far.
+const LESSON_OVERRIDES: Record<Language, Partial<Record<number, Lesson>>> = {
+  en: {},
+  it: LESSONS_IT,
+  fr: LESSONS_FR,
+  es: LESSONS_ES,
+};
+
+// Resolve the lesson set for a language. English (and any untranslated day)
+// renders the canonical ALL_LESSONS content; a translated day replaces its
+// English counterpart. Pure: returns a new array, leaves ALL_LESSONS untouched.
+export function resolveLessons(language: Language): Lesson[] {
+  const overrides = LESSON_OVERRIDES[language];
+  if (!overrides || Object.keys(overrides).length === 0) return ALL_LESSONS;
+  return ALL_LESSONS.map((lesson) => overrides[lesson.day] ?? lesson);
+}
 
 export function getLessonByDay(day: number): Lesson | undefined {
   return ALL_LESSONS.find((lesson) => lesson.day === day);

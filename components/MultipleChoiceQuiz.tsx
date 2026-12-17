@@ -5,7 +5,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
+import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { Feather } from "@expo/vector-icons";
 import type { QuizQuestion } from "@/data/quizzes/quiz_day1";
 
@@ -39,7 +40,8 @@ export function MultipleChoiceQuiz({
   onComplete,
 }: MultipleChoiceQuizProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
+  const accent = useLessonAccent();
+  const t = useT();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shuffledOptions, setShuffledOptions] = useState(() =>
@@ -99,8 +101,8 @@ export function MultipleChoiceQuiz({
     switch (state) {
       case "correct":
         return {
-          backgroundColor: `${theme.success}20`,
-          borderColor: theme.success,
+          backgroundColor: `${accent}20`,
+          borderColor: accent,
         };
       case "incorrect":
         return {
@@ -124,7 +126,7 @@ export function MultipleChoiceQuiz({
   const getAnswerTextColor = (state: AnswerState) => {
     switch (state) {
       case "correct":
-        return theme.success;
+        return accent;
       case "incorrect":
         return theme.error;
       case "disabled":
@@ -158,13 +160,16 @@ export function MultipleChoiceQuiz({
           </View>
 
           <ThemedText style={[styles.resultTitle, { color: theme.text }]}>
-            Quiz Complete!
+            {t("quiz.complete")}
           </ThemedText>
 
           <ThemedText
             style={[styles.resultMessage, { color: theme.textSecondary }]}
           >
-            You answered {score} out of {questions.length} correctly.
+            {t("quiz.resultMessage", {
+              score,
+              total: questions.length,
+            })}
           </ThemedText>
 
           <Pressable
@@ -172,7 +177,9 @@ export function MultipleChoiceQuiz({
             onPress={handleRestart}
           >
             <Feather name="refresh-cw" size={18} color="#FFF" />
-            <ThemedText style={styles.restartButtonText}>Try Again</ThemedText>
+            <ThemedText style={styles.restartButtonText}>
+              {t("quiz.tryAgain")}
+            </ThemedText>
           </Pressable>
 
           <Pressable
@@ -190,7 +197,7 @@ export function MultipleChoiceQuiz({
             <ThemedText
               style={[styles.restartButtonText, { color: theme.text }]}
             >
-              Back to Lesson
+              {t("quiz.backToLesson")}
             </ThemedText>
           </Pressable>
         </Animated.View>
@@ -218,7 +225,10 @@ export function MultipleChoiceQuiz({
           <ThemedText
             style={[styles.progressText, { color: theme.textSecondary }]}
           >
-            Question {currentIndex + 1} of {questions.length}
+            {t("quiz.questionOf", {
+              current: currentIndex + 1,
+              total: questions.length,
+            })}
           </ThemedText>
 
           <View
@@ -287,7 +297,7 @@ export function MultipleChoiceQuiz({
                         {
                           backgroundColor:
                             hasAnswered && state === "correct"
-                              ? theme.success
+                              ? accent
                               : hasAnswered && state === "incorrect"
                                 ? theme.error
                                 : accent + "15",
@@ -317,7 +327,7 @@ export function MultipleChoiceQuiz({
                     </ThemedText>
 
                     {hasAnswered && state === "correct" && (
-                      <Feather name="check" size={20} color={theme.success} />
+                      <Feather name="check" size={20} color={accent} />
                     )}
                     {hasAnswered && state === "incorrect" && (
                       <Feather name="x" size={20} color={theme.error} />
@@ -338,7 +348,7 @@ export function MultipleChoiceQuiz({
             onPress={handleNext}
           >
             <ThemedText style={styles.nextButtonText}>
-              {isLastQuestion ? "See Results" : "Next Question"}
+              {isLastQuestion ? t("quiz.seeResults") : t("quiz.nextQuestion")}
             </ThemedText>
             <Feather name="arrow-right" size={18} color="#FFF" />
           </Pressable>

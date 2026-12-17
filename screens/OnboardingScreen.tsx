@@ -15,30 +15,17 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "@/context/AppContext";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getColorWithAlpha } from "@/utils/color";
 import { MODULES } from "@/utils/moduleVisuals";
 
 const { width } = Dimensions.get("window");
 
-const SLIDES = [
-  {
-    image: require("@/assets/images/onboarding/onboarding_slide_1_illustration.png"),
-    title: "Your Charisma Journey",
-    description:
-      "In 30 days, build the calm presence, clear expression, and real connection people feel.",
-  },
-  {
-    image: require("@/assets/images/onboarding/onboarding_slide_2_illustration.png"),
-    title: "Presence, Expression, Connection",
-    description:
-      "Move through three stages, each one building the next layer of your charisma.",
-  },
-  {
-    image: require("@/assets/images/onboarding/onboarding_slide_3_illustration.png"),
-    title: "Five Minutes a Day",
-    description:
-      "One short lesson and one simple practice each day — that’s how the change sticks.",
-  },
+// Slide artwork is language-independent; the copy is resolved via t() below.
+const SLIDE_IMAGES = [
+  require("@/assets/images/onboarding/onboarding_slide_1_illustration.png"),
+  require("@/assets/images/onboarding/onboarding_slide_2_illustration.png"),
+  require("@/assets/images/onboarding/onboarding_slide_3_illustration.png"),
 ];
 
 export default function OnboardingScreen() {
@@ -46,7 +33,26 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const { completeOnboarding } = useApp();
   const { theme } = useTheme();
+  const t = useT();
   const scrollViewRef = useRef<ScrollView>(null);
+
+  const slides = [
+    {
+      image: SLIDE_IMAGES[0],
+      title: t("onboarding.slide1.title"),
+      description: t("onboarding.slide1.desc"),
+    },
+    {
+      image: SLIDE_IMAGES[1],
+      title: t("onboarding.slide2.title"),
+      description: t("onboarding.slide2.desc"),
+    },
+    {
+      image: SLIDE_IMAGES[2],
+      title: t("onboarding.slide3.title"),
+      description: t("onboarding.slide3.desc"),
+    },
+  ];
 
   const handleGetStarted = () => {
     completeOnboarding();
@@ -55,7 +61,7 @@ export default function OnboardingScreen() {
   const handleScroll = (event: any) => {
     const contentOffset = event.nativeEvent.contentOffset.x;
     const page = Math.round(contentOffset / width);
-    if (page !== currentPage && page >= 0 && page < SLIDES.length) {
+    if (page !== currentPage && page >= 0 && page < slides.length) {
       setCurrentPage(page);
     }
   };
@@ -65,7 +71,7 @@ export default function OnboardingScreen() {
     setCurrentPage(index);
   };
 
-  const isLastSlide = currentPage === SLIDES.length - 1;
+  const isLastSlide = currentPage === slides.length - 1;
 
   return (
     <ThemedView style={styles.container}>
@@ -83,7 +89,7 @@ export default function OnboardingScreen() {
             <ThemedText
               style={[styles.skipText, { color: theme.textSecondary }]}
             >
-              Skip
+              {t("onboarding.skip")}
             </ThemedText>
           </Pressable>
         ) : null}
@@ -98,7 +104,7 @@ export default function OnboardingScreen() {
           style={styles.pager}
           contentContainerStyle={styles.pagerContent}
         >
-          {SLIDES.map((slide, index) => (
+          {slides.map((slide, index) => (
             <View key={index} style={[styles.slide, { width }]}>
               <View style={styles.imageContainer}>
                 <Image
@@ -121,7 +127,7 @@ export default function OnboardingScreen() {
 
         <View style={styles.footer}>
           <View style={styles.dots}>
-            {SLIDES.map((_, index) => {
+            {slides.map((_, index) => {
               const accent = MODULES[index]?.accent ?? theme.textSecondary;
               return (
                 <Pressable
@@ -142,7 +148,10 @@ export default function OnboardingScreen() {
           </View>
 
           {isLastSlide ? (
-            <Button title="Get Started" onPress={handleGetStarted} />
+            <Button
+              title={t("onboarding.getStarted")}
+              onPress={handleGetStarted}
+            />
           ) : null}
         </View>
       </View>

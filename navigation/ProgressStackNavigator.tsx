@@ -9,6 +9,7 @@ import HabitSelectionScreen from "@/screens/HabitSelectionScreen";
 
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 
 export type ProgressStackParamList = {
   Progress: undefined;
@@ -23,6 +24,7 @@ const Stack = createNativeStackNavigator<ProgressStackParamList>();
 
 export default function ProgressStackNavigator() {
   const { theme, isDark } = useTheme();
+  const t = useT();
 
   return (
     <Stack.Navigator
@@ -34,7 +36,7 @@ export default function ProgressStackNavigator() {
         name="Progress"
         component={ProgressScreen}
         options={{
-          title: "Your Progress",
+          title: t("nav.yourProgress"),
           headerTransparent: false,
         }}
       />

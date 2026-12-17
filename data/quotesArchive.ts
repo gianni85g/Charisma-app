@@ -1,3 +1,8 @@
+import type { Language } from "@/i18n/config";
+import { QUOTES_ARCHIVE_IT } from "./quotesArchive.it";
+import { QUOTES_ARCHIVE_FR } from "./quotesArchive.fr";
+import { QUOTES_ARCHIVE_ES } from "./quotesArchive.es";
+
 export const QUOTES_ARCHIVE = [
   "Charisma begins with presence.",
   "Speak with intention, listen with curiosity.",
@@ -28,5 +33,19 @@ export const QUOTES_ARCHIVE = [
   "Connection begins with awareness.",
   "Charisma grows with every micro-choice.",
   "You don’t need to be loud to be powerful.",
-  "Center yourself — express authentically."
+  "Center yourself — express authentically.",
 ];
+
+// Per-language quote archives. An empty array means "not translated yet" → the
+// English archive is used, so quotes always render.
+const QUOTE_OVERRIDES: Record<Language, string[]> = {
+  en: QUOTES_ARCHIVE,
+  it: QUOTES_ARCHIVE_IT,
+  fr: QUOTES_ARCHIVE_FR,
+  es: QUOTES_ARCHIVE_ES,
+};
+
+export function getQuotesArchive(language: Language = "en"): string[] {
+  const override = QUOTE_OVERRIDES[language];
+  return override && override.length > 0 ? override : QUOTES_ARCHIVE;
+}

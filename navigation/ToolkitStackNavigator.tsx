@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import ToolkitScreen from "@/screens/ToolkitScreen";
 import { useTheme } from "@/hooks/useTheme";
+import { useT } from "@/hooks/useT";
 import { getCommonScreenOptions } from "@/navigation/screenOptions";
 
 export type ToolkitStackParamList = {
@@ -13,6 +14,7 @@ const Stack = createNativeStackNavigator<ToolkitStackParamList>();
 
 export default function ToolkitStackNavigator() {
   const { theme, isDark } = useTheme();
+  const t = useT();
 
   return (
     <Stack.Navigator
@@ -26,7 +28,7 @@ export default function ToolkitStackNavigator() {
       <Stack.Screen
         name="Toolkit"
         component={ToolkitScreen}
-        options={{ title: "Your Toolkit" }}
+        options={{ title: t("nav.yourToolkit") }}
       />
     </Stack.Navigator>
   );

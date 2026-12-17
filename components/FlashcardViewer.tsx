@@ -11,7 +11,8 @@ import Animated, {
 import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
+import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { Feather } from "@expo/vector-icons";
 import type { Flashcard } from "@/data/flashcards/flashcards_day1";
 
@@ -25,7 +26,8 @@ export function FlashcardViewer({
   onComplete,
 }: FlashcardViewerProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent();
+  const accent = useLessonAccent();
+  const t = useT();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -155,7 +157,7 @@ export function FlashcardViewer({
               <ThemedText
                 style={[styles.labelText, { color: theme.textSecondary }]}
               >
-                Question
+                {t("flashcard.question")}
               </ThemedText>
             </View>
             <ThemedText style={[styles.cardText, { color: theme.text }]}>
@@ -164,7 +166,7 @@ export function FlashcardViewer({
             <ThemedText
               style={[styles.tapHint, { color: theme.textSecondary }]}
             >
-              Tap to reveal answer
+              {t("flashcard.tapReveal")}
             </ThemedText>
           </Animated.View>
 
@@ -185,7 +187,7 @@ export function FlashcardViewer({
               <ThemedText
                 style={[styles.labelText, { color: theme.buttonText }]}
               >
-                Answer
+                {t("flashcard.answer")}
               </ThemedText>
             </View>
             <ThemedText style={[styles.cardText, { color: theme.buttonText }]}>
@@ -194,7 +196,7 @@ export function FlashcardViewer({
             <ThemedText
               style={[styles.tapHint, { color: "rgba(255,255,255,0.7)" }]}
             >
-              Tap to see question
+              {t("flashcard.tapQuestion")}
             </ThemedText>
           </Animated.View>
         </Animated.View>
@@ -222,7 +224,7 @@ export function FlashcardViewer({
           <ThemedText
             style={[styles.nextButtonText, { color: theme.buttonText }]}
           >
-            {isLastCard ? "Done" : "Next"}
+            {isLastCard ? t("lesson.done") : t("common.next")}
           </ThemedText>
           <Feather
             name={isLastCard ? "check" : "chevron-right"}

@@ -11,6 +11,7 @@ import ProgressStackNavigator from "@/navigation/ProgressStackNavigator";
 import ToolkitStackNavigator from "@/navigation/ToolkitStackNavigator";
 import { useTheme } from "@/hooks/useTheme";
 import { useApp } from "@/context/AppContext";
+import { useT } from "@/hooks/useT";
 
 export type MainTabParamList = {
   HomeTab: undefined;
@@ -39,6 +40,7 @@ function shouldHideTabBar(route: any) {
 export default function MainTabNavigator() {
   const { theme, isDark } = useTheme();
   const { unseenToolIds } = useApp();
+  const t = useT();
   const unseenToolCount = unseenToolIds.length;
 
   return (
@@ -57,7 +59,7 @@ export default function MainTabNavigator() {
         name="HomeTab"
         component={HomeStackNavigator}
         options={({ route }) => ({
-          title: "Home",
+          title: t("nav.home"),
           tabBarStyle: shouldHideTabBar(route)
             ? { display: "none" }
             : {
@@ -90,7 +92,7 @@ export default function MainTabNavigator() {
         name="ToolkitTab"
         component={ToolkitStackNavigator}
         options={{
-          title: "Toolkit",
+          title: t("nav.toolkit"),
           // "New tool" signal — shows the count of tools unlocked but not yet
           // seen; cleared when the user opens the Toolkit screen (§11).
           tabBarBadge: unseenToolCount > 0 ? unseenToolCount : undefined,
@@ -111,7 +113,7 @@ export default function MainTabNavigator() {
         name="ProgressTab"
         component={ProgressStackNavigator}
         options={{
-          title: "Progress",
+          title: t("nav.progress"),
           tabBarIcon: ({ color, size }) => (
             <Feather name="bar-chart-2" size={size} color={color} />
           ),
@@ -125,7 +127,7 @@ export default function MainTabNavigator() {
         name="ProfileTab"
         component={ProfileStackNavigator}
         options={{
-          title: "Profile",
+          title: t("nav.profile"),
           tabBarIcon: ({ color, size }) => (
             <Feather name="user" size={size} color={color} />
           ),

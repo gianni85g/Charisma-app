@@ -4,6 +4,8 @@ import { ThemedText } from "@/components/ThemedText";
 import { getQuizForLesson } from "@/data/quizzes";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
+import { useLanguage } from "@/context/LanguageContext";
+import { useT } from "@/hooks/useT";
 
 interface QuizPanelProps {
   day: number;
@@ -13,13 +15,15 @@ interface QuizPanelProps {
 
 export function QuizPanel({ day, onComplete }: QuizPanelProps) {
   const { theme } = useTheme();
-  const quiz = getQuizForLesson(day) ?? [];
+  const { language } = useLanguage();
+  const t = useT();
+  const quiz = getQuizForLesson(day, language) ?? [];
 
   if (quiz.length === 0) {
     return (
       <View style={styles.empty}>
         <ThemedText style={{ color: theme.textSecondary }}>
-          No quiz for this lesson.
+          {t("lesson.noQuiz")}
         </ThemedText>
       </View>
     );
@@ -34,5 +38,10 @@ export function QuizPanel({ day, onComplete }: QuizPanelProps) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  empty: { flex: 1, alignItems: "center", justifyContent: "center", padding: Spacing.lg },
+  empty: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: Spacing.lg,
+  },
 });

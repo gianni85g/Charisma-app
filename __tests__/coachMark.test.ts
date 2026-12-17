@@ -25,11 +25,7 @@ describe("padRect", () => {
   });
 
   it("clamps size so the padded rect never overflows the screen", () => {
-    const out = padRect(
-      { x: 350, y: 800, width: 40, height: 44 },
-      8,
-      SCREEN,
-    );
+    const out = padRect({ x: 350, y: 800, width: 40, height: 44 }, 8, SCREEN);
     expect(out.x + out.width).toBeLessThanOrEqual(SCREEN.width);
     expect(out.y + out.height).toBeLessThanOrEqual(SCREEN.height);
   });
@@ -44,25 +40,37 @@ describe("padRect", () => {
 describe("chooseTooltipRegion", () => {
   it("places the sheet at the bottom when the target is in the top half", () => {
     expect(
-      chooseTooltipRegion({ x: 16, y: 120, width: 358, height: 90 }, SCREEN.height),
+      chooseTooltipRegion(
+        { x: 16, y: 120, width: 358, height: 90 },
+        SCREEN.height,
+      ),
     ).toBe("bottom");
   });
 
   it("places the sheet at the top when the target is in the bottom half", () => {
     // a bottom tab icon
     expect(
-      chooseTooltipRegion({ x: 200, y: 790, width: 60, height: 50 }, SCREEN.height),
+      chooseTooltipRegion(
+        { x: 200, y: 790, width: 60, height: 50 },
+        SCREEN.height,
+      ),
     ).toBe("top");
   });
 
   it("treats a target straddling the midpoint by its centre", () => {
     // centre just below midline (422) -> top
     expect(
-      chooseTooltipRegion({ x: 0, y: 410, width: 10, height: 30 }, SCREEN.height),
+      chooseTooltipRegion(
+        { x: 0, y: 410, width: 10, height: 30 },
+        SCREEN.height,
+      ),
     ).toBe("top");
     // centre just above midline -> bottom
     expect(
-      chooseTooltipRegion({ x: 0, y: 400, width: 10, height: 30 }, SCREEN.height),
+      chooseTooltipRegion(
+        { x: 0, y: 400, width: 10, height: 30 },
+        SCREEN.height,
+      ),
     ).toBe("bottom");
   });
 });
@@ -85,6 +93,52 @@ describe("computeCoachMarkLayout", () => {
     });
     expect(out.highlight).toEqual({ x: 96, y: 696, width: 68, height: 58 });
     expect(out.tooltipRegion).toBe("top");
+  });
+
+  it("anchors the card just below a top-half target (anchorY = highlight bottom + gap)", () => {
+    const out = computeCoachMarkLayout({
+      target: { x: 16, y: 140, width: 358, height: 96 },
+      screen: SCREEN,
+      // default padding 8, gap 12
+    });
+    expect(out.tooltipRegion).toBe("bottom");
+    // highlight: y=132, height=112 → bottom 244; + gap 12 = 256
+    expect(out.anchorY).toBe(256);
+  });
+
+  it("anchors the card just above a bottom-half target (anchorY = highlight top - gap)", () => {
+    const out = computeCoachMarkLayout({
+      target: { x: 200, y: 761, width: 60, height: 49 }, // a tab cell
+      screen: SCREEN,
+      gap: 12,
+    });
+    expect(out.tooltipRegion).toBe("top");
+    // highlight top: 761 - 8 = 753; - gap 12 = 741
+    expect(out.anchorY).toBe(741);
+  });
+
+  it("clamps the anchor inside the top inset", () => {
+    // Target hugging the very top → region "bottom", but force a tiny screen so
+    // the anchor computation is exercised against the top inset.
+    const out = computeCoachMarkLayout({
+      target: { x: 0, y: 812, width: 390, height: 40 },
+      screen: SCREEN,
+      gap: 900, // absurd gap pushes the raw anchor far above the screen
+      topInset: 59,
+    });
+    expect(out.tooltipRegion).toBe("top");
+    expect(out.anchorY).toBe(59); // clamped to topInset
+  });
+
+  it("clamps the anchor inside the bottom inset", () => {
+    const out = computeCoachMarkLayout({
+      target: { x: 16, y: 10, width: 358, height: 40 },
+      screen: SCREEN,
+      gap: 900, // absurd gap pushes the raw anchor past the screen bottom
+      bottomInset: 34,
+    });
+    expect(out.tooltipRegion).toBe("bottom");
+    expect(out.anchorY).toBe(SCREEN.height - 34); // clamped to bottom inset
   });
 });
 
@@ -120,7 +174,12 @@ describe("computeTabRect", () => {
   it("aligns each tab centre to its column centre across all 4 tabs", () => {
     const columnWidth = SCREEN.width / 4;
     [0, 1, 2, 3].forEach((index) => {
-      const out = computeTabRect({ index, tabCount: 4, screen: SCREEN, ...TAB_BAR });
+      const out = computeTabRect({
+        index,
+        tabCount: 4,
+        screen: SCREEN,
+        ...TAB_BAR,
+      });
       const centerX = out.x + out.width / 2;
       expect(centerX).toBeCloseTo((index + 0.5) * columnWidth, 5);
     });
@@ -140,7 +199,9 @@ describe("shouldAutoStartTour", () => {
   });
 
   it("does not start before onboarding is complete", () => {
-    expect(shouldAutoStartTour({ ...READY, onboardingComplete: false })).toBe(false);
+    expect(shouldAutoStartTour({ ...READY, onboardingComplete: false })).toBe(
+      false,
+    );
   });
 
   it("does not start while the seen-flag is still loading (null)", () => {

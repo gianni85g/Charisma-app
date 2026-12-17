@@ -11,6 +11,8 @@ import {
 } from "@/utils/lessonPreview";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useModuleText } from "@/hooks/useModuleText";
+import { useT } from "@/hooks/useT";
 import { ModuleDecoration } from "@/components/ModuleDecoration";
 import { POINTS_PER_LESSON } from "@/logic/charismaPoints";
 
@@ -38,6 +40,7 @@ export function CurrentLessonCard({
   onLockedPress,
 }: CurrentLessonCardProps) {
   const { theme } = useTheme();
+  const t = useT();
 
   if (!isUnlocked) {
     return (
@@ -49,10 +52,8 @@ export function CurrentLessonCard({
         ]}
       >
         <Feather name="lock" size={26} color={theme.textSecondary} />
-        <ThemedText
-          style={[styles.lockedText, { color: theme.textSecondary }]}
-        >
-          Day {lesson.day} unlocks tomorrow.
+        <ThemedText style={[styles.lockedText, { color: theme.textSecondary }]}>
+          {t("card.unlocksTomorrow", { day: lesson.day })}
         </ThemedText>
       </Pressable>
     );
@@ -72,11 +73,7 @@ export function CurrentLessonCard({
   }
 
   return (
-    <ActiveCard
-      lesson={lesson}
-      onStartLesson={onStartLesson}
-      theme={theme}
-    />
+    <ActiveCard lesson={lesson} onStartLesson={onStartLesson} theme={theme} />
   );
 }
 
@@ -91,6 +88,8 @@ function ActiveCard({
 }) {
   const identityText = lesson.identityFrame || getReinforcingSentence(lesson);
   const mod = getModuleVisual(lesson.day);
+  const moduleText = useModuleText();
+  const t = useT();
 
   return (
     <Pressable
@@ -110,16 +109,20 @@ function ActiveCard({
         <View style={styles.activeTopRow}>
           <View style={styles.moduleBadge}>
             <ThemedText style={styles.moduleBadgeText} numberOfLines={1}>
-              {mod.name.toUpperCase()}
+              {moduleText(mod.id).name.toUpperCase()}
             </ThemedText>
           </View>
           <View style={styles.pointsPill}>
             <Feather name="zap" size={10} color="#fff" />
-            <ThemedText style={styles.pointsPillText}>+{POINTS_PER_LESSON} pts</ThemedText>
+            <ThemedText style={styles.pointsPillText}>
+              {t("card.points", { points: POINTS_PER_LESSON })}
+            </ThemedText>
           </View>
         </View>
 
-        <ThemedText type="h2" style={styles.activeTitle}>{lesson.title}</ThemedText>
+        <ThemedText type="h2" style={styles.activeTitle}>
+          {lesson.title}
+        </ThemedText>
 
         <View style={styles.metaRow}>
           {lesson.skillName ? (
@@ -133,21 +136,25 @@ function ActiveCard({
           {lesson.estimatedDurationMinutes ? (
             <View style={styles.skillInline}>
               <Feather name="clock" size={12} color="rgba(255,255,255,0.75)" />
-              <ThemedText style={styles.skillInlineText}>{lesson.estimatedDurationMinutes} min</ThemedText>
+              <ThemedText style={styles.skillInlineText}>
+                {lesson.estimatedDurationMinutes} min
+              </ThemedText>
             </View>
           ) : null}
         </View>
 
         <View style={styles.identitySection}>
           <View style={styles.identityDivider} />
-          <ThemedText style={styles.identityLabel}>YOU'RE BECOMING</ThemedText>
+          <ThemedText style={styles.identityLabel}>
+            {t("card.becoming")}
+          </ThemedText>
           <ThemedText style={styles.identityText}>{identityText}</ThemedText>
         </View>
 
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
             <ThemedText style={[styles.buttonText, { color: mod.accent }]}>
-              Start Day {lesson.day}
+              {t("card.startDay", { day: lesson.day })}
             </ThemedText>
             <Feather name="arrow-right" size={18} color={mod.accent} />
           </View>
@@ -172,6 +179,7 @@ function CompletedCard({
   onStartNextLesson: (day: number) => void;
   theme: any;
 }) {
+  const t = useT();
   const reinforcing = getReinforcingSentence(lesson);
   const showNextPreview = !!nextLesson && isNextUnlocked;
   const showLockedTeaser = !!nextLesson && !isNextUnlocked;
@@ -179,12 +187,7 @@ function CompletedCard({
   const mod = getModuleVisual(lesson.day);
 
   return (
-    <View
-      style={[
-        styles.completedCard,
-        { backgroundColor: mod.tint },
-      ]}
-    >
+    <View style={[styles.completedCard, { backgroundColor: mod.tint }]}>
       <View style={styles.completedDecoration} pointerEvents="none">
         <ModuleDecoration
           kind={mod.decoration}
@@ -197,8 +200,11 @@ function CompletedCard({
 
       <View style={styles.completedHeader}>
         <Feather name="check-circle" size={18} color={theme.success} />
-        <ThemedText type="h3" style={[styles.completedHeaderText, { color: theme.text }]}>
-          Day {lesson.day} Complete
+        <ThemedText
+          type="h3"
+          style={[styles.completedHeaderText, { color: theme.text }]}
+        >
+          {t("card.dayComplete", { day: lesson.day })}
         </ThemedText>
       </View>
 
@@ -210,22 +216,34 @@ function CompletedCard({
 
       <Pressable
         onPress={() => onReviewLesson(lesson.day)}
-        style={[styles.reviewButton, { borderColor: getColorWithAlpha(mod.accent, 0.35) }]}
+        style={[
+          styles.reviewButton,
+          { borderColor: getColorWithAlpha(mod.accent, 0.35) },
+        ]}
       >
         <ThemedText style={[styles.reviewButtonText, { color: mod.accent }]}>
-          Review Day {lesson.day}
+          {t("card.reviewDay", { day: lesson.day })}
         </ThemedText>
       </Pressable>
 
       {showNextPreview ? (
         <>
-          <View style={[styles.completedDivider, { backgroundColor: getColorWithAlpha(mod.accent, 0.18) }]} />
+          <View
+            style={[
+              styles.completedDivider,
+              { backgroundColor: getColorWithAlpha(mod.accent, 0.18) },
+            ]}
+          />
           <View style={styles.upNextSection}>
-            <ThemedText style={[styles.upNextLabel, { color: theme.textSecondary }]}>
-              UP NEXT
+            <ThemedText
+              style={[styles.upNextLabel, { color: theme.textSecondary }]}
+            >
+              {t("card.upNext")}
             </ThemedText>
-            <ThemedText style={[styles.upNextDay, { color: theme.textSecondary }]}>
-              Day {nextLesson!.day}
+            <ThemedText
+              style={[styles.upNextDay, { color: theme.textSecondary }]}
+            >
+              {t("card.dayNumber", { day: nextLesson!.day })}
             </ThemedText>
             <ThemedText style={[styles.upNextTitle, { color: theme.text }]}>
               {nextLesson!.title}
@@ -233,13 +251,20 @@ function CompletedCard({
             {nextLesson!.skillName ? (
               <View style={styles.upNextSkill}>
                 <Feather name="target" size={12} color={theme.textSecondary} />
-                <ThemedText style={[styles.upNextSkillText, { color: theme.textSecondary }]}>
+                <ThemedText
+                  style={[
+                    styles.upNextSkillText,
+                    { color: theme.textSecondary },
+                  ]}
+                >
                   {nextLesson!.skillName}
                 </ThemedText>
               </View>
             ) : null}
             {nextTeaser ? (
-              <ThemedText style={[styles.upNextTeaser, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[styles.upNextTeaser, { color: theme.textSecondary }]}
+              >
                 {nextTeaser}
               </ThemedText>
             ) : null}
@@ -249,7 +274,7 @@ function CompletedCard({
             style={[styles.completedButton, { backgroundColor: mod.accent }]}
           >
             <ThemedText style={styles.completedButtonText}>
-              Start Day {nextLesson!.day}
+              {t("card.startDay", { day: nextLesson!.day })}
             </ThemedText>
           </Pressable>
         </>
@@ -257,16 +282,35 @@ function CompletedCard({
 
       {showLockedTeaser ? (
         <>
-          <View style={[styles.completedDivider, { backgroundColor: getColorWithAlpha(mod.accent, 0.18) }]} />
+          <View
+            style={[
+              styles.completedDivider,
+              { backgroundColor: getColorWithAlpha(mod.accent, 0.18) },
+            ]}
+          />
           <View style={styles.lockedTeaserSection}>
             <View style={styles.lockedTeaserHeader}>
-              <Feather name="lock" size={13} color={getColorWithAlpha(theme.textSecondary, 0.6)} />
-              <ThemedText style={[styles.lockedTeaserLabel, { color: getColorWithAlpha(theme.textSecondary, 0.6) }]}>
-                TOMORROW — DAY {nextLesson!.day}
+              <Feather
+                name="lock"
+                size={13}
+                color={getColorWithAlpha(theme.textSecondary, 0.6)}
+              />
+              <ThemedText
+                style={[
+                  styles.lockedTeaserLabel,
+                  { color: getColorWithAlpha(theme.textSecondary, 0.6) },
+                ]}
+              >
+                {t("card.tomorrow", { day: nextLesson!.day })}
               </ThemedText>
             </View>
             {nextLesson!.skillName ? (
-              <ThemedText style={[styles.lockedTeaserSkill, { color: theme.textSecondary }]}>
+              <ThemedText
+                style={[
+                  styles.lockedTeaserSkill,
+                  { color: theme.textSecondary },
+                ]}
+              >
                 {nextLesson!.skillName}
               </ThemedText>
             ) : null}

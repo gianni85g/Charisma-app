@@ -7,11 +7,14 @@ import { ThemedText } from "@/components/ThemedText";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { Feather } from "@expo/vector-icons";
-import { day1HabitOptions } from "@/data/day1_habitOptions";
+import { getDay1HabitOptions } from "@/data/day1_habitOptions";
 import { activateSelectedHabits } from "@/logic/habitActivationArchive";
 import { trainingStages } from "@/data/trainingStages";
 import { getModuleForDay } from "@/utils/moduleUtils";
 import { getColorWithAlpha } from "@/utils/color";
+import { useLanguage } from "@/context/LanguageContext";
+import { useModuleText } from "@/hooks/useModuleText";
+import { useT } from "@/hooks/useT";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
 
 type HabitSelectionRouteProp = RouteProp<HomeStackParamList, "HabitSelection">;
@@ -21,14 +24,22 @@ export default function HabitSelectionScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProps>();
   const route = useRoute<HabitSelectionRouteProp>();
+  const { language } = useLanguage();
+  const moduleText = useModuleText();
+  const t = useT();
   const day: number = route.params?.day ?? 1;
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
 
-  const habitOptions = day === 1 ? day1HabitOptions : [];
+  const habitOptions = day === 1 ? getDay1HabitOptions(language) : [];
   const currentModule = getModuleForDay(day);
   const phaseColor = currentModule.color;
+  // Translated name for the current day's module (visuals stay language-neutral).
+  const currentStage =
+    trainingStages.find((s) => day >= s.startDay && day <= s.endDay) ??
+    trainingStages[0];
+  const currentModuleName = moduleText(currentStage.id).name;
 
   const toggleHabit = (habitId: string) => {
     const newSelected = new Set(selected);
@@ -42,7 +53,7 @@ export default function HabitSelectionScreen() {
 
   const handleActivateHabits = useCallback(async () => {
     if (selected.size === 0) {
-      alert("Please select at least one habit to add to your practice.");
+      alert(t("habitSel.alertSelectOne"));
       return;
     }
 
@@ -61,32 +72,42 @@ export default function HabitSelectionScreen() {
         },
         {} as Record<
           string,
-          { title: string; description: string; durationDays: number; day: number }
-        >
+          {
+            title: string;
+            description: string;
+            durationDays: number;
+            day: number;
+          }
+        >,
       );
 
       await activateSelectedHabits(Array.from(selected), habitDetailsMap);
 
       alert(
-        `Successfully added ${selected.size} habit${selected.size === 1 ? "" : "s"} to your daily practice!`
+        t(
+          selected.size === 1
+            ? "habitSel.alertSuccessOne"
+            : "habitSel.alertSuccessMany",
+          { count: selected.size },
+        ),
       );
 
       navigation.goBack();
     } catch (error) {
       console.error("Error activating habits:", error);
-      alert("Failed to add habits. Please try again.");
+      alert(t("habitSel.alertFailed"));
     } finally {
       setLoading(false);
     }
-  }, [selected, habitOptions, navigation]);
+  }, [selected, habitOptions, navigation, t]);
 
   return (
     <ScreenScrollView>
       <View style={styles.container}>
         <View style={styles.header}>
-          <ThemedText style={styles.title}>Build Your Daily Practice</ThemedText>
+          <ThemedText style={styles.title}>{t("habitSel.title")}</ThemedText>
           <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
-            Select habits you want to practice for the next 20 days
+            {t("habitSel.subtitle")}
           </ThemedText>
         </View>
 
@@ -111,7 +132,12 @@ export default function HabitSelectionScreen() {
               >
                 <View style={styles.phasePillInner}>
                   {isPast ? (
-                    <View style={[styles.phaseDot, { backgroundColor: stage.color }]}>
+                    <View
+                      style={[
+                        styles.phaseDot,
+                        { backgroundColor: stage.color },
+                      ]}
+                    >
                       <Feather name="check" size={7} color="#fff" />
                     </View>
                   ) : (
@@ -133,12 +159,12 @@ export default function HabitSelectionScreen() {
                         color: isActive
                           ? stage.color
                           : isPast
-                          ? theme.text
-                          : getColorWithAlpha(theme.textSecondary, 0.4),
+                            ? theme.text
+                            : getColorWithAlpha(theme.textSecondary, 0.4),
                       },
                     ]}
                   >
-                    {stage.name}
+                    {moduleText(stage.id).name}
                   </ThemedText>
                 </View>
               </View>
@@ -149,10 +175,15 @@ export default function HabitSelectionScreen() {
         <View style={styles.sectionHeader}>
           <View style={[styles.sectionDot, { backgroundColor: phaseColor }]} />
           <ThemedText style={[styles.sectionTitle, { color: phaseColor }]}>
-            {currentModule.name} Habits
+            {t("habitSel.sectionTitle", { module: currentModuleName })}
           </ThemedText>
-          <ThemedText style={[styles.sectionCount, { color: getColorWithAlpha(phaseColor, 0.6) }]}>
-            {habitOptions.length} available
+          <ThemedText
+            style={[
+              styles.sectionCount,
+              { color: getColorWithAlpha(phaseColor, 0.6) },
+            ]}
+          >
+            {t("habitSel.available", { count: habitOptions.length })}
           </ThemedText>
         </View>
 
@@ -181,7 +212,9 @@ export default function HabitSelectionScreen() {
                     style={[
                       styles.checkbox,
                       {
-                        backgroundColor: isSelected ? phaseColor : "transparent",
+                        backgroundColor: isSelected
+                          ? phaseColor
+                          : "transparent",
                         borderColor: isSelected
                           ? phaseColor
                           : getColorWithAlpha(phaseColor, 0.35),
@@ -196,10 +229,7 @@ export default function HabitSelectionScreen() {
 
                 <View style={styles.habitContent}>
                   <ThemedText
-                    style={[
-                      styles.habitTitle,
-                      { color: theme.text },
-                    ]}
+                    style={[styles.habitTitle, { color: theme.text }]}
                   >
                     {habit.title}
                   </ThemedText>
@@ -214,7 +244,12 @@ export default function HabitSelectionScreen() {
                 </View>
 
                 {isSelected ? (
-                  <View style={[styles.selectedBadge, { backgroundColor: getColorWithAlpha(phaseColor, 0.12) }]}>
+                  <View
+                    style={[
+                      styles.selectedBadge,
+                      { backgroundColor: getColorWithAlpha(phaseColor, 0.12) },
+                    ]}
+                  >
                     <Feather name="check-circle" size={14} color={phaseColor} />
                   </View>
                 ) : null}
@@ -225,13 +260,24 @@ export default function HabitSelectionScreen() {
 
         <View style={styles.footer}>
           <View style={styles.footerInfo}>
-            <View style={[styles.countBadge, { backgroundColor: getColorWithAlpha(phaseColor, 0.08) }]}>
+            <View
+              style={[
+                styles.countBadge,
+                { backgroundColor: getColorWithAlpha(phaseColor, 0.08) },
+              ]}
+            >
               <ThemedText style={[styles.countText, { color: phaseColor }]}>
                 {selected.size}
               </ThemedText>
             </View>
-            <ThemedText style={[styles.selectedLabel, { color: theme.textSecondary }]}>
-              habit{selected.size === 1 ? "" : "s"} selected
+            <ThemedText
+              style={[styles.selectedLabel, { color: theme.textSecondary }]}
+            >
+              {t(
+                selected.size === 1
+                  ? "habitSel.selectedOne"
+                  : "habitSel.selectedMany",
+              )}
             </ThemedText>
           </View>
 
@@ -263,7 +309,7 @@ export default function HabitSelectionScreen() {
                 },
               ]}
             >
-              {loading ? "Adding..." : "Add to Daily Practice"}
+              {loading ? t("habitSel.adding") : t("habitSel.addButton")}
             </ThemedText>
           </Pressable>
         </View>

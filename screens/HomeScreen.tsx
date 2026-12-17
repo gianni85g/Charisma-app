@@ -17,18 +17,16 @@ import { MainTabParamList } from "@/navigation/MainTabNavigator";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
+import { useLanguage } from "@/context/LanguageContext";
 import { useHeaderHeight } from "@react-navigation/elements";
 import {
   BottomTabNavigationProp,
   useBottomTabBarHeight,
 } from "@react-navigation/bottom-tabs";
 
-import {
-  getCharismaTitle,
-  POINTS_PER_DAILY_BONUS,
-} from "@/logic/charismaPoints";
+import { POINTS_PER_DAILY_BONUS } from "@/logic/charismaPoints";
 
-import { QUOTES_ARCHIVE } from "@/data/quotesArchive";
+import { getQuotesArchive } from "@/data/quotesArchive";
 import { isLessonLocked } from "@/utils/lessonLock";
 import { getTeaserSentence } from "@/utils/lessonPreview";
 import { LockedLessonModal } from "@/components/LockedLessonModal";
@@ -49,47 +47,60 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AUTHOR_MODE } from "@/constants/devConfig";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useModuleText } from "@/hooks/useModuleText";
+import { useT } from "@/hooks/useT";
+import type { StringKey } from "@/i18n/strings.en";
+import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 
 const HIGHEST_SEEN_LEVEL_KEY = "charisma30_highestSeenLevel";
 
 // Guided Home tour (ROADMAP §16, Phase 2). Step metadata lives at module scope
-// (copy + which target each step points at); the live target rects are resolved
-// at runtime from refs (lesson/practice) or tab geometry. Tab indices follow the
-// bottom-tab order in MainTabNavigator: Home 0 · Toolkit 1 · Progress 2 · Profile 3.
+// (which target each step points at + its string keys); the copy itself lives in
+// the strings tables (tour.*) and is resolved at render. The live target rects
+// are resolved at runtime from refs (lesson/practice) or tab geometry. Tab
+// indices follow the bottom-tab order in MainTabNavigator: Home 0 · Toolkit 1 ·
+// Progress 2 · Profile 3.
 type TourStep =
-  | { target: "lesson" | "practice"; title: string; message: string }
-  | { target: "tab"; tabIndex: number; title: string; message: string };
+  | {
+      target: "lesson" | "practice";
+      titleKey: StringKey;
+      messageKey: StringKey;
+    }
+  | {
+      target: "tab";
+      tabIndex: number;
+      titleKey: StringKey;
+      messageKey: StringKey;
+    };
 
 const TOUR_STEPS: TourStep[] = [
   {
     target: "lesson",
-    title: "Today's lesson",
-    message: "Start here each day — a short lesson, about 5 minutes.",
+    titleKey: "tour.lesson.title",
+    messageKey: "tour.lesson.message",
   },
   {
     target: "practice",
-    title: "Daily practice",
-    message:
-      "After the lesson, use a small real-life practice to make the concept stick.",
+    titleKey: "tour.practice.title",
+    messageKey: "tour.practice.message",
   },
   {
     target: "tab",
     tabIndex: 1,
-    title: "Your Toolkit",
-    message: "Tools you unlock stay here. Open them anytime.",
+    titleKey: "tour.toolkit.title",
+    messageKey: "tour.toolkit.message",
   },
   {
     target: "tab",
     tabIndex: 2,
-    title: "Progress",
-    message: "Track your 30-day journey and see your growth.",
+    titleKey: "tour.progress.title",
+    messageKey: "tour.progress.message",
   },
   {
     target: "tab",
     tabIndex: 3,
-    title: "Profile",
-    message:
-      "Create your avatar and set a daily reminder so practice becomes a habit.",
+    titleKey: "tour.profile.title",
+    messageKey: "tour.profile.message",
   },
 ];
 
@@ -114,8 +125,13 @@ export default function HomeScreen() {
     markTourSeen,
     tourReplayRequested,
     clearTourReplay,
+    requestProfileTour,
   } = useApp();
   const { theme, isDark } = useTheme();
+  const { language } = useLanguage();
+  const moduleText = useModuleText();
+  const t = useT();
+  const resolveCharismaTitle = useCharismaTitle();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const insets = useSafeAreaInsets();
@@ -176,12 +192,18 @@ export default function HomeScreen() {
   const tasksRemaining = totalTasksToday - tasksCompletedToday;
   const bonusText =
     tasksRemaining === 0
-      ? `All done — +${POINTS_PER_DAILY_BONUS} earned`
+      ? t("home.bonus.allDone", { points: POINTS_PER_DAILY_BONUS })
       : tasksRemaining === 1
         ? totalTasksToday === 1
-          ? `Complete it to earn +${POINTS_PER_DAILY_BONUS}`
-          : `One left — all ${totalTasksToday} earns +${POINTS_PER_DAILY_BONUS}`
-        : `Complete all ${totalTasksToday} to earn +${POINTS_PER_DAILY_BONUS}`;
+          ? t("home.bonus.completeOne", { points: POINTS_PER_DAILY_BONUS })
+          : t("home.bonus.oneLeft", {
+              total: totalTasksToday,
+              points: POINTS_PER_DAILY_BONUS,
+            })
+        : t("home.bonus.completeAll", {
+            total: totalTasksToday,
+            points: POINTS_PER_DAILY_BONUS,
+          });
 
   const isFocused = useIsFocused();
 
@@ -227,18 +249,18 @@ export default function HomeScreen() {
     })();
   }, [isFocused, charismaScore, charismaLevel]);
 
-  const charismaTitle = getCharismaTitle(charismaLevel);
+  const charismaTitle = resolveCharismaTitle(charismaLevel);
 
-  const todayIndex =
-    QUOTES_ARCHIVE.length > 0 ? (nextDay - 1) % QUOTES_ARCHIVE.length : 0;
+  const quotes = getQuotesArchive(language);
+  const todayIndex = quotes.length > 0 ? (nextDay - 1) % quotes.length : 0;
 
-  const quote = QUOTES_ARCHIVE.length > 0 ? QUOTES_ARCHIVE[todayIndex] : "";
+  const quote = quotes.length > 0 ? quotes[todayIndex] : "";
 
   const getGreeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return "Good morning";
-    if (hour < 18) return "Good afternoon";
-    return "Good evening";
+    if (hour < 12) return t("greeting.morning");
+    if (hour < 18) return t("greeting.afternoon");
+    return t("greeting.evening");
   };
 
   useEffect(() => {
@@ -330,12 +352,26 @@ export default function HomeScreen() {
   ]);
 
   // Skip and Done both end the tour and persist that it has been seen so it
-  // never auto-runs again (Phase 3a).
+  // never auto-runs again (Phase 3a). The step is NOT reset here — both start
+  // paths reset it to 0, and resetting during the modal's fade-out briefly
+  // flashed step-1 content over the closing overlay.
   const endTour = () => {
     setTourActive(false);
-    setTourStep(0);
     setTourRect(null);
     markTourSeen();
+  };
+  // The final Home step highlights the Profile tab; finishing it hands off into
+  // the in-Profile mini-tour (avatar/name → language) rather than ending. Mark
+  // the Home tour seen so it never auto-runs again, then switch tabs and arm the
+  // Profile tour, which ProfileScreen picks up once it is focused.
+  const finishTourToProfile = () => {
+    setTourActive(false);
+    setTourRect(null);
+    markTourSeen();
+    requestProfileTour();
+    navigation
+      .getParent<BottomTabNavigationProp<MainTabParamList>>()
+      ?.navigate("ProfileTab");
   };
   const tourNext = () =>
     setTourStep((s) => Math.min(s + 1, TOUR_STEPS.length - 1));
@@ -463,8 +499,8 @@ export default function HomeScreen() {
                 style={[styles.dayLabel, { color: moduleAccent }]}
                 numberOfLines={1}
               >
-                DAY {nextDay} OF 30 ·{" "}
-                {getModuleVisual(nextDay).name.toUpperCase()}
+                {t("home.dayOf", { day: nextDay })} ·{" "}
+                {moduleText(getModuleVisual(nextDay).id).name.toUpperCase()}
               </ThemedText>
               <View
                 style={[
@@ -472,7 +508,9 @@ export default function HomeScreen() {
                   { backgroundColor: getColorWithAlpha(theme.warning, 0.12) },
                 ]}
                 accessible
-                accessibilityLabel={`${currentStreak} day streak`}
+                accessibilityLabel={t("home.streakLabel", {
+                  count: currentStreak,
+                })}
               >
                 <Feather name="zap" size={13} color={theme.onWarningTint} />
                 <ThemedText
@@ -564,21 +602,23 @@ export default function HomeScreen() {
               <ThemedText
                 style={[styles.practiceLabel, { color: theme.textSecondary }]}
               >
-                DAILY PRACTICE
+                {t("home.dailyPractice")}
               </ThemedText>
               {totalTasksToday > 0 ? (
                 <ThemedText
                   style={[styles.practiceCount, { color: theme.textSecondary }]}
                 >
-                  {tasksCompletedToday} of {totalTasksToday}
+                  {t("common.xOfY", {
+                    done: tasksCompletedToday,
+                    total: totalTasksToday,
+                  })}
                 </ThemedText>
               ) : null}
             </View>
             <ThemedText
               style={[styles.practiceFraming, { color: theme.textSecondary }]}
             >
-              Knowledge comes from the lesson — transformation comes from
-              practice.
+              {t("home.practiceFraming")}
             </ThemedText>
 
             {habitsToday.length > 0 ? (
@@ -586,7 +626,7 @@ export default function HomeScreen() {
                 {habitsToday.map((habit) => {
                   const habitLesson = lessons?.find((l) => l.day === habit.day);
                   const lessonTitle = habitLesson?.title ?? "";
-                  const habitTool = getToolForHabit(habit.id);
+                  const habitTool = getToolForHabit(habit.id, language);
                   return (
                     <DailyHabitCard
                       key={habit.id}
@@ -600,7 +640,7 @@ export default function HomeScreen() {
                       toolLink={
                         habitTool
                           ? {
-                              cta: `Open ${habitTool.name}`,
+                              cta: t("home.openTool", { tool: habitTool.name }),
                               onStart: () => setOpenTool(habitTool),
                             }
                           : undefined
@@ -617,7 +657,7 @@ export default function HomeScreen() {
                 ]}
               >
                 <ThemedText style={{ color: theme.textSecondary }}>
-                  Complete a lesson to unlock daily practices.
+                  {t("home.emptyPractice")}
                 </ThemedText>
               </View>
             ) : null}
@@ -650,7 +690,7 @@ export default function HomeScreen() {
               <ThemedText
                 style={[styles.viewPracticesText, { color: theme.text }]}
               >
-                Browse Practice Library
+                {t("home.browseLibrary")}
               </ThemedText>
               <Feather
                 name="chevron-right"
@@ -673,13 +713,14 @@ export default function HomeScreen() {
         visible={tourActive}
         stepIndex={tourStep}
         stepCount={TOUR_STEPS.length}
-        title={TOUR_STEPS[tourStep].title}
-        message={TOUR_STEPS[tourStep].message}
+        title={t(TOUR_STEPS[tourStep].titleKey)}
+        message={t(TOUR_STEPS[tourStep].messageKey)}
         targetRect={tourRect}
         onNext={tourNext}
         onBack={tourBack}
         onSkip={endTour}
-        onDone={endTour}
+        onDone={finishTourToProfile}
+        doneLabel={t("common.next")}
       />
     </>
   );

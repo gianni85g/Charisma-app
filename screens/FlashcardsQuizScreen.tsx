@@ -14,6 +14,7 @@ import { useCurrentAccent } from "@/hooks/useCurrentAccent";
 
 import { getFlashcardsForLesson } from "@/data/flashcards";
 import { getQuizForLesson } from "@/data/quizzes";
+import { useLanguage } from "@/context/LanguageContext";
 
 type RouteParams = {
   FlashcardsQuiz: {
@@ -28,11 +29,12 @@ export default function FlashcardsQuizScreen() {
   const accent = useCurrentAccent();
   const route = useRoute<RouteProp<RouteParams, "FlashcardsQuiz">>();
   const { day } = route.params;
+  const { language } = useLanguage();
 
   const [activeTab, setActiveTab] = useState<Tab>("flashcards");
 
-  const flashcards = getFlashcardsForLesson(day);
-  const quizQuestions = getQuizForLesson(day);
+  const flashcards = getFlashcardsForLesson(day, language);
+  const quizQuestions = getQuizForLesson(day, language);
 
   const hasFlashcards = flashcards.length > 0;
   const hasQuiz = quizQuestions.length > 0;

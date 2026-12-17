@@ -14,6 +14,7 @@ import { Feather } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/hooks/useTheme";
 import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useT } from "@/hooks/useT";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { GroundingTool } from "@/data/tools";
@@ -41,6 +42,7 @@ export function GroundingRunner({
 }: GroundingRunnerProps) {
   const { theme } = useTheme();
   const accent = useCurrentAccent();
+  const t = useT();
   const insets = useSafeAreaInsets();
 
   const { durationSec, durationOptions, techniques } = tool.config;
@@ -131,7 +133,7 @@ export function GroundingRunner({
           style={styles.close}
           onPress={handleClose}
           accessibilityRole="button"
-          accessibilityLabel="Close"
+          accessibilityLabel={t("common.close")}
         >
           <Feather name="x" size={24} color={theme.text} />
         </Pressable>
@@ -143,16 +145,16 @@ export function GroundingRunner({
             <ThemedText
               style={[styles.subtitle, { color: theme.textSecondary }]}
             >
-              Pick a reset for when you feel anxious, tense, or overwhelmed.
+              {t("tool.groundIntro")}
             </ThemedText>
 
             <View style={styles.techList}>
-              {techniques.map((t) => {
-                const sel = t.id === tech.id;
+              {techniques.map((technique) => {
+                const sel = technique.id === tech.id;
                 return (
                   <Pressable
-                    key={t.id}
-                    onPress={() => setTech(t)}
+                    key={technique.id}
+                    onPress={() => setTech(technique)}
                     style={[
                       styles.techCard,
                       {
@@ -164,7 +166,7 @@ export function GroundingRunner({
                     ]}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: sel }}
-                    accessibilityLabel={t.name}
+                    accessibilityLabel={technique.name}
                   >
                     <View
                       style={[
@@ -178,20 +180,22 @@ export function GroundingRunner({
                       ]}
                     >
                       <Feather
-                        name={t.icon as FeatherName}
+                        name={technique.icon as FeatherName}
                         size={18}
                         color={sel ? accent : theme.textSecondary}
                       />
                     </View>
                     <View style={styles.techText}>
-                      <ThemedText style={styles.techName}>{t.name}</ThemedText>
+                      <ThemedText style={styles.techName}>
+                        {technique.name}
+                      </ThemedText>
                       <ThemedText
                         style={[
                           styles.techBlurb,
                           { color: theme.textSecondary },
                         ]}
                       >
-                        {t.blurb}
+                        {technique.blurb}
                       </ThemedText>
                     </View>
                     {sel ? (
@@ -268,7 +272,10 @@ export function GroundingRunner({
               <ThemedText
                 style={[styles.stepCount, { color: theme.textSecondary }]}
               >
-                Step {stepIndex + 1} of {tech.steps.length}
+                {t("step.counter", {
+                  index: stepIndex + 1,
+                  total: tech.steps.length,
+                })}
               </ThemedText>
             </View>
           </View>
@@ -286,7 +293,7 @@ export function GroundingRunner({
               <Feather name="check" size={40} color={accent} />
             </View>
             <ThemedText style={styles.prompt}>
-              Nice — you're grounded
+              {t("tool.groundReset")}
             </ThemedText>
           </View>
         ) : null}
@@ -294,25 +301,25 @@ export function GroundingRunner({
         {/* FOOTER */}
         <View style={styles.footer}>
           {mode === "setup" ? (
-            <Button title="Begin" onPress={start} />
+            <Button title={t("tool.begin")} onPress={start} />
           ) : mode === "done" ? (
-            <Button title="Done" onPress={handleClose} />
+            <Button title={t("common.done")} onPress={handleClose} />
           ) : (
             <>
               <Button
-                title={isLastStep ? "Finish" : "Next"}
+                title={isLastStep ? t("tool.finish") : t("common.next")}
                 onPress={handleAdvance}
               />
               <Pressable
                 style={styles.stop}
                 onPress={stop}
                 accessibilityRole="button"
-                accessibilityLabel="Stop"
+                accessibilityLabel={t("tool.stop")}
               >
                 <ThemedText
                   style={[styles.stopText, { color: theme.textSecondary }]}
                 >
-                  Stop
+                  {t("tool.stop")}
                 </ThemedText>
               </Pressable>
             </>

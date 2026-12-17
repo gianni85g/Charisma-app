@@ -12,7 +12,7 @@ import { Feather } from "@expo/vector-icons";
 import { ContentBlock } from "@/data/lessons/types";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
-import { useCurrentAccent } from "@/hooks/useCurrentAccent";
+import { useLessonAccent } from "@/hooks/useLessonAccent";
 import { getColorWithAlpha } from "@/utils/color";
 
 if (
@@ -34,8 +34,10 @@ interface WhyThisWorksProps {
 
 export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
   const { theme } = useTheme();
-  const accent = useCurrentAccent(); // lesson content → current module color
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const accent = useLessonAccent(); // this lesson's module color
+  // Open the first section by default so there is visible content without a tap
+  // (the collapsed chips were near-invisible before — see §16 engagement note).
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const isFirstRender = useRef(true);
 
   const handleToggle = (index: number) => {
@@ -101,6 +103,17 @@ export function WhyThisWorks({ blocks }: WhyThisWorksProps) {
               >
                 {item.title.toUpperCase()}
               </ThemedText>
+              {/* Teaser on collapsed chips: a peek of the section so users see
+                  there is real content behind the tap. The open chip hides it —
+                  its full text shows in the expanded card below. */}
+              {!isActive && item.text ? (
+                <ThemedText
+                  style={[styles.chipPreview, { color: theme.textSecondary }]}
+                  numberOfLines={2}
+                >
+                  {item.text.split("\n")[0]}
+                </ThemedText>
+              ) : null}
             </Pressable>
           );
         })}
@@ -165,6 +178,11 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: "700",
     letterSpacing: 0.3,
+    textAlign: "center",
+  },
+  chipPreview: {
+    fontSize: 9.5,
+    lineHeight: 12,
     textAlign: "center",
   },
   expandedCard: {

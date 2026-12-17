@@ -8,14 +8,19 @@ import { ThemedText } from "@/components/ThemedText";
 import { CompletionModal } from "@/components/CompletionModal";
 import { ToolUnlockModal } from "@/components/ToolUnlockModal";
 import { WhyThisWorks } from "@/components/WhyThisWorks";
+import { IdentityShiftCard } from "./IdentityShiftCard";
+import { LessonAccentProvider } from "@/hooks/useLessonAccent";
 import { Feather } from "@expo/vector-icons";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getColorWithAlpha } from "@/utils/color";
 import { getModuleVisual } from "@/utils/moduleVisuals";
+import { useModuleText } from "@/hooks/useModuleText";
+import { useT } from "@/hooks/useT";
+import { useCharismaTitle } from "@/hooks/useCharismaTitle";
 import { Lesson } from "@/data/lessons/types";
 import { useApp } from "@/context/AppContext";
-import { getCharismaTitle } from "@/logic/charismaPoints";
+import { useLanguage } from "@/context/LanguageContext";
 import { getLessonHabits } from "@/logic/habits/habitActivation";
 import { getLessonTool } from "@/data/tools";
 import { AUTHOR_MODE } from "@/constants/devConfig";
@@ -123,7 +128,7 @@ function JourneyRow({
         styles.row,
         {
           backgroundColor: theme.backgroundDefault,
-          borderColor: done ? theme.success : theme.border,
+          borderColor: done ? accent : theme.border,
           borderWidth: done ? 2 : 1,
         },
       ]}
@@ -134,9 +139,7 @@ function JourneyRow({
         style={[
           styles.rowIcon,
           {
-            backgroundColor: done
-              ? getColorWithAlpha(theme.success, 0.12)
-              : getColorWithAlpha(accent, 0.1),
+            backgroundColor: getColorWithAlpha(accent, done ? 0.12 : 0.1),
           },
         ]}
       >
@@ -149,7 +152,7 @@ function JourneyRow({
         </ThemedText>
       </View>
       {done ? (
-        <View style={[styles.doneBadge, { backgroundColor: theme.success }]}>
+        <View style={[styles.doneBadge, { backgroundColor: accent }]}>
           <Feather name="check" size={15} color="#fff" />
         </View>
       ) : (
@@ -173,6 +176,10 @@ export function LessonJourney({
     userProgress,
     noteToolUnlocked,
   } = useApp();
+  const { language } = useLanguage();
+  const moduleText = useModuleText();
+  const t = useT();
+  const resolveCharismaTitle = useCharismaTitle();
   const { board, update } = useLessonBoardState(lesson.day);
   const [open, setOpen] = useState<OpenState>(null);
   const [showCompletion, setShowCompletion] = useState(false);
@@ -188,7 +195,7 @@ export function LessonJourney({
   // Reward is lesson-determined: a Charisma Tool where the lesson has one (§11),
   // otherwise the day's mission/habit. The tool is additive — completeDay and
   // habit activation are unchanged.
-  const tool = getLessonTool(lesson.day);
+  const tool = getLessonTool(lesson.day, language);
 
   // Completed lessons (incl. ones finished on the legacy screen, which have no
   // day{N}-board record) render as a fully-done review state — never written,
@@ -273,17 +280,17 @@ export function LessonJourney({
 
   const sheetTitle = (o: OpenState): string => {
     if (!o) return "";
-    if (o.kind === "step") return steps[o.index]?.title ?? "Step";
-    if (o.kind === "cards") return "Flashcards";
-    if (o.kind === "quiz") return "Quick quiz";
-    return "Coach's video";
+    if (o.kind === "step") return steps[o.index]?.title ?? "";
+    if (o.kind === "cards") return t("lesson.flashcards");
+    if (o.kind === "quiz") return t("lesson.quickQuiz");
+    return t("lesson.coachsVideo");
   };
 
   const bothRatings =
     effectiveBoard.beforeRating != null && effectiveBoard.afterRating != null;
 
   return (
-    <>
+    <LessonAccentProvider value={mod.accent}>
       <ScreenScrollView>
         <View style={styles.container}>
           {/* HERO */}
@@ -294,7 +301,8 @@ export function LessonJourney({
             ]}
           >
             <ThemedText style={[styles.kicker, { color: mod.accent }]}>
-              {mod.name.toUpperCase()} · DAY {lesson.day}
+              {moduleText(mod.id).name.toUpperCase()} · {t("lesson.dayUpper")}{" "}
+              {lesson.day}
             </ThemedText>
             <ThemedText style={styles.title}>{lesson.title}</ThemedText>
             {lesson.description ? (
@@ -308,7 +316,7 @@ export function LessonJourney({
               <ThemedText
                 style={[styles.metaLine, { color: theme.textSecondary }]}
               >
-                Today's skill:{" "}
+                {t("lesson.todaysSkill")}{" "}
                 <ThemedText style={{ color: mod.accent, fontWeight: "700" }}>
                   {lesson.skillName}
                 </ThemedText>
@@ -339,7 +347,7 @@ export function LessonJourney({
               <ThemedText
                 style={[styles.progressText, { color: theme.textSecondary }]}
               >
-                {doneCount} of 5 complete
+                {t("lesson.complete", { done: doneCount, total: 5 })}
               </ThemedText>
             </View>
           </View>
@@ -347,7 +355,7 @@ export function LessonJourney({
           {/* BEFORE RATING */}
           <View style={[styles.card, { borderColor: theme.border }]}>
             <ThemedText style={styles.cardLabel}>
-              First — how calm do you feel right now?
+              {t("lesson.beforeRating")}
             </ThemedText>
             <RatingRow
               value={effectiveBoard.beforeRating}
@@ -359,12 +367,12 @@ export function LessonJourney({
               <ThemedText
                 style={[styles.scaleEnd, { color: theme.textSecondary }]}
               >
-                Tense
+                {t("lesson.tense")}
               </ThemedText>
               <ThemedText
                 style={[styles.scaleEnd, { color: theme.textSecondary }]}
               >
-                Calm
+                {t("lesson.calm")}
               </ThemedText>
             </View>
           </View>
@@ -373,7 +381,7 @@ export function LessonJourney({
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <ThemedText style={styles.sectionTitle}>
-                Learn it · {totalSteps} steps
+                {t("lesson.learnIt", { count: totalSteps })}
               </ThemedText>
               <ThemedText
                 style={[styles.sectionCount, { color: theme.textSecondary }]}
@@ -387,7 +395,7 @@ export function LessonJourney({
                 <ThemedText
                   style={[styles.introLabel, { color: theme.textSecondary }]}
                 >
-                  Why this works
+                  {t("lesson.whyThisWorks")}
                 </ThemedText>
                 <WhyThisWorks blocks={lesson.introBlocks} />
               </View>
@@ -409,7 +417,9 @@ export function LessonJourney({
                 }
                 title={step.title}
                 sub={
-                  stepDone(step.id) ? "Done · tap to review" : "Tap to start"
+                  stepDone(step.id)
+                    ? t("lesson.doneTapReview")
+                    : t("lesson.tapToStart")
                 }
                 done={stepDone(step.id)}
                 accent={mod.accent}
@@ -420,11 +430,13 @@ export function LessonJourney({
 
           {/* REINFORCE */}
           <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Reinforce</ThemedText>
+            <ThemedText style={styles.sectionTitle}>
+              {t("lesson.reinforce")}
+            </ThemedText>
             <JourneyRow
               leading={<Feather name="layers" size={20} color={mod.accent} />}
-              title="Flashcards"
-              sub="Lock in the key ideas"
+              title={t("lesson.flashcards")}
+              sub={t("lesson.flashcardsSub")}
               done={effectiveBoard.cardsDone}
               accent={mod.accent}
               onPress={() => setOpen({ kind: "cards" })}
@@ -433,13 +445,16 @@ export function LessonJourney({
               leading={
                 <Feather name="check-circle" size={20} color={mod.accent} />
               }
-              title="Quick quiz"
+              title={t("lesson.quickQuiz")}
               sub={
                 effectiveBoard.quizDone && effectiveBoard.quizTotal != null
-                  ? `Score: ${effectiveBoard.quizScore}/${effectiveBoard.quizTotal}`
+                  ? t("lesson.quizScore", {
+                      score: effectiveBoard.quizScore ?? 0,
+                      total: effectiveBoard.quizTotal,
+                    })
                   : effectiveBoard.quizDone
-                    ? "Done"
-                    : "Check yourself"
+                    ? t("lesson.done")
+                    : t("lesson.checkYourself")
               }
               done={effectiveBoard.quizDone}
               accent={mod.accent}
@@ -449,44 +464,32 @@ export function LessonJourney({
 
           {/* WATCH */}
           <View style={styles.section}>
-            <ThemedText style={styles.sectionTitle}>Watch</ThemedText>
+            <ThemedText style={styles.sectionTitle}>
+              {t("lesson.watch")}
+            </ThemedText>
             <JourneyRow
               leading={
                 <Feather name="play-circle" size={20} color={mod.accent} />
               }
-              title="Coach's video"
-              sub={effectiveBoard.watched ? "Watched" : "Watch and apply"}
+              title={t("lesson.coachsVideo")}
+              sub={
+                effectiveBoard.watched
+                  ? t("lesson.watched")
+                  : t("lesson.watchAndApply")
+              }
               done={effectiveBoard.watched}
               accent={mod.accent}
               onPress={() => setOpen({ kind: "watch" })}
             />
           </View>
 
-          {/* IDENTITY SHIFT (near completion) */}
+          {/* IDENTITY SHIFT (near completion) — visual before → after card */}
           {lesson.identityShift ? (
-            <View
-              style={[
-                styles.identityShift,
-                {
-                  backgroundColor: getColorWithAlpha(mod.accent, 0.06),
-                  borderColor: getColorWithAlpha(mod.accent, 0.15),
-                },
-              ]}
-            >
-              <View style={styles.identityShiftHeader}>
-                <Feather name="refresh-cw" size={16} color={mod.accent} />
-                <ThemedText
-                  style={[styles.identityShiftTitle, { color: mod.accent }]}
-                >
-                  Identity Shift
-                </ThemedText>
-              </View>
-              <ThemedText
-                style={[styles.identityShiftText, { color: theme.text }]}
-              >
-                {lesson.identityShift}
-              </ThemedText>
-            </View>
+            <IdentityShiftCard
+              identityFrame={lesson.identityFrame}
+              identityShift={lesson.identityShift}
+              accent={mod.accent}
+            />
           ) : null}
 
           {/* AFTER RATING (once the four modules are done) */}
@@ -527,18 +530,17 @@ export function LessonJourney({
               <ThemedText
                 style={[styles.lockedText, { color: theme.textSecondary }]}
               >
-                Finish the steps, flashcards, quiz, and video to unlock today's
-                mission.
+                {t("lesson.lockedMission")}
               </ThemedText>
             </View>
           ) : (
             <UnlockPanel
-              habits={getLessonHabits(lesson.day)}
+              habits={getLessonHabits(lesson.day, language)}
               accent={mod.accent}
               claimed={effectiveBoard.rewardClaimed}
               claiming={isClaiming}
               disabled={!readyToClaim}
-              disabledHint="Set your after-rating above to claim."
+              disabledHint={t("unlock.setRatingHint")}
               onClaim={handleClaim}
             />
           )}
@@ -548,7 +550,7 @@ export function LessonJourney({
       <DrillInSheet
         visible={open !== null}
         title={sheetTitle(open)}
-        kicker={`${mod.name} · Day ${lesson.day}`}
+        kicker={`${moduleText(mod.id).name} · ${t("lesson.day")} ${lesson.day}`}
         accent={mod.accent}
         fill={open?.kind === "cards" || open?.kind === "quiz"}
         onClose={() => setOpen(null)}
@@ -600,7 +602,7 @@ export function LessonJourney({
           nextLesson ? { day: nextLesson.day, title: nextLesson.title } : null
         }
         isFinalDay={lesson.day === 30}
-        charismaTitle={getCharismaTitle(charismaLevel)}
+        charismaTitle={resolveCharismaTitle(charismaLevel)}
         lift={
           effectiveBoard.beforeRating != null &&
           effectiveBoard.afterRating != null
@@ -628,7 +630,7 @@ export function LessonJourney({
         onViewToolkit={viewToolkit}
         onClose={goHome}
       />
-    </>
+    </LessonAccentProvider>
   );
 }
 
@@ -717,20 +719,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-
-  identityShift: {
-    padding: Spacing.md,
-    borderRadius: BorderRadius.large,
-    borderWidth: 1,
-    gap: 10,
-  },
-  identityShiftHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.sm,
-  },
-  identityShiftTitle: { fontSize: 15, fontWeight: "700", letterSpacing: 0.2 },
-  identityShiftText: { fontSize: 14, lineHeight: 24 },
 
   lockedCard: {
     flexDirection: "row",
